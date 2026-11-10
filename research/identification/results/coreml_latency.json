@@ -1,0 +1,64 @@
+{
+ "mobileclip2_s0": {
+  "precision": "float16",
+  "input": 256,
+  "parity_cosine": 0.99378,
+  "parity_cosine_cpu": 0.99994,
+  "size_mb": 23.0,
+  "all_ms": 0.99,
+  "ane_ms": 0.97,
+  "cpu_ms": 7.09
+ },
+ "mobileclip2_s2": {
+  "size_mb": 72.0,
+  "input": 256,
+  "parity_cosine": 0.97492,
+  "all_ms": 2.2,
+  "ane_ms": 2.21,
+  "cpu_ms": 16.95
+ },
+ "dinov2_s": {
+  "precision": "float16",
+  "input": 224,
+  "parity_cosine": 0.99995,
+  "parity_cosine_cpu": 0.99987,
+  "size_mb": 43.5,
+  "all_ms": 3.1,
+  "ane_ms": 3.11,
+  "cpu_ms": 7.61
+ },
+ "dinov3_s": {
+  "precision": "float32",
+  "input": 224,
+  "parity_cosine": 1.0,
+  "parity_cosine_cpu": 1.0,
+  "size_mb": 86.8,
+  "all_ms": 8.07,
+  "ane_ms": 11.15,
+  "cpu_ms": 11.07
+ },
+ "dinov3_s_fp16": {
+  "input": 224,
+  "size_mb": 45.5,
+  "parity_all": 0.99997,
+  "all_ms": 3.38,
+  "parity_ane": 0.99995,
+  "ane_ms": 2.73,
+  "parity_gpu": 1.0,
+  "gpu_ms": 7.69,
+  "parity_cpu": 0.99988,
+  "cpu_ms": 6.82
+ },
+ "dinov3_s_fp32": {
+  "input": 224,
+  "size_mb": 86.8,
+  "parity_all": 1.0,
+  "all_ms": 8.01,
+  "parity_ane": 1.0,
+  "ane_ms": 11.55,
+  "parity_gpu": 1.0,
+  "gpu_ms": 6.84,
+  "parity_cpu": 1.0,
+  "cpu_ms": 11.25
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "catalog_size": 1304,
+ "pool_size": 1337,
+ "photos_known": 936,
+ "photos_unknown": 210,
+ "app_rule": [
+  0.82,
+  0.08
+ ],
+ "measured": [
+  {
+   "index_size": 1304,
+   "app_rule": {
+    "top1": 0.9946581196581197,
+    "known_correct": 0.9262820512820513,
+    "known_wrong": 0.0,
+    "unknown_named": 0.014285714285714285
+   },
+   "retuned": {
+    "rule": [
+     0.81,
+     0.07
+    ],
+    "top1": 0.9946581196581197,
+    "known_correct": 0.9412393162393162,
+    "known_wrong": 0.0,
+    "unknown_named": 0.01904761904761905
+   }
+  },
+  {
+   "index_size": 2004,
+   "app_rule": {
+    "top1": 0.9935897435897436,
+    "known_correct": 0.9262820512820513,
+    "known_wrong": 0.0,
+    "unknown_named": 0.014285714285714285
+   },
+   "retuned": {
+    "rule": [
+     0.81,
+     0.07
+    ],
+    "top1": 0.9935897435897436,
+    "known_correct": 0.9405448717948718,
+    "known_wrong": 0.0,
+    "unknown_named": 0.01904761904761905
+   }
+  },
+  {
+   "index_size": 2641,
+   "app_rule": {
+    "top1": 0.9935897435897436,
+    "known_correct": 0.9262820512820513,
+    "known_wrong": 0.0,
+    "unknown_named": 0.014285714285714285
+   },
+   "retuned": {
+    "rule": [
+     0.81,
+     0.07
+    ],
+    "top1": 0.9935897435897436,
+    "known_correct": 0.9401709401709402,
+    "known_wrong": 0.0,
+    "unknown_named": 0.01904761904761905
+   }
+  }
+ ],
+ "modelled": [
+  {
+   "index_size": 2641,
+   "app_rule": {
+    "top1": 0.9919337606837607,
+    "known_correct": 0.9179487179487179,
+    "known_wrong": 0.0002670940170940171,
+    "unknown_named": 0.020714285714285713
+   },
+   "retuned": {
+    "rule": [
+     0.825,
+     0.07
+    ],
+    "top1": 0.9919337606837607,
+    "known_correct": 0.9235576923076924,
+    "known_wrong": 0.0003205128205128205,
+    "unknown_named": 0.019523809523809523
+   }
+  },
+  {
+   "index_size": 100000,
+   "app_rule": {
+    "top1": 0.9350961538461539,
+    "known_correct": 0.8121260683760684,
+    "known_wrong": 0.005235042735042735,
+    "unknown_named": 0.043095238095238096
+   },
+   "retuned": {
+    "rule": [
+     0.825,
+     0.105
+    ],
+    "top1": 0.9350961538461539,
+    "known_correct": 0.7458867521367522,
+    "known_wrong": 0.002403846153846154,
+    "unknown_named": 0.015714285714285715
+   }
+  },
+  {
+   "index_size": 300000,
+   "app_rule": {
+    "top1": 0.9014423076923077,
+    "known_correct": 0.7729700854700855,
+    "known_wrong": 0.004700854700854701,
+    "unknown_named": 0.03333333333333333
+   },
+   "retuned": {
+    "rule": [
+     0.74,
+     0.105
+    ],
+    "top1": 0.9014423076923077,
+    "known_correct": 0.7231303418803419,
+    "known_wrong": 0.0019764957264957264,
+    "unknown_named": 0.02
+   }
+  },
+  {
+   "index_size": 1000000,
+   "app_rule": {
+    "top1": 0.8586004273504273,
+    "known_correct": 0.7304487179487179,
+    "known_wrong": 0.005929487179487179,
+    "unknown_named": 0.03190476190476191
+   },
+   "retuned": {
+    "rule": [
+     0.73,
+     0.1
+    ],
+    "top1": 0.8586004273504273,
+    "known_correct": 0.6897435897435897,
+    "known_wrong": 0.002403846153846154,
+    "unknown_named": 0.016904761904761905
+   }
+  }
+ ],
+ "validation": [],
+ "whole_pool_false_names": []
+}

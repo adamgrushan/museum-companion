@@ -1,0 +1,38 @@
+{
+ "easy": {
+  "n": 20,
+  "zeroshot_accuracy": 0.05,
+  "zeroshot_answered": 0.9,
+  "rerank_accuracy": 0.5,
+  "zeroshot_ms_median": 802,
+  "rerank_ms_median": 567
+ },
+ "medium": {
+  "n": 20,
+  "zeroshot_accuracy": 0.0,
+  "zeroshot_answered": 0.8,
+  "rerank_accuracy": 0.2,
+  "zeroshot_ms_median": 825,
+  "rerank_ms_median": 607
+ },
+ "hard": {
+  "n": 20,
+  "zeroshot_accuracy": 0.0,
+  "zeroshot_answered": 0.8,
+  "rerank_accuracy": 0.35,
+  "zeroshot_ms_median": 748,
+  "rerank_ms_median": 559
+ },
+ "out_of_catalog": {
+  "n": 20,
+  "zeroshot_accuracy": 0.0,
+  "zeroshot_answered": 0.75,
+  "rerank_accuracy": 0.15,
+  "zeroshot_ms_median": 769,
+  "rerank_ms_median": 539
+ },
+ "latency_ms": {
+  "median": 637,
+  "p90": 893
+ }
+}

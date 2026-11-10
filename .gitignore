@@ -1,0 +1,25 @@
+.DS_Store
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# Scraped data and benchmark artifacts (regenerate with tools/ and research/)
+/data/
+data_scrape.log
+research/.venv/
+research/identification/bin/
+research/identification/queries/
+research/identification/coreml/
+research/identification/results/ranked_*.json
+research/identification/results/featureprint_*.json
+
+# Local build products, environments and logs
+.build/
+.venv/
+__pycache__/
+*.pyc
+*.log
+research/narration/bin/
+research/identification/queries_rijks/
+research/identification/refs_all

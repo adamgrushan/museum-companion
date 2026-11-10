@@ -1,0 +1,30 @@
+{
+ "dinov3_s": {
+  "r1": 0.9982638888888888,
+  "r1_hard": 0.9947916666666666,
+  "threshold": 0.813901,
+  "in_catalog_spoken_correct": 0.9548611111111112,
+  "in_catalog_spoken_wrong": 0.0
+ },
+ "mobileclip2_s0": {
+  "r1": 0.9895833333333334,
+  "r1_hard": 0.96875,
+  "threshold": 0.911401,
+  "in_catalog_spoken_correct": 0.7048611111111112,
+  "in_catalog_spoken_wrong": 0.0
+ },
+ "mobileclip2_s2": {
+  "r1": 0.9930555555555556,
+  "r1_hard": 0.9791666666666666,
+  "threshold": 0.933701,
+  "in_catalog_spoken_correct": 0.6232638888888888,
+  "in_catalog_spoken_wrong": 0.0
+ },
+ "dinov2_s": {
+  "r1": 0.9895833333333334,
+  "r1_hard": 0.9739583333333334,
+  "threshold": 0.881901,
+  "in_catalog_spoken_correct": 0.6736111111111112,
+  "in_catalog_spoken_wrong": 0.0
+ }
+}

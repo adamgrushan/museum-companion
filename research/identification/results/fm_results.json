@@ -1,0 +1,639 @@
+[
+  {
+    "zeroshot_artist" : "Unknown",
+    "rerank_pick" : "s0379M1986",
+    "zeroshot_ms" : 1298.446792,
+    "rerank_ms" : 547.40925000000004,
+    "file" : "s0379M1986_easy.jpg",
+    "zeroshot_title" : "A Landscape"
+  },
+  {
+    "file" : "s0510S2005_easy.jpg",
+    "rerank_ms" : 601.32583399999999,
+    "rerank_pick" : "s0414M1990",
+    "zeroshot_ms" : 969.26604199999997,
+    "zeroshot_title" : "Still Life with Apples and Onions",
+    "zeroshot_artist" : "Unknown"
+  },
+  {
+    "zeroshot_title" : "Still Life with Apples",
+    "zeroshot_ms" : 783.16195800000003,
+    "zeroshot_artist" : "Unknown",
+    "file" : "s0154V1962_easy.jpg",
+    "rerank_ms" : 523.98562500000003,
+    "rerank_pick" : "s0152V1962"
+  },
+  {
+    "zeroshot_artist" : "Vincent van Gogh",
+    "file" : "s0031V1962_easy.jpg",
+    "zeroshot_ms" : 803.83779200000004,
+    "rerank_pick" : "s0031V1962",
+    "zeroshot_title" : "Sunflowers",
+    "rerank_ms" : 597.531792
+  },
+  {
+    "zeroshot_artist" : "Unknown",
+    "zeroshot_title" : "Untitled",
+    "rerank_ms" : 612.34254199999998,
+    "zeroshot_ms" : 830.18241699999999,
+    "file" : "s0197V1962_easy.jpg",
+    "rerank_pick" : "s0033V1962"
+  },
+  {
+    "file" : "s0075B1991_easy.jpg",
+    "zeroshot_ms" : 717.52962500000001,
+    "rerank_ms" : 566.94662500000004,
+    "zeroshot_artist" : "",
+    "rerank_pick" : "s0075B1991",
+    "zeroshot_title" : ""
+  },
+  {
+    "zeroshot_ms" : 830.49749999999995,
+    "zeroshot_title" : "Unidentified artwork",
+    "zeroshot_artist" : "Unknown",
+    "file" : "n0656S2026_easy.jpg",
+    "rerank_pick" : "n0656S2026",
+    "rerank_ms" : 528.41170799999998
+  },
+  {
+    "file" : "s0094V1962_easy.jpg",
+    "zeroshot_title" : "Paris in Winter",
+    "zeroshot_ms" : 759.11041599999999,
+    "rerank_ms" : 594.28587500000003,
+    "zeroshot_artist" : "Claude Monet",
+    "rerank_pick" : "s0094V1962"
+  },
+  {
+    "rerank_pick" : "n0660S2026",
+    "zeroshot_artist" : "Ukiyo-e",
+    "file" : "n0610S2026_easy.jpg",
+    "zeroshot_ms" : 901.81887500000005,
+    "rerank_ms" : 566.53025000000002,
+    "zeroshot_title" : "Untitled"
+  },
+  {
+    "zeroshot_artist" : "Unknown",
+    "zeroshot_ms" : 784.66650000000004,
+    "rerank_pick" : "s0157V1962",
+    "file" : "s0162V1962_easy.jpg",
+    "rerank_ms" : 581.79212500000006,
+    "zeroshot_title" : "Portrait of a man"
+  },
+  {
+    "file" : "n0591S2026_easy.jpg",
+    "zeroshot_ms" : 820.35420799999997,
+    "rerank_ms" : 534.47516599999994,
+    "zeroshot_title" : "Woman by the Water",
+    "rerank_pick" : "n0591S2026",
+    "zeroshot_artist" : "Unknown"
+  },
+  {
+    "file" : "n0608S2026_easy.jpg",
+    "zeroshot_ms" : 739.48987499999998,
+    "zeroshot_artist" : "Unknown",
+    "rerank_pick" : "n0608S2026",
+    "rerank_ms" : 554.23062500000003,
+    "zeroshot_title" : "Untitled"
+  },
+  {
+    "rerank_ms" : 533.32825000000003,
+    "zeroshot_ms" : 740.47033299999998,
+    "file" : "n0643S2026_easy.jpg",
+    "rerank_pick" : "n0643S2026",
+    "zeroshot_artist" : "Unknown",
+    "zeroshot_title" : "Untitled"
+  },
+  {
+    "rerank_ms" : 590.10187499999995,
+    "rerank_pick" : "n0670S2026",
+    "zeroshot_ms" : 846.15195800000004,
+    "zeroshot_title" : "Ukiyo-e",
+    "zeroshot_artist" : "Unknown",
+    "file" : "n0678S2026_easy.jpg"
+  },
+  {
+    "zeroshot_artist" : "",
+    "zeroshot_title" : "",
+    "file" : "s0097V1962r_easy.jpg",
+    "zeroshot_ms" : 614.15783399999998,
+    "rerank_ms" : 497.42287499999998,
+    "rerank_pick" : "s0006V1962"
+  },
+  {
+    "rerank_pick" : "s0159V1962",
+    "zeroshot_title" : "Portrait",
+    "file" : "s0161V1962_easy.jpg",
+    "zeroshot_ms" : 683.37637500000005,
+    "rerank_ms" : 550.27370800000006,
+    "zeroshot_artist" : "Van Gogh"
+  },
+  {
+    "zeroshot_ms" : 902.23987499999998,
+    "file" : "s0539S2016_easy.jpg",
+    "zeroshot_title" : "Woman carrying a basket",
+    "rerank_ms" : 581.36316699999998,
+    "rerank_pick" : "s0277V1962",
+    "zeroshot_artist" : "Unknown"
+  },
+  {
+    "rerank_pick" : "n0604S2026",
+    "zeroshot_artist" : "Unknown",
+    "zeroshot_ms" : 777.80504199999996,
+    "file" : "n0604S2026_easy.jpg",
+    "zeroshot_title" : "Snowy Evening",
+    "rerank_ms" : 529.39575000000002
+  },
+  {
+    "rerank_ms" : 586.905125,
+    "zeroshot_ms" : 800.69495800000004,
+    "file" : "n0628S2026_easy.jpg",
+    "zeroshot_artist" : "Unknown",
+    "rerank_pick" : "n0628S2026",
+    "zeroshot_title" : "Untitled"
+  },
+  {
+    "zeroshot_title" : "Untitled",
+    "rerank_pick" : "",
+    "file" : "s0243V1962_easy.jpg",
+    "rerank_ms" : 579.57108300000004,
+    "zeroshot_ms" : 835.42783299999996,
+    "zeroshot_artist" : "Unknown"
+  },
+  {
+    "zeroshot_ms" : 815.70016599999997,
+    "rerank_ms" : 565.73737500000004,
+    "rerank_pick" : "n0664S2026",
+    "file" : "n0656S2026_medium.jpg",
+    "zeroshot_title" : "Untitled",
+    "zeroshot_artist" : "Unknown"
+  },
+  {
+    "rerank_pick" : "s0206V1962",
+    "zeroshot_title" : "Portrait of a man",
+    "file" : "s0206V1962_medium.jpg",
+    "zeroshot_ms" : 862.544083,
+    "zeroshot_artist" : "Unknown",
+    "rerank_ms" : 564.12800000000004
+  },
+  {
+    "file" : "s0141M1977_medium.jpg",
+    "zeroshot_title" : "A path through a forest",
+    "zeroshot_artist" : "",
+    "rerank_pick" : "s0080V1962",
+    "zeroshot_ms" : 892.72170900000003,
+    "rerank_ms" : 563.08333300000004
+  },
+  {
+    "zeroshot_title" : "",
+    "zeroshot_ms" : 815.09799999999996,
+    "rerank_ms" : 600.67287499999998,
+    "rerank_pick" : "n0582S2026",
+    "zeroshot_artist" : "최경",
+    "file" : "n0581S2026_medium.jpg"
+  },
+  {
+    "zeroshot_title" : "Portrait of a man",
+    "rerank_ms" : 615.68383400000005,
+    "zeroshot_ms" : 796.70083399999999,
+    "rerank_pick" : "s0135V1962v",
+    "zeroshot_artist" : "Vincent van Gogh",
+    "file" : "s0161V1962_medium.jpg"
+  },
+  {
+    "zeroshot_artist" : "Unknown",
+    "rerank_ms" : 591.12625000000003,
+    "rerank_pick" : "s0268V1962",
+    "zeroshot_title" : "Untitled",
+    "file" : "s0538S2016_medium.jpg",
+    "zeroshot_ms" : 813.263958
+  },
+  {
+    "zeroshot_title" : "Untitled",
+    "rerank_pick" : "s0473N1996",
+    "zeroshot_ms" : 825.03479200000004,
+    "zeroshot_artist" : "Unknown",
+    "file" : "s0464N1996_medium.jpg",
+    "rerank_ms" : 607.83170800000005
+  },
+  {
+    "zeroshot_title" : "Shishamon",
+    "zeroshot_ms" : 941.52274999999997,
+    "zeroshot_artist" : "Ukiyo-e",
+    "file" : "n0599S2026_medium.jpg",
+    "rerank_ms" : 597.77104199999997,
+    "rerank_pick" : "n0599S2026"
+  },
+  {
+    "rerank_ms" : 607.22291600000005,
+    "file" : "n0681S2026_medium.jpg",
+    "zeroshot_title" : "",
+    "zeroshot_artist" : "",
+    "rerank_pick" : "n0581S2026",
+    "zeroshot_ms" : 699.452583
+  },
+  {
+    "file" : "n0608S2026_medium.jpg",
+    "zeroshot_title" : "Unclear",
+    "zeroshot_ms" : 774.69408399999998,
+    "rerank_ms" : 579.52187500000002,
+    "rerank_pick" : "n0608S2026",
+    "zeroshot_artist" : "Unclear"
+  },
+  {
+    "file" : "n0603S2026_medium.jpg",
+    "rerank_error" : "May contain unsafe content",
+    "zeroshot_error" : "May contain unsafe content"
+  },
+  {
+    "zeroshot_ms" : 851.54025000000001,
+    "zeroshot_artist" : "Unknown",
+    "rerank_ms" : 631.71079199999997,
+    "rerank_pick" : "s0157V1962",
+    "file" : "s0162V1962_medium.jpg",
+    "zeroshot_title" : "Portrait of a man"
+  },
+  {
+    "file" : "s0022V1962_medium.jpg",
+    "zeroshot_artist" : "Unknown",
+    "rerank_ms" : 620.720417,
+    "zeroshot_title" : "Self Portrait",
+    "rerank_pick" : "s0135V1962v",
+    "zeroshot_ms" : 770.25291700000002
+  },
+  {
+    "zeroshot_ms" : 859.29925000000003,
+    "file" : "s0510S2005_medium.jpg",
+    "zeroshot_artist" : "Unknown",
+    "zeroshot_title" : "Still Life with Fruit",
+    "rerank_ms" : 727.24412500000005,
+    "rerank_pick" : "s0414M1990"
+  },
+  {
+    "zeroshot_artist" : "Unknown",
+    "zeroshot_title" : "Factory",
+    "rerank_pick" : "s0209V1962",
+    "zeroshot_ms" : 803.64300000000003,
+    "file" : "s0209V1962_medium.jpg",
+    "rerank_ms" : 608.73708399999998
+  },
+  {
+    "zeroshot_title" : "Untitled",
+    "file" : "n0665S2026_medium.jpg",
+    "zeroshot_ms" : 1103.91425,
+    "zeroshot_artist" : "Unknown",
+    "rerank_ms" : 984.47054200000002,
+    "rerank_pick" : "n0622S2026"
+  },
+  {
+    "zeroshot_ms" : 1166.930875,
+    "zeroshot_artist" : "Ukiyo-e",
+    "file" : "n0583S2026_medium.jpg",
+    "zeroshot_title" : "The Fisherman",
+    "rerank_ms" : 598.09591699999999,
+    "rerank_pick" : "n0630S2026"
+  },
+  {
+    "zeroshot_artist" : "Unknown",
+    "rerank_ms" : 648.94183299999997,
+    "rerank_pick" : "n0593S2026",
+    "zeroshot_title" : "Unknown",
+    "zeroshot_ms" : 824.97045800000001,
+    "file" : "n0587S2026_medium.jpg"
+  },
+  {
+    "zeroshot_title" : "Woman in a Blue Kimono",
+    "zeroshot_artist" : "Unknown",
+    "rerank_ms" : 568.83954200000005,
+    "rerank_pick" : "n0660S2026",
+    "zeroshot_ms" : 932.82566599999996,
+    "file" : "n0654S2026_medium.jpg"
+  },
+  {
+    "zeroshot_artist" : "",
+    "rerank_ms" : 653.32287499999995,
+    "rerank_pick" : "s0157V1962",
+    "zeroshot_title" : "",
+    "zeroshot_ms" : 710.81475,
+    "file" : "s0068V1962r_medium.jpg"
+  },
+  {
+    "zeroshot_artist" : "Unknown",
+    "file" : "n0599S2026_hard.jpg",
+    "zeroshot_ms" : 943.30241699999999,
+    "rerank_pick" : "n0628S2026",
+    "rerank_ms" : 540.15454199999999,
+    "zeroshot_title" : "The Boy with the Sword"
+  },
+  {
+    "rerank_pick" : "n0673S2026",
+    "zeroshot_artist" : "Utagawa Hiroshige",
+    "rerank_ms" : 606.59920799999998,
+    "zeroshot_title" : "Bansho",
+    "zeroshot_ms" : 958.56483300000002,
+    "file" : "n0673S2026_hard.jpg"
+  },
+  {
+    "zeroshot_title" : "Untitled",
+    "rerank_ms" : 564.328125,
+    "file" : "s0554S2024_hard.jpg",
+    "zeroshot_artist" : "Unknown",
+    "zeroshot_ms" : 796.17529200000001,
+    "rerank_pick" : "s0526S2012"
+  },
+  {
+    "rerank_pick" : "s0206V1962",
+    "file" : "s0206V1962_hard.jpg",
+    "zeroshot_artist" : "Unknown",
+    "rerank_ms" : 564.94608300000004,
+    "zeroshot_title" : "",
+    "zeroshot_ms" : 685.986625
+  },
+  {
+    "zeroshot_ms" : 763.27629200000001,
+    "rerank_pick" : "n0672S2026",
+    "zeroshot_artist" : "Unknown",
+    "file" : "n0598S2026_hard.jpg",
+    "zeroshot_title" : "Unknown",
+    "rerank_ms" : 562.34079099999997
+  },
+  {
+    "file" : "s0087V1962_hard.jpg",
+    "zeroshot_title" : "A House at Dusk",
+    "zeroshot_artist" : "Unknown",
+    "rerank_ms" : 570.87625000000003,
+    "rerank_pick" : "s0269V1962",
+    "zeroshot_ms" : 865.85900000000004
+  },
+  {
+    "zeroshot_artist" : "Van Gogh",
+    "file" : "s0047V1962_hard.jpg",
+    "rerank_ms" : 531.37066600000003,
+    "rerank_pick" : "s0174V1962",
+    "zeroshot_title" : "Untitled",
+    "zeroshot_ms" : 754.56004199999995
+  },
+  {
+    "zeroshot_title" : "Untitled",
+    "zeroshot_artist" : "Unknown",
+    "rerank_pick" : "n0630S2026",
+    "file" : "n0613S2026_hard.jpg",
+    "rerank_ms" : 569.64433299999996,
+    "zeroshot_ms" : 749.50324999999998
+  },
+  {
+    "zeroshot_artist" : "",
+    "rerank_ms" : 546.16916600000002,
+    "rerank_pick" : "s0508S2003",
+    "zeroshot_title" : "",
+    "file" : "s0508S2003_hard.jpg",
+    "zeroshot_ms" : 676.61300000000006
+  },
+  {
+    "zeroshot_artist" : "Unknown",
+    "rerank_ms" : 569.86379199999999,
+    "zeroshot_title" : "Untitled",
+    "rerank_pick" : "n0660S2026",
+    "zeroshot_ms" : 742.15879099999995,
+    "file" : "n0586S2026_hard.jpg"
+  },
+  {
+    "rerank_pick" : "n0647S2026",
+    "rerank_ms" : 526.49549999999999,
+    "zeroshot_ms" : 766.98412499999995,
+    "file" : "n0647S2026_hard.jpg",
+    "zeroshot_title" : "Unnamed",
+    "zeroshot_artist" : "Unknown"
+  },
+  {
+    "zeroshot_title" : "Untitled",
+    "file" : "n0660S2026_hard.jpg",
+    "rerank_pick" : "n0660S2026",
+    "zeroshot_ms" : 736.61362499999996,
+    "zeroshot_artist" : "Unknown",
+    "rerank_ms" : 539.79716599999995
+  },
+  {
+    "file" : "n0631S2026_hard.jpg",
+    "rerank_ms" : 597.12874999999997,
+    "rerank_pick" : "n0664S2026",
+    "zeroshot_ms" : 953.25549999999998,
+    "zeroshot_title" : "Two Men in Green and Black",
+    "zeroshot_artist" : "Ukiyo-e artist"
+  },
+  {
+    "zeroshot_ms" : 780.68812500000001,
+    "file" : "n0678S2026_hard.jpg",
+    "rerank_pick" : "n0610S2026",
+    "rerank_ms" : 556.41512499999999,
+    "zeroshot_title" : "Moonlit Scene",
+    "zeroshot_artist" : "Unknown"
+  },
+  {
+    "file" : "n0641S2026_hard.jpg",
+    "zeroshot_artist" : "Unknown",
+    "zeroshot_ms" : 740.11970799999995,
+    "rerank_ms" : 547.42887499999995,
+    "rerank_pick" : "n0669S2026",
+    "zeroshot_title" : "Unknown"
+  },
+  {
+    "rerank_pick" : "s0017V1962",
+    "zeroshot_artist" : "",
+    "file" : "s0017V1962_hard.jpg",
+    "zeroshot_ms" : 611.89862500000004,
+    "rerank_ms" : 503.39937500000002,
+    "zeroshot_title" : ""
+  },
+  {
+    "zeroshot_artist" : "Claude Monet",
+    "zeroshot_ms" : 734.63266699999997,
+    "rerank_ms" : 570.13566700000001,
+    "file" : "s0094V1962_hard.jpg",
+    "zeroshot_title" : "Winter Scene",
+    "rerank_pick" : "s0014V1962"
+  },
+  {
+    "rerank_ms" : 527.54712500000005,
+    "file" : "n0665S2026_hard.jpg",
+    "rerank_pick" : "n0664S2026",
+    "zeroshot_artist" : "Unknown",
+    "zeroshot_title" : "Untitled",
+    "zeroshot_ms" : 747.07683299999997
+  },
+  {
+    "zeroshot_artist" : "",
+    "file" : "s0060V1962r_hard.jpg",
+    "rerank_pick" : "s0060V1962r",
+    "zeroshot_ms" : 627.44237499999997,
+    "zeroshot_title" : "",
+    "rerank_ms" : 520.344292
+  },
+  {
+    "zeroshot_title" : "Chair",
+    "zeroshot_ms" : 700.199792,
+    "file" : "s0048V1962_hard.jpg",
+    "rerank_ms" : 570.33208400000001,
+    "zeroshot_artist" : "Van Gogh",
+    "rerank_pick" : "s0047V1962"
+  },
+  {
+    "rerank_pick" : "s0475N1996",
+    "zeroshot_ms" : 766.85199999999998,
+    "rerank_ms" : 535.77383399999997,
+    "zeroshot_title" : "Farm scene",
+    "file" : "s0520S2010_medium.jpg",
+    "zeroshot_artist" : "Unknown"
+  },
+  {
+    "zeroshot_artist" : "Unknown",
+    "rerank_ms" : 538.561958,
+    "zeroshot_ms" : 735.95045900000002,
+    "zeroshot_title" : "Untitled",
+    "rerank_pick" : "n0641S2026",
+    "file" : "n0640S2026_medium.jpg"
+  },
+  {
+    "zeroshot_title" : "",
+    "zeroshot_artist" : "",
+    "rerank_pick" : "s0183B1999",
+    "rerank_ms" : 524.34104100000002,
+    "zeroshot_ms" : 642.15387499999997,
+    "file" : "s0129V1962_medium.jpg"
+  },
+  {
+    "zeroshot_title" : "Ukiyo-e",
+    "zeroshot_artist" : "Unknown",
+    "rerank_pick" : "n0669S2026",
+    "file" : "n0621S2026_hard.jpg",
+    "rerank_ms" : 564.97745799999996,
+    "zeroshot_ms" : 849.4425
+  },
+  {
+    "rerank_ms" : 534.15079200000002,
+    "rerank_pick" : "s0135V1962v",
+    "zeroshot_title" : "",
+    "zeroshot_ms" : 612.15870800000005,
+    "file" : "s0315V1994_hard.jpg",
+    "zeroshot_artist" : ""
+  },
+  {
+    "zeroshot_ms" : 770.446459,
+    "rerank_ms" : 536.02766699999995,
+    "rerank_pick" : "s0385M1988",
+    "zeroshot_title" : "Horse and Carriage",
+    "zeroshot_artist" : "Unknown",
+    "file" : "s0129V1962_hard.jpg"
+  },
+  {
+    "zeroshot_ms" : 810.02170799999999,
+    "zeroshot_artist" : "Unknown",
+    "rerank_ms" : 564.33041700000001,
+    "file" : "n0651S2026_medium.jpg",
+    "zeroshot_title" : "Woman in Purple Kimono",
+    "rerank_pick" : "n0616S2026"
+  },
+  {
+    "rerank_pick" : "s0176V1962",
+    "zeroshot_ms" : 897.80308400000001,
+    "rerank_ms" : 539.75800000000004,
+    "zeroshot_title" : "A Still Life of Blossoming Branches",
+    "file" : "s0184V1962_hard.jpg",
+    "zeroshot_artist" : "Van Gogh"
+  },
+  {
+    "zeroshot_title" : "Pair of Boots",
+    "file" : "s0127V1962_medium.jpg",
+    "zeroshot_ms" : 731.46683399999995,
+    "rerank_ms" : 567.34937500000001,
+    "rerank_pick" : "s0023V1962",
+    "zeroshot_artist" : "Unknown"
+  },
+  {
+    "zeroshot_title" : "Ukiyo-e",
+    "zeroshot_artist" : "Unknown",
+    "rerank_ms" : 510.447791,
+    "file" : "n0621S2026_medium.jpg",
+    "zeroshot_ms" : 847.16724999999997,
+    "rerank_pick" : "n0670S2026"
+  },
+  {
+    "zeroshot_ms" : 717.97837500000003,
+    "zeroshot_artist" : "Unknown",
+    "rerank_ms" : 538.92720899999995,
+    "rerank_pick" : "s0548S2019",
+    "file" : "s0553S2023_easy.jpg",
+    "zeroshot_title" : "Unknown"
+  },
+  {
+    "file" : "s0225V1962_easy.jpg",
+    "rerank_ms" : 549.19916699999999,
+    "rerank_pick" : "",
+    "zeroshot_artist" : "Paul Cézanne",
+    "zeroshot_ms" : 903.30558299999996,
+    "zeroshot_title" : "Still Life with Sunflowers"
+  },
+  {
+    "zeroshot_ms" : 701.75629200000003,
+    "file" : "s0225V1962_medium.jpg",
+    "zeroshot_title" : "",
+    "rerank_ms" : 575.44904099999997,
+    "zeroshot_artist" : "Vincent Van Gogh",
+    "rerank_pick" : "s0174V1962"
+  },
+  {
+    "zeroshot_artist" : "Vincent van Gogh",
+    "rerank_ms" : 522.19116699999995,
+    "file" : "s0119V1962_easy.jpg",
+    "zeroshot_title" : "Untitled",
+    "rerank_pick" : "",
+    "zeroshot_ms" : 779.52016700000001
+  },
+  {
+    "zeroshot_title" : "Untitled",
+    "file" : "n0652S2026_medium.jpg",
+    "zeroshot_ms" : 729.19033300000001,
+    "zeroshot_artist" : "Unknown",
+    "rerank_ms" : 573.77729199999999,
+    "rerank_pick" : "n0660S2026"
+  },
+  {
+    "zeroshot_ms" : 936.04416700000002,
+    "zeroshot_title" : "百百蓮",
+    "file" : "n0682S2026_hard.jpg",
+    "zeroshot_artist" : "大慈芳年畫",
+    "rerank_ms" : 566.25654199999997,
+    "rerank_pick" : "n0683S2026"
+  },
+  {
+    "zeroshot_ms" : 738.50208299999997,
+    "zeroshot_artist" : "Van Gogh",
+    "file" : "s0032V1962_hard.jpg",
+    "rerank_ms" : 571.12625000000003,
+    "zeroshot_title" : "City View",
+    "rerank_pick" : "s0476N1996"
+  },
+  {
+    "file" : "s0274V1962_medium.jpg",
+    "zeroshot_artist" : "Unknown",
+    "rerank_pick" : "s0227V1962",
+    "rerank_ms" : 517.36566700000003,
+    "zeroshot_title" : "Woman at the table",
+    "zeroshot_ms" : 781.73416699999996
+  },
+  {
+    "zeroshot_title" : "",
+    "zeroshot_artist" : "",
+    "rerank_ms" : 499.35745900000001,
+    "rerank_pick" : "",
+    "file" : "s0553S2023_hard.jpg",
+    "zeroshot_ms" : 656.11616700000002
+  },
+  {
+    "rerank_pick" : "s0149V1962",
+    "zeroshot_title" : "Wheat Field with Poppy",
+    "file" : "s0146V1962_hard.jpg",
+    "zeroshot_ms" : 892.65416700000003,
+    "zeroshot_artist" : "Vincent van Gogh",
+    "rerank_ms" : 570.78487500000006
+  }
+]
