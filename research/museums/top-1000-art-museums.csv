@@ -1,0 +1,1001 @@
+Rank,Museum,City,Country,Collection online,Where,Collection URL,Note,How checked,Annual visitors,Visitors source,Website,Wikidata
+1,Louvre Museum,Paris,France,Yes,Museum website,https://collections.louvre.fr/,,Wikidata / website scan,9046000,The Art Newspaper (2024/25),https://www.louvre.fr/zh-hans,Q19675
+2,Vatican Museums,Vatican City,Vatican City,Yes,Museum website,https://catalogo.museivaticani.va/,,Wikidata / website scan,6933822,The Art Newspaper (2024/25),http://www.museivaticani.va,Q182955
+3,Metropolitan Museum of Art,New York City,United States,Yes,Museum website,https://www.metmuseum.org/art/the-collection,,Wikidata / website scan,5984091,The Art Newspaper (2024/25),https://www.metmuseum.org/,Q160236
+4,Russian Museum,Saint Petersburg,Russia,Yes,Museum website,https://rusmuseumvrm.ru/,,Wikidata / website scan,5087276,The Art Newspaper (2024/25),https://rusmuseum.ru/,Q211043
+5,Tate Modern,London,United Kingdom,Yes,Museum website,https://tate.org.uk,,Wikidata / website scan,4514266,The Art Newspaper (2024/25),https://www.tate.org.uk/visit/tate-modern,Q193375
+6,National Gallery of Art,"Washington, D.C.",United States,Yes,Museum website,https://www.nga.gov/artwork-search,,Wikidata / website scan,3936543,The Art Newspaper (2024/25),https://www.nga.gov/,Q214867
+7,Hermitage Museum,Saint Petersburg,Russia,Yes,Museum website,https://www.hermitagemuseum.org/wps/portal/hermitage/explore/artworks/,,Wikidata / website scan,3846375,The Art Newspaper (2024/25),https://hermitagemuseum.org,Q132783
+8,Musée d'Orsay,Paris,France,Yes,Museum website,https://www.musee-orsay.fr/en/node/480,,Wikidata / website scan,3751141,The Art Newspaper (2024/25),https://www.musee-orsay.fr,Q23402
+9,Victoria and Albert Museum,London,United Kingdom,Yes,Museum website,https://www.vam.ac.uk/collections,,Wikidata / website scan,3525700,The Art Newspaper (2024/25),https://www.vam.ac.uk/,Q213322
+10,Museo del Prado,Madrid,Spain,Yes,Museum website,https://www.museodelprado.es/en/the-collection/art-works,,Wikidata / website scan,3457057,The Art Newspaper (2024/25),https://www.museodelprado.es/en/,Q160112
+11,Centre Georges Pompidou,Paris,France,Yes,Museum website,https://www.centrepompidou.fr/en/collection/,,Wikidata / website scan,3204369,The Art Newspaper (2024/25),https://centrepompidou.fr,Q178065
+12,National Gallery,London,United Kingdom,Yes,Museum website,https://www.nationalgallery.org.uk/paintings/search-the-collection,,Wikidata / website scan,3203451,The Art Newspaper (2024/25),https://www.nationalgallery.org.uk,Q180788
+13,Tretyakov Gallery,Moscow,Russia,Yes,Museum website,https://www.tretyakovgallery.ru/collection/,,Wikidata / website scan,3075976,The Art Newspaper (2024/25),https://www.tretyakovgallery.ru,Q183334
+14,Uffizi Gallery,Florence,Italy,Yes,Museum website,https://catalogo.uffizi.it,,Wikidata / website scan,2735335,The Art Newspaper (2024/25),https://www.uffizi.it/en,Q51252
+15,Museum of Modern Art,New York City,United States,Yes,Museum website,https://www.moma.org/collection/,,Wikidata / website scan,2657377,The Art Newspaper (2024/25),https://www.moma.org/,Q188740
+16,M+,Hong Kong,People's Republic of China,Yes,Museum website,https://www.mplus.org.hk/collection/,,Wikidata / website scan,2612691,The Art Newspaper (2024/25),https://www.mplus.org.hk,Q10851500
+17,Rijksmuseum,Amsterdam,Netherlands,Yes,Museum website,https://www.rijksmuseum.nl/nl/collectie,,Wikidata / website scan,2500000,The Art Newspaper (2024/25),https://www.rijksmuseum.nl/ru,Q190804
+18,Tokyo National Museum,Tokyo,Japan,Yes,Museum website,https://colbase.nich.go.jp/organizations/1,,Wikidata / website scan,2436368,The Art Newspaper (2024/25),https://www.tnm.jp/,Q653433
+19,Art Gallery of New South Wales,Sydney,Australia,Yes,Museum website,https://www.artgallery.nsw.gov.au/collection/,,Wikidata / website scan,2369339,The Art Newspaper (2024/25),https://www.artgallery.nsw.gov.au/,Q705551
+20,Shanghai Museum,Shanghai,People's Republic of China,Yes,Museum website,https://shanghaimuseum.net,,Wikidata / website scan,2344582,The Art Newspaper (2024/25),https://www.shanghaimuseum.net/mu/frontend/pg/en/index,Q1051293
+21,National Gallery of Victoria,Melbourne,Australia,Yes,Museum website,https://www.ngv.vic.gov.au/explore/collection/,,Wikidata / website scan,2287575,The Art Newspaper (2024/25),https://www.ngv.vic.gov.au/,Q1464509
+22,Museo Soumaya,Mexico City,Mexico,Yes,Museum website (Catálogo de Obra),https://www.museosoumaya.org/obras/,,best judgment (not confirmed),2282933,The Art Newspaper (2024/25),http://www.museosoumaya.org,Q2097646
+23,National Gallery Singapore,Singapore,Singapore,Yes,Museum website,https://collections.nationalgallery.sg,,Wikidata / website scan,2040481,The Art Newspaper (2024/25),https://www.nationalgallery.sg,Q6970475
+24,Scottish National Gallery,Edinburgh,United Kingdom,Yes,Museum website,https://nationalgalleries.org,,Wikidata / website scan,1999196,The Art Newspaper (2024/25),https://www.nationalgalleries.org/visit/scottish-national-gallery,Q942713
+25,Kunsthistorisches Museum,Vienna,Austria,Yes,Museum website,https://www.khm.at/objektdb/,,Wikidata / website scan,1954269,The Art Newspaper (2024/25),https://www.khm.at/en/,Q95569
+26,National Palace Museum,Taipei,Taiwan,Yes,Museum website,https://digitalarchive.npm.gov.tw,,Wikidata / website scan,1874994,The Art Newspaper (2024/25),https://www.npm.gov.tw/?l=2,Q540668
+27,National Museum in Kraków,Kraków,Poland,Yes,Museum website,https://zbiory.mnk.pl,,Wikidata / website scan,1859484,The Art Newspaper (2024/25),https://mnk.pl/,Q195311
+28,Van Gogh Museum,Amsterdam,Netherlands,Yes,Museum website,https://www.vangoghmuseum.nl/nl/collectie,,Wikidata / website scan,1840000,The Art Newspaper (2024/25),http://www.vangoghmuseum.nl/,Q224124
+29,Hong Kong Museum of Art,Hong Kong,People's Republic of China,Yes,LCSD Museums Collection Search Portal,https://mcms.lcsd.gov.hk/Search/search/lcsdMuseum,,web check,1763400,The Art Newspaper (2024/25),https://hk.art.museum/zh_TW/web/ma/home.html,Q908216
+30,"National Museum of Modern and Contemporary Art, South Korea",Seoul,South Korea,Yes,Museum website,https://mmca.go.kr,,Wikidata / website scan,1655834,The Art Newspaper (2024/25),https://www.mmca.go.kr/eng,Q484054
+31,National Portrait Gallery,London,United Kingdom,Yes,Museum website,https://www.npg.org.uk/collections/,,Wikidata / website scan,1578065,The Art Newspaper (2024/25),http://www.npg.org.uk/,Q238587
+32,Pushkin Museum of Fine Arts,Moscow,Russia,Yes,Museum website,https://collection.pushkinmuseum.art/,,Wikidata / website scan,1551628,The Art Newspaper (2024/25),https://pushkinmuseum.art/,Q4872
+33,Museo Nacional Centro de Arte Reina Sofía,Madrid,Spain,Yes,Museum website,https://www.museoreinasofia.es/en/collections,,Wikidata / website scan,1537105,The Art Newspaper (2024/25),https://www.museoreinasofia.es/,Q460889
+34,National Museum in Warsaw,Warsaw,Poland,Yes,Museum website,https://cyfrowe.mnw.art.pl/,,Wikidata / website scan,1500655,The Art Newspaper (2024/25),https://www.mnw.art.pl/,Q153306
+35,Belvedere,Vienna,Austria,Yes,Museum website,https://www.belvedere.at/en/study-collection-middle-ages-and-renaissance,,Wikidata / website scan,1484222,The Art Newspaper (2024/25),https://www.belvedere.at/en,Q211818
+36,Petit Palais,Paris,France,Yes,Museum website,https://www.parismuseescollections.paris.fr/fr,,Wikidata / website scan,1459371,The Art Newspaper (2024/25),http://www.petitpalais.paris.fr,Q820892
+37,Louvre Abu Dhabi,Abu Dhabi,United Arab Emirates,Yes,Museum website,https://louvreabudhabi.ae,,Wikidata / website scan,1422021,The Art Newspaper (2024/25),https://www.louvreabudhabi.ae/,Q3176133
+38,National Museum of Western Art,Tokyo,Japan,Yes,Museum website,https://collection.nmwa.go.jp/artizeweb/,,Wikidata / website scan,1367385,The Art Newspaper (2024/25),https://www.nmwa.go.jp/,Q1362629
+39,Art Institute of Chicago,Chicago,United States,Yes,Museum website,https://www.artic.edu/collection,,Wikidata / website scan,1324241,The Art Newspaper (2024/25),https://www.artic.edu,Q239303
+40,Guggenheim Museum Bilbao,Bilbao,Spain,Yes,Museum website,https://guggenheim-bilbao.es,,Wikidata / website scan,1301343,The Art Newspaper (2024/25),https://www.guggenheim-bilbao.eus/,Q179199
+41,Musée du quai Branly,Paris,France,Yes,Museum website,https://collections.quaibranly.fr/,,Wikidata / website scan,1270000,The Art Newspaper (2024/25),https://quaibranly.fr,Q167863
+42,Tate Britain,London,United Kingdom,Yes,Museum website,https://tate.org.uk,,Wikidata / website scan,1226872,The Art Newspaper (2024/25),https://www.tate.org.uk/visit/tate-britain,Q195436
+43,Louis Vuitton Foundation,Paris,France,Yes,Museum website,https://www.fondationlouisvuitton.fr/en/collection,,web check,1208173,The Art Newspaper (2024/25),https://www.fondationlouisvuitton.fr,Q3075489
+44,Musée de l'Orangerie,Paris,France,Yes,Museum website,https://musee-orangerie.fr,,Wikidata / website scan,1198694,The Art Newspaper (2024/25),https://www.musee-orangerie.fr,Q726781
+45,São Paulo Museum of Art,São Paulo,Brazil,Yes,Museum website,https://masp.org.br,,Wikidata / website scan,1195935,The Art Newspaper (2024/25),https://masp.org.br/,Q82941
+46,Kelvingrove Art Gallery and Museum,Glasgow City,United Kingdom,Yes,Art UK,,,Wikidata / website scan,1182204,The Art Newspaper (2024/25),https://www.glasgowlife.org.uk/museums/kelvingrove-art-gallery-and-museum#museums,Q1061094
+47,"The Huntington Library, Art Museum, and Botanical Gardens",San Marino,United States,Yes,Museum website,https://catalog.huntington.org,,Wikidata / website scan,1152416,The Art Newspaper (2024/25),http://www.huntington.org/,Q1400558
+48,Museu Picasso,Barcelona,Spain,Yes,Museum website,https://museupicassobcn.cat/colleccio-picasso,,Wikidata / website scan,1128140,The Art Newspaper (2024/25),https://museupicassobcn.cat/en,Q1050032
+49,Albertina,Vienna,Austria,Yes,Museum website,https://sammlungenonline.albertina.at/,,Wikidata / website scan,1069500,The Art Newspaper (2024/25),https://www.albertina.at/home,Q371908
+50,National Gallery of Ireland,Dublin City,Ireland,Yes,Museum website,http://onlinecollection.nationalgallery.ie/,,Wikidata / website scan,1058259,The Art Newspaper (2024/25),https://www.nationalgallery.ie,Q2018379
+51,Tel Aviv Museum of Art,Tel Aviv,Israel,Yes,Museum website,https://tamuseum.org.il,,Wikidata / website scan,1057362,The Art Newspaper (2024/25),https://www.tamuseum.org.il,Q1267958
+52,Museum of Fine Arts Boston,Boston,United States,Yes,Museum website,https://collections.mfa.org/,,Wikidata / website scan,1055981,The Art Newspaper (2024/25),http://www.mfa.org/,Q49133
+53,İstanbul Modern,Istanbul,Turkey,No,,,highlights only,web check,989617,The Art Newspaper (2024/25),http://www.istanbulmodern.org/,Q1463961
+54,Thyssen-Bornemisza Museum,Madrid,Spain,Yes,Museum website,https://www.museothyssen.org/en/collection,,Wikidata / website scan,951821,The Art Newspaper (2024/25),https://www.museothyssen.org/,Q176251
+55,"National Museum of Art, Architecture and Design",Oslo,Norway,Yes,Museum website,https://www.nasjonalmuseet.no/en/collection/,,Wikidata / website scan,946000,The Art Newspaper (2024/25),https://www.nasjonalmuseet.no/en/,Q1132918
+56,Ashmolean Museum,Oxford,United Kingdom,Yes,Museum website,https://collections.ashmolean.org/,,Wikidata / website scan,942692,The Art Newspaper (2024/25),https://www.ashmolean.org/,Q636400
+57,Hong Kong Palace Museum,Hong Kong,People's Republic of China,No,,,"collection still being digitised, not yet online",web check,911548,The Art Newspaper (2024/25),https://www.hkpm.org.hk/,Q28121712
+58,Palazzo Pitti,Florence,Italy,Yes,Museum website,https://www.uffizi.it/palazzo-pitti/galleria-palatina,,Wikidata / website scan,909020,The Art Newspaper (2024/25),https://www.uffizi.it/palazzo-pitti,Q29286
+59,Whitney Museum of American Art,New York City,United States,Yes,Museum website,https://whitney.org/collection/,,Wikidata / website scan,888816,The Art Newspaper (2024/25),https://whitney.org/,Q639791
+60,Los Angeles County Museum of Art,Los Angeles,United States,Yes,Museum website,https://collections.lacma.org/,,Wikidata / website scan,873825,The Art Newspaper (2024/25),http://www.lacma.org,Q1641836
+61,Israel Museum,Jerusalem,Israel,Yes,Museum website,https://museum.imj.org.il,,Wikidata / website scan,855157,The Art Newspaper (2024/25),https://www.imj.org.il/en,Q46815
+62,"Museum of Fine Arts, Houston",Houston,United States,Yes,Museum website,https://emuseum.mfah.org/,,Wikidata / website scan,854684,The Art Newspaper (2024/25),https://www.mfah.org/,Q1565911
+63,Museu Nacional d'Art de Catalunya,Barcelona,Spain,Yes,Museum website,https://museunacional.cat,,Wikidata / website scan,854496,The Art Newspaper (2024/25),https://www.museunacional.cat/ca,Q861252
+64,Frederik Meijer Gardens & Sculpture Park,Michigan,United States,Yes,Museum website,https://www.meijergardens.org/sculpture-collection/,,web check,851626,The Art Newspaper (2024/25),http://www.meijergardens.org,Q2483537
+65,The Broad,Los Angeles,United States,Yes,Museum website,https://www.thebroad.org/art/browse,,Wikidata / website scan,846500,The Art Newspaper (2024/25),http://thebroad.org,Q17060100
+66,Palace of Fine arts,Cuauhtémoc,Mexico,No,,,no permanent collection (murals only),web check,837124,The Art Newspaper (2024/25),https://palacio.inba.gob.mx/,Q1139081
+67,Museum of Contemporary Art Australia,New South Wales,Australia,Yes,Museum website,https://www.mca.com.au/collection/,,web check,833699,The Art Newspaper (2024/25),http://www.mca.com.au/,Q690242
+68,Pinacoteca de São Paulo,São Paulo,Brazil,Yes,Brasiliana Iconográfica (partial),https://www.brasilianaiconografica.art.br,,hand-checked,810444,The Art Newspaper (2024/25),https://www.pinacoteca.org.br/,Q2095209
+69,Derby Museum and Art Gallery,Derby,United Kingdom,Yes,Art UK,,,Wikidata / website scan,,,https://www.derbymuseums.org/museum-and-art-gallery/,Q8012
+70,National Art Museum of Azerbaijan,Baku,Azerbaijan,Yes,Museum website,https://nationalartmuseum.az/collections/world-art/18_19_art_world/,,Wikidata / website scan,,,http://nationalartmuseum.az/?lang=ru,Q2559128
+71,Gemäldegalerie Berlin,Berlin,Germany,Yes,Museum website,https://recherche.smb.museum/?limit=15&controls=none&collectionKey=GG*,,Wikidata / website scan,,,http://www.smb.museum/gg,Q165631
+72,Glyptothek,Munich,Germany,Yes,Bildindex,,,Wikidata / website scan,,,https://www.antike-am-koenigsplatz.mwn.de/en/glyptothek-munich.html,Q162077
+73,Nationalmuseum,Stockholm,Sweden,Yes,Museum website,http://emp-web-84.zetcom.ch/eMP/eMuseumPlus,,Wikidata / website scan,,,http://www.nationalmuseum.se,Q842858
+74,Musée Marmottan Monet,Paris,France,Yes,Museum website,https://marmottan.fr,,Wikidata / website scan,,,https://www.marmottan.fr,Q1327886
+75,Pergamon Museum,Berlin,Germany,Yes,Museum website,https://search.smb.museum/en,,Wikidata / website scan,1410000,Wikidata,https://www.smb.museum/museen-einrichtungen/pergamonmuseum/,Q157298
+76,Munch Museum,Oslo,Norway,Yes,Museum website,https://foto.munchmuseet.no,,Wikidata / website scan,,,https://www.munch.no/,Q844926
+77,Academy of Fine Arts Vienna,Vienna,Austria,Yes,Museum website,https://www.akbild.ac.at/de/institute/bildende-kunst/fachbereiche/kunst-und-raum/objekt,,Wikidata / website scan,,,https://www.akbild.ac.at/,Q414219
+78,"Museum of Fine Arts, Budapest",Budapest,Hungary,Yes,Museum website,http://hunteka.szepmuveszeti.hu/,,Wikidata / website scan,,,https://www.szepmuveszeti.hu,Q840886
+79,Solomon R. Guggenheim Museum,New York City,United States,Yes,Museum website,https://www.guggenheim.org/collection-online,,Wikidata / website scan,1100000,Wikidata,https://www.guggenheim.org/,Q201469
+80,National Museum of Women in the Arts,"Washington, D.C.",United States,Yes,Museum website,https://nmwa.org/art/collection/,,Wikidata / website scan,,,https://nmwa.org/,Q861608
+81,Ca' d'Oro,Venice,Italy,Yes,catalogo.beniculturali.it (SIGECweb),https://catalogo.beniculturali.it/,,web check,,,https://www.cadoro.org/?lang=en,Q820872
+82,Hamburger Kunsthalle,Hamburg,Germany,Yes,Museum website,https://www.hamburger-kunsthalle.de/sammlung-online,,Wikidata / website scan,,,https://www.hamburger-kunsthalle.de/,Q169542
+83,J. Paul Getty Museum,Los Angeles,United States,Yes,Museum website,https://www.getty.edu/art/collection/,,Wikidata / website scan,2023467,Wikidata,http://www.getty.edu/museum/,Q731126
+84,Royal Academy of Arts,London,United Kingdom,Yes,Museum website,https://www.royalacademy.org.uk,,Wikidata / website scan,1594140,Wikidata,https://www.royalacademy.org.uk,Q270920
+85,Städel Museum,Frankfurt,Germany,Yes,Museum website,https://sammlung.staedelmuseum.de/,,Wikidata / website scan,,,https://www.staedelmuseum.de/,Q163804
+86,Royal Museums of Fine Arts of Belgium,Brussels,Belgium,Yes,Museum website,https://www.fine-arts-museum.be/nl/de-collectie/,,Wikidata / website scan,,,http://www.fine-arts-museum.be,Q377500
+87,Azerbaijan Carpet Museum,Baku,Azerbaijan,Yes,Museum website,https://azcarpetmuseum.az/en/collection/23,,web check,,,http://www.azcarpetmuseum.az/index_eng.htm,Q1136822
+88,Altes Museum,Berlin,Germany,Yes,Museum website,https://search.smb.museum/en?sammlungen=Antikensammlung,,Wikidata / website scan,1080000,Wikidata,https://www.smb.museum/museen-einrichtungen/altes-museum/home/,Q156722
+89,Moderna Museet,Stockholm,Sweden,Yes,Museum website,https://sis.modernamuseet.se,,Wikidata / website scan,,,http://www.modernamuseet.se,Q1274511
+90,Czartoryski Museum,Kraków,Poland,Yes,Museum website,https://zbiory.mnk.pl,,Wikidata / website scan,,,https://mnk.pl/oddzial/muzeum-ksiazat-czartoryskich,Q1450630
+91,Frida Kahlo Museum,Mexico City,Mexico,No,,,only Google Arts & Culture,web check,,,https://www.museofridakahlo.org.mx/virtual/,Q2663377
+92,Kumu,Tallinn,Estonia,Yes,MuIS (Estonian museums portal),https://www.muis.ee,,hand-checked,,,https://kumu.ekm.ee/,Q919611
+93,Bildmuseet,Umeå,Sweden,No,,,nothing found / highlights only / no permanent collection,web check,,,http://www.bildmuseet.umu.se,Q4907651
+94,Detroit Institute of Arts,Detroit,United States,Yes,Museum website,https://www.dia.org/art/collection,,Wikidata / website scan,,,http://www.dia.org/,Q1201549
+95,Hungarian National Gallery,Budapest,Hungary,Yes,Museum website,https://en.mng.hu,,Wikidata / website scan,,,https://en.mng.hu/,Q252071
+96,Isabella Stewart Gardner Museum,Boston,United States,Yes,Museum website,https://www.gardnermuseum.org/experience/collection,,Wikidata / website scan,,,https://www.gardnermuseum.org/,Q49135
+97,Turkish and Islamic Arts Museum,Fatih,Turkey,No,,,nothing found (only manuscripts catalogue planned on yek.gov.tr),best judgment (not confirmed),,,,Q525939
+98,Groeningemuseum,Bruges,Belgium,Yes,Museum website,https://collectie.museabrugge.be,,Wikidata / website scan,,,https://www.museabrugge.be/bezoek-onze-musea/onze-musea-en-monumenten/groeningemuseum,Q1948674
+99,Wallace Collection,London,United Kingdom,Yes,Museum website,https://emp-web-92.zetcom.ch/eMP/eMuseumPlus,,Wikidata / website scan,,,https://www.wallacecollection.org/,Q1327919
+100,Royal Academy of Fine Arts of San Fernando,Madrid,Spain,Yes,CER.ES (Spanish state museums),,,Wikidata / website scan,,,http://www.realacademiabellasartessanfernando.com/,Q1322403
+101,Musée Jacquemart-André,Paris,France,Yes,Museum website,https://musee-jacquemart-andre.com,,Wikidata / website scan,,,https://www.musee-jacquemart-andre.com,Q1165526
+102,Tehran Museum of Contemporary Art,Tehran,Iran,Yes,Museum website,https://tmoca.com/gallery/,,web check,,,http://www.tmoca.com/,Q1756399
+103,Galleria dell'Accademia,Florence,Italy,Yes,Museum website,https://opera.galleriaaccademiafirenze.it,,Wikidata / website scan,1428369,Wikidata,https://www.galleriaaccademiafirenze.it/en/,Q10855544
+104,Neue Nationalgalerie,Berlin,Germany,Yes,Museum website,https://galerie20.smb.museum,,Wikidata / website scan,,,http://www.smb.museum/museen-und-einrichtungen/neue-nationalgalerie/home.html,Q32659772
+105,Kunstmuseum Basel,Basel,Switzerland,Yes,Museum website,http://sammlungonline.kunstmuseumbasel.ch/eMuseumPlus,,Wikidata / website scan,,,https://kunstmuseumbasel.ch/,Q194626
+106,Ca' Rezzonico,Venice,Italy,Yes,Museum website (MUVE catalogue),https://www.archiviodellacomunicazione.it/sicap/,,hand-checked,,,http://carezzonico.visitmuve.it/,Q1052171
+107,Museum of Islamic Art,Doha,Qatar,Yes,Museum website,https://collections.qm.org.qa/en/objects?filterOnDisplay=false&pageSize=24&museum=museum-of-islamic-art,,Wikidata / website scan,,,https://www.mia.org.qa/en/,Q1148353
+108,Kiasma,Helsinki,Finland,Yes,Finnish National Gallery collection,https://kokoelma.kansallisgalleria.fi,,hand-checked,,,https://kiasma.fi,Q1633361
+109,MAK – Museum of Applied Arts,Vienna,Austria,Yes,Museum website,https://sammlung.mak.at/en/collection_online,,Wikidata / website scan,,,https://www.mak.at,Q478455
+110,The Morgan Library & Museum,New York City,United States,Yes,Museum website,https://www.themorgan.org/collection,,Wikidata / website scan,,,https://www.themorgan.org/,Q1478423
+111,Mauritshuis,The Hague,Netherlands,Yes,Museum website,https://www.mauritshuis.nl/en/explore/the-collection/search/,,Wikidata / website scan,500000,Wikidata,https://www.mauritshuis.nl/en/,Q221092
+112,Galleria Borghese,Rome,Italy,Yes,Museum website,https://galleriaborghese.beniculturali.it,,Wikidata / website scan,544290,Wikidata,https://galleriaborghese.cultura.gov.it/,Q841506
+113,Brooklyn Museum,New York City,United States,Yes,Museum website,https://www.brooklynmuseum.org,,Wikidata / website scan,500000,Wikidata,https://www.brooklynmuseum.org/,Q632682
+114,Capitoline Museums,Rome,Italy,Yes,Museum website,https://museicapitolini.org,,Wikidata / website scan,516420,Wikidata,https://museicapitolini.org/,Q333906
+115,National Gallery Prague,Prague,Czech Republic,Yes,Museum website,https://sbirky.ngprague.cz/en,,Wikidata / website scan,712619,Wikidata,https://www.ngprague.cz,Q1419555
+116,Chester Beatty Library,Dublin,Ireland,Yes,Museum website,https://chesterbeatty.ie/explore/places/,,Wikidata / website scan,,,https://chesterbeatty.ie,Q391976
+117,Calouste Gulbenkian Museum,Lisbon,Portugal,Yes,Museum website,https://gulbenkian.pt,,Wikidata / website scan,,,https://gulbenkian.pt/museu/en/,Q211262
+118,Stedelijk Museum Amsterdam,Amsterdam,Netherlands,Yes,Museum website,https://www.stedelijk.nl/en/dig-deeper/collection-online,,Wikidata / website scan,724257,Wikidata,https://www.stedelijk.nl/,Q924335
+119,Musée Picasso,Paris,France,Yes,Museum website,https://cep.museepicassoparis.fr/,,Wikidata / website scan,629312,Wikidata,https://www.museepicassoparis.fr,Q743206
+120,Dalí Theatre and Museum,Figueres,Spain,Yes,Museum website,https://salvador-dali.org,,Wikidata / website scan,1105169,Wikidata,https://www.salvador-dali.org/ca/museus/teatre-museu-dali-de-figueres/,Q1143722
+121,Museum of Fine Arts Ghent (MSK),Ghent,Belgium,Yes,Museum website,https://mskgent.be,,Wikidata / website scan,,,https://www.mskgent.be/fr/,Q2365880
+122,Apsley House,London,United Kingdom,Yes,Museum website,https://wellingtoncollection.co.uk,,Wikidata / website scan,,,https://www.english-heritage.org.uk/visit/places/apsley-house/,Q622206
+123,Denver Art Museum,Denver,United States,Yes,Museum website,https://denverartmuseum.org,,Wikidata / website scan,,,https://denverartmuseum.org/,Q1189960
+124,Leopold Museum,Vienna,Austria,Yes,Museum website,https://www.leopoldmuseum.org/en/collection,,Wikidata / website scan,,,https://www.leopoldmuseum.org/en,Q59435
+125,Baku Museum of Modern Art,Baku,Azerbaijan,No,,,nothing found,best judgment (not confirmed),,,http://mim.az,Q1678321
+126,Design Museum Holon,Holon,Israel,No,,,nothing found (exhibition-led museum),best judgment (not confirmed),,,http://www.dmh.org.il/heb/,Q2297982
+127,Palazzo Grassi,Venice,Italy,Yes,Museum website,https://www.pinaultcollection.com/en,,Wikidata / website scan,,,http://www.palazzograssi.it/en/,Q907964
+128,Art Museum of Estonia,Tallinn,Estonia,Yes,Museum website,https://digikogu.ekm.ee,,Wikidata / website scan,,,http://ekm.ee/,Q1754105
+129,Tartu Art Museum,Tartu,Estonia,Yes,MuIS (Estonian museums portal),https://www.muis.ee,,hand-checked,,,http://tartmus.ee/,Q12376420
+130,Musée Rodin,Paris,France,Yes,Museum website,https://collections.musee-rodin.fr,,Wikidata / website scan,550639,Wikidata,https://www.musee-rodin.fr,Q650519
+131,Salar Jung Museum,Hyderabad,India,Yes,Museums of India national portal,https://museumsofindia.gov.in,,hand-checked,1211766,Wikidata,https://salarjungmuseum.in/telg/index.html,Q1864572
+132,The Nelson-Atkins Museum of Art,Kansas City,United States,Yes,Museum website,https://art.nelson-atkins.org/,,Wikidata / website scan,,,https://www.nelson-atkins.org/,Q1976985
+133,Rubenshuis,Antwerp,Belgium,Yes,Museum website,https://search.rubenshuis.be/,,Wikidata / website scan,,,https://rubenshuis.be/fr,Q775644
+134,Odesa Fine Arts Museum,Odesa,Ukraine,No,,,nothing found,best judgment (not confirmed),,,http://www.ofam.org.ua,Q4331480
+135,Gemäldegalerie Alte Meister,Dresden,Germany,Yes,Museum website,https://skd-online-collection.skd.museum/,,Wikidata / website scan,500000,Wikidata,https://gemaeldegalerie.skd.museum/,Q4890
+136,San Francisco Museum of Modern Art,San Francisco,United States,Yes,Museum website,https://www.sfmoma.org,,Wikidata / website scan,650000,Wikidata,https://www.sfmoma.org,Q913672
+137,Gallerie dell'Accademia,Venice,Italy,Yes,Museum website,https://gallerieaccademia.it,,Wikidata / website scan,361934,Wikidata,http://www.gallerieaccademia.it/,Q338330
+138,Minneapolis Institute of Art,Minneapolis,United States,Yes,Museum website,https://new.artsmia.org/art-artists/explore,,Wikidata / website scan,,,http://www.artsmia.org/,Q1700481
+139,"National Museum of Fine Arts, Argentina",Buenos Aires,Argentina,Yes,Museum website,https://bellasartes.gob.ar/coleccion/,,Wikidata / website scan,,,https://www.bellasartes.gob.ar/,Q1848918
+140,Dulwich Picture Gallery,Dulwich,United Kingdom,Yes,Museum website,https://dulwichpicturegallery.org.uk,,Wikidata / website scan,,,https://www.dulwichpicturegallery.org.uk/,Q1241163
+141,Walters Art Museum,Baltimore,United States,Yes,Museum website,https://art.thewalters.org,,Wikidata / website scan,,,https://thewalters.org/,Q210081
+142,Gothenburg Museum of Art,Gothenburg,Sweden,Yes,Museum website,https://collection.goteborgskonstmuseum.se,,Wikidata / website scan,,,http://goteborgskonstmuseum.se/,Q1992004
+143,Herzog Anton Ulrich Museum,Brunswick,Germany,Yes,Museum website,https://3landesmuseen-braunschweig.de,,Wikidata / website scan,,,https://3landesmuseen-braunschweig.de/herzog-anton-ulrich-museum,Q678082
+144,National Gallery of Slovenia,Ljubljana,Slovenia,Yes,Museum website,https://ng-slo.si,,Wikidata / website scan,,,http://www.ng-slo.si/,Q1953536
+145,The Cloisters,New York City,United States,Yes,Museum website (The Met),https://www.metmuseum.org/art/collection,,hand-checked,,,https://www.metmuseum.org/visit/plan-your-visit/met-cloisters,Q1138030
+146,Irish Museum of Modern Art,Dublin,Ireland,Yes,Museum website,https://imma.ie,,Wikidata / website scan,,,http://www.imma.ie,Q1538285
+147,Art Museum of Georgia,Tbilisi,Georgia,No,,,nothing found,best judgment (not confirmed),,,http://museum.ge/?lang_id=ENGGEO&sec_id=45,Q2028327
+148,Philadelphia Museum of Art,Philadelphia,United States,Yes,Museum website,https://philamuseum.org/search/collections,,Wikidata / website scan,437348,Wikidata,https://www.philamuseum.org/,Q510324
+149,Pinacoteca di Brera,Milan,Italy,Yes,Museum website,https://pinacotecabrera.org,,Wikidata / website scan,417976,Wikidata,https://pinacotecabrera.org/,Q150066
+150,Montreal Museum of Fine Arts,Montreal,Canada,Yes,Museum website,https://mbam.qc.ca,,Wikidata / website scan,1015022,Wikidata,https://www.mbam.qc.ca/en/,Q860812
+151,Slovak National Gallery,Bratislava,Slovakia,Yes,Museum website,https://www.webumenia.sk/en/katalog?gallery=Slovensk%C3%A1%20n%C3%A1rodn%C3%A1%20gal%C3%A9ria%2C%20SNG,,Wikidata / website scan,,,https://www.sng.sk/en,Q1744024
+152,Baltimore Museum of Art,Baltimore,United States,Yes,Museum website,https://collection.artbma.org/collections,,Wikidata / website scan,,,https://artbma.org,Q377579
+153,Sorolla Museum,Madrid,Spain,Yes,CER.ES (Spanish state museums),,,Wikidata / website scan,,,https://www.cultura.gob.es/msorolla/inicio.html,Q1592523
+154,Niterói Contemporary Art Museum,Niterói,Brazil,No,,,nothing found,best judgment (not confirmed),,,http://www.macniteroi.com.br,Q1573239
+155,Museo dell'Opera del Duomo,Florence,Italy,Yes,Museum website,https://duomo.firenze.it,,Wikidata / website scan,1124358,Wikidata,https://duomo.firenze.it/it/scopri/museo-dell-opera-del-duomo,Q1200696
+156,Scrovegni Chapel,Padua,Italy,No,,,"Fresco cycle, no catalogue",hand-checked,350156,Wikidata,http://www.cappelladegliscrovegni.it,Q963954
+157,MACBA Barcelona Museum of Contemporary Art,Barcelona,Spain,Yes,Museum website,https://macba.cat,,Wikidata / website scan,715745,Wikidata,https://www.macba.cat/ca,Q1067140
+158,Ny Carlsberg Glyptotek,Copenhagen,Denmark,Yes,Kunstindeks Danmark (Danish national catalogue),https://samlinger.slks.dk,,hand-checked,514608,Wikidata,http://www.glyptoteket.dk/,Q1140507
+159,Musée d'art moderne de Paris,Paris,France,Yes,Museum website,https://www.navigart.fr/mamparis/,,Wikidata / website scan,289467,Wikidata,https://www.mam.paris.fr,Q857276
+160,Bode Museum,Berlin,Germany,Yes,Museum website,https://search.smb.museum/en,,Wikidata / website scan,233000,Wikidata,https://www.smb.museum/museen-und-einrichtungen/bode-museum/home.html,Q157825
+161,Alte Nationalgalerie,Berlin,Germany,Yes,Museum website,https://recherche.smb.museum/?language=de&limit=15&controls=none&collectionKey=NG*&collectionKey=NGAlteNationalgalerie,,Wikidata / website scan,316000,Wikidata,http://www.smb.museum/museen-und-einrichtungen/alte-nationalgalerie/home.html,Q162111
+162,Alte Pinakothek,Munich,Germany,Yes,Museum website,https://www.sammlung.pinakothek.de,,Wikidata / website scan,193570,Wikidata,https://www.pinakothek.de/en/visit/alte-pinakothek,Q154568
+163,Yale University Art Gallery,New Haven,United States,Yes,Museum website,https://artgallery.yale.edu/collection,,Wikidata / website scan,,,https://artgallery.yale.edu/,Q1568434
+164,Berlinische Galerie,Berlin,Germany,Yes,Museum website,https://sammlung-online.berlinischegalerie.de/en/,,Wikidata / website scan,,,http://www.berlinische-galerie.de/,Q700222
+165,Pennsylvania Academy of the Fine Arts,Philadelphia,United States,Yes,Museum website,https://pafa.org,,Wikidata / website scan,,,http://pafa.org/,Q1952033
+166,Norton Simon Museum,Pasadena,United States,Yes,Museum website,https://www.nortonsimon.org/art/search-the-collection/,,Wikidata / website scan,,,https://www.nortonsimon.org/,Q1752085
+167,National Museum in Wrocław,Wrocław,Poland,Yes,Museum website,https://muzeumcyfrowe.mnwr.pl,,Wikidata / website scan,,,https://mnwr.pl/en/,Q1329563
+168,Kunstmuseum Bern,Bern,Switzerland,Yes,Museum website,https://archive.kunstmuseumbern.ch,,Wikidata / website scan,,,https://www.kunstmuseumbern.ch,Q194622
+169,Kimbell Art Museum,Fort Worth,United States,Yes,Museum website,https://kimbellart.org,,Wikidata / website scan,,,https://www.kimbellart.org/,Q1741629
+170,National Museum of Art of Romania,Bucharest,Romania,Yes,Museum website,https://mnar.ro,,Wikidata / website scan,,,https://mnar.ro,Q1319192
+171,Bilbao Fine Arts Museum,Bilbao,Spain,Yes,Museum website,https://museobilbao.com,,Wikidata / website scan,,,http://www.museobilbao.com/,Q127064
+172,Chilean National Museum of Fine Arts,Santiago,Chile,Yes,SURDOC (Chilean national catalogue),https://www.surdoc.cl,,hand-checked,,,http://www.mnba.cl,Q775376
+173,National Art Gallery of Bulgaria,Sofia,Bulgaria,No,,,highlights only,web check,,,https://nationalgallery.bg/bg/visiting/the-palace/,Q2991178
+174,Museum of Bad Art,Boston,United States,Yes,Museum website,https://museumofbadart.org/collections,,Wikidata / website scan,,,http://museumofbadart.org/,Q11643
+175,"Museum of Contemporary Art, Los Angeles",Los Angeles,United States,Yes,Museum website,https://moca.org,,Wikidata / website scan,,,https://www.moca.org/,Q1134646
+176,Museum of Cycladic Art,Athens,Greece,Yes,Museum website,https://collections.cycladic.gr/collections,,Wikidata / website scan,,,http://www.cycladic.gr/en,Q1230253
+177,Kunstmuseum Liechtenstein,Vaduz,Liechtenstein,Yes,Museum website,https://kunstmuseum_liechtenstein.zetcom.net/de/,,Wikidata / website scan,,,http://www.kunstmuseum.li,Q1792561
+178,Moomin Museum,Tampere,Finland,No,,,nothing found,web check,,,https://muumimuseo.fi/,Q2624126
+179,Museum of Modern Art of Republika Srpska,Banja Luka,Bosnia and Herzegovina,No,,,nothing found,best judgment (not confirmed),,,http://msurs.net/index.php/en,Q2784755
+180,Museum of Far Eastern Antiquities,Stockholm,Sweden,Yes,Museum website,https://samlingar.varldskulturmuseerna.se,,hand-checked,,,http://www.varldskulturmuseerna.se/ostasiatiskamuseet/,Q298289
+181,Kunsthaus Graz,Graz,Austria,No,,,no permanent collection,web check,,,https://www.museum-joanneum.at/en/kunsthaus-graz,Q597137
+182,Islamic Arts Museum Malaysia,Kuala Lumpur,Malaysia,No,,,nothing found (library OPAC only),best judgment (not confirmed),,,https://www.iamm.org.my/,Q3330187
+183,Birmingham Museum and Art Gallery,Birmingham,United Kingdom,Yes,Museum website,https://dams.birminghammuseums.org.uk,,Wikidata / website scan,856000,Wikidata,http://www.bmag.org.uk,Q1799857
+184,Cleveland Museum of Art,Cleveland,United States,Yes,Museum website,https://www.clevelandart.org/art/collection,,Wikidata / website scan,409921,Wikidata,https://www.clevelandart.org/,Q657415
+185,Ateneum,Helsinki,Finland,Yes,Finnish National Gallery collection,https://kokoelma.kansallisgalleria.fi,,hand-checked,410173,Wikidata,http://www.ateneum.fi/,Q754507
+186,Fundació Joan Miró,Barcelona,Spain,Yes,Museum website,https://fmirobcn.org,,Wikidata / website scan,425067,Wikidata,https://www.fmirobcn.org/,Q867072
+187,National Gallery of Australia,Canberra,Australia,Yes,Museum website,https://searchthecollection.nga.gov.au/,,Wikidata / website scan,455558,Wikidata,https://nga.gov.au/,Q795228
+188,Statens Museum for Kunst,Copenhagen,Denmark,Yes,Museum website,https://open.smk.dk,,Wikidata / website scan,334919,Wikidata,https://www.smk.dk,Q671384
+189,Manchester Art Gallery,Manchester,United Kingdom,Yes,Museum website,https://manchesterartgallery.org/explore/,,Wikidata / website scan,,,http://manchesterartgallery.org,Q2638817
+190,Buffalo AKG Art Museum,Buffalo,United States,Yes,Museum website,https://buffaloakg.org,,Wikidata / website scan,,,https://buffaloakg.org,Q1970945
+191,Kunsthalle Bremen,Berlin,Germany,Yes,Museum website,https://onlinekatalog.kunsthalle-bremen.de/,,Wikidata / website scan,,,http://www.kunsthalle-bremen.de/,Q693591
+192,Lady Lever Art Gallery,Wirral,United Kingdom,Yes,Museum website,https://liverpoolmuseums.org.uk,,Wikidata / website scan,,,http://www.liverpoolmuseums.org.uk/ladylever/,Q1586957
+193,Brücke Museum,Berlin,Germany,Yes,Museum website,https://www.bruecke-museum.de/de/sammlung/,,Wikidata / website scan,,,http://www.bruecke-museum.de/,Q833759
+194,New Museum,New York City,United States,No,,,nothing found / highlights only / no permanent collection,web check,,,http://www.newmuseum.org/,Q1156823
+195,"Museum of Contemporary Art, Belgrade",New Belgrade,Serbia,No,,,highlights only,web check,,,http://www.msub.org.rs/,Q1290510
+196,Parthenon,Nashville,United States,No,,,"nothing found (small Cowan collection, ~63 paintings)",best judgment (not confirmed),,,http://www.nashville.gov/Parks-and-Recreation/Parthenon.aspx,Q1467467
+197,Racławice Panorama,Wrocław,Poland,No,,,Single panorama painting,hand-checked,,,https://panoramaraclawicka.pl/,Q1753248
+198,National Art Museum of China,Beijing,People's Republic of China,Yes,Museum website (馆藏作品),https://www.namoc.org/zgmsg/gczp/gczp.shtml,,web check,,,http://www.namoc.org/en/,Q233705
+199,Millesgården,Stockholm (Lidingö),Sweden,No,,,nothing found,best judgment (not confirmed),,,http://www.millesgarden.se,Q667094
+200,Lviv National Museum,Lviv,Ukraine,Yes,museum-digital / collection.museum.lviv.ua,https://lviv.ua.museum-digital.org/,,web check,,,https://nml.com.ua/uk/,Q2037262
+201,Nara National Museum,Nara,Japan,Yes,Museum website,https://colbase.nich.go.jp/organizations/3,,Wikidata / website scan,635042,Wikidata,https://www.narahaku.go.jp/korean/index.html,Q147312
+202,Hirshhorn Museum and Sculpture Garden,"Washington, D.C.",United States,Yes,Museum website,https://hirshhorn.si.edu,,Wikidata / website scan,681000,Wikidata,http://hirshhorn.si.edu/,Q1620553
+203,Guimet Museum,Paris,France,Yes,Museum website,https://guimet.fr,,Wikidata / website scan,253223,Wikidata,http://www.guimet.fr/,Q860994
+204,Fitzwilliam Museum,Cambridge,United Kingdom,Yes,Museum website,https://fitzmuseum.cam.ac.uk/explore-our-collection,,Wikidata / website scan,364269,Wikidata,http://www.fitzmuseum.cam.ac.uk/,Q1421440
+205,Cappella Sansevero,Naples,Italy,No,,,nothing found (single chapel),best judgment (not confirmed),758453,Wikidata,http://www.museosansevero.it,Q897839
+206,Kröller-Müller Museum,Otterlo,Netherlands,Yes,Museum website,https://krollermuller.nl/zoeken-in-de-collectie,,Wikidata / website scan,307000,Wikidata,http://krollermuller.nl,Q1051928
+207,Museo di Capodimonte,Naples,Italy,Yes,Museum website,https://capodimonte.cultura.gov.it,,Wikidata / website scan,252770,Wikidata,https://capodimonte.cultura.gov.it/,Q290549
+208,Bargello National Museum,Florence,Italy,Yes,Italian national catalogue (ICCD),,,Wikidata / website scan,188906,Wikidata,https://bargellomusei.it./en/museum/museo-nazionale-del-bargello,Q388448
+209,Museum Folkwang,Essen,Germany,Yes,Museum website,https://sammlung-online.museum-folkwang.de/,,Wikidata / website scan,800000,Wikidata,https://www.museum-folkwang.de/nl,Q125634
+210,Kunstmuseum Den Haag,The Hague,Netherlands,Yes,Museum website,https://www.kunstmuseum.nl/nl/collectie/zoeken,,Wikidata / website scan,719000,Wikidata,https://www.kunstmuseum.nl,Q1499958
+211,Museum of Fine Arts of Lyon,Lyon,France,Yes,Museum website,https://collections.mba-lyon.fr/,,Wikidata / website scan,356369,Wikidata,https://www.mba-lyon.fr/,Q511
+212,The Phillips Collection,"Washington, D.C.",United States,Yes,Museum website,https://phillipscollection.org,,Wikidata / website scan,,,https://www.phillipscollection.org/,Q578485
+213,Barnes Foundation,Merion Station,United States,Yes,Museum website,https://collection.barnesfoundation.org/,,Wikidata / website scan,,,https://www.barnesfoundation.org/,Q808462
+214,Lenbachhaus,Munich,Germany,Yes,Museum website,https://www.lenbachhaus.de/digital/sammlung-online,,Wikidata / website scan,,,http://www.lenbachhaus.de/,Q262234
+215,Galleria Sabauda,Turin,Italy,Yes,Museum website,https://museireali.beniculturali.it,,Wikidata / website scan,,,https://www.museireali.beniculturali.it/galleria-sabauda/,Q2245152
+216,National Gallery of Athens,Athens,Greece,Yes,Museum website,https://nationalgallery.gr,,Wikidata / website scan,,,http://www.nationalgallery.gr,Q1167467
+217,Punta della Dogana,Venice,Italy,Yes,Museum website,https://www.pinaultcollection.com/en,,Wikidata / website scan,,,https://www.palazzograssi.it,Q2931413
+218,Neue Pinakothek,Munich,Germany,Yes,Museum website,https://www.sammlung.pinakothek.de/en/,,Wikidata / website scan,218930,Wikidata,https://www.pinakothek.de/besuch/neue-pinakothek,Q170152
+219,Louisiana Museum of Modern Art,Humlebæk,Denmark,Yes,Kunstindeks Danmark (Danish national catalogue),https://samlinger.slks.dk,,hand-checked,334926,Wikidata,https://louisiana.dk/en/,Q1410617
+220,The Frick Collection,New York City,United States,Yes,Museum website,https://collections.frick.org/,,Wikidata / website scan,330000,Wikidata,https://www.frick.org,Q682827
+221,Smithsonian American Art Museum,"Washington, D.C.",United States,Yes,Museum website,https://americanart.si.edu/art,,Wikidata / website scan,329683,Wikidata,http://americanart.si.edu/,Q1192305
+222,Kunsthaus Zürich,Zurich,Switzerland,Yes,Museum website,https://collection.kunsthaus.ch/en/collection/,,Wikidata / website scan,382603,Wikidata,http://www.kunsthaus.ch/,Q685038
+223,Art Gallery of Ontario,Toronto,Canada,Yes,Museum website,https://ago.ca,,Wikidata / website scan,321664,Wikidata,https://ago.ca/,Q670250
+224,National Gallery of Canada,Ottawa,Canada,Yes,Museum website,https://www.gallery.ca/collection/search-the-collection,,Wikidata / website scan,237391,Wikidata,https://www.gallery.ca/,Q1068063
+225,Museum Boijmans Van Beuningen,Rotterdam,Netherlands,Yes,Museum website,https://www.boijmans.nl/collectie/kunstwerken,,Wikidata / website scan,252300,Wikidata,https://www.boijmans.nl/,Q679527
+226,Art Gallery of South Australia,Adelaide,Australia,Yes,Museum website,https://www.agsa.sa.gov.au/collection-publications/collection/,,Wikidata / website scan,444577,Wikidata,https://www.agsa.sa.gov.au/,Q705557
+227,Germanisches Nationalmuseum,Nuremberg,Germany,Yes,Museum website,https://objektkatalog.gnm.de/,,Wikidata / website scan,405799,Wikidata,http://www.gnm.de,Q478695
+228,"Multimedia Art Museum, Moscow",Moscow,Russia,Yes,Goskatalog (Russian state catalogue),https://goskatalog.ru,,national catalogue rule,2242405,Wikidata,http://www.mamm-mdf.ru,Q4306979
+229,M. H. de Young Memorial Museum,San Francisco,United States,Yes,Museum website,https://famsf.org,,Wikidata / website scan,394402,Wikidata,https://deyoung.famsf.org/,Q1470276
+230,Kyoto National Museum,Kyoto,Japan,Yes,Museum website,https://colbase.nich.go.jp/organizations/2,,Wikidata / website scan,384340,Wikidata,https://www.kyohaku.go.jp/,Q147286
+231,Louvre-Lens,Lens,France,Yes,Louvre collections database,https://collections.louvre.fr,,hand-checked,863117,Wikidata,https://www.louvrelens.fr/,Q405543
+232,National Gallery of Modern Art,New Delhi,India,Yes,Museums of India national portal,https://museumsofindia.gov.in,,hand-checked,,,http://ngmaindia.gov.in,Q1338832
+233,Carnegie Museum of Art,Pittsburgh,United States,Yes,Museum website,https://collection.carnegieart.org,,Wikidata / website scan,,,http://www.cmoa.org,Q1043967
+234,Museum der bildenden Künste,Leipzig,Germany,Yes,Museum website,https://mdbk.de/en/collections/,,Wikidata / website scan,,,https://mdbk.de/en,Q566661
+235,National Museum in Poznań,Poznań,Poland,Yes,Museum website,https://mnp.art.pl,,Wikidata / website scan,,,http://www.mnp.art.pl,Q194533
+236,Museo Nacional de Arte,Cuauhtémoc,Mexico,Yes,Museum website,http://munal.emuseum.com/collections/14056/Principal/objects,,Wikidata / website scan,,,https://munal.mx,Q1138147
+237,Sursock Museum,Beirut,Lebanon,No,,,highlights only,best judgment (not confirmed),,,https://sursock.museum/,Q287360
+238,Berggruen Museum,Berlin,Germany,Yes,Museum website (SMB),https://recherche.smb.museum,,hand-checked,,,https://www.smb.museum/mb,Q641630
+239,Neue Galerie,New York City,United States,Yes,Museum website,https://neuegalerie.org,,Wikidata / website scan,,,https://www.neuegalerie.org/,Q59468
+240,Walker Art Center,Minneapolis,United States,Yes,Museum website,https://walkerart.org,,Wikidata / website scan,,,http://www.walkerart.org/,Q1851516
+241,Singapore Art Museum,Bras Basah,Singapore,Yes,Roots.sg (Singapore national collection),https://www.roots.gov.sg,,hand-checked,,,https://singaporeartmuseum.sg/,Q2032637
+242,Sakıp Sabancı Museum,Istanbul,Turkey,Yes,Museum website,https://www.digitalssm.org,,hand-checked,,,https://www.sakipsabancimuzesi.org/,Q3395851
+243,Ankara Painting and Sculpture Museum,Altındağ,Turkey,No,,,nothing found,best judgment (not confirmed),,,https://arhm.ktb.gov.tr/,Q4818221
+244,Mumok,Vienna,Austria,Yes,Museum website,https://mumok.at,,Wikidata / website scan,,,https://www.mumok.at/en,Q689951
+245,Mikkel Museum,Tallinn,Estonia,Yes,MuIS (Estonian museums portal),https://www.muis.ee,,hand-checked,,,https://mikkelimuuseum.ekm.ee/,Q6849935
+246,Carpet Museum of Iran,Tehran,Iran,No,,,nothing found,best judgment (not confirmed),,,https://carpetmuseumofiran.org,Q970335
+247,Indianapolis Museum of Art,Indianapolis,United States,Yes,Museum website,https://collections.discovernewfields.org,,Wikidata / website scan,428213,Wikidata,https://discovernewfields.org/,Q1117704
+248,National Portrait Gallery,"Washington, D.C.",United States,Yes,Museum website,https://npg.si.edu/portraits,,Wikidata / website scan,329683,Wikidata,https://npg.si.edu/,Q1967614
+249,Château de Montsoreau-Museum of Contemporary Art,Montsoreau,France,No,,,nothing found,best judgment (not confirmed),52000,Wikidata,https://www.chateau-montsoreau.com/wordpress/fr/informations-pratiques/,Q36698440
+250,Peggy Guggenheim Collection,Venice,Italy,Yes,Museum website,https://guggenheim-venice.it,,Wikidata / website scan,381374,Wikidata,https://www.guggenheim-venice.it/,Q1049033
+251,National Museum of African Art,"Washington, D.C.",United States,Yes,Museum website,https://africa.si.edu/collections,,Wikidata / website scan,322000,Wikidata,https://africa.si.edu/,Q46812
+252,National Museum Cardiff,Cardiff,Wales,Yes,Museum website,https://museum.wales,,Wikidata / website scan,373191,Wikidata,https://museum.wales/cardiff/,Q1321874
+253,Musée de Cluny,Paris,France,Yes,Museum website,https://musee-moyenage.fr,,Wikidata / website scan,217827,Wikidata,https://www.musee-moyenage.fr/,Q1124095
+254,Dallas Museum of Art,Dallas,United States,Yes,Museum website,https://collections.dma.org/,,Wikidata / website scan,490000,Wikidata,https://dma.org/,Q745866
+255,Freer Gallery of Art,"Washington, D.C.",United States,Yes,Museum website,https://asia-archive.si.edu,,Wikidata / website scan,389000,Wikidata,https://asia.si.edu/,Q1075126
+256,Museo Picasso Málaga,Málaga,Spain,Yes,Museum website,https://museopicassomalaga.org,,Wikidata / website scan,635891,Wikidata,https://museopicassomalaga.org,Q1368396
+257,Getty Villa,Los Angeles,United States,Yes,Museum website (Getty),https://www.getty.edu/art/collection,,hand-checked,453902,Wikidata,https://www.getty.edu/visit/villa/,Q180401
+258,MAXXI,Rome,Italy,No,,,highlights only (Google Arts & Culture),web check,301445,Wikidata,http://www.fondazionemaxxi.it,Q1881229
+259,Garage Center for Contemporary Culture,Moscow,Russia,Yes,Museum website,https://garagemca.org/collection/catalogue,,hand-checked,882000,Wikidata,https://garagemca.org/ru,Q4504054
+260,The National Museum of Modern Art,Tokyo,Japan,Yes,Museum website,https://www.momat.go.jp/about-collection,,Wikidata / website scan,355023,Wikidata,https://www.momat.go.jp/,Q1359908
+261,Musée Fabre,Montpellier,France,Yes,Museum website,http://floramusee.montpellier3m.fr/flora/jsp/opac/opac_index.jsp,,Wikidata / website scan,253041,Wikidata,https://www.museefabre.fr/,Q1519002
+262,Harvard Art Museums,Cambridge,United States,Yes,Museum website,https://harvardartmuseums.org/collections,,Wikidata / website scan,,,http://www.harvardartmuseums.org,Q3783572
+263,Auckland Art Gallery,Auckland,New Zealand,Yes,Museum website,https://www.aucklandartgallery.com/art-ideas/explore-art-and-ideas,,Wikidata / website scan,,,https://www.aucklandartgallery.com/,Q4819492
+264,National Gallery of Kosovo,Pristina,Kosovo,No,,,nothing found,best judgment (not confirmed),,,https://www.galeriakombetare-rks.com,Q16334463
+265,Staatsgalerie Stuttgart,Stuttgart,Germany,Yes,Museum website,https://www.staatsgalerie.de/de/sammlung-digital,,Wikidata / website scan,,,http://www.staatsgalerie.de/index_e.php,Q14917275
+266,Wadsworth Atheneum Museum of Art,Hartford,United States,Yes,Museum website,https://5058.sydneyplus.com/argus/final/Portal/Public.aspx,,Wikidata / website scan,,,https://www.thewadsworth.org/,Q403080
+267,Museum Mayer van den Bergh,Antwerp,Belgium,Yes,Museum website,https://search.museummayervandenbergh.be,,Wikidata / website scan,,,https://www.museummayervandenbergh.be,Q1699233
+268,Foundation E.G. Bührle Collection,Zurich,Switzerland,Yes,Museum website,https://buehrle.ch/en/collection/,,Wikidata / website scan,,,https://www.buehrle.ch,Q666331
+269,Artizon Museum,Tokyo,Japan,Yes,Museum website,https://www.artizon.museum/collection/,,Wikidata / website scan,,,https://www.artizon.museum/,Q913808
+270,Honolulu Museum of Art,Honolulu,United States,Yes,Museum website,https://honolulumuseum.org/collections/,,Wikidata / website scan,,,https://honolulumuseum.org,Q128316
+271,Listasavn Føroya,Tórshavn,Faroe Islands,Yes,Museum website,https://art.fo/collections?_l=en,,Wikidata / website scan,,,http://www.art.fo/,Q1130410
+272,National Museum of Decorative Arts,Buenos Aires,Argentina,No,,,only Google Arts & Culture,best judgment (not confirmed),,,,Q1136338
+273,Miho Museum,Kōka-shi,Japan,No,,,nothing found,best judgment (not confirmed),,,https://www.miho.jp/,Q1268542
+274,Mimara Museum,Zagreb,Croatia,No,,,nothing found,best judgment (not confirmed),,,http://www.mimara.hr/,Q1936046
+275,21st Century Museum of Contemporary Art,Kanazawa,Japan,Yes,Museum website,https://jmapps.ne.jp/kanazawa21_2/,,Wikidata / website scan,,,https://www.kanazawa21.jp/tc/,Q3242206
+276,State Art Museum of Uzbekistan,Tashkent,Uzbekistan,No,,,nothing found,best judgment (not confirmed),,,http://www.stateartmuseum.uz,Q4146885
+277,American Folk Art Museum,New York City,United States,Yes,Museum website,http://collection.folkartmuseum.org,,Wikidata / website scan,,,http://www.folkartmuseum.org,Q464354
+278,Albrecht Dürer's House,Nuremberg,Germany,No,,,nothing found (house museum),best judgment (not confirmed),,,http://museen.nuernberg.de/duererhaus/,Q523148
+279,International Center of Photography,New York City,United States,Yes,Museum website,https://www.icp.org,,Wikidata / website scan,,,http://www.icp.org/,Q636942
+280,Albertinum,Dresden,Germany,Yes,Museum website,https://skd-online-collection.skd.museum/,,Wikidata / website scan,,,https://albertinum.skd.museum,Q699780
+281,Dalí Paris,Paris,France,No,,,highlights only,best judgment (not confirmed),,,https://www.daliparis.com/,Q973216
+282,Triennale di Milano,Milan,Italy,Yes,Lombardia Beni Culturali,https://www.lombardiabeniculturali.it/opere-arte/schede-complete/3u020-00115,,web check,661234,Wikidata,http://www.triennale.org/en/,Q2705493
+283,Seattle Art Museum,Seattle,United States,Yes,Museum website,http://chinesepainting.seattleartmuseum.org/OSCI/,,Wikidata / website scan,797127,Wikidata,http://www.seattleartmuseum.org,Q1816301
+284,Musée des Arts Décoratifs,Paris,France,Yes,Museum website,http://collections.madparis.fr/,,Wikidata / website scan,391379,Wikidata,https://madparis.fr,Q1319378
+285,Milwaukee Art Museum,Milwaukee,United States,Yes,Museum website,http://collection.mam.org/,,Wikidata / website scan,350000,Wikidata,http://mam.org/,Q325712
+286,Museo Correr,Venice,Italy,Yes,Museum website (MUVE catalogue),https://www.archiviodellacomunicazione.it/sicap/,,hand-checked,349729,Wikidata,http://correr.visitmuve.it/,Q1470912
+287,Medici Chapels,Florence,Italy,Yes,catalogo.cultura.gov.it (SIGECweb),https://catalogo.cultura.gov.it/,,web check,345365,Wikidata,http://www.bargellomusei.beniculturali.it/index.php?it/268/museo-delle-cappelle-medicee,Q1357573
+288,Toledo Museum of Art,Toledo,United States,Yes,Museum website,http://emuseum.toledomuseum.org,,Wikidata / website scan,340000,Wikidata,https://www.toledomuseum.org/,Q1743116
+289,Galleria Nazionale d'Arte Moderna e Contemporanea di Roma,Rome,Italy,Yes,Museum website,https://opac.lagallerianazionale.com/,,Wikidata / website scan,204152,Wikidata,https://gnamc.cultura.gov.it/,Q1492387
+290,Walker Art Gallery,Liverpool,United Kingdom,Yes,Museum website,https://liverpoolmuseums.org.uk,,Wikidata / website scan,337799,Wikidata,https://www.liverpoolmuseums.org.uk/walker-art-gallery,Q1536471
+291,Latvian National Museum of Art,Riga,Latvia,Yes,Museum website,https://www.skulpturumezs.lv/,,Wikidata / website scan,208709,Wikidata,http://www.lnmm.lv,Q1370465
+292,Rembrandt House Museum,Amsterdam,Netherlands,Yes,Museum website,https://collectie.rembrandthuis.nl/ais/search/,,Wikidata / website scan,193250,Wikidata,https://www.rembrandthuis.nl/nl/,Q277316
+293,Galleria Nazionale d'Arte Antica,Rome,Italy,Yes,Museum website,https://barberinicorsini.org,,Wikidata / website scan,192459,Wikidata,https://www.barberinicorsini.org/,Q2266081
+294,Museo dell'Opera Metropolitana del Duomo,Siena,Italy,No,,,nothing found,best judgment (not confirmed),2087773,Wikidata,http://www.operaduomo.siena.it/museo.htm,Q869130
+295,Belarusian National Arts Museum,Minsk,Belarus,Yes,Museum website,https://artmuseum.by,,Wikidata / website scan,215800,Wikidata,https://artmuseum.by,Q2584571
+296,Museum Ludwig,Cologne,Germany,Yes,Museum website,https://museum-ludwig.kulturelles-erbe-koeln.de/,,Wikidata / website scan,304942,Wikidata,http://www.museum-ludwig.de/,Q703640
+297,Princeton Art Museum,Princeton,United States,Yes,Museum website,https://artmuseum.princeton.edu/collections/explore,,Wikidata / website scan,,,http://artmuseum.princeton.edu,Q2603905
+298,Staatliche Kunsthalle Karlsruhe,Karlsruhe,Germany,Yes,Museum website,https://www.kunsthalle-karlsruhe.de/alle-werke/,,Wikidata / website scan,,,http://www.kunsthalle-karlsruhe.de,Q658725
+299,Courtauld Gallery,London,United Kingdom,Yes,Museum website,https://gallerycollections.courtauld.ac.uk,,Wikidata / website scan,,,https://courtauld.ac.uk/gallery/,Q12110695
+300,High Museum of Art,Atlanta,United States,Yes,Museum website,https://high.org,,Wikidata / website scan,,,http://www.high.org,Q953345
+301,North Carolina Museum of Art,Raleigh,United States,Yes,Museum website,https://ncartmuseum.org,,Wikidata / website scan,,,https://ncartmuseum.org/,Q1459878
+302,Salvador Dalí Museum,St. Petersburg,United States,Yes,Museum website,http://archive.thedali.org,,Wikidata / website scan,,,http://thedali.com/,Q674427
+303,Ohara Museum of Art,Kurashiki,Japan,Yes,Museum website,https://www.ohara.or.jp/collection/,,Wikidata / website scan,,,https://www.ohara.or.jp/,Q2977589
+304,Hakone Open-Air Museum,Hakone,Japan,Yes,SHŪZŌ Japanese Museum Collections Search (artplatform.go.jp),https://artplatform.go.jp/collections?museumIDs=M100091,,web check,,,https://www.hakone-oam.or.jp/,Q1134422
+305,Queens Museum,New York City,United States,No,,,nothing found (only World's Fair highlight records via MCNY project),best judgment (not confirmed),,,http://www.queensmuseum.org/,Q1320229
+306,Rodin Museum,Philadelphia,United States,Yes,Museum website (Philadelphia Museum of Art),https://philamuseum.org/collection,,hand-checked,,,http://www.rodinmuseum.org/,Q1321619
+307,Museum of Latin American Art of Buenos Aires,Buenos Aires,Argentina,Yes,Museum website,https://coleccion.malba.org.ar/,,Wikidata / website scan,,,https://www.malba.org.ar/,Q1808336
+308,Museum of Islamic Art,Berlin,Germany,Yes,Museum website,https://recherche.smb.museum/?collectionKey=ISL*,,Wikidata / website scan,,,https://www.smb.museum/museen-und-einrichtungen/museum-fuer-islamische-kunst/home.html,Q1954632
+309,Mudam,Luxembourg,Luxembourg,Yes,Museum website,https://www.mudam.com/explore/collection,,web check,,,https://www.mudam.com,Q1955758
+310,National Art Gallery of Albania,Tirana,Albania,No,,,nothing found,best judgment (not confirmed),,,http://www.galeriakombetare.gov.al,Q1968108
+311,The Museum for Islamic Art,Jerusalem,Israel,No,,,nothing found,best judgment (not confirmed),,,http://www.islamicart.co.il/,Q2356342
+312,Museum of Contemporary Art Skopje,Skopje,North Macedonia,No,,,nothing found,best judgment (not confirmed),,,https://msu.mk/doma/,Q3329592
+313,Croatian Museum of Contemporary Art,Zagreb,Croatia,No,,,nothing found,best judgment (not confirmed),,,http://www.msu.hr/,Q3503103
+314,The Aga Khan Museum,Toronto,Canada,Yes,Museum website,https://agakhanmuseum.org,,Wikidata / website scan,,,https://agakhanmuseum.org,Q4690937
+315,Galerie Neue Meister,Dresden,Germany,Yes,Museum website,https://skd-online-collection.skd.museum/,,Wikidata / website scan,,,https://albertinum.skd.museum/,Q472706
+316,Poltava Art Museum,Poltava,Ukraine,No,,,nothing found,best judgment (not confirmed),,,https://www.gallery.pl.ua/,Q4370842
+317,Oscar Niemeyer Museum,Curitiba,Brazil,Yes,"MON online collection (Pergamum catalogue, memoria.pr.gov.br)",http://www.memoria.pr.gov.br/,,web check,,,http://www.museuoscarniemeyer.org.br/,Q4991927
+318,Prince Eugens Waldemarsudde,Stockholm,Sweden,Yes,Museum website,https://collection-pew.zetcom.net,,hand-checked,,,https://waldemarsudde.se,Q537
+319,Bashkir State Art Museum (Nesterov Museum),Ufa,Russia,Yes,Goskatalog (Russian state catalogue),https://goskatalog.ru,,national catalogue rule,,,https://museum-nesterov.ru/,Q4080170
+320,Marrakech Museum,Marrakech,Morocco,No,,,nothing found,best judgment (not confirmed),,,https://marrakechmuseum.com/,Q3090631
+321,Asian Civilisations Museum,Singapore,Singapore,Yes,Roots.sg (Singapore national collection),https://www.roots.gov.sg,,hand-checked,,,https://www.nhb.gov.sg/acm/,Q633033
+322,Tate Liverpool,Liverpool,United Kingdom,Yes,Museum website,https://www.tate.org.uk/collection?attributes=img,,Wikidata / website scan,539577,Wikidata,https://www.tate.org.uk/visit/tate-liverpool,Q517612
+323,Virginia Museum of Fine Arts,Richmond,United States,Yes,Museum website,https://www.vmfa.museum/collections/,,Wikidata / website scan,410734,Wikidata,https://www.vmfa.museum/,Q4013975
+324,Pinakothek der Moderne,Munich,Germany,Yes,Museum website (Pinakotheken),https://www.sammlung.pinakothek.de,,hand-checked,296151,Wikidata,https://www.pinakothek-der-moderne.de/en/,Q250195
+325,Palazzo Ducale Mantua,Mantua,Italy,Yes,catalogo.beniculturali.it (SIGECweb) / Lombardia Beni Culturali,https://catalogo.beniculturali.it/,,web check,244385,Wikidata,http://www.mantovaducale.beniculturali.it/,Q1635704
+326,Nantes Museum of Arts,Nantes,France,Yes,Museum website,https://www.navigart.fr/museedartsdenantes/,,Wikidata / website scan,326296,Wikidata,https://museedartsdenantes.nantesmetropole.fr/,Q1783956
+327,Condé Museum,Chantilly,France,Yes,Museum website,https://musee-conde.fr,,Wikidata / website scan,221206,Wikidata,http://musee-conde.fr/fr/accueil,Q1236032
+328,Cincinnati Art Museum,Cincinnati,United States,Yes,Museum website,https://www.cincinnatiartmuseum.org/art/explore-the-collection/,,Wikidata / website scan,346000,Wikidata,https://www.cincinnatiartmuseum.org,Q2970522
+329,Hamburger Bahnhof,Berlin,Germany,Yes,Museum website,https://search.smb.museum/en?sammlungen=Nationalgalerie,,Wikidata / website scan,250000,Wikidata,http://www.smb.museum/museen-und-einrichtungen/hamburger-bahnhof/home.html,Q584756
+330,Centre Pompidou-Metz,Metz,France,No,,,No permanent collection (shows loans from Centre Pompidou),hand-checked,303608,Wikidata,https://www.centrepompidou-metz.fr/,Q1054169
+331,National Gallery of Armenia,Yerevan,Armenia,Yes,Museum website,http://www.gallery.am,,Wikidata / website scan,80300,Wikidata,https://gallery.am,Q2087788
+332,Royal Museum of Fine Arts Antwerp,Antwerp,Belgium,Yes,Museum website,https://kmska.be/en/overview/the-collection,,Wikidata / website scan,153214,Wikidata,https://www.kmska.be,Q1471477
+333,Scottish National Gallery of Modern Art,Edinburgh,United Kingdom,Yes,Museum website,https://nationalgalleries.org,,Wikidata / website scan,457655,Wikidata,https://www.nationalgalleries.org/visit/scottish-national-gallery-modern-art,Q1889944
+334,Museum Barberini,Potsdam,Germany,Yes,Museum website,https://sammlung.museum-barberini.de/,,Wikidata / website scan,520000,Wikidata,http://museum-barberini.com/,Q23785329
+335,Gallery of Modern Art,Glasgow City,United Kingdom,Yes,Art UK,,,Wikidata / website scan,595977,Wikidata,https://www.glasgowlife.org.uk/museums/gallery-of-modern-art,Q3094799
+336,Scottish National Portrait Gallery,Edinburgh,United Kingdom,Yes,Art UK,,,Wikidata / website scan,312877,Wikidata,http://www.nationalgalleries.org/visit/298/,Q2441562
+337,Centraal Museum,Utrecht,Netherlands,Yes,Museum website,https://collectie.centraalmuseum.nl/,,Wikidata / website scan,,,https://www.centraalmuseum.nl/,Q260913
+338,John and Mable Ringling Museum of Art,Sarasota,United States,Yes,Museum website,https://emuseum.ringling.org/,,Wikidata / website scan,,,https://ringling.org,Q612530
+339,Clark Art Institute,Massachusetts,United States,Yes,Museum website,https://www.clarkart.edu/museum/collections/browse-collections,,Wikidata / website scan,,,http://www.clarkart.edu/,Q1465805
+340,Liechtenstein Museum,Vienna,Austria,Yes,Museum website,http://www.liechtensteincollections.at/de/pages/1034.asp,,Wikidata / website scan,,,https://www.palaisliechtenstein.com,Q1824069
+341,Museu de Belles Arts de València,Valencia,Spain,Yes,Museum website,https://museobellasartesvalencia.gva.es,,Wikidata / website scan,,,http://museobellasartesvalencia.gva.es/,Q1748404
+342,Lázaro Galdiano Museum,Madrid,Spain,Yes,Museum website,http://catalogo.museolazarogaldiano.es/mlgm/search/pages/SimpleSearch?Museo=MLGM,,Wikidata / website scan,,,http://www.flg.es/,Q386570
+343,Kunsthalle Mannheim,Mannheim,Germany,Yes,Museum website,https://sammlung-online.kuma.art/,,Wikidata / website scan,,,https://www.kuma.art/,Q468458
+344,Museum Ordrupgaard,Copenhagen (Gentofte),Denmark,Yes,Museum website,https://museumordrupgaard.dk/samlingen,,Wikidata / website scan,,,http://www.museumordrupgaard.dk,Q770918
+345,Hammer Museum,Los Angeles,United States,Yes,Museum website,https://collections.hammer.ucla.edu,,Wikidata / website scan,,,https://hammer.ucla.edu/,Q677561
+346,Fondation Cartier pour l'art contemporain,Paris,France,No,,,artist pages only,web check,,,https://www.fondationcartier.com/,Q1284688
+347,Sinebrychoff Art Museum,Helsinki,Finland,Yes,Finnish National Gallery collection,https://kokoelma.kansallisgalleria.fi,,hand-checked,,,https://sinebrychoffintaidemuseo.fi/,Q1393952
+348,Museum of Modern Art in Warsaw,Warsaw,Poland,Yes,Museum website,https://artmuseum.pl/kolekcje,,web check,,,http://artmuseum.pl/,Q1956218
+349,PinchukArtCentre,Kyiv,Ukraine,No,,,"nothing found (exhibition-led, no public collection catalogue)",best judgment (not confirmed),,,http://pinchukartcentre.org,Q2467688
+350,Museum of African Art,Belgrade,Serbia,No,,,nothing found,best judgment (not confirmed),,,http://www.museumofafricanart.org/,Q2291222
+351,Tikotin Museum of Japanese Art,Haifa,Israel,Yes,"Museum collections portal (Keysoft-hosted, linked from museum site)",https://portalmdm.keysofthost.com/1137/en,,best judgment (not confirmed),,,https://www.tmja.org.il/eng,Q2623739
+352,Reykjavik Art Museum,Reykjavík,Iceland,Yes,Museum website (safneign),https://safneign.listasafnreykjavikur.is/en/safneign,,web check,,,http://www.artmuseum.is/,Q3358410
+353,Vietnam National Museum of Fine Arts,Hanoi,Vietnam,No,,,nothing found (virtual tours / online exhibitions only),best judgment (not confirmed),,,http://vnfam.vn/en/,Q3654706
+354,Ariana Museum,Geneva,Switzerland,Yes,Museum / City of Geneva online collections,https://www.musee-ariana.ch,,web check,,,https://musee-ariana.ch,Q671822
+355,Asian Art Museum of San Francisco,San Francisco,United States,Yes,Museum website,https://searchcollection.asianart.org,,Wikidata / website scan,,,https://asianart.org/,Q727277
+356,Ivano-Frankivsk Regional Art Museum,Ivano-Frankivsk,Ukraine,No,,,nothing found,best judgment (not confirmed),,,https://artmuseum.org.ua/,Q3088188
+357,National Gallery of Iceland,Reykjavík,Iceland,Yes,National Gallery of Iceland website,https://www.listasafn.is/list/safneign/li-4863,,web check,,,http://www.listasafn.is,Q3480309
+358,Portland Art Museum,Portland,United States,Yes,Museum website,https://portlandartmuseum.us,,Wikidata / website scan,445000,Wikidata,http://portlandartmuseum.org/,Q279049
+359,Benaki Museum,Athens,Greece,Yes,Museum website,https://benaki.org,,Wikidata / website scan,141810,Wikidata,https://www.benaki.org/index.php?lang=en,Q816669
+360,Beyeler Foundation,Riehen,Switzerland,Yes,Museum website,https://fondationbeyeler.ch,,Wikidata / website scan,332000,Wikidata,https://www.fondationbeyeler.ch,Q673833
+361,Accademia Carrara,Bergamo,Italy,Yes,Museum website,https://lacarrara.it,,Wikidata / website scan,120000,Wikidata,http://lacarrara.it/,Q338367
+362,ARoS Aarhus Kunstmuseum,Aarhus,Denmark,Yes,Kunstindeks Danmark (Danish national catalogue),https://samlinger.slks.dk,,hand-checked,401844,Wikidata,https://www.aros.dk,Q296962
+363,Wallraf–Richartz Museum,Cologne,Germany,Yes,Museum website,https://wallraf.museum,,Wikidata / website scan,153566,Wikidata,http://wallraf.museum,Q700959
+364,Groninger Museum,Groningen,Netherlands,Yes,Museum website,https://www.groningermuseum.nl/collectie/,,Wikidata / website scan,197517,Wikidata,http://www.groningermuseum.nl,Q1542668
+365,"Museum of Contemporary Art, Chicago",Chicago,United States,Yes,Museum website,https://mcachicago.org/art-artists/collection/?on-view=0,,Wikidata / website scan,338647,Wikidata,https://mcachicago.org/,Q118142
+366,Kenwood House,London,United Kingdom,Yes,Museum website,https://www.english-heritage.org.uk/visit/places/kenwood/history-stories-kenwood/,,Wikidata / website scan,159556,Wikidata,http://www.english-heritage.org.uk/visit/places/kenwood/,Q764804
+367,Galleria Doria Pamphilj,Rome,Italy,Yes,Museum website,https://doriapamphilj.it,,Wikidata / website scan,132000,Wikidata,https://www.doriapamphilj.it/roma/,Q1203458
+368,Saint Louis Art Museum,St. Louis,United States,Yes,Museum website,https://www.slam.org/collection/,,Wikidata / website scan,320702,Wikidata,http://www.slam.org/,Q1760539
+369,Renwick Gallery,"Washington, D.C.",United States,Yes,Smithsonian American Art Museum,https://americanart.si.edu/art/search,,web check,765000,Wikidata,http://americanart.si.edu,Q876537
+370,Frans Hals Museum,Haarlem,Netherlands,Yes,Museum website,http://collectie.franshalsmuseum.nl/,,Wikidata / website scan,195000,Wikidata,https://www.franshalsmuseum.nl/en/,Q574961
+371,Palais des Beaux-Arts de Lille,Lille,France,Yes,Museum website,https://pba-opacweb.lille.fr/,,Wikidata / website scan,297610,Wikidata,https://pba.lille.fr/,Q2628596
+372,Worcester Art Museum,Worcester,United States,Yes,Museum website,https://worcester.emuseum.com/,,Wikidata / website scan,,,https://www.worcesterart.org/,Q847508
+373,Crystal Bridges Museum of American Art,Bentonville,United States,Yes,Museum website,https://collection.crystalbridges.org,,Wikidata / website scan,,,https://crystalbridges.org/,Q1142334
+374,San Diego Museum of Art,San Diego,United States,Yes,Museum website,https://collection.sdmart.org/,,Wikidata / website scan,,,https://www.sdmart.org,Q1368166
+375,Van Abbemuseum,Eindhoven,Netherlands,Yes,Museum website,https://vanabbemuseum.nl/collectie/kunstwerken/kunstwerken-a-z/,,Wikidata / website scan,,,https://vanabbemuseum.nl/en/,Q1782422
+376,Art Museum Riga Bourse,Riga,Latvia,No,,,Only Google Arts & Culture found,best judgment (not confirmed),,,https://lnmm.gov.lv/makslas-muzejs-rigas-birza,Q1954623
+377,Malmö Art Museum,Malmö,Sweden,Yes,Museum website (zetcom),https://malmokonstmuseum.zetcom.net/sv/,,web check,,,http://www.malmo.se/konstmuseum,Q2791306
+378,Delaware Art Museum,Delaware,United States,Yes,Museum website,https://emuseum.delart.org/,,Wikidata / website scan,,,https://delart.org/,Q1183941
+379,Norman Rockwell Museum,Stockbridge,United States,Yes,Museum website,https://collection.nrm.org,,Wikidata / website scan,,,https://www.nrm.org,Q713204
+380,Khanenko Museum,Kyiv,Ukraine,No,,,nothing found,best judgment (not confirmed),,,http://khanenkomuseum.kiev.ua/,Q1428076
+381,Kupferstichkabinett Berlin,Berlin,Germany,Yes,Museum website,https://recherche.smb.museum/?language=de&collectionKey=KK*,,Wikidata / website scan,,,http://www.smb.museum/museen-und-einrichtungen/kupferstichkabinett/home.html,Q555946
+382,Fine Arts Museum Kharkiv,Kharkiv,Ukraine,No,,,nothing found,best judgment (not confirmed),,,http://artmuseum.kh.ua/,Q4496358
+383,Museum of Modern Art,Ljubljana,Slovenia,Yes,Museum website,https://zbirke.mg-lj.si,,Wikidata / website scan,,,https://www.mg-lj.si/,Q11234584
+384,"MOCAK, Museum of Contemporary Art in Kraków",Kraków,Poland,Yes,Museum website (collection artists with per-work pages),https://mocak.pl/artysci-kolekcja,,best judgment (not confirmed),,,https://mocak.pl,Q11787222
+385,Fondation Maeght,Saint-Paul-de-Vence,France,Yes,Museum website,https://www.fondation-maeght.com,,Wikidata / website scan,,,https://www.fondation-maeght.com/,Q1435689
+386,"Museum of Modern Art, Rio de Janeiro",Rio de Janeiro,Brazil,No,,,nothing found,best judgment (not confirmed),,,https://mam.rio/,Q1431995
+387,MOMus–Thessaloniki Museum of Photography,Thessaloniki,Greece,Yes,Museum website (MOMus Photography archives platform),https://thmphoto.momus.gr,,web check,,,http://www.thmphoto.gr/,Q2331186
+388,Villa Stuck,Munich,Germany,Yes,Museum website,https://villastuck.de,,Wikidata / website scan,,,http://www.villastuck.de/,Q264573
+389,Caracas Museum of Fine Arts,Caracas,Venezuela,No,,,nothing found,best judgment (not confirmed),,,http://mba.fmn.gob.ve,Q2630111
+390,"Government Museum and Art Gallery, Chandigarh",Chandigarh,India,No,,,nothing found,best judgment (not confirmed),,,http://chdmuseum.nic.in/about_museum.html,Q3112812
+391,Tokugawa Art Museum,Tokugawachō,Japan,Yes,jmapps.ne.jp,https://jmapps.ne.jp/tokugawa_e/,,web check,,,https://www.tokugawa-art-museum.jp/,Q3077236
+392,Botero Museum,Bogotá,Colombia,Yes,Museum website,https://banrepcultural.org,,Wikidata / website scan,,,http://www.banrepcultural.org/museo-botero,Q3329100
+393,Museum of Asian Art,Berlin,Germany,Yes,Museum website,https://recherche.smb.museum/?collectionKey=AKu*,,Wikidata / website scan,,,https://www.smb.museum/museen-einrichtungen/museum-fuer-asiatische-kunst,Q370045
+394,M. K. Čiurlionis National Art Museum,Kaunas,Lithuania,Yes,LIMIS,https://www.limis.lt,,web check,,,https://ciurlionis.lt/,Q4381425
+395,National Gallery of Georgia,Tbilisi,Georgia,No,,,nothing found,best judgment (not confirmed),,,,Q42650192
+396,Bröhan Museum,Berlin,Germany,Yes,Deutsche Digitale Bibliothek,https://www.deutsche-digitale-bibliothek.de/organization/NPTCFVRWDVH2SV7VQXCRBCBS6J7QILHF,,web check,,,https://www.broehan-museum.de,Q568767
+397,National Museum of Fine Arts,Chișinău,Moldova,No,,,nothing found,best judgment (not confirmed),,,https://www.mnam.md/?lang=en,Q6974468
+398,State Museum of Oriental Art,Moscow,Russia,Yes,Goskatalog (Russian state catalogue),https://goskatalog.ru,,national catalogue rule,,,https://new.orientmuseum.ru/?lang=en,Q1056108
+399,Magritte Museum,Brussels,Belgium,Yes,Magritte Museum online collection database (site) / RMFAB catalogue,https://www.fine-arts-museum.be/en/the-collection,,web check,,,http://www.musee-magritte-museum.be,Q943581
+400,"National Museum of Modern Art, Kyoto",Kyoto,Japan,Yes,Union Catalog of National Art Museums Japan,https://search.artmuseums.go.jp/,,web check,326288,Wikidata,https://www.momak.go.jp/,Q1055628
+401,Whitechapel Gallery,London,United Kingdom,No,,,No permanent collection,hand-checked,490000,Wikidata,https://www.whitechapelgallery.org/,Q1814654
+402,Museo del Novecento,Milan,Italy,Yes,Lombardia Beni Culturali,https://lombardiabeniculturali.it/opere-arte/schede-complete/5i180-02768,,web check,266210,Wikidata,https://www.museodelnovecento.org/,Q261233
+403,Musée national des beaux-arts du Québec,Quebec City,Canada,Yes,Museum website,https://collections.mnbaq.org/,,Wikidata / website scan,324312,Wikidata,https://www.mnbaq.org/,Q2338135
+404,Musée Toulouse-Lautrec,Albi,France,Yes,Joconde/POP,https://www.pop.culture.gouv.fr,,web check,176079,Wikidata,https://musee-toulouse-lautrec.com,Q2538129
+405,National Museum of Ancient Art,Lisbon,Portugal,Yes,Museum website,https://museudearteantiga.pt,,Wikidata / website scan,98626,Wikidata,http://www.museudearteantiga.pt/,Q212459
+406,Musée des Augustins,Toulouse,France,Yes,Museum website,https://collections.augustins.toulouse.fr,,Wikidata / website scan,186780,Wikidata,https://www.augustins.org/,Q2711480
+407,Musée Granet,Aix-en-Provence,France,Yes,Museum website,https://museegranet-aixenprovence.fr,,Wikidata / website scan,488775,Wikidata,http://www.museegranet-aixenprovence.fr/,Q965780
+408,Museum of Grenoble,Grenoble,France,Yes,Museum website,https://www.navigart.fr/grenoble-collections/,,Wikidata / website scan,256154,Wikidata,http://www.museedegrenoble.fr/962-english.htm?,Q1952944
+409,Museo de Bellas Artes de Sevilla,Seville,Spain,Yes,Museum website,https://museosdeandalucia.es,,Wikidata / website scan,177541,Wikidata,http://www.museosdeandalucia.es/web/museodebellasartesdesevilla,Q2163496
+410,National Art Museum of Ukraine,Kyiv,Ukraine,No,,,nothing found,best judgment (not confirmed),48500,Wikidata,http://www.namu.ua/,Q1189277
+411,Bristol City Museum & Art Gallery,Bristol,United Kingdom,Yes,Art UK,,,Wikidata / website scan,450954,Wikidata,https://www.bristolmuseums.org.uk/bristol-museum-and-art-gallery/,Q4968867
+412,Stedelijk Museum voor Actuele Kunst,Ghent,Belgium,Yes,Museum website,https://resolver.smak.be,,Wikidata / website scan,,,https://smak.be/,Q1540707
+413,Augustiner Museum,Freiburg im Breisgau,Germany,Yes,Museum website,https://onlinesammlung.freiburg.de,,Wikidata / website scan,,,"https://www.freiburg.de/pb/,Lfr/237748.html",Q542932
+414,National Museum of Fine Arts of Cuba,Havana,Cuba,Yes,Museum website,https://bellasartes.co.cu,,Wikidata / website scan,,,https://www.bellasartes.co.cu/,Q1779837
+415,Columbus Museum of Art,Columbus,United States,Yes,Museum website,https://columbusmuseum.org,,Wikidata / website scan,,,https://www.columbusmuseum.org,Q5935366
+416,Tokyo Fuji Art Museum,Hachiōji-shi,Japan,Yes,Museum website,https://www.fujibi.or.jp/en/our-collection/search-of-collected-works/,,Wikidata / website scan,,,https://www.fujibi.or.jp/,Q1233913
+417,Lillehammer Art Museum,Lillehammer,Norway,Yes,DigitaltMuseum,,,Wikidata / website scan,,,http://www.lillehammerartmuseum.com/,Q3133600
+418,Leighton House,London,United Kingdom,Yes,Museum website,https://www.rbkc.gov.uk/museums/whats-on?field_location_target_id%5B1%5D=1&field_date_value=&field_date_end_value=&field_event_type_target_id=All,,Wikidata / website scan,,,https://www.rbkc.gov.uk/museums/leighton-house,Q6519762
+419,Museum Kunstpalast,Pempelfort,Germany,Yes,Museum website,https://sammlung.kunstpalast.de,,Wikidata / website scan,,,https://www.kunstpalast.de/,Q461277
+420,Museum Wiesbaden,Wiesbaden,Germany,Yes,Museum website,https://museum-wiesbaden.de/online-collection,,Wikidata / website scan,,,https://museum-wiesbaden.de/,Q316514
+421,Pinacoteca del Castello Sforzesco,Milan,Italy,Yes,Lombardia Beni Culturali,https://lombardiabeniculturali.it/opere-arte/,,web check,,,https://pinacoteca.milanocastello.it/en,Q3905124
+422,Borys Voznytskyi Lviv National Art Gallery,Lviv,Ukraine,Yes,Museum website,https://collection-lvivgallery.org.ua,,Wikidata / website scan,,,http://lvivgallery.org.ua/,Q2391444
+423,Museum of Art in Łódź,Old Polesie in Łódź,Poland,Yes,Museum website,https://zasoby.msl.org.pl,,Wikidata / website scan,,,http://msl.org.pl/,Q1141934
+424,Timken Museum of Art,San Diego,United States,Yes,Museum website,https://timkenmuseum.org,,Wikidata / website scan,,,http://www.timkenmuseum.org,Q585462
+425,National Museum of Visual Arts,Montevideo,Uruguay,Yes,Museum website,http://acervo.mnav.gub.uy/,,Wikidata / website scan,,,http://www.mnav.gub.uy/,Q1786577
+426,Amon Carter Museum of American Art,Fort Worth,United States,Yes,Museum website,https://cartermuseum.org,,Wikidata / website scan,,,https://www.cartermuseum.org/,Q255559
+427,Feodosia National Gallery I. K. Aivazovsky,Feodosiia,Ukraine,No,,,nothing found,best judgment (not confirmed),,,https://feogallery.org/,Q4314838
+428,Norton Museum of Art,Florida,United States,Yes,Museum website (unverified),https://www.norton.org/collections/european,,best judgment (not confirmed),,,https://www.norton.org,Q3878590
+429,Hecht Museum,Haifa,Israel,No,,,nothing found,best judgment (not confirmed),,,http://mushecht.haifa.ac.il,Q769765
+430,Bangkok Art and Culture Centre,Wang Mai,Thailand,No,,,nothing found,best judgment (not confirmed),,,http://www.bacc.or.th/,Q1130188
+431,Buenos Aires Museum of Modern Art,Buenos Aires,Argentina,Yes,Museum collection site,https://coleccion.museomoderno.org,,web check,,,https://museomoderno.org/,Q1134582
+432,Europos Parkas,Vilnius,Lithuania,No,,,nothing found,best judgment (not confirmed),,,http://www.europosparkas.lt,Q1265098
+433,Weisman Art Museum,Minneapolis,United States,Yes,Museum website (eMuseum),https://weisman.emuseum.com/,,web check,,,http://www.weisman.umn.edu/,Q1431431
+434,Museum of Contemporary Art Tokyo,Miyoshi,Japan,Yes,Museum website,https://mot-collection-search.jp/,,Wikidata / website scan,,,https://www.mot-art-museum.jp/,Q1649688
+435,São Paulo Museum of Modern Art,São Paulo,Brazil,Yes,Museum website (acervo),https://mam.org.br/acervo/,,web check,,,http://www.mam.org.br/,Q1581634
+436,Museum Tinguely,Basel,Switzerland,Yes,Museum website,https://www.tinguely.ch/de/tinguely-sammlung-restaurierung/sammlung.html,,Wikidata / website scan,,,https://www.tinguely.ch,Q180904
+437,Marc Chagall Museum,Vitebsk,Belarus,No,,,nothing found,best judgment (not confirmed),,,http://chagal-vitebsk.com/,Q1995542
+438,IFAN Museum of African Arts,Dakar,Senegal,No,,,nothing found,best judgment (not confirmed),,,https://musee-monod.sn/,Q2629758
+439,Rothko Chapel,Houston,United States,No,,,no collection,best judgment (not confirmed),,,https://www.rothkochapel.org/,Q2956755
+440,Hyōgo Prefectural Museum of Art,Wakinohama Kaigandōri,Japan,Yes,Museum website,http://jmapps.ne.jp/hpma/,,Wikidata / website scan,,,https://www.artm.pref.hyogo.jp/,Q3329607
+441,Museo de Málaga,Málaga,Spain,Yes,CER.ES (Spanish state museums),https://ceres.mcu.es,,best judgment (not confirmed),,,http://www.museosdeandalucia.es/culturaydeporte/museos/MMA/?lng=es,Q4276495
+442,Museum für Moderne Kunst,Frankfurt,Germany,Yes,Museum collection site,https://collection.mmk.art/en/artists-a-z/,,web check,,,https://www.mmk.art,Q456994
+443,Manggha,Kraków,Poland,No,,,nothing found,best judgment (not confirmed),,,https://manggha.pl/jp,Q572206
+444,Basel Museum of Ancient Art and Ludwig Collection,Basel,Switzerland,Yes,Zetcom Collections Online,https://antikenmuseumbasel.zetcom.net/en/,,web check,,,http://www.antikenmuseumbasel.ch/,Q576081
+445,Astrup Fearnley Museum of Modern Art,Oslo,Norway,Yes,Museum website (~330 works),https://www.afmuseet.no/kunstverk/,,web check,,,http://www.afmuseet.no/,Q761048
+446,MOA Museum of Art,Atami,Japan,Yes,Museum website,https://www.moaart.or.jp/collections/,,Wikidata / website scan,,,http://www.moaart.or.jp/,Q843638
+447,Moritzburg,Halle (Saale),Germany,Yes,museum-digital Sachsen-Anhalt,https://st.museum-digital.de,,web check,,,http://www.stiftung-moritzburg.de/,Q879819
+448,Ternopil Regional Art Museum,Ternopil,Ukraine,No,,,nothing found,best judgment (not confirmed),,,,Q12160870
+449,A. Kasteyev State Museum of Arts,Almaty,Kazakhstan,No,,,nothing found,best judgment (not confirmed),,,http://www.gmirk.kz,Q2324596
+450,Cat Cabinet,Amsterdam,Netherlands,Yes,Museum website collection pages,https://kattenkabinet.nl/en/collectie/,,web check,,,http://www.kattenkabinet.nl/,Q2916386
+451,Nikanor Onatsky Regional Art Museum in Sumy,Sumy,Ukraine,No,,,nothing found,best judgment (not confirmed),,,http://artmuseum.sumy.ua/,Q4446061
+452,Museum of Art and Crafts Hamburg,Hamburg,Germany,Yes,Museum website,https://sammlungonline.mkg-hamburg.de,,Wikidata / website scan,241000,Wikidata,https://www.mkg-hamburg.de/,Q896052
+453,Arthur M. Sackler Gallery,"Washington, D.C.",United States,Yes,Museum website,https://asia.si.edu,,Wikidata / website scan,150000,Wikidata,http://www.asia.si.edu/,Q259767
+454,Gallery of Modern Art,Brisbane,Australia,Yes,QAGOMA Collection Online,https://collection.qagoma.qld.gov.au,,web check,499530,Wikidata,https://www.qagoma.qld.gov.au/,Q7270943
+455,Museum of Art and History Geneva,Geneva,Switzerland,Yes,Museum website,https://collections.geneve.ch,,Wikidata / website scan,110415,Wikidata,https://www.mahmah.ch/,Q679075
+456,Gallerie d'Italia – Milano,Milan,Italy,Yes,Museum website,https://gallerieditalia.com,,Wikidata / website scan,245932,Wikidata,https://www.gallerieditalia.com/it/homepage/milano/,Q2054135
+457,Musée Bourdelle,Quartier Necker,France,Yes,Museum website,https://bourdelle.paris.fr,,Wikidata / website scan,161493,Wikidata,https://www.bourdelle.paris.fr/,Q2715373
+458,"LaM (Lille Métropole musée d'art moderne, d'art contemporain et d'art brut)",Villeneuve-d'Ascq,France,Yes,Museum website,https://musee-lam.fr,,Wikidata / website scan,268655,Wikidata,https://www.musee-lam.fr/nl,Q1607765
+459,Teylers Museum,Haarlem,Netherlands,Yes,Museum website,https://www.teylersmuseum.nl/nl/collectie/kunst-overzicht,,Wikidata / website scan,126581,Wikidata,http://www.teylersmuseum.nl,Q474563
+460,Scuola Grande di San Rocco,Venice,Italy,Yes,Museum website,https://scuolagrandesanrocco.org,,Wikidata / website scan,136444,Wikidata,http://www.scuolagrandesanrocco.org,Q1270723
+461,National Museum of Cambodia,Phnom Penh,Cambodia,No,,,nothing found,best judgment (not confirmed),100000,Wikidata,http://www.cambodiamuseum.info/,Q1929750
+462,Tokyo Photographic Art Museum,Tokyo,Japan,Yes,Museum website,https://collection.topmuseum.jp/,,Wikidata / website scan,415000,Wikidata,https://www.topmuseum.jp/,Q862884
+463,Tate St Ives,St Ives,United Kingdom,Yes,Museum website,https://www.tate.org.uk/collection?attributes=img,,Wikidata / website scan,214189,Wikidata,http://www.tate.org.uk/visit/tate-st-ives,Q2577210
+464,Kunstmuseum Stuttgart,Stuttgart,Germany,Yes,Museum website,https://sammlung.kunstmuseum-stuttgart.de,,Wikidata / website scan,330000,Wikidata,https://www.kunstmuseum-stuttgart.de/,Q317398
+465,Museum Rietberg,Zurich,Switzerland,Yes,Museum website,https://rietberg.ch/en/collections,,Wikidata / website scan,157000,Wikidata,https://rietberg.ch/fr/,Q668300
+466,Brancacci Chapel,Florence,Italy,Yes,Museum website,https://cultura.comune.fi.it/pagina/catalogo-e-collezioni,,Wikidata / website scan,82202,Wikidata,https://cultura.comune.fi.it/pagina/musei-civici-fiorentini/cappella-brancacci-santa-maria-del-carmine,Q1996075
+467,Yale Center for British Art,New Haven,United States,Yes,Museum website,https://collections.britishart.yale.edu/,,Wikidata / website scan,,,https://britishart.yale.edu/,Q6352575
+468,Bowes Museum,Barnard Castle,United Kingdom,Yes,Museum website,https://thebowesmuseum.org.uk/collection/,,Wikidata / website scan,,,https://www.thebowesmuseum.org.uk/,Q895434
+469,Museum de Fundatie,Zwolle,Netherlands,Yes,Museum website,https://www.museumdefundatie.nl/nl/ontdek-de-fundatie-collectie/,,Wikidata / website scan,,,http://www.museumdefundatie.nl/,Q2436387
+470,National Portrait Gallery,Canberra,Australia,Yes,Museum website,https://portrait.gov.au,,Wikidata / website scan,,,http://www.portrait.gov.au,Q1489633
+471,Radishchev Art Museum,Saratov,Russia,Yes,Goskatalog (Russian state catalogue),https://goskatalog.ru,,national catalogue rule,,,http://www.radmuseumart.ru/,Q1270949
+472,Sanssouci Picture Gallery,Potsdam,Germany,Yes,Museum website,https://www.spsg.de/en/palaces-gardens/object/picture-gallery-of-sanssouci,,Wikidata / website scan,,,https://www.spsg.de/schloesser-gaerten/objekt/bildergalerie/,Q451555
+473,National Art Gallery,Caracas,Venezuela,No,,,nothing found,best judgment (not confirmed),,,http://gan.fmn.gob.ve,Q212281
+474,Fukuoka Art Museum,Fukuoka,Japan,Yes,Museum website,https://www.fukuoka-art-museum.jp/archives/,,Wikidata / website scan,,,https://www.fukuoka-art-museum.jp/,Q3073273
+475,South African National Gallery,Cape Town,South Africa,No,,,nothing found,best judgment (not confirmed),,,https://www.iziko.org.za/museums/south-african-national-gallery/,Q1419469
+476,Lithuanian National Museum of Art,Vilnius,Lithuania,Yes,LIMIS,https://www.limis.lt,,web check,,,http://www.lndm.lt/,Q1865041
+477,MUŻA,Valletta,Malta,Yes,Museum website,https://muza.mt,,Wikidata / website scan,,,https://muza.mt/,Q6974470
+478,"National Museum of Art, Osaka",Osaka,Japan,Yes,Museum website,https://search.nmao.go.jp,,Wikidata / website scan,,,https://www.nmao.go.jp/,Q1055037
+479,Miyazaki Prefectural Art Museum,Miyazaki,Japan,Yes,Miyazaki Archive,https://www.miyazaki-archive.jp/bijutsu/,,best judgment (not confirmed),,,https://www.miyazaki-archive.jp/bijutsu/,Q3298536
+480,Poster Museum at Wilanów,Warsaw,Poland,Yes,Cyfrowe MNW,https://cyfrowe.mnw.pl/,,best judgment (not confirmed),,,http://www.postermuseum.pl/,Q1127288
+481,Jordan National Gallery of Fine Arts,Amman,Jordan,Yes,Museum website,https://nationalgallery.org/collection/,,best judgment (not confirmed),,,https://nationalgallery.org,Q14753682
+482,King's Gallery,London,United Kingdom,Yes,Museum website (Royal Collection Trust),https://www.rct.uk/collection,,hand-checked,,,https://www.rct.uk/visit/the-kings-gallery-buckingham-palace,Q1434767
+483,Modern Art Museum of Fort Worth,Fort Worth,United States,Yes,Museum website,https://collection.themodern.org/collections,,Wikidata / website scan,,,http://www.themodern.org,Q1414796
+484,Korean Art Gallery,Pyongyang,North Korea,No,,,nothing found,best judgment (not confirmed),,,,Q16889941
+485,Mathaf,Doha,Qatar,Yes,Museum website,https://collections.qm.org.qa/en/objects?filterOnDisplay=false&pageSize=24&museum=mathaf-arab-museum-of-modern-art,,Wikidata / website scan,,,https://mathaf.org.qa/,Q1908321
+486,National Art Gallery,Bangkok,Thailand,No,,,nothing found,best judgment (not confirmed),,,,Q1968373
+487,Contemporary Art Museum of Caracas,Caracas,Venezuela,Yes,Museum website,https://fmn.gob.ve,,Wikidata / website scan,,,http://mac.fmn.gob.ve/,Q2184071
+488,Henie-Onstad Art Centre,Oslo (Bærum),Norway,No,,,highlights only,best judgment (not confirmed),,,http://www.hok.no/,Q2561175
+489,"Museum of Art, Architecture and Technology",Lisbon,Portugal,No,,,nothing found,best judgment (not confirmed),,,https://www.maat.pt/,Q27522479
+490,Zeitz Museum of Contemporary Art Africa,Cape Town,South Africa,No,,,nothing found,best judgment (not confirmed),,,https://www.zeitzmocaa.museum/,Q28003638
+491,Museum of Islamic Art,Ghazni,Afghanistan,No,,,nothing found,best judgment (not confirmed),,,,Q2944052
+492,Kunstmuseum Bonn,Bonn,Germany,Yes,Museum website,https://www.kunstmuseum-bonn.de/de/sammlung/sammlung-online/,,Wikidata / website scan,,,https://www.kunstmuseum-bonn.de/de/,Q318859
+493,Mori Art Museum,Tokyo,Japan,Yes,Museum website,https://www.mori.art.museum/en/collection/,,Wikidata / website scan,,,https://www.mori.art.museum/en/,Q4410434
+494,Chichu Art Museum,Naoshima,Japan,No,,,nothing found,best judgment (not confirmed),,,https://benesse-artsite.jp/zhtw/art/chichu.html,Q4556499
+495,EMMA – Espoo Museum of Modern Art,Espoo,Finland,Yes,EMMA Finna,https://emma.finna.fi,,web check,,,https://emmamuseum.fi/sv/,Q4349514
+496,Baksı Museum,Bayburt,Turkey,No,,,nothing found,best judgment (not confirmed),,,http://baksi.org/tr/anasayfa,Q4849566
+497,Fabergé Museum,Baden-Baden,Germany,No,,,nothing found,best judgment (not confirmed),,,https://faberge-museum.de,Q561944
+498,National Museum of Medieval Art,Korçë,Albania,No,,,nothing found,best judgment (not confirmed),,,https://muzeumesjetar.gov.al/,Q6974484
+499,Tokyo Metropolitan Teien Art Museum,Shirokanedai,Japan,Yes,Museum website,https://www.teien-art-museum.ne.jp/collection/,,Wikidata / website scan,,,https://www.teien-art-museum.ne.jp/,Q743773
+500,Fundació Miró Mallorca,Palma,Spain,No,,,nothing found,best judgment (not confirmed),,,http://www.miromallorca.com,Q949576
+501,Schwarzenberg Palace,Hradčany,Czech Republic,Yes,NG Prague collections online,https://sbirky.ngprague.cz,,web check,,,https://www.ngprague.cz/en/budova/schwarzenbersky-palac,Q898695
+502,Hiroshima City Museum of Contemporary Art,Hiroshima,Japan,Yes,Museum website collection search (~1700 works),https://www.hiroshima-moca.jp/collection_list,,web check,,,https://www.hiroshima-moca.jp/,Q93425
+503,Haifa Museum of Art,Haifa,Israel,Yes,Museum collections portal,https://portalmdm.keysofthost.com/1137/he,,best judgment (not confirmed),,,http://www.hma.org.il/,Q597398
+504,Near East Art Museum,Yerevan,Armenia,No,,,nothing found,best judgment (not confirmed),,,,Q22997527
+505,Museum of San Marco,Florence,Italy,Yes,Italian national catalogue (ICCD),,,Wikidata / website scan,86369,Wikidata,https://museitoscana.cultura.gov.it/luoghi_della_cultura/museo_di_san_marco/,Q13453137
+506,Musée des Beaux-Arts de Rouen,Rouen,France,Yes,Museum website,https://mbarouen.fr,,Wikidata / website scan,166523,Wikidata,https://mbarouen.fr/,Q3086934
+507,Musée des beaux-arts de Marseille,Marseille,France,Yes,Museum website,https://collections.musees.marseille.fr,,Wikidata / website scan,220000,Wikidata,https://musees.marseille.fr/musee-des-beaux-arts-mba,Q83013
+508,National Museum of Sculpture,Valladolid,Spain,Yes,CER.ES (Spanish state museums),https://ceres.mcu.es,,web check,145606,Wikidata,https://www.cultura.gob.es/mnescultura/inicio.html,Q1581475
+509,Yorkshire Sculpture Park,Wakefield,United Kingdom,Yes,Museum website,https://ysp.org.uk,,hand-checked,300000,Wikidata,https://ysp.org.uk/,Q1136272
+510,Villa Carlotta,Tremezzina,Italy,Yes,Museum website,https://villacarlotta.it,,Wikidata / website scan,233691,Wikidata,https://www.villacarlotta.it/en/,Q533156
+511,Inhotim,Brumadinho,Brazil,No,,,nothing found,best judgment (not confirmed),267932,Wikidata,http://www.inhotim.org.br/,Q478245
+512,Museum Brandhorst,Munich,Germany,Yes,Museum website online collection (512 works),https://www.museum-brandhorst.de/sammlung/,,web check,101598,Wikidata,http://www.museum-brandhorst.de/,Q258597
+513,Bonnefanten Museum,Maastricht,Netherlands,Yes,Museum website,https://www.bonnefanten.nl/nl/kunst-kunstenaars/ontdek-de-collectie,,Wikidata / website scan,143000,Wikidata,https://www.bonnefanten.nl/nl/fr,Q892727
+514,Skagens Museum,Skagen,Denmark,Yes,Kunstindeks Danmark (Danish national catalogue),https://samlinger.slks.dk,,hand-checked,163718,Wikidata,https://skagensmuseum.dk/,Q3555520
+515,Museum of Contemporary Art of Rome,Rome,Italy,No,,,no catalogue found,best judgment (not confirmed),142380,Wikidata,https://www.museomacro.it/,Q2669644
+516,Legion of Honor,San Francisco,United States,Yes,Museum website,https://art.famsf.org,,Wikidata / website scan,302175,Wikidata,https://legionofhonor.famsf.org/,Q2468251
+517,Museum of Arts and Design,New York City,United States,Yes,MAD collections database,https://collections.madmuseum.org/,,web check,300000,Wikidata,http://www.madmuseum.org/,Q6940773
+518,Museu Nacional de Belas Artes,Rio de Janeiro,Brazil,No,,,nothing found,web check,135726,Wikidata,https://www.gov.br/museus/pt-br/museus-ibram/mnba,Q1954370
+519,Museo Poldi Pezzoli,Milan,Italy,Yes,Museum website,https://museopoldipezzoli.it,,Wikidata / website scan,63246,Wikidata,http://www.museopoldipezzoli.it/,Q1190657
+520,Castelvecchio Museum,Verona,Italy,Yes,Museum website,https://museodicastelvecchio.comune.verona.it,,Wikidata / website scan,179446,Wikidata,http://museodicastelvecchio.comune.verona.it,Q2518724
+521,Musée de la Vie romantique,Paris,France,Yes,Museum website,https://parismuseescollections.paris.fr,,Wikidata / website scan,154663,Wikidata,http://www.paris.fr/portail/Culture/Portal.lut?page_id=5851,Q2714932
+522,musée Marc-Chagall,Nice,France,Yes,Joconde/POP,https://www.pop.culture.gouv.fr/,,web check,178425,Wikidata,http://www.musee-chagall.fr/,Q3329265
+523,Zentrum Paul Klee,Bern,Switzerland,Yes,ZPK work database,https://www.zpk.org/en/collection,,best judgment (not confirmed),148610,Wikidata,https://www.zpk.org,Q191189
+524,Tarot Garden,Capalbio,Italy,No,,,nothing found,best judgment (not confirmed),114028,Wikidata,https://ilgiardinodeitarocchi.it/fr/,Q949846
+525,Museum of Old and New Art,Hobart,Australia,No,,,no online collection found,best judgment (not confirmed),347000,Wikidata,https://mona.net.au/,Q2353030
+526,Sprengel Museum,Hanover,Germany,Yes,Museum website,https://sprengel.hannover-stadt.de/,,Wikidata / website scan,,,https://www.sprengel-museum.de/en,Q510144
+527,Hunterian Museum and Art Gallery,Glasgow City,United Kingdom,Yes,Museum website,https://collections.gla.ac.uk,,Wikidata / website scan,,,http://www.gla.ac.uk/hunterian/,Q1465387
+528,Biblioteca Museu Víctor Balaguer,Vilanova i la Geltrú,Spain,No,,,nothing found,best judgment (not confirmed),,,https://www.victorbalaguer.cat/,Q526170
+529,Singer Laren,Laren,Netherlands,Yes,Museum website (unverified),https://www.singerlaren.nl/collectie,,best judgment (not confirmed),,,http://www.singerlaren.nl/,Q431431
+530,Burrell Collection,Glasgow City,United Kingdom,Yes,Art UK,,,Wikidata / website scan,,,https://burrellcollection.com/,Q1016909
+531,Birmingham Museum of Art,Birmingham,United States,Yes,Museum website,https://artsbma.org,,Wikidata / website scan,,,https://www.artsbma.org/,Q865736
+532,Von der Heydt Museum,Wuppertal,Germany,Yes,Museum website,https://sammlung.von-der-heydt-museum.de/,,Wikidata / website scan,,,https://www.von-der-heydt-museum.de/,Q819504
+533,Museum collection Am Römerholz,Winterthur,Switzerland,Yes,Museum website,https://www.roemerholz.ch/en/the-collection,,Wikidata / website scan,,,http://www.roemerholz.ch,Q682406
+534,Hugh Lane Gallery,Dublin,Ireland,Yes,Museum website,https://onlinecollection.hughlane.ie,,Wikidata / website scan,,,https://www.hughlane.ie,Q496040
+535,Hiroshima Museum of Art,Motomachi,Japan,Yes,Museum website,https://hiroshima-museum.jp,,Wikidata / website scan,,,https://www.hiroshima-museum.jp/,Q63828
+536,National Museum of Fine Arts of Algiers,Algiers,Algeria,Yes,Joconde/POP (French national catalogue),,,Wikidata / website scan,,,http://www.musee-beauxarts.dz/,Q2912600
+537,Joslyn Art Museum,Nebraska,United States,Yes,Museum website,https://joslyn.org,,Wikidata / website scan,,,http://www.joslyn.org,Q1372546
+538,Rubin Museum of Art,New York City,United States,Yes,Museum website,https://collection.rubinmuseum.org/,,Wikidata / website scan,,,https://rubinmuseum.org,Q63751
+539,Yokohama Museum of Art,Yokohama,Japan,Yes,Museum website,https://inventory.yokohama.art.museum/,,Wikidata / website scan,,,https://yokohama.art.museum/,Q861588
+540,Villa Vauban,Luxembourg,Luxembourg,Yes,Museum website,https://villavauban.lu,,Wikidata / website scan,,,http://villavauban.lu/le-musee/,Q2223322
+541,Museum of Romanticism,Madrid,Spain,Yes,CER.ES (Spanish state museums),,,Wikidata / website scan,,,https://www.cultura.gob.es/mromanticismo/inicio.html,Q6974501
+542,Crocker Art Museum,Sacramento,United States,Yes,Museum website,https://crockerart.org,,Wikidata / website scan,,,https://www.crockerart.org/,Q3003161
+543,New Orleans Museum of Art,New Orleans,United States,Yes,Museum website,https://noma.org,,Wikidata / website scan,,,http://www.noma.org/,Q2063082
+544,Mohamed Mahmoud Khalil Museum,Giza Governorate,Egypt,No,,,nothing found,best judgment (not confirmed),,,,Q4115728
+545,David Collection,Copenhagen,Denmark,Yes,Museum website,https://davidmus.dk,,Wikidata / website scan,,,http://www.davidmus.dk/en/,Q536499
+546,Johannesburg Art Gallery,Johannesburg,South Africa,No,,,Google Arts & Culture only,best judgment (not confirmed),,,,Q6217142
+547,Nezu Museum,Minami-Aoyama,Japan,No,,,highlights only,best judgment (not confirmed),,,http://www.nezu-muse.or.jp/en/,Q1047097
+548,Berardo Collection Museum,Lisbon,Portugal,No,,,nothing found,best judgment (not confirmed),,,http://www.museuberardo.com/,Q2191491
+549,Тhe Gallery of Matica srpska,Novi Sad,Serbia,Yes,Museum website collection search,https://www.galerijamaticesrpske.rs/kolekcija/,,web check,,,http://www.galerijamaticesrpske.rs/,Q21294360
+550,MOMus–Museum of Modern Art–Costakis Collection,Thessaloniki,Greece,Yes,Museum website,https://greekstatemuseum.com,,Wikidata / website scan,,,http://www.greekstatemuseum.com/,Q247518
+551,Teshima Art Museum,Tonoshō-chō,Japan,No,,,nothing found,best judgment (not confirmed),,,https://benesse-artsite.jp/zhtw/art/teshima-artmuseum.html,Q2379884
+552,National Gallery for Foreign Art,Sofia,Bulgaria,Yes,Museum website,https://balkan-a-luxury-collection.sofiahotelsbg.com/en/,,Wikidata / website scan,,,http://www.nationalartgallerybg.org/,Q3622570
+553,MOMus–Museum of Contemporary Art–Macedonian Museum of Contemporary Art and State Museum of Contemporary Art Collections,Thessaloniki,Greece,No,,,nothing found,best judgment (not confirmed),,,http://www.mmca.org.gr,Q3556658
+554,Winnipeg Art Gallery,Winnipeg,Canada,Yes,Museum website,https://wag.ca,,Wikidata / website scan,,,https://www.wag.ca/,Q3813414
+555,Ōta Memorial Museum of Art,Jingūmae,Japan,No,,,highlights only,web check,,,http://www.ukiyoe-ota-muse.jp/eng,Q3815442
+556,Okinawa Prefectural Museum & Art Museum,Naha,Japan,Yes,Museum website,http://www.museums.pref.okinawa.jp/search/,,Wikidata / website scan,,,https://okimu.jp/,Q4617100
+557,Akron Art Museum,Ohio,United States,Yes,Museum website,https://akronartmuseum.org/on-view/,,Wikidata / website scan,,,http://www.akronartmuseum.org/,Q420869
+558,Felix Nussbaum Haus,Osnabrück,Germany,Yes,Nussbaum online catalogue of works,https://www.museumsquartier-osnabrueck.de/ausstellung/sammlung-felix-nussbaum/,,web check,,,https://www.museumsquartier-osnabrueck.de,Q444339
+559,Zachęta,Warsaw,Poland,Yes,Museum catalogue (~3700 works),https://zacheta.art.pl/pl/kolekcja/katalog,,web check,,,http://www.zacheta.art.pl/,Q450241
+560,Peasants' War Panorama Museum,Bad Frankenhausen,Germany,No,,,nothing found,best judgment (not confirmed),,,http://www.panorama-museum.de/,Q49739
+561,Santiago Museum of Contemporary Art,Santiago,Chile,Yes,Museum website,https://mac.uchile.cl/obras/,,Wikidata / website scan,,,https://mac.uchile.cl/,Q605703
+562,Bogotá Museum of Modern Art,Bogotá,Colombia,Yes,"Museum collection database (1,831 works)",https://coleccion.mambogota.com/,,web check,,,http://www.mambogota.com,Q640718
+563,Pavillon Le Corbusier,Zurich,Switzerland,No,,,nothing found,best judgment (not confirmed),,,https://www.pavillon-le-corbusier.ch/,Q638236
+564,Schaulager,Münchenstein,Switzerland,No,,,no public database (research access),web check,,,https://www.schaulager.org,Q666572
+565,Fondation Pierre Gianadda,Martigny,Switzerland,No,,,nothing found,best judgment (not confirmed),,,https://www.gianadda.ch,Q687778
+566,Art Gallery of Alberta,Edmonton,Canada,No,,,AGA has no own catalogue (alberta.emuseum.com is the AFA collection),best judgment (not confirmed),,,https://www.youraga.ca/,Q705545
+567,Osaka City Museum of Fine Arts,Osaka,Japan,Yes,Osaka museums database (viewed),https://dom.ocm.osaka/database/search?keyword=&facility=osaka-art-museum,,web check,,,https://www.osaka-art-museum.jp/,Q9004920
+568,Georgian Museum of Fine Arts,Tbilisi,Georgia,No,,,nothing found,best judgment (not confirmed),,,http://www.finearts.ge/en,Q60550826
+569,Museum of Fine Arts of Nancy,Nancy,France,Yes,Museum website,http://collections-mba.nancy.fr/,,Wikidata / website scan,121147,Wikidata,http://mban.nancy.fr/,Q428765
+570,Andy Warhol Museum,Pittsburgh,United States,Yes,Museum website,https://warhol.netx.net/portals/warhol-exhibitions/,,Wikidata / website scan,106396,Wikidata,https://www.warhol.org/museum/,Q751172
+571,Galleria nazionale di Parma,Parma,Italy,Yes,Museum website,https://complessopilotta.it,,Wikidata / website scan,135398,Wikidata,https://complessopilotta.it/galleria-nazionale/,Q772890
+572,Unterlinden Museum,Colmar,France,Yes,Museum website,https://musee-unterlinden.com,,Wikidata / website scan,81681,Wikidata,http://www.musee-unterlinden.com,Q1851283
+573,Musée des Beaux-Arts de Bordeaux,Bordeaux,France,Yes,Museum website,https://musba-bordeaux.opacweb.fr/,,Wikidata / website scan,133906,Wikidata,http://www.musba-bordeaux.fr/fr,Q954222
+574,Dayton Art Institute,Dayton,United States,Yes,Museum website,https://daytonartinstitute.org,,Wikidata / website scan,303834,Wikidata,http://www.daytonartinstitute.org,Q597355
+575,Herbert Art Gallery and Museum,Coventry,United Kingdom,Yes,Art UK,,,Wikidata / website scan,300000,Wikidata,https://www.theherbert.org/,Q917262
+576,Designmuseum Denmark,Copenhagen,Denmark,Yes,Kunstindeks Danmark (Danish national catalogue),https://samlinger.slks.dk,,hand-checked,172000,Wikidata,http://www.designmuseum.dk/,Q834603
+577,Strasbourg Museum of Modern and Contemporary Art,Strasbourg,France,Yes,Museum website,https://www.navigart.fr/mamcs/,,Wikidata / website scan,171837,Wikidata,https://www.musees.strasbourg.eu/musee-d-art-moderne-et-contemporain,Q845468
+578,Kunsten Museum of Modern Art Aalborg,Aalborg,Denmark,Yes,Museum website,https://collection.kunsten.dk,,Wikidata / website scan,242110,Wikidata,http://kunsten.dk/,Q1802939
+579,Santa Maria della Scala,Siena,Italy,No,,,nothing found,best judgment (not confirmed),193536,Wikidata,https://www.santamariadellascala.com/it/,Q1279458
+580,Trade Fair Palace,Holešovice,Czech Republic,Yes,"NG Prague sbirky (cert error, not opened)",https://sbirky.ngprague.cz,,web check,342378,Wikidata,,Q496259
+581,Murano Glass Museum,Venice,Italy,Yes,MUVE Venice civic museums catalogue (viewed),https://museovetro.visitmuve.it/catalogo/,,web check,186873,Wikidata,https://museovetro.visitmuve.it,Q3867986
+582,Queensland Art Gallery,Brisbane,Australia,Yes,Museum website,https://collection.qagoma.qld.gov.au,,Wikidata / website scan,341023,Wikidata,https://www.qagoma.qld.gov.au/,Q7270900
+583,New Taipei City Yingge Ceramics Museum,New Taipei,Taiwan,Yes,Yingge digital collection (viewed),https://digital.ceramics.ntpc.gov.tw/en-us/Searcher/1.htm,,web check,1153263,Wikidata,http://www.ceramics.ntpc.gov.tw/en-us/Home.ycm,Q7012025
+584,Picasso Museum,Antibes,France,Yes,Joconde/POP (French national catalogue),,,Wikidata / website scan,131483,Wikidata,http://www.antibes-juanlespins.com/les-musees/picasso/,Q1368360
+585,Eugène-Delacroix National Museum,Paris,France,Yes,Museum website,https://musee-delacroix.fr,,Wikidata / website scan,74564,Wikidata,https://www.musee-delacroix.fr,Q1782606
+586,Botin Centre,Santander,Spain,No,,,nothing found,best judgment (not confirmed),206080,Wikidata,https://www.centrobotin.org/,Q5402606
+587,Pinacoteca Nazionale di Bologna,Bologna,Italy,Yes,Museum website,https://pinacotecabologna.cultura.gov.it,,Wikidata / website scan,93596,Wikidata,https://pinacotecabologna.cultura.gov.it,Q1103550
+588,Musée Matisse,Cimiez,France,Yes,Museum website,https://musee-matisse-nice.org,,Wikidata / website scan,141179,Wikidata,http://musee-matisse-nice.org/,Q1563354
+589,Art Gallery of Western Australia,Perth,Australia,Yes,Museum website,https://artgallery.wa.gov.au/discover/collections/,,Wikidata / website scan,195350,Wikidata,https://artgallery.wa.gov.au/,Q4796833
+590,Maison européenne de la photographie,Paris,France,No,,,nothing found,best judgment (not confirmed),150000,Wikidata,http://www.mep-fr.org,Q3100297
+591,Bratislava City Gallery,Bratislava,Slovakia,Yes,Museum website,https://gmb.sk,,Wikidata / website scan,,,http://www.gmb.sk,Q913415
+592,York Art Gallery,York,United Kingdom,Yes,Museum website,https://www.yorkmuseumstrust.org.uk/collections/,,Wikidata / website scan,,,https://www.yorkartgallery.org.uk/,Q8055361
+593,Moravian Gallery in Brno,Brno,Czech Republic,Yes,Museum website,https://sbirky.moravska-galerie.cz,,Wikidata / website scan,,,https://moravska-galerie.cz/,Q3094617
+594,Staatliches Museum Schwerin,Schwerin,Germany,Yes,Museum website,https://museum-schwerin.de,,Wikidata / website scan,,,https://www.museum-schwerin.de/,Q2324618
+595,Barber Institute of Fine Arts,Birmingham,United Kingdom,Yes,Museum website,https://barber.org.uk/collections/,,Wikidata / website scan,,,http://barber.org.uk/,Q4859590
+596,Institut Valencià d'Art Modern,Valencia,Spain,Yes,Museum website,https://ivam.es/coleccio/,,Wikidata / website scan,,,http://www.ivam.es,Q1600831
+597,Pomeranian State Museum,Greifswald,Germany,Yes,Bildindex,,,Wikidata / website scan,,,http://www.pommersches-landesmuseum.de,Q1639759
+598,Musée d'Art et d'Histoire,Neuchâtel,Switzerland,Yes,Museum website,https://collections.mahn.ch,,Wikidata / website scan,,,http://www.mahn.ch/,Q3329620
+599,Lima Art Museum,Lima,Peru,Yes,MALI online collection,https://coleccion.mali.pe/collections,,web check,,,http://www.mali.pe/,Q6033913
+600,Blanton Museum of Art,Texas,United States,Yes,Museum website,https://collection.blantonmuseum.org/,,Wikidata / website scan,,,https://www.blantonmuseum.org/,Q2906140
+601,Museum of the Imperial Collections,Chiyoda,Japan,Yes,Museum website,https://shozokan.nich.go.jp/collection/,,Wikidata / website scan,,,https://shozokan.nich.go.jp/en/,Q3076188
+602,Museo Nacional de San Carlos,Cuauhtémoc,Mexico,No,,,nothing found,best judgment (not confirmed),,,http://www.mnsancarlos.com/,Q6940507
+603,Meadows Museum,Texas,United States,Yes,Museum website,https://meadowsmuseumdallas.org,,Wikidata / website scan,,,http://www.meadowsmuseumdallas.org/,Q3303786
+604,Lentos Art Museum,Linz,Austria,Yes,Museum website,https://sammlung.lentos.at/,,Wikidata / website scan,,,https://www.lentos.at/,Q686531
+605,The Newark Museum of Art,Newark,United States,Yes,Museum website,https://gallery.newarkmuseum.org,,Wikidata / website scan,,,https://www.newarkmuseumart.org,Q4328346
+606,Fine Arts Museum of Asturias,Uviéu,Spain,Yes,Museum website,https://museobbaa.com,,Wikidata / website scan,,,https://www.museobbaa.com/,Q3773707
+607,National Taiwan Museum of Fine Arts,Taichung,Taiwan,Yes,"Museum collection portal (16,823 works, viewed)",https://ntmofa-collections.ntmofa.gov.tw/,,web check,,,https://www.ntmofa.gov.tw/,Q10927014
+608,Suntory Museum of Art,Akasaka,Japan,Yes,Museum website,https://www.suntory.co.jp/sma/collection/data/,,Wikidata / website scan,,,https://www.suntory.co.jp/sma/,Q11249110
+609,Fukuoka Prefectural Museum of Art,Tenjin,Japan,Yes,Museum website,https://jmapps.ne.jp/fma/,,Wikidata / website scan,,,https://fukuoka-kenbi.jp/,Q11592587
+610,Aomori Museum of Art,Aomori,Japan,No,,,nothing found,best judgment (not confirmed),,,http://www.aomori-museum.jp/,Q11662266
+611,"Danubiana, Meulensteen Art Museum",Hamuliakovo,Slovakia,Yes,Museum website online collections (viewed),https://new.danubiana.sk/en/collections,,web check,,,http://www.danubiana.sk,Q1165115
+612,Strossmayer Gallery of Old Masters,Zagreb,Croatia,Yes,Museum website,https://sgallery.hazu.hr,,Wikidata / website scan,,,https://sgallery.hazu.hr/,Q1258421
+613,Sternberg Palace,Hradčany,Czech Republic,Yes,"NG Prague sbirky (cert error, not opened)",https://sbirky.ngprague.cz,,web check,,,https://www.ngprague.cz/,Q1291597
+614,Abgineh Museum of Tehran,Tehran,Iran,No,,,nothing found,best judgment (not confirmed),,,,Q1479500
+615,Onufri Iconographic Museum,Berat,Albania,No,,,nothing found,best judgment (not confirmed),,,https://muzeumet-berat.al/muzeu-onufri/,Q16349422
+616,Moderna Museet Malmö,Malmö,Sweden,Yes,Museum website,https://sis.modernamuseet.se/sv/start,,Wikidata / website scan,,,https://www.modernamuseet.se/malmo/sv/,Q1718267
+617,Heard Museum,Phoenix,United States,No,,,nothing found,best judgment (not confirmed),,,http://www.heard.org/,Q2061039
+618,Lucas Museum of Narrative Art,Los Angeles,United States,Yes,Museum website,https://lucasmuseum.org/art-and-artists,,best judgment (not confirmed),,,https://lucasmuseum.org/,Q20711578
+619,Ricardo Brennand Institute,Recife,Brazil,No,,,nothing found,best judgment (not confirmed),,,http://www.institutoricardobrennand.org.br/,Q2216591
+620,Tàpies Museum,Barcelona,Spain,Yes,"Museum website, 2100 works advanced search (viewed)",https://museutapies.org/obra-colleccio/,,web check,,,https://www.museutapies.org,Q2447148
+621,MdAO - Art Museum,Avellino,Italy,No,,,nothing found,best judgment (not confirmed),,,http://www.irpinia.info,Q27085
+622,Museum of Contemporary Art of the University of São Paulo,São Paulo,Brazil,Yes,Museum website,https://acervo.mac.usp.br,,Wikidata / website scan,,,http://www.mac.usp.br/,Q2557770
+623,National Museum of Contemporary Art,Athens,Greece,Yes,Museum collection portal,https://collection.emst.gr/en,,web check,,,http://www.emst.gr/,Q3038298
+624,National Gallery of North Macedonia,Skopje,North Macedonia,No,,,nothing found,best judgment (not confirmed),,,http://www.nationalgallery.mk/,Q3094685
+625,Collection de l'art brut,Lausanne,Switzerland,Yes,Museum website,https://museris.lausanne.ch,,Wikidata / website scan,,,https://www.artbrut.ch,Q2982900
+626,Neue Staatsgalerie,Stuttgart,Germany,Yes,Museum website,https://www.staatsgalerie.de/de/sammlung-digital,,Wikidata / website scan,,,https://www.staatsgalerie.de/en/,Q316242
+627,Museo de Arte Moderno,Miguel Hidalgo,Mexico,No,,,nothing found,best judgment (not confirmed),,,https://mam.inba.gob.mx,Q3032842
+628,Kunsthalle Bielefeld,Bielefeld,Germany,Yes,Museum website,https://kunsthalle-bielefeld.de/museum/sammlung/,,Wikidata / website scan,,,http://www.kunsthalle-bielefeld.de,Q321716
+629,Kitakyushu Municipal Museum of Art,Tobata-ku,Japan,Yes,Museum jmapps database,https://jmapps.ne.jp/kmma/,,web check,,,https://kmma.jp/,Q3297769
+630,Kyoto Municipal Museum of Art,Kyoto,Japan,No,,,nothing found,best judgment (not confirmed),,,https://kyotocity-kyocera.museum/tw/,Q3330657
+631,Hiroshima Prefectural Art Museum,Hiroshima,Japan,Yes,Museum website,https://www.hpam.jp/museum/collection,,Wikidata / website scan,,,https://www.hpam.jp/museum/,Q3330773
+632,The Living Art Museum,Reykjavík,Iceland,Yes,Sarpur (linked from museum site),https://sarpur.is/,,web check,,,http://www.nylo.is/,Q356308
+633,Museo d'Arte Antica,Milan,Italy,Yes,Lombardia Beni Culturali (records seen),https://www.lombardiabeniculturali.it/opere-arte/,,web check,,,https://arteantica.milanocastello.it,Q3867848
+634,Padiglione d'Arte Contemporanea,Milan,Italy,No,,,nothing found,best judgment (not confirmed),,,https://www.pacmilano.it/,Q3888740
+635,Nagoya City Art Museum,Sakae 2-chōme,Japan,Yes,Museum collection search jmapps (linked),https://jmapps.ne.jp/ncam/index.html,,web check,,,http://www.art-museum.city.nagoya.jp/en,Q469573
+636,Kumamoto Prefectural Museum of Art,Kumamoto,Japan,Yes,Museum website,http://jmapps.ne.jp/kumabi/,,Wikidata / website scan,,,https://www.pref.kumamoto.jp/site/museum/,Q4556482
+637,Suan Pakkad Palace,Bangkok,Thailand,No,,,nothing found,best judgment (not confirmed),,,http://www.suanpakkad.com,Q493505
+638,Bronx Museum of the Arts,New York City,United States,Yes,Museum website,https://bronxmuseum.org,,Wikidata / website scan,,,http://www.bronxmuseum.org/,Q4974195
+639,Museum of Photography,Berlin,Germany,Yes,Museum website,https://recherche.smb.museum/?language=de&collectionKey=KB*&collectionKey=KBMuseumfurFotografie,,Wikidata / website scan,,,https://www.smb.museum/museen-einrichtungen/museum-fuer-fotografie/home/,Q564747
+640,KunstHausWien,Vienna,Austria,No,,,nothing found,best judgment (not confirmed),,,http://www.kunsthauswien.com/,Q638493
+641,Museo Nacional de Bellas Artes de Asunción,Asunción,Paraguay,No,,,nothing found,best judgment (not confirmed),,,https://www.facebook.com/Museo-Nacional-de-Bellas-Artes-Paraguay-226927810677798/timeline/,Q6319285
+642,Istanbul Painting and Sculpture Museum,Istanbul,Turkey,No,,,nothing found,best judgment (not confirmed),,,,Q6447963
+643,MoCA Taipei,Taipei,Taiwan,No,,,no permanent collection,web check,,,http://www.mocataipei.org.tw/,Q699040
+644,Municipal Art Gallery of Thessaloniki,Thessaloniki,Greece,Yes,Thessaloniki municipal repository (viewed),https://repository.thessaloniki.gr/en,,web check,,,,Q6936124
+645,"National Art Gallery, Pakistan",Islamabad,Pakistan,No,,,nothing found,best judgment (not confirmed),,,http://www.pnca.org.pk/,Q6970474
+646,Sukiennice Museum,Kraków,Poland,Yes,MNK digital collections,https://zbiory.mnk.pl,,best judgment (not confirmed),,,http://www.muzeum.krakow.pl/The-Sukiennice.56.0.html?/&L=1/,Q7635861
+647,Mitsui Memorial Museum,Nihonbashi-Muromachi,Japan,Yes,Museum collection database jmapps (linked),https://jmapps.ne.jp/mitsui_museum/,,web check,,,http://www.mitsui-museum.jp/english/english.html,Q864700
+648,Museum of Italian Art,Lima,Peru,No,,,nothing found,best judgment (not confirmed),,,https://museos.cultura.pe/museos/museo-de-arte-italiano,Q776515
+649,Contemporary Arts Museum Houston,Houston,United States,No,,,no permanent collection,web check,,,http://www.camh.org/,Q93691
+650,Schloss Rohrau,Rohrau,Austria,No,,,nothing found,best judgment (not confirmed),,,http://schloss-rohrau.at,Q873107
+651,Franz Mayer Museum,Cuauhtémoc,Mexico,Yes,Museum website,https://bibliotecadigital.franzmayer.org.mx,,Wikidata / website scan,,,https://franzmayer.org.mx,Q1148324
+652,Modern Art Museum of Yerevan,Yerevan,Armenia,No,,,nothing found,best judgment (not confirmed),,,https://mamy.am,Q16381622
+653,State museum of applied arts of Uzbekistan,Tashkent,Uzbekistan,No,,,nothing found,best judgment (not confirmed),,,https://new.muzeyart.uz/,Q3330166
+654,"National Museum of Modern and Contemporary Art, Seoul",Sogyeok-dong,South Korea,Yes,MMCA collection search (viewed interface),https://www.mmca.go.kr/collections/collectionsList.do,,web check,937484,Wikidata,http://www.mmca.go.kr/,Q27207690
+655,Museum of Modern and Contemporary Art of Trento and Rovereto,Rovereto,Italy,Yes,Museum website,https://cim.mart.tn.it,,Wikidata / website scan,142266,Wikidata,https://www.mart.tn.it,Q642603
+656,Escher Museum,The Hague,Netherlands,No,,,highlights only,web check,100000,Wikidata,http://www.escherinhetpaleis.nl/,Q1871689
+657,Palazzo Altemps,Rome,Italy,Yes,catalogo.beniculturali.it / SIGEC (records seen),https://catalogo.beniculturali.it,,web check,78656,Wikidata,https://museonazionaleromano.beniculturali.it/palazzo-altemps/collezione-altemps/,Q1094986
+658,Thiel Gallery,Stockholm,Sweden,Yes,Museum website,https://thielska.zetcom.net/en/,,Wikidata / website scan,76334,Wikidata,https://www.thielskagalleriet.se/en/,Q252259
+659,Musée Cognacq-Jay,Paris,France,Yes,Museum website,https://www.parismuseescollections.paris.fr/fr/recherche/type/oeuvre/musee/14,,Wikidata / website scan,66307,Wikidata,http://www.museecognacqjay.paris.fr,Q1572452
+660,Hirschsprung Collection,Copenhagen,Denmark,Yes,Museum website,https://hirschsprung.dk,,Wikidata / website scan,71579,Wikidata,https://www.hirschsprung.dk/,Q2982867
+661,Palazzo Colonna,Rome,Italy,Yes,Bildindex,,,Wikidata / website scan,35000,Wikidata,https://www.galleriacolonna.it/,Q1971299
+662,Galleria d'arte moderna di Milano,Milan,Italy,Yes,Museum website,https://sirbecweb2.gam-milano.com,,Wikidata / website scan,94153,Wikidata,http://www.gam-milano.com/,Q3757721
+663,Museum Ingres Bourdelle,Montauban,France,Yes,Museum website,https://collections.museeingresbourdelle.com,,Wikidata / website scan,67810,Wikidata,https://museeingresbourdelle.com/,Q2843748
+664,Brigham Young University Museum of Art,Provo,United States,Yes,Museum website,https://moa.byu.edu/search-the-collection,,Wikidata / website scan,334774,Wikidata,http://moa.byu.edu/,Q4967319
+665,Museo de Arte de Ponce,Ponce,Puerto Rico,Yes,Museum website,https://emuseum.museoarteponce.org,,Wikidata / website scan,90000,Wikidata,https://museoarteponce.org/,Q3137182
+666,Musée des Beaux-Arts de Strasbourg,Strasbourg,France,Yes,Museum website,https://musees.strasbourg.eu,,Wikidata / website scan,66533,Wikidata,https://www.musees.strasbourg.eu/musee-des-beaux-arts,Q1535963
+667,Palazzo Schifanoia,Ferrara,Italy,No,,,nothing found,best judgment (not confirmed),57816,Wikidata,http://www.artecultura.fe.it/159/museo-schifanoia,Q1276962
+668,Chrysler Museum of Art,Norfolk,United States,Yes,Museum website,https://chrysler.emuseum.com,,Wikidata / website scan,150000,Wikidata,http://www.chrysler.org,Q5114675
+669,Musée Cantini,Marseille,France,Yes,Museum website,https://collections.musees.marseille.fr,,Wikidata / website scan,100134,Wikidata,http://musee-cantini.marseille.fr,Q3086101
+670,Museum of Oriental Art,Turin,Italy,Yes,Museum website,https://maotorino.it,,Wikidata / website scan,119108,Wikidata,https://www.maotorino.it/,Q3867873
+671,Pinacoteca Ambrosiana,Milan,Italy,Yes,Museum website,https://ambrosiana.it,,Wikidata / website scan,116099,Wikidata,https://www.ambrosiana.it/chi-siamo/ambrosiana/pinacoteca/,Q1085811
+672,Contemporary Arts Museum of Lyon,Lyon,France,Yes,Navigart (linked from museum site),https://www.navigart.fr/mac-lyon/#/artworks,,web check,226442,Wikidata,http://www.mac-lyon.com,Q8330
+673,East Slovak Gallery,Košice,Slovakia,Yes,Web umenia (VSG listed as member),https://webumenia.sk,,web check,,,https://vsg.sk/,Q3094652
+674,National Portrait Gallery of Sweden,Strängnäs,Sweden,Yes,DigitaltMuseum,,,Wikidata / website scan,,,https://www.kungligaslotten.se/vara-besoksmal/gripsholms-slott/portrattsamlingen.html,Q2817221
+675,Museum De Lakenhal,Leiden,Netherlands,Yes,Museum website,https://www.lakenhal.nl/nl/zoeken/collectie,,Wikidata / website scan,,,http://www.lakenhal.nl/,Q2098586
+676,Rijksmuseum Twenthe,Enschede,Netherlands,Yes,Museum website,https://collectie.rijksmuseumtwenthe.nl/,,Wikidata / website scan,,,https://www.rijksmuseumtwenthe.nl/,Q1505892
+677,Leeds Art Gallery,Leeds,United Kingdom,Yes,Museum website,https://museumsandgalleries.leeds.gov.uk/collections-in-dialogue-2027-announcement-542n,,Wikidata / website scan,,,https://museumsandgalleries.leeds.gov.uk/leeds-art-gallery/,Q6515835
+678,Leicester Museum & Art Gallery,Leicester,United Kingdom,Yes,Museum website,https://www.leicestermuseums.org/collections/,,Wikidata / website scan,,,https://www.leicestermuseums.org/museum-art-gallery/,Q7012302
+679,Suermondt-Ludwig-Museum,Aachen,Germany,Yes,Museum website,https://suermondt-ludwig-museum.de,,Wikidata / website scan,,,http://www.suermondt-ludwig-museum.de/,Q468169
+680,Hepworth Wakefield,Wakefield,United Kingdom,Yes,Art UK,,,Wikidata / website scan,,,https://hepworthwakefield.org/,Q1567478
+681,Mildred Lane Kemper Art Museum,St. Louis,United States,Yes,Museum website,https://kemperartmuseum.wustl.edu,,Wikidata / website scan,,,https://www.kemperartmuseum.wustl.edu,Q6129019
+682,Watts Gallery,Compton,United Kingdom,Yes,Art UK,,,Wikidata / website scan,,,https://www.wattsgallery.org.uk/,Q7975022
+683,Pola Museum of Art,Hakone,Japan,Yes,Museum website,https://www.polamuseum.or.jp/cn/collection/,,Wikidata / website scan,,,https://www.polamuseum.or.jp/tw/,Q1574475
+684,Lindenau museum,Altenburg,Germany,Yes,Museum website,https://lindenau-museum.de,,Wikidata / website scan,,,https://www.lindenau-museum.de/,Q878678
+685,Kunstsammlung Nordrhein-Westfalen,Düsseldorf,Germany,Yes,Museum website,https://sammlung.kunstsammlung.de,,Wikidata / website scan,,,https://www.kunstsammlung.de/en,Q548427
+686,Carmen Thyssen Museum,Málaga,Spain,Yes,Museum website,https://carmenthyssenmalaga.org,,Wikidata / website scan,,,http://www.carmenthyssenmalaga.org/en,Q5043601
+687,Museum of John Paul II Collection,Warsaw,Poland,No,,,nothing found,best judgment (not confirmed),,,,Q1229770
+688,Allen Memorial Art Museum,Ohio,United States,Yes,Museum website,https://allenartcollection.oberlin.edu/,,Wikidata / website scan,,,https://amam.oberlin.edu/,Q3816734
+689,Dahesh Museum of Art,New York City,United States,Yes,Museum website,https://www.daheshmuseum.org/collection/,,Wikidata / website scan,,,https://www.daheshmuseum.org,Q2999991
+690,El Paso Museum of Art,El Paso,United States,Yes,Museum website,https://elpasoartmuseum.pastperfectonline.com,,Wikidata / website scan,,,http://www.elpasoartmuseum.org,Q5351782
+691,Museum of Montserrat,Monistrol de Montserrat,Spain,Yes,Museum website,https://museudemontserrat.com,,Wikidata / website scan,,,https://www.museudemontserrat.com/,Q428559
+692,Museum Frieder Burda,Baden-Baden,Germany,No,,,nothing found,best judgment (not confirmed),,,https://www.museum-frieder-burda.de/,Q1479961
+693,Kiev National Picture Gallery,Kyiv,Ukraine,No,,,nothing found,best judgment (not confirmed),,,https://www.knag.museum/,Q3398581
+694,Morohashi Museum of Modern Art,Kitashiobara,Japan,No,,,highlights tables only,web check,,,https://dali.jp/,Q3248015
+695,Amos Rex,Helsinki,Finland,Yes,Museum website,https://galleryguide.amosrex.fi,,Wikidata / website scan,,,https://amosrex.fi/,Q22662489
+696,National Museum in Szczecin,Szczecin,Poland,Yes,Museum website,https://e-zbiory.muzeum.szczecin.pl,,Wikidata / website scan,,,http://www.muzeum.szczecin.pl,Q2802195
+697,Byzantine Museum of Antivouniotissa,Corfu,Greece,No,,,nothing found,best judgment (not confirmed),,,http://Antivouniotissamuseum.gr/,Q276900
+698,Nordnorsk Kunstmuseum,Tromsø,Norway,Yes,Museum website,https://nnkm.no/samlingen,,Wikidata / website scan,,,http://www.nnkm.no,Q16862765
+699,Henry Art Gallery,Seattle,United States,Yes,Museum website,https://collections.henryart.org,,Wikidata / website scan,,,http://www.henryart.org/,Q5717411
+700,Taipei Fine Arts Museum,Taipei,Taiwan,Yes,Museum website,https://tfam.museum,,Wikidata / website scan,,,http://www.tfam.museum/Index.aspx,Q697319
+701,AMALITA Collection,Buenos Aires,Argentina,Yes,Museum website,https://coleccionfortabat.org.ar,,Wikidata / website scan,,,http://www.coleccionfortabat.org.ar,Q1108956
+702,Carré d'art,Nîmes,France,Yes,Museum website,https://www.carreartmusee.com/en/collection/the-collection/,,Wikidata / website scan,,,https://www.carreartmusee.com/,Q1045385
+703,Chinati Foundation,Marfa,United States,No,,,artist pages only,web check,,,http://www.chinati.org/,Q1073616
+704,Centro Atlántico de Arte Moderno,Las Palmas de Gran Canaria,Spain,No,,,nothing found,best judgment (not confirmed),,,http://www.caam.net/,Q1054252
+705,Nagasaki Prefectural Art Museum,Nagasaki,Japan,Yes,Museum website,http://www.nagasaki-museum.jp/collection/,,Wikidata / website scan,,,http://www.nagasaki-museum.jp/english/,Q11652770
+706,Odesa Museum of Western and Eastern Art,Odesa,Ukraine,No,,,nothing found,best judgment (not confirmed),,,http://museum.odessa.ua/,Q12130550
+707,Egon-Schiele-Museum,Tulln an der Donau,Austria,No,,,nothing found,best judgment (not confirmed),,,http://www.egon-schiele.eu/,Q1298426
+708,Museum der Moderne Salzburg,Salzburg,Austria,Yes,Museum website,https://emuseum.mdmsalzburg.at/collections,,Wikidata / website scan,,,http://www.museumdermoderne.at/,Q1775271
+709,Serralves Museum of Contemporary Art,Porto,Portugal,Yes,Museum website (Coleccao Serralves),https://www.serralves.pt/en/a-colecao-serralves/,,best judgment (not confirmed),,,https://www.serralves.pt/pt/museu/,Q1954380
+710,The Negev Museum of Art,Beersheba,Israel,No,,,nothing found,best judgment (not confirmed),,,,Q1846603
+711,Castillo de San José,Arrecife,Spain,No,,,nothing found,best judgment (not confirmed),,,,Q1878948
+712,Liebieghaus,Frankfurt,Germany,Yes,Museum website,https://liebieghaus.de,,Wikidata / website scan,,,https://www.liebieghaus.de/,Q1823966
+713,Taganrog Museum of Art,Taganrog,Russia,Yes,Goskatalog (Russian state catalogue),https://goskatalog.ru,,national catalogue rule,,,http://artmuseumtgn.ru/,Q1976280
+714,Museo de Arte Contemporáneo de Castilla y León,León,Spain,Yes,Museum website (artist/work index viewed),https://musac.es,,web check,,,http://www.musac.es/,Q2104074
+715,International Centre of Graphic Arts,Ljubljana,Slovenia,No,,,nothing found,best judgment (not confirmed),,,https://www.mglc-lj.si/,Q23090920
+716,Averoff Gallery,Metsovo,Greece,No,,,nothing found,best judgment (not confirmed),,,http://www.averoffmuseum.gr/,Q2396236
+717,Mobile Museum of Art,Alabama,United States,No,,,nothing found,best judgment (not confirmed),,,http://www.mobilemuseumofart.com/,Q2414041
+718,Museum of Applied Arts,Belgrade,Serbia,No,,,nothing found,best judgment (not confirmed),,,http://www.mpu.rs/,Q2338260
+719,Ho Chi Minh City Museum of Fine Arts,Ho Chi Minh City,Vietnam,No,,,nothing found,best judgment (not confirmed),,,http://baotangmythuattphcm.com.vn/,Q2756351
+720,Nike Art Gallery,Abuja,Nigeria,No,,,nothing found,best judgment (not confirmed),,,http://www.nikeart.com/,Q25044062
+721,Hunt Museum,Limerick,Ireland,Yes,Museum website,https://huntmuseum.com,,Wikidata / website scan,,,http://www.huntmuseum.com/,Q2659085
+722,Aboa Vetus Ars Nova,Turku,Finland,No,,,nothing found,best judgment (not confirmed),,,https://avan.fi/,Q3022430
+723,Idemitsu Museum of Arts,Marunouchi,Japan,No,,,nothing found,best judgment (not confirmed),,,http://idemitsu-museum.or.jp/en/,Q3076590
+724,Artium Museum,Vitoria-Gasteiz,Spain,No,,,nothing found,best judgment (not confirmed),,,http://www.artium.org/,Q3114831
+725,Medellín Museum of Modern Art,Medellín,Colombia,Yes,Museum website,https://www.elmamm.org/coleccion-mamm/,,Wikidata / website scan,,,https://www.elmamm.org,Q3329644
+726,MAMCO,Geneva,Switzerland,Yes,Museum online catalogue (~50% online),https://www.mamco.ch/fr/1017/Catalogue,,web check,,,https://www.mamco.ch,Q3329535
+727,Adachi Museum of Art,Yasugi,Japan,No,,,artist pages only,best judgment (not confirmed),,,https://www.adachi-museum.or.jp/,Q3329561
+728,Iwate Museum of Art,Morioka,Japan,Yes,Museum website,https://www.ima.or.jp/collection/search-shiryo/,,Wikidata / website scan,,,https://www.ima.or.jp/,Q3298581
+729,Abegg foundation,Riggisberg,Switzerland,Yes,Museum website online catalogue,https://www.abegg-stiftung.ch/fachbereich/online-katalog,,best judgment (not confirmed),,,https://www.abegg-stiftung.ch,Q318289
+730,Sammlung Goetz,Munich,Germany,Yes,Museum website,https://online.sammlung-goetz.de/,,Wikidata / website scan,,,http://www.sammlung-goetz.de/,Q319071
+731,Museum Yamato Bunkakan,Nara,Japan,Yes,Museum website,https://www.kintetsu-g-hd.co.jp/culture/yamato/common/images/product_list.pdf,,Wikidata / website scan,,,https://www.kintetsu-g-hd.co.jp/culture/yamato/,Q3329639
+732,Mitsubishi Ichigokan Museum,Marunouchi,Japan,Yes,Museum collection database jmapps (linked),https://jmapps.ne.jp/mimt/,,web check,,,https://mimt.jp/,Q3815458
+733,Toyota Municipal Museum of Art,Toyota,Japan,Yes,Museum collection database (viewed work page),https://www.museum.toyota.aichi.jp/collection/,,web check,,,https://www.museum.toyota.aichi.jp,Q4461630
+734,Aberdeen Art Gallery,Aberdeen City,United Kingdom,Yes,Museum website,https://emuseum.aberdeencity.gov.uk/collections,,Wikidata / website scan,,,https://www.aberdeencity.gov.uk/AAGM/plan-your-visit/aberdeen-art-gallery,Q4666883
+735,Kansong Art Museum,Seoul,South Korea,No,,,nothing found,best judgment (not confirmed),,,http://www.kansong.org,Q496451
+736,Boris Georgiev City Art Gallery,Varna,Bulgaria,No,,,nothing found,best judgment (not confirmed),,,http://varnacityartgallery.com/,Q4945258
+737,Ho-Am Art Museum,Yongin,South Korea,No,,,nothing found,best judgment (not confirmed),,,,Q491279
+738,Museum of Asian art of Corfu,Corfu,Greece,No,,,selected objects by theme only,web check,,,http://www.matk.gr/en/,Q495148
+739,Art & History Museum,Brussels,Belgium,Yes,Museum website,https://www.artandhistory.museum/fr/collections,,Wikidata / website scan,,,https://www.artandhistory.museum,Q5121082
+740,Sara Hildén Art Museum,Tampere,Finland,No,,,no online catalogue found,best judgment (not confirmed),,,https://www.tampere.fi/sarahilden/,Q5484996
+741,Museum of Modern and Contemporary Art in Nusantara,Jakarta,Indonesia,No,,,no collection pages linked from site,web check,,,https://www.museummacan.org/,Q55075053
+742,National Museum of Decorative Arts,Madrid,Spain,Yes,Museum website catalogo general / CER.ES,https://www.cultura.gob.es/mnartesdecorativas/colecciones/catalogo-general.html,,web check,,,https://www.cultura.gob.es/mnartesdecorativas/portada.html,Q5361303
+743,Fine Art and Ceramic Museum,West Jakarta,Indonesia,No,,,nothing found,best judgment (not confirmed),,,,Q5450052
+744,Daejeon Museum of Art,Daejeon,South Korea,No,,,nothing found,best judgment (not confirmed),,,http://dmma.metro.daejeon.kr/,Q5208225
+745,Ilmin Museum of Art,Sejong-daero,South Korea,No,,,nothing found,best judgment (not confirmed),,,http://www.ilmin.org/,Q6000822
+746,Museo de Arte Moderno y Contemporáneo de Santander y Cantabria,Santander,Spain,Yes,Museum website,https://museosantandermas.es,,Wikidata / website scan,,,http://www.museosantandermas.es/,Q6033887
+747,Hoki Museum,Chiba,Japan,No,,,exhibitions only,web check,,,https://www.hoki-museum.jp/en/,Q5878014
+748,Juan Manuel Blanes Museum,Montevideo,Uruguay,No,,,nothing found,best judgment (not confirmed),,,http://blanes.montevideo.gub.uy/,Q608023
+749,Power Station of Art,Shanghai,People's Republic of China,No,,,nothing found / Google Arts only,web check,,,https://www.powerstationofart.com/,Q7236419
+750,"Bauhaus Museum, Weimar",Weimar,Germany,Yes,Museum website,https://www.klassik-stiftung.de/digital/digitalisierung-von-kulturgut/,,Wikidata / website scan,,,https://klassik-stiftung.de/bauhaus-museum-weimar,Q811381
+751,Noguchi Museum,New York City,United States,Yes,Noguchi online catalogue raisonne,https://catalogue.noguchi.org,,web check,,,http://noguchi.org/,Q836080
+752,Museum Kunst der Westküste,Alkersum,Germany,Yes,Museum website (Sammlung Online),http://mkdw.zetcom.net/en/,,web check,,,https://www.mkdw.de/,Q830164
+753,Studio Museum in Harlem,New York City,United States,Yes,Museum website,https://www.studiomuseum.org/collection,,Wikidata / website scan,,,https://studiomuseum.org/,Q903403
+754,Fine Arts Zanabazar Museum,Ulaanbaatar,Mongolia,No,,,nothing found,best judgment (not confirmed),,,http://www.zanabazarfam.mn/,Q2370206
+755,Musée des Beaux-Arts de Dijon,Dijon,France,Yes,Museum website,https://mba-collections.dijon.fr,,Wikidata / website scan,45763,Wikidata,https://beaux-arts.dijon.fr,Q1955739
+756,West Bund Museum,Shanghai,People's Republic of China,No,,,nothing found,best judgment (not confirmed),592000,Wikidata,https://www.wbmshanghai.com/,Q85852944
+757,Musée Gustave Moreau,Paris,France,Yes,Joconde/POP (museum links Ressources en ligne),https://www.pop.culture.gouv.fr/,,web check,43137,Wikidata,http://www.musee-moreau.fr,Q2296362
+758,musée d'art moderne et d'art contemporain de Nice,Nice,France,Yes,Museum website,https://www.mamac-nice.org/en/the-collection/online-collection/,,Wikidata / website scan,163803,Wikidata,https://mamac-nice.org/english/,Q936859
+759,Musée Nissim de Camondo,Paris,France,Yes,Museum website,https://collections.madparis.fr/,,Wikidata / website scan,45089,Wikidata,https://madparis.fr/Musee-Nissim-de-Camondo-125,Q1954498
+760,Gallen-Kallela Museum,Espoo,Finland,Yes,Finna (Finland),,,Wikidata / website scan,99000,Wikidata,https://gallen-kallela.fi/,Q1636905
+761,Eli and Edythe Broad Art Museum,East Lansing,United States,Yes,Museum website,https://collections.broadmuseum.msu.edu,,Wikidata / website scan,150000,Wikidata,http://broadmuseum.msu.edu/,Q5360357
+762,Turku Art Museum,Turku,Finland,No,,,nothing found,best judgment (not confirmed),80848,Wikidata,http://www.turuntaidemuseo.fi,Q4502138
+763,M HKA - Museum van Hedendaagse Kunst Antwerpen,Antwerp,Belgium,Yes,M HKA Online Catalogue,https://muhka.adlibhosting.com/ais6/home,,web check,96759,Wikidata,https://www.muhka.be,Q1573755
+764,Pio Monte della Misericordia,Naples,Italy,No,,,only ~9 works listed,web check,95420,Wikidata,http://www.piomontedellamisericordia.it,Q3737242
+765,Turin Civic Gallery of Modern and Contemporary Art,Turin,Italy,Yes,Museum website,https://gamtorino.it,,Wikidata / website scan,185216,Wikidata,https://www.gamtorino.it,Q3757708
+766,National Museum of Modern Art,Zagreb,Croatia,Yes,Museum website (Zbirka online),https://nmmu.hr/zbirka-online/,,web check,76060,Wikidata,https://nmmu.hr/,Q2350879
+767,MuMa Museum of modern art André Malraux,Le Havre,France,Yes,Museum website,https://muma-lehavre.fr,,Wikidata / website scan,139073,Wikidata,https://www.muma-lehavre.fr/en,Q3329541
+768,Museo Civico d'Arte Antica,Turin,Italy,Yes,Museum website,https://palazzomadamatorino.it,,Wikidata / website scan,319001,Wikidata,https://www.palazzomadamatorino.it/it,Q3819018
+769,Memorial Art Gallery,Rochester,United States,Yes,Museum website,https://magart.rochester.edu,,Wikidata / website scan,229985,Wikidata,http://mag.rochester.edu/,Q6815343
+770,Galleria Estense,Modena,Italy,Yes,Museum website,https://gallerie-estensi.beniculturali.it,,Wikidata / website scan,53495,Wikidata,https://www.gallerie-estensi.beniculturali.it/,Q774128
+771,Musée Cernuschi,Paris,France,Yes,Museum website,https://parismuseescollections.paris.fr,,Wikidata / website scan,46028,Wikidata,http://www.cernuschi.paris.fr/,Q1667022
+772,musée d'Art contemporain du Val-de-Marne,Vitry-sur-Seine,France,Yes,Museum website,https://macval.fr,,Wikidata / website scan,107309,Wikidata,http://www.macval.fr,Q3329594
+773,Pinacoteca Giovanni e Marella Agnelli,Turin,Italy,Yes,Museum website,https://pinacoteca-agnelli.it,,Wikidata / website scan,103451,Wikidata,http://www.pinacoteca-agnelli.it,Q975240
+774,Galleria Nazionale delle Marche,Urbino,Italy,Yes,Museum website,https://gndm.it,,Wikidata / website scan,163194,Wikidata,https://gndm.it,Q1080108
+775,Montgomery Museum of Fine Arts,Alabama,United States,Yes,Museum website,https://mmfa.org/art/artworks/,,Wikidata / website scan,160000,Wikidata,http://www.mmfa.org,Q1946291
+776,Casa Buonarroti,Florence,Italy,Yes,Museum website,https://www.casabuonarroti.it/ricerca/strumenti-di-ricerca/catalogo-online-dei-disegni-di-michelangelo/,,Wikidata / website scan,20772,Wikidata,https://www.casabuonarroti.it/,Q2418618
+777,WAM Museum of Contemporary Art,Turku,Finland,No,,,nothing found,best judgment (not confirmed),55000,Wikidata,https://www.wam.fi,Q3019261
+778,HAM Helsinki Art Museum,Helsinki,Finland,Yes,Finna (Finland),,,Wikidata / website scan,114353,Wikidata,http://www.helsingintaidemuseo.fi,Q5710459
+779,Musée des Beaux-Arts de Rennes,Rennes,France,Yes,Museum website,https://collections.mba.rennes.fr/,,Wikidata / website scan,91594,Wikidata,https://mba.rennes.fr/,Q3098373
+780,Galleria Spada,Rome,Italy,No,,,nothing found,best judgment (not confirmed),52345,Wikidata,http://galleriaspada.beniculturali.it/,Q3757699
+781,Museum Catharijneconvent,Utrecht,Netherlands,Yes,Museum website,https://adlib.catharijneconvent.nl/,,Wikidata / website scan,111199,Wikidata,https://catharijneconvent.nl/,Q1954426
+782,Museum of Decorative Arts in Prague,Prague,Czech Republic,Yes,Museum website (7606 works),https://sbirky.upm.cz/,,web check,70182,Wikidata,http://www.upm.cz/,Q1349747
+783,M Leuven,Leuven,Belgium,Yes,Museum website,https://www.mleuven.be/collectie/collectiecatalogus,,Wikidata / website scan,,,https://www.mleuven.be/,Q2362660
+784,New Britain Museum of American Art,New Britain,United States,Yes,Museum website,https://ink.nbmaa.org/collections,,Wikidata / website scan,,,https://www.nbmaa.org/,Q7005718
+785,Westphalian State Museum of Art and Cultural History,Münster,Germany,Yes,Museum website,https://www.lwl.org/AIS5/search/simple,,Wikidata / website scan,,,https://www.lwl-museum-kunst-kultur.de/de/,Q1798475
+786,Gallery Oldham,Oldham,United Kingdom,Yes,Museum website,https://hla.oldham.gov.uk/gallery/collections/,,Wikidata / website scan,,,https://hla.oldham.gov.uk/gallery/,Q5518996
+787,Museum Bredius,The Hague,Netherlands,Yes,Museum website,https://museumbredius.nl/collectie/gehele-collectie/,,Wikidata / website scan,,,https://museumbredius.nl/,Q2216754
+788,Phoenix Art Museum,Phoenix,United States,Yes,Museum website,http://egallery.phxart.org,,Wikidata / website scan,,,http://www.phxart.org/,Q977015
+789,Trondheim  art museum,Trondheim,Norway,Yes,DigitaltMuseum,,,Wikidata / website scan,,,http://trondheimkunstmuseum.no/,Q12007630
+790,Museum Georg Schäfer,Schweinfurt,Germany,Yes,Bildindex,,,Wikidata / website scan,,,http://www.museumgeorgschaefer.de,Q880898
+791,Menil Collection,Houston,United States,Yes,Museum website,https://menil.org,,Wikidata / website scan,,,https://www.menil.org/,Q1888308
+792,Kunsthalle Kiel,Kiel,Germany,Yes,Museum website,https://kunsthalle-kiel.de,,Wikidata / website scan,,,http://www.kunsthalle-kiel.de,Q327540
+793,Kunstmuseum Solothurn,Solothurn,Switzerland,Yes,Museum website,https://www.kunstmuseum-so.ch/de/sammlung/221-sammlung-online,,Wikidata / website scan,,,https://www.kunstmuseum-so.ch,Q683163
+794,Museo Provincial de Bellas Artes,Granada,Spain,Yes,CER.ES (Spanish state museums),https://ceres.mcu.es,,web check,,,https://www.museosdeandalucia.es/web/museodebellasartesdegranada,Q97605864
+795,Philbrook Museum of Art,Tulsa,United States,Yes,Museum website,https://philbrook.emuseum.com,,Wikidata / website scan,,,http://www.philbrook.org,Q2997830
+796,Eskenazi Museum of Art,Indiana,United States,Yes,Museum website,https://artmuseum.indiana.edu/collections-online/,,Wikidata / website scan,,,https://artmuseum.indiana.edu/,Q6023573
+797,August Kestner Museum,Hanover,Germany,Yes,museum-digital Niedersachsen,https://nds.museum-digital.de/index.php?t=institution&instnr=46,,web check,,,https://www.hannover.de/Museum-August-Kestner,Q457671
+798,"The Museum of Art, Kōchi",Kōchi-shi,Japan,Yes,Museum website,http://jmapps.ne.jp/moak/,,Wikidata / website scan,,,https://moak.jp/,Q2496483
+799,Des Moines Art Center,Des Moines,United States,Yes,Museum website,https://emuseum.desmoinesartcenter.org,,Wikidata / website scan,,,http://www.desmoinesartcenter.org,Q5263501
+800,Gallery Prince Willem V,The Hague,Netherlands,Yes,Museum website,https://mauritshuis.nl,,Wikidata / website scan,,,https://www.mauritshuis.nl/nu-te-doen/vaste-collectie/galerij-prins-willem-v/,Q2805178
+801,Shimane Art Museum,Matsue,Japan,Yes,Museum website,http://jmapps.ne.jp/shimane_art_museum/,,Wikidata / website scan,,,https://www.shimane-art-museum.jp/,Q2655425
+802,Lehmbruck Museum,Duisburg,Germany,No,,,no online database found,web check,,,https://lehmbruckmuseum.de/museum-english/,Q315753
+803,Osthaus-Museum Hagen,Hagen,Germany,Yes,Museum website,https://osthausmuseum.de,,Wikidata / website scan,,,http://www.osthausmuseum.de,Q314559
+804,Tampere Art Museum,Tampere,Finland,Yes,Finna (Finland),,,Wikidata / website scan,,,https://tampereentaidemuseo.fi/,Q10690515
+805,El Museo del Barrio,New York City,United States,No,,,nothing found,best judgment (not confirmed),,,http://www.elmuseo.org,Q1061142
+806,Museum of Contemporary Art Helga de Alvear,Cáceres,Spain,Yes,Museum website (Explora obras),https://www.museohelgadealvear.com/es/la-coleccion/,,web check,,,https://www.museohelgadealvear.com,Q105693451
+807,Artipelag,Stockholm (Värmdö),Sweden,No,,,no database found,web check,,,http://www.artipelag.se/,Q10547689
+808,Itsuō Art Museum,Ikeda,Japan,No,,,"category pages, no database",web check,,,https://www.hankyu-bunka.or.jp/itsuo-museum/,Q11640228
+809,Yamagata Museum of Art,Yamagata,Japan,No,,,no database found,web check,,,http://www.yamagata-art-museum.or.jp/,Q11468661
+810,Polish Sculpture Centre,Gmina Orońsko,Poland,No,,,nothing found,best judgment (not confirmed),,,,Q1164778
+811,"Museum of Modern Art, Kamakura & Hayama",Hayama,Japan,Yes,Museum website,http://www.moma.pref.kanagawa.jp/webmuseum/,,Wikidata / website scan,,,https://www.moma.pref.kanagawa.jp/en/,Q11589187
+812,Dia Beacon,New York,United States,Yes,Dia collection search,https://diaart.org/collection/collection/search-type/advanced,,web check,,,https://www.diaart.org/visit/visit-our-locations-sites/dia-beacon-beacon-united-states,Q1207917
+813,Ara Sargsyan and Hakob Kojoyan house museum,Yerevan,Armenia,No,,,nothing found,best judgment (not confirmed),,,https://sargsyan-kojoyan-foundation.am,Q13052114
+814,Tainan Art Museum,Tainan,Taiwan,Yes,Taiwan collections portal (Tainan Art Museum),https://collections.culture.tw/tnam_collectionsweb/Index,,web check,,,https://www.tnam.museum/,Q15915271
+815,Sompo Museum of Art,Nishi-Shinjuku,Japan,Yes,Museum collection database (jmapps),https://jmapps.ne.jp/sompo/,,web check,,,https://www.sompo-museum.org/,Q1614504
+816,Isfahan Museum of Contemporary Art,Isfahan,Iran,No,,,nothing found,best judgment (not confirmed),,,,Q15977944
+817,Rwesero Art Museum,Nyanza,Rwanda,No,,,nothing found,best judgment (not confirmed),,,http://museum.gov.rw/index.php?id=70,Q2110327
+818,Belvedere 21,Vienna,Austria,Yes,"Belvedere online collection (not fetched, 403)",https://sammlung.belvedere.at/,,web check,,,https://www.belvedere.at/en/visit/belvedere-21,Q214022
+819,Neues Museum Weimar,Weimar,Germany,Yes,Klassik Stiftung Weimar Digitale Sammlungen der Museen,https://www.klassik-stiftung.de/forschung/datenbanken-kataloge/,,best judgment (not confirmed),,,https://www.klassik-stiftung.de/neues-museum-weimar/,Q1980351
+820,Elgiz Museum of Contemporary Art,Istanbul,Turkey,No,,,nothing found,best judgment (not confirmed),,,http://www.proje4l.org,Q2112323
+821,Gardiner Museum,Ontario,Canada,Yes,Gardiner eMuseum,https://emuseum.gardinermuseum.com,,web check,,,http://www.gardinermuseum.on.ca/,Q2043270
+822,Museum of Contemporary Art Metelkova,Ljubljana,Slovenia,Yes,MG+MSUM zbirke,http://zbirke.mg-lj.si/,,best judgment (not confirmed),,,http://www.mg-lj.si,Q19935447
+823,International Museum of the Baroque,Puebla,Mexico,No,,,nothing found,best judgment (not confirmed),,,,Q22981426
+824,Gotoh Museum,Kaminoge,Japan,No,,,highlights only,web check,,,https://www.gotoh-museum.or.jp/en/overview-en/,Q2374140
+825,Moco Museum,Amsterdam,Netherlands,No,,,nothing found,best judgment (not confirmed),,,http://www.mocomuseum.com/,Q26832671
+826,Szolnok gallery,Szolnok,Hungary,No,,,nothing found,best judgment (not confirmed),,,,Q31138
+827,"Institute of Contemporary Art, Boston",Boston,United States,Yes,Museum website,https://www.icaboston.org/collection/,,web check,,,http://www.icaboston.org/,Q3152226
+828,Nordic Watercolour Museum,Tjörn,Sweden,No,,,no permanent display,best judgment (not confirmed),,,http://www.akvarellmuseet.org,Q3115696
+829,"Basil & Elise Goulandris Foundation Museum, Athens",Athens,Greece,Yes,Museum website,https://goulandris.gr/el/collection/works-of-art,,best judgment (not confirmed),,,https://goulandris.gr/el/visit/be-athens,Q33119180
+830,mudac - Cantonal Museum of Design and Contemporary Applied Arts,Lausanne,Switzerland,No,,,collection descriptions only,web check,,,https://www.mudac.ch/,Q3329765
+831,Yamatane Museum of Art,Hiroo,Japan,No,,,highlights only (12 works),web check,,,https://www.yamatane-museum.jp/english/,Q3329572
+832,Ishikawa Prefectural Museum of Art,Kanazawa,Japan,Yes,Museum website,https://www.ishibi.pref.ishikawa.jp/collection/,,Wikidata / website scan,,,https://www.ishibi.pref.ishikawa.jp/tw/,Q3297759
+833,Ōtsuka Museum of Art,Naruto,Japan,No,,,no collection search found,web check,,,https://o-museum.or.jp/,Q3329659
+834,Paula Modersohn-Becker Museum,Berlin,Germany,No,,,no database found,web check,,,https://www.museen-boettcherstrasse.de/museen/paula-modersohn-becker-museum/,Q318983
+835,The Mondriaan House,Amersfoort,Netherlands,No,,,"partial Axiell, unclear size",best judgment (not confirmed),,,https://www.mondriaanhuis.nl/en/,Q3389883
+836,Galicia Contemporary Art Center,Santiago de Compostela,Spain,Yes,Museum website (works list),https://cgac.xunta.gal/gl/coleccion,,web check,,,http://cgac.xunta.gal/,Q3397844
+837,North Miami Museum of Contemporary Art,North Miami,United States,No,,,only ~39 works listed,web check,,,http://www.mocanomi.org,Q3330548
+838,Pretoria Art Museum,Pretoria,South Africa,No,,,nothing found,best judgment (not confirmed),,,http://www.pretoriaartmuseum.co.za,Q3643223
+839,Es Baluard,Palma,Spain,Yes,Museum website (709 works listed),https://esbaluard.org/artworks/,,web check,,,http://www.esbaluard.org,Q357917
+840,Museum of Arts and Crafts,Zagreb,Croatia,No,,,collection-level pages only,web check,,,https://www.muo.hr/,Q406652
+841,Affandi Museum,Yogyakarta,Indonesia,No,,,nothing found,best judgment (not confirmed),,,http://www.affandi.org/,Q4688864
+842,Ludwig Forum für Internationale Kunst,Aachen,Germany,No,,,nothing found,best judgment (not confirmed),,,http://www.ludwigforum.de/,Q464386
+843,Art Gallery of Nova Scotia,Halifax,Canada,Yes,Museum website (Argus),https://collections.artgalleryofnovascotia.ca/Argusnet/Argus_ArtGalleryNovaScotia/portal.aspx,,web check,,,http://www.agns.gov.ns.ca/,Q4135250
+844,Institute of Russian Realist Art,Moscow,Russia,No,,,nothing found,best judgment (not confirmed),,,http://www.rusrealart.ru,Q4201719
+845,Kaliningrad Oblast Museum of Fine Arts,Kaliningrad,Russia,Yes,Goskatalog (Russian state catalogue),https://goskatalog.ru,,national catalogue rule,,,http://kaliningradartmuseum.ru,Q4209545
+846,Erarta,Saint Petersburg,Russia,Yes,Museum website,https://www.erarta.com/en/museum/collection/,,Wikidata / website scan,,,https://www.erarta.com/en/,Q4532320
+847,Okayama Prefectural Museum of Art,Okayama,Japan,Yes,Museum collection database (jmapps),https://jmapps.ne.jp/okayamakenbi/,,web check,,,https://okayama-kenbi.info/language/korean.html,Q4677150
+848,Cygnaeus Gallery,Helsinki,Finland,No,,,"not confirmed; ~200 works, not in Finnish National Gallery",best judgment (not confirmed),,,,Q501175
+849,Horim Museum,Sillim-dong,South Korea,No,,,nothing found,best judgment (not confirmed),,,http://www.horimmuseum.org,Q486358
+850,"Leeum, Samsung Museum of Art",Seoul,South Korea,No,,,nothing found,best judgment (not confirmed),,,https://www.leeumhoam.org/leeum,Q487498
+851,Fukushima Prefectural Museum of Art,Fukushima,Japan,Yes,Museum website,https://art-museum.fcs.ed.jp/collection/search,,Wikidata / website scan,,,https://art-museum.fcs.ed.jp/,Q5507735
+852,Meiji Memorial Picture Gallery,Kasumigaoka,Japan,No,,,no catalogue found,web check,,,http://www.meijijingugaien.jp/english/seitoku-gallery.html,Q5153794
+853,Massachusetts Museum of Contemporary Art,Massachusetts,United States,No,,,no collection database,web check,,,http://www.massmoca.org,Q588474
+854,Royal Collections Gallery,Madrid,Spain,Yes,Museum website,https://galeriadelascoleccionesreales.es,,Wikidata / website scan,,,https://www.galeriadelascoleccionesreales.es/,Q6033986
+855,Bahia Museum of Art,Salvador,Brazil,No,,,nothing found,best judgment (not confirmed),,,http://www.funceb.ba.gov.br/mab/menu.htm,Q5662157
+856,Latvian Museum of Decorative Arts and Design,Riga,Latvia,No,,,collection descriptions only,web check,,,https://lnmm.gov.lv/dekorativas-makslas-un-dizaina-muzejs,Q6497376
+857,Japan Ukiyo-e Museum,Matsumoto,Japan,No,,,nothing found,best judgment (not confirmed),,,http://www.japan-ukiyoe-museum.com/,Q6157886
+858,Jesús Soto Museum of Modern Art,Ciudad Bolívar,Venezuela,No,,,room descriptions only,web check,,,https://www.venezuelatuya.com/guayana/soto.htm,Q6188666
+859,Photo Elysée,Lausanne,Switzerland,No,,,nothing found,best judgment (not confirmed),,,http://www.elysee.ch/,Q675261
+860,Museo de Arte Contemporáneo de Monterrey,Monterrey,Mexico,No,,,exhibitions only,web check,,,http://www.marco.org.mx,Q6940538
+861,Museum Küppersmühle,Duisburg,Germany,No,,,no database found,web check,,,http://www.museum-kueppersmuehle.de/,Q768242
+862,State Art Museum of Adjara,Batumi,Georgia,No,,,nothing found,best judgment (not confirmed),,,,Q7603037
+863,Museum of Asian Art,Kuala Lumpur,Malaysia,No,,,nothing found,best judgment (not confirmed),,,,Q7393569
+864,Seattle Asian Art Museum,Seattle,United States,Yes,"Seattle Art Museum online collection (not fetched, 403)",https://art.seattleartmuseum.org/,,web check,,,http://www.seattleartmuseum.org/visit/visitSAAM.asp,Q836066
+865,Nasher Sculpture Center,Dallas,United States,Yes,Museum website,https://nashersculpturecenter.org,,Wikidata / website scan,,,http://nashersculpturecenter.org,Q921055
+866,National Museum of Ceramics and Sumptuary Arts González Martí,Valencia,Spain,Yes,CER.ES (Spanish state museums),https://ceres.mcu.es,,best judgment (not confirmed),,,https://www.cultura.gob.es/mnceramica/home.html,Q9046886
+867,Neues Museum Nürnberg,Nuremberg,Germany,No,,,nothing found,best judgment (not confirmed),,,http://www.nmn.de,Q895720
+868,Museum Ostwall,Dortmund,Germany,No,,,nothing found,best judgment (not confirmed),,,http://museumostwall.dortmund.de/,Q314441
+869,Theocharakis Foundation,Athens,Greece,Yes,SearchCulture,https://www.searchculture.gr/aggregator/portal/institutions/BMtheocharaki,,web check,,,https://thf.gr/en/,Q104527429
+870,Contemporary Art Museum of Estonia,Tallinn,Estonia,No,,,nothing found,best judgment (not confirmed),,,https://www.ekkm.ee,Q18624744
+871,Mohammed VI Museum of Modern and Contemporary Art,Rabat,Morocco,No,,,nothing found,best judgment (not confirmed),,,http://www.museemohammed6.ma/,Q20726223
+872,"Hillwood Estate, Museum & Gardens","Washington, D.C.",United States,Yes,Museum website,https://hillwoodmuseum.org,,Wikidata / website scan,,,http://www.hillwoodmuseum.org/,Q2058611
+873,Museum of Antioquia,Medellín,Colombia,No,,,nothing found,best judgment (not confirmed),,,http://www.museodeantioquia.co,Q2377645
+874,V. V. Vereshchagin Mykolaiv Art Museum,Mykolaiv,Ukraine,No,,,nothing found,best judgment (not confirmed),,,,Q4320542
+875,Museum of Modern Egyptian Art,Cairo,Egypt,No,,,nothing found,best judgment (not confirmed),,,http://www.moc.gov.eg/ar/affiliates-list/%D9%81%D9%86%D9%88%D9%86-%D8%AA%D8%B4%D9%83%D9%8A%D9%84%D9%8A%D8%A9/%D9%85%D8%AA%D8%AD%D9%81-%D8%A7%D9%84%D9%81%D9%86-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A-%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB/,Q5555085
+876,Mordovian Erzia Museum of Visual Arts,Saransk,Russia,Yes,Goskatalog (Russian state catalogue),https://goskatalog.ru,,national catalogue rule,,,http://erzia-museum.ru/en/,Q6910842
+877,National Museum Soares dos Reis,Porto,Portugal,Yes,MatrizNet / museum site,http://www.matriznet.dgpc.pt,,best judgment (not confirmed),69970,Wikidata,https://museusoaresdosreis.gov.pt,Q1141468
+878,Museum Kampa,Prague,Czech Republic,No,,,no searchable database found,best judgment (not confirmed),81613,Wikidata,http://www.museumkampa.cz/,Q2139553
+879,Musée Réattu,Arles,France,Yes,Joconde/POP (French national catalogue),,,Wikidata / website scan,130310,Wikidata,http://www.museereattu.arles.fr,Q1688538
+880,Cobra Museum,Amstelveen,Netherlands,No,,,nothing found,best judgment (not confirmed),100000,Wikidata,http://www.cobra-museum.nl,Q2161858
+881,Pérez Art Museum Miami,Florida,United States,Yes,Museum website,https://www.pamm.org/en/collection/,,Wikidata / website scan,54295,Wikidata,https://pamm.org,Q3026874
+882,Musée des Arts décoratifs de Strasbourg,Strasbourg,France,Yes,Museum website,https://musees-strasbourg.skin-web.org/,,Wikidata / website scan,79533,Wikidata,https://www.musees.strasbourg.eu/musee-des-arts-decoratifs,Q1955722
+883,Civic Museums of Padua,Padua,Italy,Yes,Museum website,https://padovamusei.it,,Wikidata / website scan,338467,Wikidata,http://padovamusei.it/it,Q3867519
+884,Sergei Parajanov Museum,Yerevan,Armenia,No,,,nothing found,best judgment (not confirmed),15000,Wikidata,https://parajanovmuseum.am/ru,Q7453721
+885,Musée des Beaux-Arts de Caen,Caen,France,Yes,Museum website,https://mba.caen.fr,,Wikidata / website scan,166516,Wikidata,https://mba.caen.fr/,Q569079
+886,National Gallery of Umbria,Perugia,Italy,Yes,Museum website,https://gallerianazionaledellumbria.it,,Wikidata / website scan,94621,Wikidata,https://gallerianazionaledellumbria.it/en,Q2739127
+887,Matisse Museum,Le Cateau-Cambrésis,France,Yes,Joconde/POP,https://pop.culture.gouv.fr/notice/museo/M0627,,web check,113591,Wikidata,,Q3192181
+888,Musée des Beaux-Arts de Tours,Tours,France,Yes,Museum website,https://mba.tours.fr,,Wikidata / website scan,70805,Wikidata,https://mba.tours.fr/,Q2404549
+889,Museo d'arte contemporanea del castello di Rivoli,Rivoli,Italy,Yes,Museum website (Collezioni),https://www.castellodirivoli.org/collezioni/,,web check,301453,Wikidata,http://www.castellodirivoli.org/,Q2790359
+890,CAPC musée d'art contemporain de Bordeaux,Bordeaux,France,No,,,nothing found,best judgment (not confirmed),147003,Wikidata,http://www.capc-bordeaux.fr/,Q2945071
+891,Skissernas Museum – Museum of Artistic Process and Public Art,Lund,Sweden,Yes,Museum website,https://skissernasmuseum.se/samlingen/utforska-samlingen/,,best judgment (not confirmed),83000,Wikidata,https://skissernasmuseum.se/,Q683097
+892,Musée Bonnat-Helleu,Bayonne,France,Yes,Bildindex,,,Wikidata / website scan,32330,Wikidata,https://mbh.bayonne.fr/,Q2620702
+893,Musée Fesch,Ajaccio,France,Yes,Museum website,https://musee-fesch.com,,Wikidata / website scan,52541,Wikidata,https://www.musee-fesch.com/,Q2483597
+894,Herbert F. Johnson Museum of Art,Ithaca,United States,Yes,Museum website,https://emuseum.cornell.edu,,Wikidata / website scan,80000,Wikidata,https://museum.cornell.edu/,Q5734055
+895,Pera Museum,Istanbul,Turkey,Yes,Istanbul Research Institute (Pera collections),https://www.peramuzesi.org.tr/koleksiyon,,web check,10000,Wikidata,https://www.peramuzesi.org.tr/,Q1662392
+896,Bornholm Art Museum,Bornholm,Denmark,Yes,Museum website,https://bornholms-kunstmuseum.dk,,Wikidata / website scan,36051,Wikidata,http://www.bornholms-kunstmuseum.dk,Q3614063
+897,Abteiberg Museum,Mönchengladbach,Germany,Yes,Museum website,https://www.museum-abteiberg.de/sammlung/sammlung-archiv-andersch-2,,Wikidata / website scan,36000,Wikidata,http://www.museum-abteiberg.de/,Q206346
+898,Duomo di Milano Museum,Milan,Italy,Yes,Museum website,https://www.duomomilano.it/dom-de-milan-collezione-natale-duomo-davide-oldani/,,Wikidata / website scan,428836,Wikidata,https://www.duomomilano.it/cultura-e-arte/museo-del-duomo/,Q16337697
+899,musée des années trente,Boulogne-Billancourt,France,Yes,Museum website,https://musees.boulognebillancourt.com,,Wikidata / website scan,74658,Wikidata,https://www.boulognebillancourt.com/loisirs/culture/musees/musee-des-annees-30,Q3330124
+900,Grand Rapids Art Museum,Michigan,United States,No,,,highlights only,web check,255000,Wikidata,http://www.artmuseumgr.org/,Q3412050
+901,Musée des Beaux-Arts de Quimper,Quimper,France,Yes,Museum website,https://collections.mbaq.fr/,,Wikidata / website scan,166555,Wikidata,https://www.mbaq.fr/,Q3330220
+902,Croatian Museum of Naïve Art,Zagreb,Croatia,No,,,nothing found,best judgment (not confirmed),18463,Wikidata,https://hmnu.hr/,Q5187140
+903,Musée des Beaux-Arts Jules Chéret,Nice,France,Yes,Museum website,https://musee-beaux-arts-nice.org,,Wikidata / website scan,27154,Wikidata,https://musee-beaux-arts-nice.org,Q3330218
+904,Wolverhampton Art Gallery,Wolverhampton,United Kingdom,Yes,Museum website,https://wolverhamptonart.org.uk,,Wikidata / website scan,158658,Wikidata,http://www.wolverhamptonart.org.uk/,Q8030459
+905,Musée d'art contemporain de Montréal,Montreal,Canada,Yes,Museum website,https://macrepertoire.macm.org,,Wikidata / website scan,53633,Wikidata,https://macm.org/,Q2235294
+906,Palazzo Zevallos Stigliano,Naples,Italy,No,,,nothing found,best judgment (not confirmed),64520,Wikidata,http://www.palazzozevallos.com/,Q3891121
+907,Musée d'Ennery,Paris,France,Yes,Joconde/POP,https://pop.culture.gouv.fr/,,best judgment (not confirmed),,,https://www.guimet.fr/musee-dennery/,Q1579504
+908,Guildhall Art Gallery,London,United Kingdom,Yes,Art UK,,,Wikidata / website scan,,,https://www.cityoflondon.gov.uk/things-to-do/attractions-museums-entertainment/guildhall-art-gallery,Q4968030
+909,Mu.ZEE - Kunstmuseum aan Zee,Ostend,Belgium,Yes,Museum website,https://www.muzee.be/en/new-category-5,,Wikidata / website scan,,,https://www.muzee.be/,Q1928672
+910,Brandywine Museum of Art,Chadds Ford Township,United States,Yes,Museum website,http://collections.brandywine.org/,,Wikidata / website scan,,,http://www.brandywinemuseum.org/,Q4306104
+911,Museum van Bommel van Dam,Venlo,Netherlands,Yes,Museum website,https://www.vanbommelvandam.nl/collectie/,,Wikidata / website scan,,,https://www.vanbommelvandam.nl/,Q1994770
+912,Kettle's Yard,Cambridge,United Kingdom,Yes,Art UK,,,Wikidata / website scan,,,https://www.kettlesyard.co.uk/,Q1739999
+913,Middlesbrough Institute of Modern Art,Middlesbrough,United Kingdom,Yes,Art UK,,,Wikidata / website scan,,,https://mima.art/,Q6841855
+914,Sainsbury Centre,Norwich,United Kingdom,Yes,Museum website,https://sainsburymuseum.com/meet-the-art/,,Wikidata / website scan,,,https://www.sainsburycentre.ac.uk/,Q7400532
+915,Yekaterinburg Museum of Fine Arts,Yekaterinburg,Russia,Yes,Museum website,https://emii.ru,,Wikidata / website scan,,,http://www.emii.ru,Q4174318
+916,Gemäldegalerie Alte Meister,Kassel,Germany,Yes,Museum website,http://handzeichnungen.museum-kassel.de/,,Wikidata / website scan,,,https://museum-kassel.de/,Q1501219
+917,William Morris Gallery,Walthamstow,United Kingdom,Yes,Art UK,,,Wikidata / website scan,,,https://wmgallery.org.uk/,Q8015837
+918,Smith College Museum of Art,Northampton,United States,Yes,Museum website,https://scma.smith.edu/search-collection,,Wikidata / website scan,,,http://www.smith.edu/artmuseum/,Q14715853
+919,McManus Gallery,Dundee City,United Kingdom,Yes,Museum website,https://www.mcmanus.co.uk/collections,,Wikidata / website scan,,,https://www.mcmanus.co.uk/,Q3303706
+920,Drammens Museum,Drammen,Norway,Yes,DigitaltMuseum,,,Wikidata / website scan,,,https://drammens.museum.no/,Q2008878
+921,São Paulo Museum of Sacred Art,São Paulo,Brazil,Yes,Museum website (Consulta do Acervo),https://museuartesacra.org.br,,best judgment (not confirmed),,,https://museuartesacra.org.br,Q1954391
+922,Chabot Museum,Rotterdam,Netherlands,Yes,Museum collection website,https://collectie.chabotmuseum.nl,,web check,,,https://www.chabotmuseum.nl/english/,Q62088324
+923,"The Museum of Fine Arts, Gifu",Gifu,Japan,Yes,Museum website,https://gifu-art.info/,,web check,,,https://kenbi.pref.gifu.lg.jp,Q5359197
+924,Mead Art Museum,Amherst,United States,Yes,Museum website,https://www.amherst.edu/museums/mead/collection,,Wikidata / website scan,,,http://www.amherst.edu/mead/,Q6803132
+925,University of Michigan Museum of Art,Michigan,United States,Yes,Museum website,https://exchange.umma.umich.edu,,Wikidata / website scan,,,http://www.umma.umich.edu/,Q2495870
+926,Hokkaido Museum of Modern Art,Sapporo,Japan,Yes,Museum website,https://artmuseum.pref.hokkaido.lg.jp/knb/collection/about#paragraph_101_1622457975,,Wikidata / website scan,,,https://artmuseum.pref.hokkaido.lg.jp/knb,Q11402992
+927,Cau Ferrat Museum,Sitges,Spain,No,,,highlights only,best judgment (not confirmed),,,https://museusdesitges.cat/ca/museu/cau-ferrat/museu-del-cau-ferrat,Q4894835
+928,Scharf-Gerstenberg Collection,Berlin,Germany,Yes,Museum website,https://search.smb.museum/en?sammlungen=Nationalgalerie,,Wikidata / website scan,,,https://www.smb.museum/museen-und-einrichtungen/sammlung-scharf-gerstenberg/home.html,Q322010
+929,Haggin Museum,Stockton,United States,Yes,Museum website,https://hagginmuseum.org,,Wikidata / website scan,,,http://www.hagginmuseum.org/,Q5638699
+930,Schnütgen Museum,Cologne,Germany,Yes,Kulturelles Erbe Koeln / DDB,https://www.kulturelles-erbe-koeln.de,,best judgment (not confirmed),,,https://museum-schnuetgen.de/Home,Q950
+931,Shizuoka Prefectural Museum of Art,Shizuoka,Japan,Yes,Museum website,https://jmapps.ne.jp/spmoa/,,Wikidata / website scan,,,https://spmoa.shizuoka.shizuoka.jp/,Q11663204
+932,Samara Art Museum,Samara,Russia,Yes,Goskatalog (Russian state catalogue),,,Wikidata / website scan,,,http://www.artmus.ru,Q3329599
+933,Anchers Hus,Skagen,Denmark,Yes,Kunstindeks Danmark (Danish national catalogue),https://samlinger.slks.dk,,hand-checked,,,http://www.anchershus.dk,Q12327020
+934,Portland Museum of Art,Portland,United States,Yes,Museum website,https://collections.portlandmuseum.org,,Wikidata / website scan,,,http://www.portlandmuseum.org/,Q2105170
+935,Kagoshima City Museum of Art,Kagoshima,Japan,Yes,Museum website,https://city.kagoshima.lg.jp,,Wikidata / website scan,,,https://www.city.kagoshima.lg.jp/artmuseum/,Q10854956
+936,Gallery of Aslamazyan sisters,Gyumri,Armenia,No,,,nothing found,best judgment (not confirmed),,,,Q16369665
+937,Aguascalientes Museum,Aguascalientes City,Mexico,No,,,nothing found,best judgment (not confirmed),,,http://www.aguascalientes.gob.mx/temas/cultura/espacios/museos/m_aguas.aspx,Q4694507
+938,Setagaya Art Museum,Tokyo,Japan,Yes,Museum website,https://www.setagayaartmuseum.or.jp/exhibition/collection/past.php,,Wikidata / website scan,,,https://www.setagayaartmuseum.or.jp/,Q3892314
+939,Cummer Museum of Art and Gardens,Florida,United States,Yes,Museum website,https://blog.cummermuseum.org,,Wikidata / website scan,,,http://www.cummer.org,Q5194095
+940,Kalmar konstmuseum,Kalmar,Sweden,Yes,DigitaltMuseum,https://digitaltmuseum.se,,web check,,,http://www.kalmarkonstmuseum.se,Q10542825
+941,Museo de la Secretaría de Hacienda y Crédito Público,Cuauhtémoc,Mexico,No,,,nothing found,best judgment (not confirmed),,,https://www.gob.mx/palacionacional,Q1142398
+942,Masaki Art Museum,Tadaoka,Japan,No,,,highlights only,best judgment (not confirmed),,,http://masaki-art-museum.jp/english/about/,Q11545519
+943,Yuki Museum of Art,Osaka,Japan,No,,,nothing found,best judgment (not confirmed),,,http://www.yuki-museum.or.jp,Q11563573
+944,Tanabe Art Museum,Matsue,Japan,No,,,nothing found,best judgment (not confirmed),,,https://www.tanabe-museum.or.jp/,Q11577460
+945,Wajima Museum of Urushi Art,Wajima,Japan,No,,,nothing found,best judgment (not confirmed),,,https://www.art.city.wajima.ishikawa.jp/,Q11586047
+946,"The Museum of Modern Art, Gunma",Takasaki,Japan,No,,,nothing found,best judgment (not confirmed),,,http://mmag.pref.gunma.jp/english/,Q11609688
+947,Nomura Art Museum,Kyoto,Japan,No,,,nothing found,best judgment (not confirmed),,,http://nomura-museum.or.jp/,Q11645680
+948,Chiba Prefectural Museum of Art,Chūōkō,Japan,Yes,Museum website,https://www.chiba-muse.or.jp/ART/collection/,,best judgment (not confirmed),,,http://www2.chiba-muse.or.jp/ART/,Q11406332
+949,Miyagi Museum of Art,Sendai,Japan,Yes,Museum collection database,https://jmapps.ne.jp/mygkb/,,web check,,,https://www.pref.miyagi.jp/site/museum-en/,Q11453791
+950,Akita Museum of Art,Akita,Japan,No,,,nothing found,best judgment (not confirmed),,,https://www.akita-museum-of-art.jp/,Q11483668
+951,Japon Louvre Sculpture Museum,Tsu,Japan,No,,,nothing found,best judgment (not confirmed),,,https://www.louvre-m.com/,Q11349249
+952,Towada Art Center,Towada,Japan,No,,,nothing found,best judgment (not confirmed),,,https://towadaartcenter.com/,Q11404944
+953,Kunstsilo,Kristiansand,Norway,No,,,highlights only,best judgment (not confirmed),,,https://www.kunstsilo.no,Q124728154
+954,Vejen Art Museum,Vejen,Denmark,Yes,Kunstindeks Danmark (Danish national catalogue),https://samlinger.slks.dk,,hand-checked,,,http://www.vejenkunstmuseum.dk/,Q12343745
+955,Museum of Modern and Contemporary Art,Rijeka,Croatia,Yes,Museum online collection,http://www.zbirka.mmsu.hr/,,web check,,,http://mmsu.hr,Q12637465
+956,Macau Museum of Art,Macau,People's Republic of China,Yes,Museum website,https://www.mam.gov.mo/en/searchArt,,web check,,,https://www.mam.gov.mo/en/,Q15913647
+957,Georgia O'Keeffe Museum,Santa Fe,United States,Yes,Museum website,https://access-ok.okeeffemuseum.org/,,Wikidata / website scan,,,http://www.okeeffemuseum.org,Q1509304
+958,Akureyri Art Museum,Akureyri,Iceland,No,,,nothing found,best judgment (not confirmed),,,https://www.listak.is,Q1629739
+959,Museo Torres García,Montevideo,Uruguay,No,,,nothing found,best judgment (not confirmed),,,http://www.torresgarcia.org.uy,Q1570412
+960,Can Framis Museum,El Parc i la Llacuna del Poblenou,Spain,No,,,highlights only,best judgment (not confirmed),,,https://www.fundaciovilacasas.com/ca/museu/museu-can-framis-barcelona,Q15623912
+961,Museo Colonial,Santiago,Chile,No,,,nothing found,best judgment (not confirmed),,,http://www.museosanfrancisco.com,Q16494156
+962,Nagi Museum of Contemporary Art,Nagi,Japan,No,,,nothing found,best judgment (not confirmed),,,https://www.town.nagi.okayama.jp/moca/,Q15933226
+963,Museo Dolores Olmedo,Xochimilco,Mexico,No,,,nothing found,best judgment (not confirmed),,,http://www.elolmedo.mx,Q1744258
+964,Sumida Hokusai Museum,Kamezawa,Japan,No,,,nothing found,best judgment (not confirmed),,,https://hokusai-museum.jp/,Q17220332
+965,Kunstmuseum Wolfsburg,Wolfsburg,Germany,Yes,Museum website,https://sammlung.kunstmuseum.de,,web check,,,https://www.kunstmuseum.de/,Q1792556
+966,Museum of Art Fort Lauderdale,Fort Lauderdale,United States,Yes,Museum website (NSU Art Museum),https://nsuartmuseum.org,,web check,,,http://www.moafl.org,Q1685139
+967,Sharjah Art Museum,Sharjah,United Arab Emirates,No,,,nothing found,best judgment (not confirmed),,,https://www.sharjahmuseums.ae/,Q1835562
+968,European Museum of Modern Art,Barcelona,Spain,No,,,nothing found,best judgment (not confirmed),,,https://www.meam.es/es/,Q1872977
+969,Museum & Art Gallery of the Northern Territory,Darwin,Australia,No,,,nothing found,best judgment (not confirmed),,,https://www.magnt.net.au/,Q1954532
+970,Zambaccian Museum,Bucharest,Romania,No,,,nothing found,best judgment (not confirmed),,,https://mnar.ro/muzeul-k-h-zambaccian,Q1956195
+971,Long Museum,Shanghai,People's Republic of China,Yes,Museum website,http://www.thelongmuseum.org/collection.html,,Wikidata / website scan,,,http://thelongmuseum.org/,Q18712414
+972,Kunsthalle Rostock,Rostock,Germany,Yes,Museum website,https://www.kunsthallerostock.de/en/kunsthalle-rostock/sammlung,,Wikidata / website scan,,,https://www.kunsthallerostock.de,Q202481
+973,Otto-Dix-Haus,Gera,Germany,No,,,nothing found,best judgment (not confirmed),,,https://www.museen-gera.de/museen/kunstsammlung-gera-otto-dix-haus,Q2037916
+974,National Gallery of Modern Art,Lagos,Nigeria,No,,,nothing found,best judgment (not confirmed),,,http://www.nga.gov.ng/,Q2157384
+975,Kirpilä Art Collection,Helsinki,Finland,No,,,nothing found,best judgment (not confirmed),,,,Q22670950
+976,Musée Jenisch,Vevey,Switzerland,Yes,Museum website,https://museejenisch.ch/collections/,,Wikidata / website scan,,,http://www.museejenisch.ch,Q2400378
+977,Jacques Marchais Museum of Tibetan Art,New York City,United States,No,,,nothing found,best judgment (not confirmed),,,http://www.tibetanmuseum.org/,Q2740892
+978,Fundación NMAC,Vejer de la Frontera,Spain,No,,,nothing found,best judgment (not confirmed),,,http://www.fundacionnmac.org,Q256777
+979,Musée de la sculpture en plein air,Paris,France,No,,,nothing found,best judgment (not confirmed),,,,Q2796641
+980,Storm King Art Center,New York,United States,Yes,Museum website,https://collections.stormking.org/,,web check,,,https://stormking.org/,Q2528439
+981,Tochigi Prefectural Museum of Fine Arts,Utsunomiya,Japan,Yes,Museum website,https://art.pref.tochigi.lg.jp,,Wikidata / website scan,,,http://www.art.pref.tochigi.lg.jp/en/index.html,Q2655386
+982,Bahruz Kangarli Museum,Nakhchivan,Azerbaijan,No,,,nothing found,best judgment (not confirmed),,,,Q25540715
+983,John P. Schaefer Center for Creative Photography,Tucson,United States,Yes,Museum website,https://ccp.arizona.edu/research/guide-searching-archive-collections/,,Wikidata / website scan,,,https://ccp.arizona.edu/,Q2944356
+984,Aargau house of art,Aarau,Switzerland,Yes,Museum website,https://aargauerkunsthaus.ch/werk/der-abschied-des-freiwilligen/,,Wikidata / website scan,,,https://aargauerkunsthaus.ch/,Q29574934
+985,Museo de Escultura al Aire Libre de Alcalá de Henares,Alcalá de Henares,Spain,No,,,nothing found,best judgment (not confirmed),,,https://www.turismoalcala.es/turismo/museo-esculturas-al-aire-libre-museal/,Q3133255
+986,Museum of Colonial Art,Bogotá,Colombia,Yes,Colecciones Colombianas,https://colecciones.mincultura.gov.co,,best judgment (not confirmed),,,http://www.museocolonial.gov.co,Q3329577
+987,Istanbul Contemporary Art Museum,Istanbul,Turkey,No,,,nothing found,best judgment (not confirmed),,,http://www.istanbulmuseum.org/,Q3329580
+988,Museum of Contemporary Art Shanghai,Shanghai,People's Republic of China,No,,,nothing found,best judgment (not confirmed),,,http://www.mocashanghai.org,Q3329586
+989,Okura Museum of Art,Toranomon,Japan,No,,,nothing found,best judgment (not confirmed),,,https://www.shukokan.org/,Q3329598
+990,National Art Gallery,Kuala Lumpur,Malaysia,No,,,nothing found,best judgment (not confirmed),,,http://www.artgallery.gov.my/,Q3294835
+991,Museo Tamayo Arte Contemporáneo,Miguel Hidalgo,Mexico,Yes,Museum website,https://www.museotamayo.org/coleccion,,web check,,,http://www.museotamayo.org,Q3330551
+992,Centro de Arte Contemporáneo de Málaga,Málaga,Spain,No,,,nothing found,best judgment (not confirmed),,,http://www.cacmalaga.org,Q3664802
+993,Florina Museum of Modern Art,Florina,Greece,Yes,Museum website,https://www.mstf.gr/syllogh/,,web check,,,http://www.mstf.gr/el/home/,Q3557814
+994,Museo Municipal de Bellas Artes de Santa Cruz de Tenerife,Santa Cruz de Tenerife,Spain,No,,,nothing found,best judgment (not confirmed),,,http://www.santacruzdetenerife.es/areas/cultura/museo-municipal-de-bellas-artes/,Q3565234
+995,Museum Geelvinck-Hinlopen,Amsterdam,Netherlands,No,,,nothing found,best judgment (not confirmed),,,http://www.geelvinckhinlopenhuis.nl/,Q372829
+996,Stieglitz Museum of Applied Arts,Saint Petersburg,Russia,Yes,Goskatalog (Russian state catalogue),https://goskatalog.ru,,national catalogue rule,,,http://stieglitzmuseum.ru,Q3867648
+997,Museum of Russian Art,New Jersey,United States,Yes,Museum website (TMORA collection online),https://tmora.org/collection-online/,,web check,,,http://moramuseum.org/,Q4044655
+998,Alicante Museum of Contemporary Art,Alicante,Spain,Yes,Museum website,https://www.maca-alicante.es/index.php/colecciones/arte-siglo-xx/ff65cb99-7e43-4fc3-9f8b-09c2721c5310,,Wikidata / website scan,,,http://www.maca-alicante.es/,Q4725678
+999,Beelden aan Zee,The Hague,Netherlands,No,,,highlights only,best judgment (not confirmed),,,http://www.beeldenaanzee.nl,Q477275
+1000,Ian Potter Centre,Melbourne,Australia,Yes,NGV website,https://www.ngv.vic.gov.au/explore/collection/,,web check,,,http://www.fedsquare.com/culture/the-ian-potter-centre-ngv-australia/,Q4350417
