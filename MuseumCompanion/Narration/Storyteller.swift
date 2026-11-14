@@ -5,16 +5,21 @@ import Observation
 /// Decides what is said about an artwork and produces it as a stream of sentences, so the
 /// narrator can start speaking the first one while the rest is still being written.
 ///
-/// - Van Gogh Museum: the title, then the museum's own description.
-/// - Rijksmuseum: the title and artist straight away (covering the research and writing time),
-///   then a narration written by the `NarrationWriter` from the museum's texts and the open web.
-///   If the writer isn't available or fails, the museum's English text, or failing that the
-///   start of the best web source, is read instead.
+/// - A narration written ahead of time (it came with the museum's pack): the title and artist,
+///   then that narration. Nothing is researched or written on the phone.
+/// - Otherwise: the title and artist straight away (covering the research and writing time),
+///   then a narration written live by the `NarrationWriter` from the museum's texts plus the
+///   sources that came with the pack, or without those, the open web. If the writer isn't
+///   available or fails, the museum's English text, or failing that the start of the best
+///   source, is read instead.
 @MainActor @Observable
 final class Storyteller {
     /// What happened during the latest narration, for the debug overlay.
     struct Report: Equatable {
+        /// The sources beyond the museum's own texts: from the web, or from the pack (`sourcesFromPack`).
         var webSources: [String] = []
+        /// The sources came with the museum's pack, so nothing was looked up on the web.
+        var sourcesFromPack = false
         var timedOut: [String] = []
         var gatherTime: Duration?
         /// From the artwork being recognized to the writer's first complete sentence.
@@ -47,7 +52,7 @@ final class Storyteller {
     }
 
     /// The material about `artwork`: what the narration was written from if it's the same
-    /// artwork, otherwise gathered now (Van Gogh Museum works don't gather for their narration).
+    /// artwork, otherwise gathered now (a narration written ahead of time gathers nothing).
     func sources(for artwork: Artwork) async -> [InfoSource] {
         if let gathered, gathered.artworkID == artwork.id { return gathered.info.sources }
         let info = await gatherer.gather(for: artwork)
@@ -72,15 +77,15 @@ final class Storyteller {
                         continuation.yield(Self.forSpeech(sentence))
                     }
                 }
-                if artwork.narrationIsGenerated {
-                    finish.yield(Self.intro(for: artwork))
-                    await self.generatedNarration(for: artwork, start: start, into: finish)
-                } else {
-                    finish.yield(artwork.title + ".")
-                    for sentence in Self.sentences(in: artwork.writeup ?? artwork.creatorInfo ?? "") {
+                if artwork.hasStoredNarration {
+                    finish.yield(Self.storedIntro(for: artwork))
+                    for sentence in Self.sentences(in: artwork.narration ?? "") {
                         finish.yield(sentence)
                     }
-                    report.outcome = "museum text"
+                    report.outcome = "stored narration"
+                } else {
+                    finish.yield(Self.intro(for: artwork))
+                    await self.generatedNarration(for: artwork, start: start, into: finish)
                 }
                 finish.finish()
                 await relay.value
@@ -99,7 +104,8 @@ final class Storyteller {
         let info = await gatherer.gather(for: artwork)
         gathered = (artwork.id, info)
         report.gatherTime = info.elapsed
-        report.webSources = info.sources.map(\.name).filter { !$0.hasPrefix(artwork.museum.displayName) }
+        report.webSources = info.sources.map(\.name).filter { !$0.hasPrefix(artwork.museumName) }
+        report.sourcesFromPack = !artwork.sources.isEmpty
         report.timedOut = info.timedOut
         guard !Task.isCancelled else { return }
 
@@ -140,6 +146,16 @@ final class Storyteller {
         return "\(title), by \(speakable(creator))."
     }
 
+    /// Title and artist before a narration written ahead of time, which tells the dates itself
+    /// when they matter: "The Night Watch, by Rembrandt van Rijn."
+    static func storedIntro(for artwork: Artwork) -> String {
+        let title = spokenTitle(for: artwork)
+        guard let artist = artwork.artist?.trimmingCharacters(in: .whitespacesAndNewlines), !artist.isEmpty else {
+            return title + "."
+        }
+        return "\(title), by \(artist)."
+    }
+
     /// Catalogue date shorthand read the way a person would say it: "c. 1690 - c. 1720" → "circa 1690 to circa 1720".
     nonisolated static func speakable(_ text: String) -> String {
         text.replacingOccurrences(of: #"\bc\.\s*"#, with: "circa ", options: .regularExpression)
@@ -155,7 +171,7 @@ final class Storyteller {
     }
 
     /// Without a writer: the museum's wall text or English description, or the first few
-    /// sentences of the best web article.
+    /// sentences of the best Wikipedia article (from the pack or the web).
     static func fallback(for artwork: Artwork, info: GatheredInfo) -> [String] {
         if let gallery = artwork.galleryText, !gallery.isEmpty {
             return sentences(in: gallery)

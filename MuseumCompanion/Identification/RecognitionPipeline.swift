@@ -9,6 +9,9 @@ import UIKit
 /// being identified at a time (the rest are dropped), and once `requiredAgreement`
 /// consecutive confident results agree on the same artwork, that frame is kept as the
 /// photo, identification stops, and the artwork is handed to narration.
+///
+/// What it recognizes is the catalog of installed museums, which changes as museums are
+/// downloaded and removed (`update(catalog:)`).
 @MainActor @Observable
 final class RecognitionPipeline {
     enum Phase: Equatable {
@@ -31,12 +34,16 @@ final class RecognitionPipeline {
     /// Frames identified in the current or most recent scan. Stops climbing when the scan ends.
     private(set) var framesAnalyzed = 0
     /// Catalog artworks the identifier can recognize, once prepared. Fewer than the catalog means
-    /// reference vectors are missing (e.g. the bundled index wasn't rebuilt for new artworks).
+    /// some have no reference vectors (only possible with an identifier that embeds the pack
+    /// images itself and couldn't read some of them).
     private(set) var indexedCount: Int?
 
     @ObservationIgnored var onLock: ((Artwork) -> Void)?
+    /// Called when a catalog update stops a scan that was under way, so the camera can stop too.
+    @ObservationIgnored var onScanInterrupted: (() -> Void)?
 
-    let catalog: ArtworkCatalog
+    /// The installed museums' artworks: what the identifier is matching against.
+    private(set) var catalog: ArtworkCatalog
     let identifier: any ArtworkIdentifier
     /// Consecutive confident frames that must agree before committing. 2 trades a
     /// few tens of milliseconds for not announcing a misread from a single blurry frame.
@@ -44,9 +51,16 @@ final class RecognitionPipeline {
 
     @ObservationIgnored private let gate = FrameGate()
     @ObservationIgnored private var streak: (artworkID: String, count: Int, firstSeen: ContinuousClock.Instant)?
+    /// The newest catalog asked for, and how many updates have been asked for: an update that's
+    /// no longer the newest when its turn comes is skipped.
+    @ObservationIgnored private var requestedCatalog: ArtworkCatalog
+    @ObservationIgnored private var updateRequests = 0
+    /// The latest update. The next one waits for it, so they run one at a time, in order.
+    @ObservationIgnored private var updateTask: Task<Void, Never>?
 
     init(catalog: ArtworkCatalog, identifier: any ArtworkIdentifier) {
         self.catalog = catalog
+        self.requestedCatalog = catalog
         self.identifier = identifier
     }
 
@@ -57,19 +71,58 @@ final class RecognitionPipeline {
         }
     }
 
+    /// At launch: get the identifier ready (loading its model) for the newest catalog asked for,
+    /// even if that's still the empty one.
     func prepare() async {
+        await update(catalog: requestedCatalog)
+    }
+
+    /// Switch to another catalog: a museum was installed, updated or removed. A scan under way
+    /// stops. A result on screen stays, even if its museum was removed: an `Artwork` carries
+    /// everything shown about it.
+    ///
+    /// Updates run one at a time, in order, and one that a newer catalog has superseded by the
+    /// time its turn comes is skipped, so the newest catalog always wins. Returns once this
+    /// update has been applied or skipped.
+    func update(catalog: ArtworkCatalog) async {
+        requestedCatalog = catalog
+        updateRequests += 1
+        let request = updateRequests
+        let previous = updateTask
+        let task = Task { [weak self] in
+            await previous?.value
+            guard let self, request == self.updateRequests else { return }
+            await self.apply(catalog, request: request)
+        }
+        updateTask = task
+        await task.value
+    }
+
+    private func apply(_ catalog: ArtworkCatalog, request: Int) async {
+        if phase == .scanning {
+            stopScanning()
+            onScanInterrupted?()
+        }
+        if !isShowingResult { phase = .loading(progress: 0) }
         do {
             try await identifier.prepare(catalog: catalog) { [weak self] progress in
                 Task { @MainActor in
-                    guard let self, case .loading = self.phase else { return }
+                    guard let self, request == self.updateRequests, case .loading = self.phase else { return }
                     self.phase = .loading(progress: progress)
                 }
             }
+            self.catalog = catalog
             indexedCount = await identifier.indexedCount
-            phase = .idle
+            // Ready, unless a result is on screen or the visitor started a new scan from it meanwhile.
+            if case .loading = phase { phase = .idle }
         } catch {
-            phase = .failed(error.localizedDescription)
+            if case .loading = phase { phase = .failed(error.localizedDescription) }
         }
+    }
+
+    private var isShowingResult: Bool {
+        if case .locked = phase { return true }
+        return false
     }
 
     /// Start identifying camera frames, clearing the previous result.
@@ -82,6 +135,13 @@ final class RecognitionPipeline {
         streak = nil
         framesAnalyzed = 0
         gate.isAccepting = true
+    }
+
+    /// Put away the result on screen without scanning: there's nothing left to recognize (every
+    /// museum was removed while it was showing), so Identify goes back to the start instead.
+    func clearResult() {
+        guard case .locked = phase else { return }
+        phase = .idle
     }
 
     /// Stop a scan without a result (the user cancelled, or the camera couldn't start).

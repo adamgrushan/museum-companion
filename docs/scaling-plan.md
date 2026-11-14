@@ -8,7 +8,7 @@ The idea: **everything a visit needs is prepared ahead of time on our servers**,
 
 | Data | Lives in | Made when | Used for | Status |
 |---|---|---|---|---|
-| **Fingerprints** (DINOv3-S, 768 numbers per work) | All ~1M on our server. Each museum's ~1K in that museum's download. | When a museum is added | Identifying on every camera frame, on the phone. The server search is the fallback (loans, unknown museum). | Proposed. How accuracy holds up as the index grows is being measured (`research/identification/bench_scale.py`). |
+| **Fingerprints** (DINOv3-S, 768 numbers per work) | All ~1M on our server. Each museum's ~1K in that museum's download. | When a museum is added | Identifying on every camera frame, on the phone. The server search is the fallback (loans, unknown museum). | Proposed, now measured ([identification-at-scale.md](identification-at-scale.md)): at 1M works, roughly 69–79% of known works are named, against 93–94% for one museum. |
 | **Images** | Our cloud: object storage behind a CDN | When a museum is added | Thumbnails in the app; fingerprinting again when the model changes | Agreed |
 | **Source material**: the museum's record, wall text, description and provenance, plus Wikipedia and Wikidata | Our cloud database, copied into the museum's download | When a museum is added; refreshed on a schedule | Writing the narration; grounding follow-up answers, offline | Agreed |
 | **Narration** (the spoken summary) | Our cloud database, copied into the museum's download | **Written ahead of time**, when a museum is added | Spoken as soon as the work is identified | Agreed |
@@ -62,5 +62,8 @@ Today's live writer stays as the **fallback** for works without a stored narrati
 - **Which model writes the narrations.** Compare candidates on the same paintings as `docs/narration-samples.md`.
 - **Languages at launch.** Either write each language ahead of time, or write in English and translate on the phone.
 - **Text or audio in the pack.** Recorded audio would come to roughly 700 MB per museum per language (1,000 works × ~1.5 min). Shipping text and speaking it on the phone (Kokoro, as today) keeps packs small. Streaming recorded audio from a CDN is the alternative, but it needs the network.
-- **Fingerprints on the phone: per museum or global.** Waiting on the scale measurement.
+- **Fingerprints on the phone: per museum or global.** The measurement ([identification-at-scale.md](identification-at-scale.md)) favours per museum:
+  - Searching the museums nearby keeps the app naming ~93% of known works.
+  - A 1M global index would name roughly 69–79%, and other versions of the same work (studies, copies, prints from the same plate) can get the wrong copy named.
+  - A global search still fits as the fallback, if it uses the visitor's location or a stricter rule.
 - **Rights.** Many museums' images and texts are copyrighted (the Van Gogh Museum's are). Storing them and distributing narrations based on them across 1,000 museums needs each museum's permission or an open licence. The Rijksmuseum, the Met, the Art Institute of Chicago and the National Gallery of Art publish CC0 data, but many don't.

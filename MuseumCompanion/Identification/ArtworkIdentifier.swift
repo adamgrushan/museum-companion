@@ -9,12 +9,15 @@ protocol ArtworkIdentifier: Sendable {
     /// Shown in the debug overlay.
     var name: String { get }
 
-    /// One-time setup, e.g. computing or loading reference embeddings for the catalog.
+    /// Get ready to recognize `catalog`'s artworks. Called at launch (possibly with no museums
+    /// installed) and again whenever the installed museums change, one call at a time:
+    /// one-time setup, such as loading a model, belongs in the first call.
     func prepare(catalog: ArtworkCatalog, progress: @escaping @Sendable (Double) -> Void) async throws
 
     /// After `prepare`: how many catalog artworks have reference vectors, i.e. can be recognized at all.
     var indexedCount: Int { get async }
 
+    /// With nothing to match against (no museums installed), a result with no candidates.
     func identify(_ frame: Frame) async throws -> IdentificationResult
 }
 

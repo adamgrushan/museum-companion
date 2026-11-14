@@ -3,7 +3,11 @@
 // used, the writer's plan and the full text.
 //
 // Build: research/narration/build.sh
-// Run:   bin/narration_probe [--single-pass] <collection.json> <objectNumber>...
+// Run:   bin/narration_probe [--single-pass] <pack folder> <objectNumber>...
+//
+// The pack folder is an extracted museum pack: a staged build from tools/packs/build_pack.py
+// (build/packs/<museum-id>/<version>/pack) or a pack.aar extracted with `aa extract`. Artworks are
+// named by object number ("SK-C-5") or by their app ID ("rijksmuseum/SK-C-5").
 import Foundation
 
 func ms(_ d: Duration) -> Int { Int(Double(d.components.seconds) * 1000 + Double(d.components.attoseconds) / 1e15) }
@@ -15,7 +19,12 @@ struct Probe {
         var args = Array(CommandLine.arguments.dropFirst())
         let singlePass = args.first == "--single-pass"
         if singlePass { args.removeFirst() }
-        let artworks = try JSONDecoder().decode([Artwork].self, from: Data(contentsOf: URL(fileURLWithPath: args[0])))
+        guard !args.isEmpty else {
+            print("usage: narration_probe [--single-pass] <pack folder> <objectNumber>...")
+            exit(2)
+        }
+        // Read and checked exactly as the app reads an installed museum.
+        let artworks = try MuseumPack.load(from: URL(fileURLWithPath: args[0], isDirectory: true)).artworks
         let writer = FoundationModelsWriter(planFirst: !singlePass)
         let storyteller = Storyteller(writer: writer)
         let warm = ContinuousClock.now
@@ -23,7 +32,7 @@ struct Probe {
         print("writer: \(writer.name), available: \(writer.isAvailable), prewarm \(ms(.now - warm)) ms\n")
 
         for id in args.dropFirst() {
-            guard let artwork = artworks.first(where: { $0.id == id }) else { print("no \(id)"); continue }
+            guard let artwork = artworks.first(where: { $0.objectNumber == id || $0.id == id }) else { print("no \(id)"); continue }
             print("=== \(artwork.title) — \(artwork.creatorInfo ?? "") [\(id)]")
             let info = await storyteller.gatherer.gather(for: artwork)
             let fitted = FoundationModelsWriter.fitted(info.sources, to: writer.maxSourceCharacters)

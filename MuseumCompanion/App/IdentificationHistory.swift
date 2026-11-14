@@ -4,12 +4,17 @@ import Observation
 /// One time an artwork was identified.
 struct HistoryEntry: Identifiable, Codable, Hashable, Sendable {
     var id = UUID()
+    /// `Artwork.id` (`<museum-id>/<object-number>`). Entries saved before museum packs hold a bare
+    /// object number; `ArtworkCatalog.artwork(withID:)` resolves both.
     let artworkID: String
     let date: Date
-    /// Kept with the entry so the list still reads well if the catalog changes.
+    /// Kept with the entry so the list still reads well when the catalog changes or the museum
+    /// is removed from this device.
     let title: String
     let creatorInfo: String?
-    /// The narration as written, once it's finished (for Rijksmuseum works, generated text).
+    /// Nil in entries saved before museum packs.
+    let museumName: String?
+    /// The narration as heard, once it's finished.
     var narration: String?
 }
 
@@ -35,7 +40,8 @@ final class IdentificationHistory {
     /// Adds an entry for an artwork identified just now and returns its ID.
     @discardableResult
     func record(_ artwork: Artwork, at date: Date = .now) -> HistoryEntry.ID {
-        let entry = HistoryEntry(artworkID: artwork.id, date: date, title: artwork.title, creatorInfo: artwork.creatorInfo)
+        let entry = HistoryEntry(artworkID: artwork.id, date: date, title: artwork.title,
+                                 creatorInfo: artwork.creatorInfo, museumName: artwork.museumName)
         entries.insert(entry, at: 0)
         save()
         return entry.id

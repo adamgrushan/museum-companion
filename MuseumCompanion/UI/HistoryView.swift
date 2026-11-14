@@ -3,6 +3,8 @@ import SwiftUI
 /// The History tab: every artwork identified, newest first, grouped by day and timestamped.
 struct HistoryView: View {
     let history: IdentificationHistory
+    /// The installed museums' artworks, for each entry's image and details. An entry whose museum
+    /// was removed still shows the title, artist and narration saved with it.
     let catalog: ArtworkCatalog?
 
     @State private var confirmsClear = false
@@ -19,7 +21,7 @@ struct HistoryView: View {
             }
             .navigationTitle("History")
             .navigationDestination(for: HistoryEntry.self) { entry in
-                HistoryDetailView(entry: entry, artwork: catalog?.artwork(withID: entry.artworkID), catalog: catalog)
+                HistoryDetailView(entry: entry, artwork: catalog?.artwork(withID: entry.artworkID))
             }
             .toolbar {
                 if !history.entries.isEmpty {
@@ -40,7 +42,7 @@ struct HistoryView: View {
                 Section(Self.title(for: group.day)) {
                     ForEach(group.entries) { entry in
                         NavigationLink(value: entry) {
-                            HistoryRow(entry: entry, artwork: catalog?.artwork(withID: entry.artworkID), catalog: catalog)
+                            HistoryRow(entry: entry, artwork: catalog?.artwork(withID: entry.artworkID))
                         }
                     }
                     .onDelete { offsets in
@@ -77,14 +79,14 @@ struct HistoryView: View {
 
 private struct HistoryRow: View {
     let entry: HistoryEntry
+    /// Nil when its museum isn't installed (any more).
     let artwork: Artwork?
-    let catalog: ArtworkCatalog?
 
     var body: some View {
         HStack(spacing: 12) {
             Group {
                 if let artwork {
-                    ArtworkImageView(artwork: artwork, catalog: catalog, remoteWidth: 200, contentMode: .fill)
+                    ArtworkImageView(artwork: artwork, remoteWidth: 200, contentMode: .fill)
                 } else {
                     Color.secondary.opacity(0.15)
                 }
@@ -102,7 +104,7 @@ private struct HistoryRow: View {
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
                 }
-                if let museum = artwork?.museum.displayName {
+                if let museum = artwork?.museumName ?? entry.museumName {
                     Text(museum)
                         .font(.caption)
                         .foregroundStyle(.tertiary)
@@ -120,14 +122,14 @@ private struct HistoryRow: View {
 /// A past identification: the artwork, when it was seen, and the narration from that visit.
 private struct HistoryDetailView: View {
     let entry: HistoryEntry
+    /// Nil when its museum isn't installed (any more).
     let artwork: Artwork?
-    let catalog: ArtworkCatalog?
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 if let artwork {
-                    ArtworkImageView(artwork: artwork, catalog: catalog)
+                    ArtworkImageView(artwork: artwork)
                         .frame(maxWidth: .infinity)
                         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                 }
@@ -138,9 +140,8 @@ private struct HistoryDetailView: View {
                     if let creator = entry.creatorInfo {
                         Text(creator).font(.headline).foregroundStyle(.secondary)
                     }
-                    if let artwork {
-                        Text([artwork.details, artwork.museum.displayName].compactMap { $0 }.joined(separator: " · "))
-                            .font(.subheadline).foregroundStyle(.secondary)
+                    if let details {
+                        Text(details).font(.subheadline).foregroundStyle(.secondary)
                     }
                     Label(entry.date.formatted(date: .complete, time: .shortened), systemImage: "clock")
                         .font(.subheadline)
@@ -148,16 +149,16 @@ private struct HistoryDetailView: View {
                         .padding(.top, 2)
                 }
 
-                if let text = entry.narration ?? artwork?.writeup {
+                if let text = entry.narration ?? artwork?.narration ?? artwork?.writeup {
                     Text(text)
                         .font(.body)
                         .lineSpacing(3)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
 
-                if let artwork {
-                    Link(destination: artwork.url) {
-                        Label("View on the \(artwork.museum.displayName) website", systemImage: "arrow.up.right.square")
+                if let artwork, let url = artwork.url {
+                    Link(destination: url) {
+                        Label("View on the \(artwork.museumName) website", systemImage: "arrow.up.right.square")
                             .font(.footnote)
                     }
                 }
@@ -166,5 +167,11 @@ private struct HistoryDetailView: View {
             .padding(.bottom, 24)
         }
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    /// Medium and size, and the museum (saved with the entry, so it's known even once removed).
+    private var details: String? {
+        let parts = [artwork?.details, artwork?.museumName ?? entry.museumName].compactMap { $0 }.filter { !$0.isEmpty }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 }

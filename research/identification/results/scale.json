@@ -1,0 +1,256 @@
+{
+ "catalog_size": 1304,
+ "pool_size": 5011,
+ "photos_known": 936,
+ "photos_unknown": 210,
+ "app_rule": [
+  0.82,
+  0.08
+ ],
+ "measured": [
+  {
+   "index_size": 1304,
+   "app_rule": {
+    "top1": 0.9946581196581197,
+    "known_correct": 0.9262820512820513,
+    "known_wrong": 0.0,
+    "unknown_named": 0.014285714285714285
+   },
+   "retuned": {
+    "rule": [
+     0.81,
+     0.07
+    ],
+    "top1": 0.9946581196581197,
+    "known_correct": 0.9412393162393162,
+    "known_wrong": 0.0,
+    "unknown_named": 0.01904761904761905
+   }
+  },
+  {
+   "index_size": 2004,
+   "app_rule": {
+    "top1": 0.9933226495726496,
+    "known_correct": 0.9255341880341881,
+    "known_wrong": 0.0,
+    "unknown_named": 0.016904761904761905
+   },
+   "retuned": {
+    "rule": [
+     0.81,
+     0.075
+    ],
+    "top1": 0.9933226495726496,
+    "known_correct": 0.9375,
+    "known_wrong": 0.0,
+    "unknown_named": 0.017619047619047618
+   }
+  },
+  {
+   "index_size": 3004,
+   "app_rule": {
+    "top1": 0.9927884615384616,
+    "known_correct": 0.924198717948718,
+    "known_wrong": 0.0,
+    "unknown_named": 0.02214285714285714
+   },
+   "retuned": {
+    "rule": [
+     0.765,
+     0.09
+    ],
+    "top1": 0.9927884615384616,
+    "known_correct": 0.9302350427350428,
+    "known_wrong": 0.0,
+    "unknown_named": 0.019761904761904762
+   }
+  },
+  {
+   "index_size": 5004,
+   "app_rule": {
+    "top1": 0.9918269230769231,
+    "known_correct": 0.9220619658119659,
+    "known_wrong": 0.0,
+    "unknown_named": 0.02642857142857143
+   },
+   "retuned": {
+    "rule": [
+     0.765,
+     0.09
+    ],
+    "top1": 0.9918269230769231,
+    "known_correct": 0.928258547008547,
+    "known_wrong": 0.0,
+    "unknown_named": 0.01904761904761905
+   }
+  },
+  {
+   "index_size": 6315,
+   "app_rule": {
+    "top1": 0.9914529914529915,
+    "known_correct": 0.9209401709401709,
+    "known_wrong": 0.0,
+    "unknown_named": 0.02857142857142857
+   },
+   "retuned": {
+    "rule": [
+     0.765,
+     0.09
+    ],
+    "top1": 0.9914529914529915,
+    "known_correct": 0.9273504273504274,
+    "known_wrong": 0.0,
+    "unknown_named": 0.01904761904761905
+   }
+  }
+ ],
+ "modelled": [
+  {
+   "index_size": 6315,
+   "app_rule": {
+    "top1": 0.9916666666666667,
+    "known_correct": 0.920352564102564,
+    "known_wrong": 0.00042735042735042735,
+    "unknown_named": 0.018333333333333333
+   },
+   "retuned": {
+    "rule": [
+     0.81,
+     0.075
+    ],
+    "top1": 0.9916666666666667,
+    "known_correct": 0.9326388888888889,
+    "known_wrong": 0.00042735042735042735,
+    "unknown_named": 0.019285714285714285
+   }
+  },
+  {
+   "index_size": 100000,
+   "app_rule": {
+    "top1": 0.9770299145299145,
+    "known_correct": 0.8670940170940171,
+    "known_wrong": 0.001388888888888889,
+    "unknown_named": 0.028095238095238097
+   },
+   "retuned": {
+    "rule": [
+     0.845,
+     0.075
+    ],
+    "top1": 0.9770299145299145,
+    "known_correct": 0.8574252136752136,
+    "known_wrong": 0.0016025641025641025,
+    "unknown_named": 0.019523809523809523
+   }
+  },
+  {
+   "index_size": 300000,
+   "app_rule": {
+    "top1": 0.9581196581196582,
+    "known_correct": 0.8314102564102565,
+    "known_wrong": 0.0035256410256410257,
+    "unknown_named": 0.030952380952380953
+   },
+   "retuned": {
+    "rule": [
+     0.815,
+     0.095
+    ],
+    "top1": 0.9581196581196582,
+    "known_correct": 0.7850961538461538,
+    "known_wrong": 0.002403846153846154,
+    "unknown_named": 0.02
+   }
+  },
+  {
+   "index_size": 1000000,
+   "app_rule": {
+    "top1": 0.9291666666666667,
+    "known_correct": 0.7846688034188034,
+    "known_wrong": 0.00405982905982906,
+    "unknown_named": 0.02738095238095238
+   },
+   "retuned": {
+    "rule": [
+     0.8,
+     0.105
+    ],
+    "top1": 0.9291666666666667,
+    "known_correct": 0.7197115384615385,
+    "known_wrong": 0.00219017094017094,
+    "unknown_named": 0.02
+   }
+  }
+ ],
+ "validation": [
+  {
+   "index_size": 6315,
+   "app_rule": {
+    "top1": 0.9866452991452992,
+    "known_correct": 0.9052350427350427,
+    "known_wrong": 0.0012286324786324786,
+    "unknown_named": 0.02666666666666667
+   },
+   "retuned": {
+    "rule": [
+     0.835,
+     0.08
+    ],
+    "top1": 0.9866452991452992,
+    "known_correct": 0.8966880341880342,
+    "known_wrong": 0.0011752136752136752,
+    "unknown_named": 0.02
+   },
+   "fitted_on": 501
+  },
+  {
+   "index_size": 6315,
+   "app_rule": {
+    "top1": 0.9888354700854701,
+    "known_correct": 0.9076388888888889,
+    "known_wrong": 0.0003205128205128205,
+    "unknown_named": 0.021666666666666667
+   },
+   "retuned": {
+    "rule": [
+     0.825,
+     0.07
+    ],
+    "top1": 0.9888354700854701,
+    "known_correct": 0.9162393162393162,
+    "known_wrong": 0.00042735042735042735,
+    "unknown_named": 0.019523809523809523
+   },
+   "fitted_on": 1002
+  }
+ ],
+ "whole_pool_false_names": [
+  {
+   "photo": "SK-A-2084_hard.jpg",
+   "known": false,
+   "truth": "SK-A-2084",
+   "score": 0.842,
+   "distractor": "nga-75865",
+   "distractor_title": "The image shows a person's upper body from the shoulders up. The person is facing slightly to the right with their head turned towards the viewer. Their facial ",
+   "distractor_kind": "other"
+  },
+  {
+   "photo": "SK-A-2084_easy.jpg",
+   "known": false,
+   "truth": "SK-A-2084",
+   "score": 0.834,
+   "distractor": "nga-75865",
+   "distractor_title": "The image shows a person's upper body from the shoulders up. The person is facing slightly to the right with their head turned towards the viewer. Their facial ",
+   "distractor_kind": "other"
+  },
+  {
+   "photo": "SK-A-2084_medium.jpg",
+   "known": false,
+   "truth": "SK-A-2084",
+   "score": 0.829,
+   "distractor": "nga-75865",
+   "distractor_title": "The image shows a person's upper body from the shoulders up. The person is facing slightly to the right with their head turned towards the viewer. Their facial ",
+   "distractor_kind": "other"
+  }
+ ]
+}

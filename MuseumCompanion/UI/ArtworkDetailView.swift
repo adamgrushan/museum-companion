@@ -1,11 +1,12 @@
 import SwiftUI
 
 /// Full-screen page for a recognized artwork: the image, what it is, and the narration text
-/// (for Rijksmuseum works, the generated narration as it's written), then the visitor's
-/// follow-up questions and their answers. Shown until the visitor taps Identify to scan the
-/// next one.
+/// (a narration written live appears as it's written), then the visitor's follow-up questions
+/// and their answers. Shown until the visitor taps Identify to scan the next one.
 struct ArtworkDetailView: View {
     let artwork: Artwork
+    /// Not needed by the page any more (an artwork carries its own image and texts); part of the
+    /// initializer ContentView calls.
     let catalog: ArtworkCatalog
     let capturedPhoto: UIImage?
     let narrationText: String
@@ -30,17 +31,15 @@ struct ArtworkDetailView: View {
                         if let creator = artwork.creatorInfo {
                             Text(creator).font(.headline).foregroundStyle(.secondary)
                         }
-                        Text([artwork.details, artwork.museum.displayName].compactMap { $0 }.joined(separator: " · "))
+                        Text([artwork.details, artwork.museumName].compactMap { $0 }.joined(separator: " · "))
                             .font(.subheadline).foregroundStyle(.secondary)
                     }
 
-                    if let text = bodyText {
-                        Text(text)
-                            .font(.body)
-                            .lineSpacing(3)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .animation(.default, value: text)
-                    }
+                    Text(bodyText)
+                        .font(.body)
+                        .lineSpacing(3)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .animation(.default, value: bodyText)
 
                     // The conversation belongs to this artwork, so it lives with its text,
                     // not with the navigation buttons.
@@ -53,9 +52,11 @@ struct ArtworkDetailView: View {
                             .transition(.opacity)
                     }
 
-                    Link(destination: artwork.url) {
-                        Label("View on the \(artwork.museum.displayName) website", systemImage: "arrow.up.right.square")
-                            .font(.footnote)
+                    if let url = artwork.url {
+                        Link(destination: url) {
+                            Label("View on the \(artwork.museumName) website", systemImage: "arrow.up.right.square")
+                                .font(.footnote)
+                        }
                     }
                 }
                 .padding(.horizontal, 20)
@@ -95,18 +96,19 @@ struct ArtworkDetailView: View {
         }
     }
 
-    /// Generated narrations show what's being said; museum texts show the description.
-    private var bodyText: String? {
-        if artwork.narrationIsGenerated {
-            return narrationText.isEmpty ? "Researching this work…" : narrationText
+    /// A narration written ahead of time is shown whole; one written live shows what's been
+    /// said so far.
+    private var bodyText: String {
+        if artwork.hasStoredNarration, let narration = artwork.narration {
+            return narration.trimmingCharacters(in: .whitespacesAndNewlines)
         }
-        return artwork.writeup
+        return narrationText.isEmpty ? "Researching this work…" : narrationText
     }
 
     /// The collection image, with the frame the camera captured as a small inset.
     private var artworkImage: some View {
         ZStack(alignment: .bottomLeading) {
-            ArtworkImageView(artwork: artwork, catalog: catalog)
+            ArtworkImageView(artwork: artwork)
                 .frame(maxWidth: .infinity)
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
 

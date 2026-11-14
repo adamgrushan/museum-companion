@@ -26,7 +26,7 @@ struct DebugOverlay: View {
             row("lock → audio", narrator.timeToFirstAudio.map(ms))
             let report = storyteller.report
             if report.gatherTime != nil || !report.outcome.isEmpty {
-                row("web info", report.gatherTime.map { "\(report.webSources.count) sources · \(ms($0))" + (report.timedOut.isEmpty ? "" : " · timed out: \(report.timedOut.joined(separator: ", "))") })
+                row(report.sourcesFromPack ? "pack info" : "web info", report.gatherTime.map { "\(report.webSources.count) sources · \(ms($0))" + (report.timedOut.isEmpty ? "" : " · timed out: \(report.timedOut.joined(separator: ", "))") })
                 row("written 1st sentence", report.firstWrittenSentence.map(ms))
                 if !report.outcome.isEmpty {
                     Text("narration: \(report.outcome)").lineLimit(2).foregroundStyle(.white.opacity(0.7))

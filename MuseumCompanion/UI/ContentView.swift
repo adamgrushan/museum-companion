@@ -3,12 +3,24 @@ import SwiftUI
 
 struct ContentView: View {
     @Bindable var model: AppModel
+    /// Opens the Museums tab, from the empty state shown until a museum is downloaded.
+    let onChooseMuseum: @MainActor () -> Void
     @State private var pickedPhoto: PhotosPickerItem?
     /// Timings on the artwork page are hidden unless asked for; the camera shows them by default.
     @State private var showsResultTimings = false
 
     private var phase: RecognitionPipeline.Phase? { model.pipeline?.phase }
     private var isScanning: Bool { phase == .scanning }
+
+    /// No museum downloaded, so there's nothing to recognize: the visitor is sent to the Museums
+    /// tab instead of the Identify button. A scan or result already on screen stays.
+    private var showsNoMuseums: Bool {
+        guard !model.hasMuseums else { return false }
+        switch phase {
+        case .scanning, .locked: return false
+        default: return true
+        }
+    }
 
     var body: some View {
         Group {
@@ -21,6 +33,7 @@ struct ContentView: View {
             }
         }
         .animation(.snappy, value: phase)
+        .animation(.snappy, value: model.hasMuseums)
         .onChange(of: pickedPhoto) { _, item in
             guard let item else { return }
             Task {
@@ -106,25 +119,83 @@ struct ContentView: View {
             }
             .foregroundStyle(.white)
         default:
-            VStack(spacing: 20) {
-                Text(idleMessage)
+            if showsNoMuseums {
+                noMuseums
+            } else {
+                VStack(spacing: 20) {
+                    Text(idleMessage)
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 24)
+                    VStack(spacing: 10) {
+                        Button {
+                            Task { await model.scan() }
+                        } label: {
+                            Label("Identify", systemImage: "viewfinder")
+                                .font(.title3.weight(.semibold))
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 6)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .controlSize(.large)
+                        .disabled(!(model.pipeline?.isReady ?? false))
+                        if let recognizes = recognizesCaption {
+                            Text(recognizes)
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                                .multilineTextAlignment(.center)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /// Before any museum is downloaded: what to do first, where the Identify button would be.
+    private var noMuseums: some View {
+        VStack(spacing: 20) {
+            VStack(spacing: 8) {
+                Image(systemName: "building.columns")
+                    .font(.largeTitle)
+                    .imageScale(.large)
+                    .foregroundStyle(.secondary)
+                    .accessibilityHidden(true)
+                Text("No museums yet")
+                    .font(.title2.weight(.semibold))
+                Text("Download the museums you're visiting, and the app will recognize their artworks.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
-                    .padding(.horizontal, 24)
-                Button {
-                    Task { await model.scan() }
-                } label: {
-                    Label("Identify", systemImage: "viewfinder")
-                        .font(.title3.weight(.semibold))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 6)
-                }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
-                .disabled(!(model.pipeline?.isReady ?? false))
             }
+            .padding(.horizontal, 24)
+            .accessibilityElement(children: .combine)
+            Button(action: onChooseMuseum) {
+                Text("Choose Museums")
+                    .font(.title3.weight(.semibold))
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 6)
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
         }
+    }
+
+    /// What Identify can recognize: "Recognizes works at the Rijksmuseum and the Van Gogh Museum",
+    /// or "Recognizes works at 3 museums".
+    private var recognizesCaption: String? {
+        let names = model.library.installed.values.map(\.name)
+            .sorted { $0.localizedStandardCompare($1) == .orderedAscending }
+        switch names.count {
+        case 0: return nil
+        case 1, 2: return "Recognizes works at \(names.map(Self.withArticle).formatted(.list(type: .and)))"
+        default: return "Recognizes works at \(names.count) museums"
+        }
+    }
+
+    /// "the Rijksmuseum"; a name with its own article ("The Broad") keeps it.
+    private static func withArticle(_ name: String) -> String {
+        name.lowercased().hasPrefix("the ") ? name : "the \(name)"
     }
 
     private var timingsVisible: Bool {
@@ -145,12 +216,15 @@ struct ContentView: View {
         HStack {
             StatusPill(phase: phase, cameraStarting: model.cameraState == .starting, setupError: model.setupError)
             Spacer()
-            PhotosPicker(selection: $pickedPhoto, matching: .images) {
-                Image(systemName: "photo.on.rectangle")
-                    .padding(10)
-                    .background(.ultraThinMaterial, in: Circle())
+            // Nothing to match a photo against until a museum is downloaded.
+            if !showsNoMuseums {
+                PhotosPicker(selection: $pickedPhoto, matching: .images) {
+                    Image(systemName: "photo.on.rectangle")
+                        .padding(10)
+                        .background(.ultraThinMaterial, in: Circle())
+                }
+                .accessibilityLabel("Identify a photo")
             }
-            .accessibilityLabel("Identify a photo")
             Button {
                 if case .locked = phase { showsResultTimings.toggle() } else { model.showsDebugOverlay.toggle() }
             } label: {

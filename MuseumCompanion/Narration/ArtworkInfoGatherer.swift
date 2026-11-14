@@ -20,6 +20,19 @@ struct InfoSource: Sendable {
     var kind: Kind = .work
 }
 
+extension InfoSource {
+    /// Source material gathered ahead of time, from the museum's pack.
+    init(_ source: PackSource) {
+        let kind: Kind = switch source.kind {
+        case .record: .record
+        case .work: .work
+        case .subject: .subject
+        case .artist: .artist
+        }
+        self.init(name: source.name, text: source.text, kind: kind)
+    }
+}
+
 /// What the gatherer came back with, and how long it took.
 struct GatheredInfo: Sendable {
     let sources: [InfoSource]
@@ -28,12 +41,13 @@ struct GatheredInfo: Sendable {
     let timedOut: [String]
 }
 
-/// Collects material about an artwork: the museum's own texts (bundled) plus the open web.
-/// Every web request is fired at once, and whatever has arrived when the time budget runs out
-/// is used. The intro (title and artist) plays meanwhile.
+/// Collects material about an artwork: the museum's own texts plus, when the museum's pack has
+/// them, the sources gathered ahead of time in the cloud (instant, offline). Without those it
+/// goes to the open web: every request is fired at once, and whatever has arrived when the time
+/// budget runs out is used. The intro (title and artist) plays meanwhile.
 ///
 /// Sources (all free, no API key):
-/// - the museum's record, gallery wall text, description and provenance (bundled, instant)
+/// - the museum's record, gallery wall text, description and provenance (from the pack, instant)
 /// - the artwork's Wikipedia article: English, else Dutch translated on device
 /// - Wikidata: what the work depicts, its genre, who commissioned it, the artist's teachers and
 ///   pupils; plus the Wikipedia summaries of the people and stories it shows
@@ -58,6 +72,17 @@ struct ArtworkInfoGatherer: Sendable {
     func gather(for artwork: Artwork) async -> GatheredInfo {
         let start = ContinuousClock.now
         var sources = Self.museumSources(for: artwork)
+
+        // Gathered ahead of time and shipped in the pack: no web requests. Same order as the
+        // web's (the work, then what it shows, then the artist), since the writer's character
+        // budget is given out in source order.
+        if !artwork.sources.isEmpty {
+            let packed = artwork.sources.map(InfoSource.init)
+            for kind in [InfoSource.Kind.record, .work, .subject, .artist] {
+                sources += packed.filter { $0.kind == kind }
+            }
+            return GatheredInfo(sources: sources, elapsed: .now - start, timedOut: [])
+        }
 
         // Fire every web request at once. Stop when they've all answered or the budget runs out,
         // whichever comes first. Stragglers are cancelled and not waited for (a translation, for
@@ -112,10 +137,10 @@ struct ArtworkInfoGatherer: Sendable {
         return GatheredInfo(sources: sources, elapsed: .now - start, timedOut: timedOut)
     }
 
-    // MARK: Museum (bundled, instant)
+    // MARK: Museum (from the pack, instant)
 
     static func museumSources(for artwork: Artwork) -> [InfoSource] {
-        let museum = artwork.museum.displayName
+        let museum = artwork.museumName
         var facts = ["Title: \(artwork.title)"]
         if let creator = artwork.creatorInfo { facts.append("Artist and date: \(creator)") }
         // Measurements make awkward narration ("weighing 337 kilograms and 170 kilograms"): keep the medium only.
@@ -129,13 +154,14 @@ struct ArtworkInfoGatherer: Sendable {
         if let gallery = artwork.galleryText, !gallery.isEmpty {
             sources.append(InfoSource(name: "\(museum) gallery text", text: gallery))
         }
-        // English when there is any (for the Rijksmuseum, translated from Dutch ahead of time):
-        // the small writer model leaves Dutch words in its output when it translates while writing.
+        // English when there is any (translated ahead of time when the museum writes in another
+        // language): the small writer model leaves foreign words in its output when it translates
+        // while writing.
         if let english = artwork.writeup, !english.isEmpty {
-            let label = artwork.writeupDutch == nil ? "description" : "description (translated from Dutch)"
+            let label = artwork.writeupDutch == nil ? "description" : "description (translated)"
             sources.append(InfoSource(name: "\(museum) \(label)", text: english))
-        } else if let dutch = artwork.writeupDutch, !dutch.isEmpty {
-            sources.append(InfoSource(name: "\(museum) description (in Dutch)", text: dutch))
+        } else if let original = artwork.writeupDutch, !original.isEmpty {
+            sources.append(InfoSource(name: "\(museum) description (not in English)", text: original))
         }
         if let provenance = artwork.provenance, !provenance.isEmpty {
             sources.append(InfoSource(name: "\(museum) ownership history", text: trimmed(provenance, to: 1500)))
@@ -196,7 +222,7 @@ struct ArtworkInfoGatherer: Sendable {
               let hit = response.query.search.first,
               titleMatches(hit.title, artwork.title),
               let article = await wikipediaArticle(title: hit.title, label: "Wikipedia: \(hit.title)", limit: limit),
-              article.text.contains(artwork.museum.displayName) else { return nil }
+              article.text.contains(artwork.museumName) else { return nil }
         return article
     }
 

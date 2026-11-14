@@ -3,8 +3,9 @@ import Foundation
 
 /// Reference vectors for every artwork in the catalog, plus brute-force nearest-neighbour search.
 ///
-/// Brute force is the right call at museum scale: 600 artworks × 768 dims is well under a
-/// millisecond. An approximate index only starts to matter around hundreds of thousands of works.
+/// Brute force is the right call for the museums one visitor installs: 600 artworks × 768 dims is
+/// well under a millisecond, and the time grows linearly with the artworks. An approximate index
+/// only starts to matter around hundreds of thousands of works.
 struct EmbeddingIndex: Codable, Sendable {
     enum Metric: String, Codable, Sendable {
         /// Vectors are L2-normalised; score = cosine similarity (higher is better).
@@ -20,6 +21,18 @@ struct EmbeddingIndex: Codable, Sendable {
 
     init(metric: Metric) {
         self.metric = metric
+    }
+
+    /// An index over vectors computed elsewhere, e.g. the fingerprints that come with museum packs.
+    /// - Parameter vectors: Row-major, one row of `dimension` values per ID, in `ids` order:
+    ///   `ids.count × dimension` values in all.
+    init(metric: Metric, ids: [String], dimension: Int, vectors: [Float]) {
+        precondition(vectors.count == ids.count * dimension,
+                     "EmbeddingIndex: \(vectors.count) values for \(ids.count) vectors of \(dimension)")
+        self.metric = metric
+        self.ids = ids
+        self.dimension = dimension
+        self.matrix = vectors
     }
 
     // The vectors are stored as raw Float32 bytes: a property list of numbers is ~2.5× larger
@@ -84,14 +97,7 @@ struct EmbeddingIndex: Codable, Sendable {
 
     // MARK: Cache
 
-    /// A prebuilt index shipped in the app bundle as `index-<model>.plist` (built on a Mac by the
-    /// app harness's build-index mode), so artworks without bundled reference images can be identified.
-    static func bundled(named name: String, in bundle: Bundle = .main) -> EmbeddingIndex? {
-        guard let url = bundle.url(forResource: "index-\(name)", withExtension: "plist"),
-              let data = try? Data(contentsOf: url) else { return nil }
-        return try? PropertyListDecoder().decode(EmbeddingIndex.self, from: data)
-    }
-
+    /// For identifiers that compute their own reference vectors on device (`FeaturePrintIdentifier`).
     static func cached(named name: String, in directory: URL = .cachesDirectory) -> EmbeddingIndex? {
         guard let data = try? Data(contentsOf: cacheURL(name, in: directory)) else { return nil }
         return try? PropertyListDecoder().decode(EmbeddingIndex.self, from: data)

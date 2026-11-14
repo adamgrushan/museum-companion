@@ -2,6 +2,8 @@ import SwiftUI
 
 @main
 struct MuseumCompanionApp: App {
+    /// Museum downloads continue in the background, and iOS relaunches the app through it.
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var model = AppModel()
 
     var body: some Scene {

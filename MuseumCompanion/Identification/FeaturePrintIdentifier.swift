@@ -19,6 +19,8 @@ actor FeaturePrintIdentifier: ArtworkIdentifier {
         self.minMargin = minMargin
     }
 
+    /// Embeds every pack image in `catalog` itself (packs only carry fingerprints for the Core ML
+    /// model), and caches the result per catalog version.
     func prepare(catalog: ArtworkCatalog, progress: @escaping @Sendable (Double) -> Void) async throws {
         let cacheName = "featureprint-\(catalog.referenceVersion)"
         if let cached = EmbeddingIndex.cached(named: cacheName) {
@@ -36,12 +38,18 @@ actor FeaturePrintIdentifier: ArtworkIdentifier {
         }
         index.save(named: cacheName)
         self.index = index
+        progress(1)
     }
 
     var indexedCount: Int { index.count }
 
     func identify(_ frame: Frame) async throws -> IdentificationResult {
         let start = ContinuousClock.now
+        // Read once: `prepare` can switch the index while this frame is being analysed.
+        let index = self.index
+        guard !index.isEmpty else {
+            return IdentificationResult(candidates: [], isConfident: false, inferenceTime: .now - start, detail: "no artworks indexed")
+        }
         let request = Self.makeRequest()
         let observation: FeaturePrintObservation = switch frame.image {
         case .pixelBuffer(let buffer): try await request.perform(on: buffer, orientation: frame.orientation)

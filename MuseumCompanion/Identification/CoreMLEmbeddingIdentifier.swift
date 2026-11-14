@@ -21,7 +21,9 @@ enum IdentifierError: LocalizedError {
 
 /// On-device embedding retrieval with a Core ML image encoder converted by
 /// `research/identification/convert_coreml.py`: RGB image in, feature vector out
-/// (L2-normalised here), matched against the catalog by cosine similarity.
+/// (L2-normalised here), matched by cosine similarity against the installed museum packs'
+/// fingerprints. Those are computed in the cloud with this same model and image preparation
+/// (`referenceEmbedding(for:)`), so nothing is embedded on the phone but the camera frames.
 ///
 /// Per frame it embeds both the whole frame and the painting found by `PaintingCropper`,
 /// and keeps whichever matches more confidently.
@@ -50,6 +52,8 @@ actor CoreMLEmbeddingIdentifier: ArtworkIdentifier {
     private let minMargin: Float
     private let strongScore: Float
     private let strongMargin: Float
+    /// The image the self-test embeds with both models.
+    private let selfTestImage: URL?
     private let cacheDirectory: URL
     private let cropper = PaintingCropper()
 
@@ -58,6 +62,12 @@ actor CoreMLEmbeddingIdentifier: ArtworkIdentifier {
     private var wholeFrameRequest: CoreMLRequest?
     private var paintingRequest: CoreMLRequest?
     private var index = EmbeddingIndex(metric: .cosine)
+    /// Loading and self-testing the model: started by the first `prepare`, awaited by the rest.
+    private var modelLoading: Task<Void, Error>?
+    /// The newest `prepare` call, and the one whose catalog `index` holds, so an older call that
+    /// resumes late can't put an older catalog back.
+    private var prepareCalls = 0
+    private var indexedCall = 0
 
     /// - Parameters:
     ///   - primary: The model to use when it passes the self-test.
@@ -65,9 +75,12 @@ actor CoreMLEmbeddingIdentifier: ArtworkIdentifier {
     ///   - minScore: Cosine similarity the best match must reach. Calibrate with the benchmark.
     ///   - minMargin: How far the best match must lead the runner-up.
     ///   - strongScore, strongMargin: A match this strong only needs this smaller lead.
+    ///   - selfTestImage: What the self-test embeds. Without one, the first catalog artwork with an
+    ///     image on this device; without that either, the primary model is used untested.
+    ///   - cacheDirectory: Where the self-test's verdict is kept.
     init(name: String, primary: Model, fallback: Model?, minScore: Float, minMargin: Float,
          strongScore: Float = .infinity, strongMargin: Float = 0,
-         cacheDirectory: URL = .cachesDirectory) {
+         selfTestImage: URL? = nil, cacheDirectory: URL = .cachesDirectory) {
         self.name = name
         self.primary = primary
         self.fallback = fallback
@@ -75,6 +88,7 @@ actor CoreMLEmbeddingIdentifier: ArtworkIdentifier {
         self.minMargin = minMargin
         self.strongScore = strongScore
         self.strongMargin = strongMargin
+        self.selfTestImage = selfTestImage
         self.cacheDirectory = cacheDirectory
     }
 
@@ -103,16 +117,64 @@ actor CoreMLEmbeddingIdentifier: ArtworkIdentifier {
         // names 16 more of 936 photos correctly, none wrongly, and lets no more unknown paintings
         // through (the strongest of 210 scores 0.878).
         return CoreMLEmbeddingIdentifier(name: "DINOv3-S", primary: fast, fallback: accurate, minScore: 0.82, minMargin: 0.08,
-                                         strongScore: 0.90, strongMargin: 0.04)
+                                         strongScore: 0.90, strongMargin: 0.04, selfTestImage: bundledSelfTestImage(in: bundle))
+    }
+
+    /// The Night Watch (Rijksmuseum, public domain), bundled so the self-test can run before any
+    /// museum is installed.
+    private static func bundledSelfTestImage(in bundle: Bundle) -> URL? {
+        bundle.url(forResource: "selftest", withExtension: "jpg")
+            ?? bundle.url(forResource: "selftest", withExtension: "jpg", subdirectory: "SelfTest")
     }
 
     // MARK: Preparing
 
+    /// The first call loads and self-tests the model. Every call then switches the index to
+    /// `catalog`'s fingerprints, which takes no time: they came precomputed with the packs. An
+    /// empty catalog only loads the model, so it's ready before the first museum is installed.
     func prepare(catalog: ArtworkCatalog, progress: @escaping @Sendable (Double) -> Void) async throws {
-        let testImage = catalog.artworks.lazy.compactMap { catalog.referenceImageURL(for: $0) }.first
-        let (model, mlModel) = try await loadVerifiedModel(testImage: testImage)
-        activeModel = model
+        prepareCalls += 1
+        let call = prepareCalls
+        if modelLoading == nil {
+            let testImage = selfTestImage ?? catalog.artworks.lazy.compactMap { catalog.referenceImageURL(for: $0) }.first
+            modelLoading = Task { try await self.loadModel(testImage: testImage) }
+        }
+        try await waitForModel()
+        // Overlapping calls all wait for the same model load and may resume in any order:
+        // keep the newest call's catalog.
+        if call > indexedCall {
+            indexedCall = call
+            index = catalog.fingerprints
+        }
+        progress(1)
+    }
 
+    var indexedCount: Int { index.count }
+
+    /// A reference image's fingerprint, made exactly as the index's are: the whole image
+    /// letterboxed to a square (`scaleToFit`), L2-normalised. Museum pack fingerprints are made
+    /// with this (the research harness's `fingerprint-pack` mode), so they match what the phone
+    /// computes. Needs `prepare` (an empty catalog will do).
+    func referenceEmbedding(for imageURL: URL) async throws -> [Float] {
+        try await waitForModel()
+        guard let paintingRequest else { throw IdentifierError.notPrepared }
+        return try Self.embedding(from: try await paintingRequest.perform(on: imageURL))
+    }
+
+    /// Waits for the model load that `prepare` started. A failed load is forgotten, so the next
+    /// `prepare` tries again.
+    private func waitForModel() async throws {
+        guard let loading = modelLoading else { throw IdentifierError.notPrepared }
+        do {
+            try await loading.value
+        } catch {
+            if modelLoading == loading { modelLoading = nil }
+            throw error
+        }
+    }
+
+    private func loadModel(testImage: URL?) async throws {
+        let (model, mlModel) = try await loadVerifiedModel(testImage: testImage)
         let container = try CoreMLModelContainer(model: mlModel)
         // Whole frame: the painting is usually central, so take the middle square.
         var whole = CoreMLRequest(model: container)
@@ -122,41 +184,7 @@ actor CoreMLEmbeddingIdentifier: ArtworkIdentifier {
         painting.cropAndScaleAction = .scaleToFit
         wholeFrameRequest = whole
         paintingRequest = painting
-
-        index = try await loadIndex(modelName: model.url.deletingPathExtension().lastPathComponent,
-                                    catalog: catalog, request: painting, progress: progress)
-    }
-
-    var indexedCount: Int { index.count }
-
-    /// The catalog's reference vectors. The app ships an index built on a Mac from every artwork's
-    /// image, because most Rijksmuseum images aren't bundled and can't be embedded here. It's used
-    /// for every artwork it covers, whatever else in the catalog changed since it was built. Only
-    /// artworks it lacks are embedded on device, from their bundled images, and that result is cached.
-    private func loadIndex(modelName: String, catalog: ArtworkCatalog, request: CoreMLRequest,
-                           progress: @escaping @Sendable (Double) -> Void) async throws -> EmbeddingIndex {
-        let catalogIDs = Set(catalog.artworks.map(\.id))
-        let shipped = EmbeddingIndex.bundled(named: modelName)?.keeping(catalogIDs)
-        if let shipped, shipped.count == catalogIDs.count {
-            progress(1)
-            return shipped
-        }
-        let cacheName = "\(modelName)-\(catalog.referenceVersion)"
-        if let cached = EmbeddingIndex.cached(named: cacheName, in: cacheDirectory) {
-            progress(1)
-            return cached
-        }
-        var index = shipped ?? EmbeddingIndex(metric: .cosine)
-        let indexed = Set(index.ids)
-        let missing = catalog.artworks.filter { !indexed.contains($0.id) }
-        for (position, artwork) in missing.enumerated() {
-            if let url = catalog.referenceImageURL(for: artwork) {
-                index.append(id: artwork.id, vector: try Self.embedding(from: try await request.perform(on: url)))
-            }
-            progress(Double(position + 1) / Double(missing.count))
-        }
-        index.save(named: cacheName, in: cacheDirectory)
-        return index
+        activeModel = model
     }
 
     /// Loads the primary model, or the fallback if the primary disagrees with it on this device.
@@ -211,8 +239,15 @@ actor CoreMLEmbeddingIdentifier: ArtworkIdentifier {
     // MARK: Identifying
 
     func identify(_ frame: Frame) async throws -> IdentificationResult {
-        guard let wholeFrameRequest, let paintingRequest, let activeModel else { throw IdentifierError.notPrepared }
         let start = ContinuousClock.now
+        // Read once: `prepare` can switch the index while this frame is being embedded.
+        let index = self.index
+        // No museums installed: there's nothing to match, so don't spend the model on the frame.
+        guard !index.isEmpty else {
+            return IdentificationResult(candidates: [], isConfident: false, inferenceTime: .now - start,
+                                        detail: "no museums installed")
+        }
+        guard let wholeFrameRequest, let paintingRequest, let activeModel else { throw IdentifierError.notPrepared }
         let image = frame.uprightImage
 
         var candidates = index.nearest(to: try Self.embedding(from: try await wholeFrameRequest.perform(on: image)))
