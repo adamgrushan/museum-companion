@@ -23,25 +23,35 @@ struct SettingsView: View {
                 }
                 Section {
                     Toggle("Open Camera Automatically", isOn: $opensCameraAutomatically)
+                } header: {
+                    heading("Identify")
                 } footer: {
-                    Text("Every time you open the app, the camera starts on Identify, so you can point it at an artwork without tapping Identify. If an artwork is still being narrated, the app stays on it until the narration ends.")
+                    footnote("Opens to the camera, except while narration plays.")
                 }
+                .listRowBackground(Color.clear)
                 Section {
                     NavigationLink {
                         DownloadedMuseumsView(library: library)
                     } label: {
                         LabeledContent("Downloaded Museums", value: library.installed.count.formatted())
                     }
+                } header: {
+                    heading("Museums")
                 } footer: {
-                    Text("The camera recognizes artworks at the museums downloaded to this iPhone. Find more on the Search tab.")
+                    footnote("Identify works at downloaded museums, even offline. Find more in Search.")
                 }
+                .listRowBackground(Color.clear)
                 if account.user != nil {
                     deleteSection
                 }
-                Section("Developer") {
-                    Toggle("Show Timings", isOn: $showsTimings)
+                Section {
+                    Toggle("Show Timing Overlay", isOn: $showsTimings)
+                } header: {
+                    heading("Developer")
                 }
+                .listRowBackground(Color.clear)
             }
+            .galleryForm()
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -49,52 +59,65 @@ struct SettingsView: View {
                     Button("Done") { dismiss() }
                 }
             }
-            .confirmationDialog("Sign out?", isPresented: $confirmsSignOut, titleVisibility: .visible) {
-                Button("Sign Out", role: .destructive) {
-                    Task { await account.signOut() }
-                }
-            } message: {
-                Text("Your Artroom stays on your account, and your history stays on this iPhone for when you sign back in.")
+            // Artroom's own sheet, not a system alert, for what can't be taken back.
+            .confirmSheet(isPresented: $confirmsSignOut, title: "Sign out?",
+                          message: "Your Artroom stays on your account. Your Visits stay on this iPhone for when you sign back in.",
+                          actionTitle: "Sign Out") {
+                Task { await account.signOut() }
             }
-            .confirmationDialog("Delete your account?", isPresented: $confirmsDeletion, titleVisibility: .visible) {
-                Button("Delete Account", role: .destructive) {
-                    Task { await deleteAccount() }
-                }
-            } message: {
-                Text("This permanently deletes your account, username, profile photo, Artroom and the list of people you follow, and your history on this iPhone. It can't be undone.")
+            .confirmSheet(isPresented: $confirmsDeletion, title: "Delete your account?",
+                          message: "This deletes your account, username, profile photo, Artroom and the people you follow, and your Visits on this iPhone. It can't be undone.",
+                          actionTitle: "Delete Account") {
+                Task { await deleteAccount() }
             }
         }
     }
 
+    private func heading(_ title: String) -> some View {
+        Text(title).eyebrow()
+    }
+
+    private func footnote(_ text: String) -> some View {
+        Text(text)
+            .font(.detail)
+            .foregroundStyle(.graphite)
+    }
+
     private func accountSection(_ user: Account.User) -> some View {
-        Section("Account") {
+        Section {
             LabeledContent("Username") { Text(verbatim: "@\(user.username)") }
             if let email = user.email {
                 LabeledContent("Email", value: email)
             }
             Button("Sign Out") { confirmsSignOut = true }
+                .foregroundStyle(.ink)
+        } header: {
+            heading("Account")
         }
+        .listRowBackground(Color.clear)
     }
 
     private var deleteSection: some View {
         Section {
-            Button(role: .destructive) {
+            Button {
                 confirmsDeletion = true
             } label: {
                 HStack {
                     Text("Delete Account")
                     if isDeleting {
                         Spacer()
-                        ProgressView()
+                        GallerySpinner()
                     }
                 }
             }
+            .foregroundStyle(.ink)
             .disabled(isDeleting)
         } footer: {
             if let deletionFailure {
-                Text(deletionFailure).foregroundStyle(.red)
+                Text(deletionFailure).font(.detail).foregroundStyle(.ink)
             }
         }
+        .listRowBackground(Color.clear)
     }
 
     private func deleteAccount() async {

@@ -41,35 +41,40 @@ struct MuseumDetailView: View {
 
     private func page(_ museum: MuseumDetailSummary) -> some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
+            VStack(alignment: .leading, spacing: 24) {
                 header(museum)
-                actions(museum)
                 facts(museum)
-                Text("Download museums before your visit. Recognition and narration then work without a connection.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+                actions(museum)
+                Text("Download before your visit. Identify and narration then work offline.")
+                    .font(.detail)
+                    .foregroundStyle(.graphite)
             }
-            .padding(.horizontal, 20)
-            .padding(.bottom, 24)
+            .padding(.horizontal, 24)
+            .padding(.bottom, 32)
         }
+        .roomWall(.galleryWhite)
     }
 
     private func header(_ museum: MuseumDetailSummary) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(museum.name)
-                .font(.largeTitle.weight(.bold))
+                .font(.wallTitle)
                 .accessibilityAddTraits(.isHeader)
             if let location = museum.location {
                 Text(location)
-                    .font(.title3)
-                    .foregroundStyle(.secondary)
+                    .font(.newsreader(15, relativeTo: .subheadline))
+                    .foregroundStyle(.graphite)
             }
             if let website = museum.website {
                 Link(destination: website) {
-                    Label(Self.displayName(of: website), systemImage: "arrow.up.right.square")
-                        .font(.subheadline)
+                    HStack(spacing: 6) {
+                        Text(Self.displayName(of: website))
+                        Image(systemName: "arrow.up.right").font(.system(size: 12, weight: .medium))
+                    }
                 }
-                .padding(.top, 2)
+                .buttonStyle(.inkText)
+                .font(.newsreader(15, weight: .medium, relativeTo: .subheadline))
+                .padding(.top, 6)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -129,9 +134,10 @@ struct MuseumDetailView: View {
     private func progress(_ fraction: Double?) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             ProgressView(value: min(max(fraction ?? 0, 0), 1))
+                .tint(.galleryInk)
             Text(fraction.map { "Downloading… \(MuseumDownloadFormat.percent($0))%" } ?? "Starting download…")
-                .font(.footnote.monospacedDigit())
-                .foregroundStyle(.secondary)
+                .font(.detail)
+                .foregroundStyle(.graphite)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Downloading")
@@ -141,45 +147,35 @@ struct MuseumDetailView: View {
     private func primaryButton(_ title: LocalizedStringKey, action: @escaping @MainActor () -> Void) -> some View {
         Button(action: action) {
             Text(title)
-                .font(.headline)
-                .frame(maxWidth: .infinity)
         }
-        .buttonStyle(.borderedProminent)
-        .controlSize(.large)
+        .buttonStyle(.inkFill)
     }
 
     private func secondaryButton(_ title: LocalizedStringKey, action: @escaping @MainActor () -> Void) -> some View {
         Button(action: action) {
             Text(title)
-                .font(.headline)
-                .frame(maxWidth: .infinity)
+                .frame(maxWidth: .infinity, minHeight: 44)
         }
-        .buttonStyle(.bordered)
-        .controlSize(.large)
+        .buttonStyle(.inkText)
     }
 
     private func removeButton(_ museum: MuseumDetailSummary) -> some View {
-        Button(role: .destructive) {
+        Button {
             confirmsRemove = true
         } label: {
             Text("Remove from This iPhone")
-                .font(.headline)
-                .frame(maxWidth: .infinity)
+                .frame(maxWidth: .infinity, minHeight: 44)
         }
-        .buttonStyle(.bordered)
-        .controlSize(.large)
+        .buttonStyle(.inkText)
         .disabled(isRemoving)
-        .confirmationDialog("Remove \(museum.name)?", isPresented: $confirmsRemove, titleVisibility: .visible) {
-            Button("Remove", role: .destructive, action: remove)
-        } message: {
-            Text("You can download it again at any time.")
-        }
+        .confirmSheet(isPresented: $confirmsRemove, title: "Remove the \(museum.name)?",
+                      message: "You can download it again at any time.", actionTitle: "Remove", action: remove)
     }
 
     private func note(_ text: LocalizedStringKey) -> some View {
         Text(text)
-            .font(.callout)
-            .foregroundStyle(.secondary)
+            .font(.newsreader(15, relativeTo: .subheadline))
+            .foregroundStyle(.graphite)
     }
 
     private func download(_ museum: MuseumDetailSummary) {
@@ -206,16 +202,14 @@ struct MuseumDetailView: View {
     private func facts(_ museum: MuseumDetailSummary) -> some View {
         let facts = museum.facts
         if !facts.isEmpty {
-            VStack(spacing: 0) {
+            // Detail lines, not a card.
+            VStack(alignment: .leading, spacing: 4) {
                 ForEach(facts.indices, id: \.self) { index in
-                    if index > 0 {
-                        Divider()
-                    }
-                    MuseumFactRow(label: facts[index].label, value: facts[index].value)
+                    Text("\(Text(facts[index].label)) \(Text(facts[index].value).foregroundStyle(.ink))")
+                        .font(.detail)
+                        .foregroundStyle(.graphite)
                 }
             }
-            .padding(.horizontal, 16)
-            .background(.fill.tertiary, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         }
     }
 
@@ -298,7 +292,7 @@ private struct MuseumDetailSummary {
             facts.append(("Download size", MuseumDownloadFormat.size(downloadSize)))
         }
         if let lastUpdated {
-            facts.append(("Last updated", lastUpdated.formatted(date: .abbreviated, time: .omitted)))
+            facts.append(("Last updated", lastUpdated.formatted(Date.FormatStyle(date: .long, time: .omitted, locale: Locale(identifier: "en_GB")))))
         }
         if let sizeOnDisk {
             facts.append(("Size on this iPhone", MuseumDownloadFormat.size(sizeOnDisk)))
@@ -312,35 +306,5 @@ private struct MuseumDetailSummary {
         guard let string, let url = URL(string: string), let scheme = url.scheme?.lowercased(),
               scheme == "https" || scheme == "http", url.host() != nil else { return nil }
         return url
-    }
-}
-
-/// "Artworks    764", stacked at the largest text sizes.
-private struct MuseumFactRow: View {
-    let label: LocalizedStringKey
-    let value: String
-
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
-    var body: some View {
-        Group {
-            if dynamicTypeSize.isAccessibilitySize {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(label)
-                    Text(value)
-                        .foregroundStyle(.secondary)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-            } else {
-                HStack(alignment: .firstTextBaseline, spacing: 12) {
-                    Text(label)
-                    Spacer(minLength: 0)
-                    Text(value)
-                        .foregroundStyle(.secondary)
-                }
-            }
-        }
-        .padding(.vertical, 11)
-        .accessibilityElement(children: .combine)
     }
 }

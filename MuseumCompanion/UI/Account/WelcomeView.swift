@@ -16,36 +16,30 @@ struct WelcomeView: View {
     var body: some View {
         NavigationStack(path: $path) {
             VStack(spacing: 0) {
-                Spacer()
-                VStack(spacing: 16) {
-                    Image(systemName: "building.columns.fill")
-                        .font(.system(size: 64))
-                        .foregroundStyle(.tint)
-                        .accessibilityHidden(true)
+                Spacer(minLength: 24)
+                WelcomeScene()
+                    .padding(.horizontal, -24)
+                VStack(alignment: .leading, spacing: 8) {
                     Text("Artroom")
-                        .font(.largeTitle.weight(.bold))
-                        .multilineTextAlignment(.center)
+                        .font(.wallTitle)
                     Text("Curate a room of the art you love, and visit everyone else's.")
-                        .font(.title3)
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
+                        .font(.wallText)
+                        .foregroundStyle(.graphite)
                 }
-                Spacer()
-                VStack(spacing: 12) {
-                    NavigationLink(value: Route.signUp) {
-                        Text("Create Account").frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.borderedProminent)
-                    NavigationLink(value: Route.signIn) {
-                        Text("Sign In").frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.bordered)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.top, 32)
+                Spacer(minLength: 24)
+                VStack(spacing: 6) {
+                    NavigationLink("Create Account", value: Route.signUp)
+                        .buttonStyle(.inkFill)
+                    NavigationLink("Sign In", value: Route.signIn)
+                        .buttonStyle(.inkText)
+                        .frame(maxWidth: .infinity, minHeight: 48)
                 }
-                .controlSize(.large)
-                .fontWeight(.semibold)
             }
             .padding(.horizontal, 24)
-            .padding(.bottom, 24)
+            .padding(.bottom, 16)
+            .roomWall(.galleryWhite)
             .navigationDestination(for: Route.self) { route in
                 switch route {
                 case .signUp:
@@ -57,6 +51,62 @@ struct WelcomeView: View {
                 }
             }
         }
+    }
+}
+
+/// The icon, walked into: its painting on the wall, the visitor on the floor before it.
+private struct WelcomeScene: View {
+    var body: some View {
+        GeometryReader { proxy in
+            let width = proxy.size.width
+            ZStack(alignment: .top) {
+                // The floor, as in the icon.
+                VStack(spacing: 0) {
+                    Spacer()
+                    Rectangle().fill(.floorLine).frame(height: 2)
+                    Rectangle().fill(.floor)
+                        .overlay {
+                            Rectangle().fill(.floorDeep)
+                                .mask(LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom))
+                        }
+                        .frame(height: 96)
+                }
+                IconPainting()
+                    .frame(width: 168, height: 208)
+                    .position(x: width / 2 - 18, y: 100)
+                VisitorShape()
+                    .fill(.figure)
+                    .frame(width: 66, height: 168)
+                    .position(x: width / 2 + 82, y: 230)
+            }
+        }
+        .frame(height: 330)
+        .accessibilityHidden(true)
+    }
+}
+
+/// The icon's painting: red and orange bands, glowing at the edges, with the only shadow on the wall.
+private struct IconPainting: View {
+    var body: some View {
+        let edge = Color.hex(0xB32B1E)
+        LinearGradient(stops: [
+            .init(color: edge, location: 0), .init(color: edge, location: 0.05),
+            .init(color: .hex(0xF6A348), location: 0.11), .init(color: .hex(0xF6A348), location: 0.49),
+            .init(color: .hex(0x7E1C16), location: 0.56), .init(color: .hex(0x7E1C16), location: 0.65),
+            .init(color: .hex(0xDE3B26), location: 0.72), .init(color: .hex(0xDE3B26), location: 0.92),
+            .init(color: edge, location: 0.97), .init(color: edge, location: 1),
+        ], startPoint: .top, endPoint: .bottom)
+        .overlay(Rectangle().strokeBorder(edge.opacity(0.6), lineWidth: 6).blur(radius: 5))
+        .clipped()
+        .modifier(ArtShadow())
+    }
+}
+
+private struct ArtShadow: ViewModifier {
+    @Environment(\.galleryPalette) private var palette
+
+    func body(content: Content) -> some View {
+        content.shadow(color: palette.artShadow, radius: 8, x: 5, y: 8)
     }
 }
 
@@ -100,6 +150,7 @@ private struct SignUpView: View {
                 fields
             }
         }
+        .galleryForm()
         .navigationTitle(codeEmail == nil ? "Create Account" : "Check Your Email")
         .navigationBarTitleDisplayMode(.inline)
         .disabled(isWorking)
@@ -126,10 +177,11 @@ private struct SignUpView: View {
                     }
             }
         } header: {
-            Text("Username")
+            Text("Username").eyebrow()
         } footer: {
             usernameStatus
         }
+        .listRowBackground(Color.clear)
 
         Section {
             TextField("Email", text: $email)
@@ -146,19 +198,21 @@ private struct SignUpView: View {
                 .submitLabel(.go)
                 .onSubmit { if canSubmit { Task { await signUp() } } }
         } footer: {
-            Text("Passwords need at least \(SignInFields.minimumPasswordLength) characters. Your email is used only to sign in and is never shown to anyone.")
+            Text("At least \(SignInFields.minimumPasswordLength) characters. Your email stays private.")
         }
+        .listRowBackground(Color.clear)
 
         Section {
             SubmitButton(title: "Create Account", isWorking: isWorking) { Task { await signUp() } }
                 .disabled(!canSubmit)
         } footer: {
             if let failure {
-                Text(failure).foregroundStyle(.red)
+                Text(failure).foregroundStyle(.ink)
             } else {
-                Text("Everyone on Artroom can find you by your username and see your profile photo, Top 5, recent additions and favorites.")
+                Text("Anyone on Artroom can find you by username and see your profile photo, Top 5, Collection and Liked.")
             }
         }
+        .listRowBackground(Color.clear)
     }
 
     @ViewBuilder
@@ -168,7 +222,7 @@ private struct SignUpView: View {
         } else {
             switch availability {
             case .unknown:
-                Text("Letters, numbers and underscores. It's how people find you, and it can't be changed.")
+                Text("Letters, numbers and underscores. It can't be changed.")
             case .checking:
                 Text("Checking…")
             case .available:
@@ -176,7 +230,7 @@ private struct SignUpView: View {
                     .foregroundStyle(.green)
             case .taken:
                 Label("@\(username) is taken", systemImage: "xmark.circle.fill")
-                    .foregroundStyle(.red)
+                    .foregroundStyle(.ink)
             case .failed(let message):
                 Text(message)
             }
@@ -193,14 +247,16 @@ private struct SignUpView: View {
         } footer: {
             Text("Enter the code sent to \(address) to finish making your account.")
         }
+        .listRowBackground(Color.clear)
         Section {
             SubmitButton(title: "Continue", isWorking: isWorking) {
                 Task { await confirm(address) }
             }
             .disabled(code.count < 6 || isWorking)
         } footer: {
-            if let failure { Text(failure).foregroundStyle(.red) }
+            if let failure { Text(failure).foregroundStyle(.ink) }
         }
+        .listRowBackground(Color.clear)
     }
 
     private func checkUsername() async {
@@ -287,18 +343,22 @@ private struct SignInView: View {
                     .submitLabel(.go)
                     .onSubmit { if canSubmit { Task { await signIn() } } }
             }
+            .listRowBackground(Color.clear)
             Section {
                 SubmitButton(title: "Sign In", isWorking: isWorking) { Task { await signIn() } }
                     .disabled(!canSubmit)
             } footer: {
-                if let failure { Text(failure).foregroundStyle(.red) }
+                if let failure { Text(failure).foregroundStyle(.ink) }
             }
+            .listRowBackground(Color.clear)
             Section {
                 Button("Forgot Password?") {
                     onForgotPassword(email.trimmingCharacters(in: .whitespaces))
                 }
             }
+            .listRowBackground(Color.clear)
         }
+        .galleryForm()
         .navigationTitle("Sign In")
         .navigationBarTitleDisplayMode(.inline)
         .disabled(isWorking)
@@ -349,6 +409,7 @@ private struct ResetPasswordView: View {
                     Text("We'll email you a code to set a new password with.")
                 }
             }
+            .listRowBackground(Color.clear)
             if codeSent {
                 Section {
                     TextField("Code", text: $code)
@@ -359,21 +420,25 @@ private struct ResetPasswordView: View {
                 } footer: {
                     Text("Enter the code sent to \(email) and a new password of at least \(SignInFields.minimumPasswordLength) characters.")
                 }
+                .listRowBackground(Color.clear)
                 Section {
                     SubmitButton(title: "Set Password", isWorking: isWorking) { Task { await reset() } }
                         .disabled(code.count < 6 || newPassword.count < SignInFields.minimumPasswordLength || isWorking)
                 } footer: {
-                    if let failure { Text(failure).foregroundStyle(.red) }
+                    if let failure { Text(failure).foregroundStyle(.ink) }
                 }
+                .listRowBackground(Color.clear)
             } else {
                 Section {
                     SubmitButton(title: "Send Code", isWorking: isWorking) { Task { await sendCode() } }
                         .disabled(!SignInFields.isEmail(email) || isWorking)
                 } footer: {
-                    if let failure { Text(failure).foregroundStyle(.red) }
+                    if let failure { Text(failure).foregroundStyle(.ink) }
                 }
+                .listRowBackground(Color.clear)
             }
         }
+        .galleryForm()
         .navigationTitle("Reset Password")
         .navigationBarTitleDisplayMode(.inline)
         .onDisappear {
@@ -427,13 +492,14 @@ private struct SubmitButton: View {
 
     var body: some View {
         Button(action: action) {
-            HStack {
-                Text(title).fontWeight(.semibold)
+            HStack(spacing: 10) {
+                Text(title)
                 if isWorking {
-                    Spacer()
-                    ProgressView()
+                    GallerySpinner(size: 16, color: GalleryColor(token: .wall))
                 }
             }
         }
+        .buttonStyle(.inkFill)
+        .listRowInsets(EdgeInsets(top: 8, leading: 20, bottom: 8, trailing: 20))
     }
 }

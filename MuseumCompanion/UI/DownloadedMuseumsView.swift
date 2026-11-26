@@ -21,20 +21,23 @@ struct DownloadedMuseumsView: View {
                         MuseumListLink(library: library, item: item)
                     }
                 } footer: {
-                    Text("The camera recognizes artworks at these museums, offline.")
+                    Text("Identify works at these museums, even offline.")
+                        .font(.detail)
+                        .foregroundStyle(.graphite)
                 }
+                .listRowBackground(Color.clear)
             }
             catalogFooter
         }
         .overlay {
             if onThisIPhone.isEmpty, library.catalog != nil {
-                ContentUnavailableView("No museums downloaded", systemImage: "building.columns",
-                                       description: Text("Find a museum on the Search tab and download it, and the camera will recognize its artworks."))
+                EmptyRoom(title: "No museums downloaded", message: "Find a museum in Search and download it to identify its works.")
             }
         }
         .refreshable { [library] in
             await library.refreshCatalog()
         }
+        .galleryForm()
         .navigationTitle("Downloaded Museums")
         .navigationDestination(for: MuseumListRoute.self) { route in
             MuseumDetailView(library: library, museumID: route.museumID)
@@ -60,12 +63,16 @@ struct DownloadedMuseumsView: View {
                     }
                 }
             }
+            .listRowBackground(Color.clear)
         } else if case .failed = library.catalogState {
             // The list is the saved copy: say so, quietly.
             Section {
             } footer: {
                 Text("Couldn't update the list. Pull down to try again.")
+                    .font(.detail)
+                    .foregroundStyle(.graphite)
             }
+            .listRowBackground(Color.clear)
         }
     }
 
@@ -171,16 +178,17 @@ private struct MuseumListRow: View {
         layout {
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.name)
-                    .font(.headline)
+                    .font(.galleryHeadline)
+                    .foregroundStyle(.ink)
                 if let location = item.location {
                     Text(location)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .font(.detail)
+                        .foregroundStyle(.graphite)
                 }
                 if case .failed(let message) = status {
                     Text(message)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .font(.detail)
+                        .foregroundStyle(.graphite)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -205,11 +213,11 @@ private struct MuseumStatusControl: View {
             Button(action: onDownload) {
                 HStack(spacing: 6) {
                     Text(sizeText)
-                        .font(.caption.monospacedDigit())
-                        .foregroundStyle(.secondary)
-                    Image(systemName: "arrow.down.circle")
-                        .font(.title2)
+                        .font(.detail)
+                    Image(systemName: "arrow.down")
+                        .font(.system(size: 16, weight: .medium))
                 }
+                .foregroundStyle(.ink)
                 .frame(minHeight: 44)
                 .contentShape(.rect)
             }
@@ -217,50 +225,53 @@ private struct MuseumStatusControl: View {
             .accessibilityLabel("Download, \(sizeText)")
         case .downloading(let fraction):
             Button(action: onCancel) {
-                MuseumDownloadRing(fraction: fraction)
-                    .frame(minWidth: 44, minHeight: 44)
-                    .contentShape(.rect)
+                HStack(spacing: 8) {
+                    if let fraction {
+                        Text("\(MuseumDownloadFormat.percent(fraction))%")
+                            .font(.detail)
+                            .foregroundStyle(.ink)
+                    }
+                    MuseumDownloadRing(fraction: fraction)
+                }
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(.rect)
             }
             .buttonStyle(.borderless)
             .accessibilityLabel(fraction.map { "Downloading, \(MuseumDownloadFormat.percent($0)) percent" } ?? "Downloading")
             .accessibilityHint("Double-tap to cancel")
         case .installing:
-            HStack(spacing: 6) {
-                ProgressView()
-                    .controlSize(.small)
-                Text("Installing")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+            HStack(spacing: 8) {
+                Text("Installing…")
+                    .font(.detail)
+                    .foregroundStyle(.graphite)
+                GallerySpinner(size: 16)
             }
             .accessibilityElement(children: .combine)
         case .installed:
-            Image(systemName: "checkmark.circle.fill")
-                .font(.title2)
-                .foregroundStyle(.tint)
-                .accessibilityLabel("Downloaded")
+            HStack(spacing: 6) {
+                Image(systemName: "checkmark")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(.ink)
+                Text("Ready for your visit")
+                    .font(.detail)
+                    .foregroundStyle(.graphite)
+            }
+            .accessibilityElement(children: .combine)
         case .updateAvailable(_, let size):
             Button("Update", action: onDownload)
-                .buttonStyle(.bordered)
-                .buttonBorderShape(.capsule)
-                .controlSize(.small)
+                .buttonStyle(.inkText)
                 .accessibilityHint("Downloads \(MuseumDownloadFormat.size(size))")
         case .failed:
-            Button(action: onDownload) {
-                Image(systemName: "arrow.clockwise.circle")
-                    .font(.title2)
-                    .frame(minWidth: 44, minHeight: 44)
-                    .contentShape(.rect)
-            }
-            .buttonStyle(.borderless)
-            .accessibilityLabel("Try Again")
+            Button("Try Again", action: onDownload)
+                .buttonStyle(.inkText)
         case .comingSoon:
             Text("Coming soon")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+                .font(.detail)
+                .foregroundStyle(.graphite)
         case .needsAppUpdate:
             Text("Needs app update")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+                .font(.detail)
+                .foregroundStyle(.graphite)
         }
     }
 }

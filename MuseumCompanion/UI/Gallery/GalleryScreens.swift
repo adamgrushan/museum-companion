@@ -6,7 +6,7 @@ import UIKit
 ///
 /// - `-GallerySkipSignIn YES`: the app's tabs while signed out (Search, My Artroom on this iPhone).
 /// - `-GalleryScreen <name>`: one screen with sample data, in the app's tab bar. Names:
-///   `identify-result`, `saved`, `search`.
+///   `identify-result`, `saved`, `search`, `museum` (the Orangerie's page; download it first).
 enum GalleryDebug {
     static var skipsSignIn: Bool { UserDefaults.standard.bool(forKey: "GallerySkipSignIn") }
     static var screen: String? {
@@ -24,13 +24,17 @@ struct GallerySampleScreen: View {
     }
 
     private var sampleTabs: some View {
-        TabView(selection: .constant(name == "saved" ? 3 : name == "search" ? 2 : 0)) {
+        TabView(selection: .constant(name == "saved" ? 3 : name == "search" || name == "museum" ? 2 : 0)) {
             Tab("Identify", systemImage: "viewfinder", value: 0) {
                 if name == "identify-result" { identifyResult }
             }
             Tab("Activity", systemImage: "person.2", value: 1) { Color.clear }
             Tab("Search", systemImage: "magnifyingglass", value: 2) {
-                if name == "search" {
+                if name == "museum" {
+                    NavigationStack {
+                        MuseumDetailView(library: model.library, museumID: "musee-de-l-orangerie")
+                    }
+                } else if name == "search" {
                     SearchView(search: model.search, library: model.library, myMuseum: model.myMuseum,
                                account: model.account, following: model.following, catalog: model.catalog,
                                history: model.history)

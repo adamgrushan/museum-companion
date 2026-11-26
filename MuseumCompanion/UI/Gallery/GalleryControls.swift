@@ -77,6 +77,16 @@ extension ToggleStyle where Self == GallerySwitchStyle {
     static var gallery: GallerySwitchStyle { GallerySwitchStyle() }
 }
 
+extension View {
+    /// A form on the wall (Settings, the account screens): no grey boxes, just hairlines between
+    /// rows, eyebrow headings and ink switches. Give each section `.listRowBackground(Color.clear)`.
+    func galleryForm() -> some View {
+        self
+            .toggleStyle(.gallery)
+            .roomWall(.galleryWhite)
+    }
+}
+
 /// A section of a room: "TOP 5", with an action across from it ("View at scale", "Edit").
 /// Leave 32 pt of wall above it; no line under it.
 struct SectionHeading<Trailing: View>: View {

@@ -159,6 +159,8 @@ struct ErrorMessage: View {
 /// The kit's spinner: an ink arc turning on a hairline ring.
 struct GallerySpinner: View {
     var size: CGFloat = 20
+    /// The arc's color: ink, or the wall's on a solid ink button.
+    var color = GalleryColor(token: .ink)
     @State private var turning = false
 
     var body: some View {
@@ -166,7 +168,7 @@ struct GallerySpinner: View {
             Circle().stroke(.hairline, lineWidth: 2)
             Circle()
                 .trim(from: 0, to: 0.25)
-                .stroke(.ink, style: StrokeStyle(lineWidth: 2, lineCap: .round))
+                .stroke(color, style: StrokeStyle(lineWidth: 2, lineCap: .round))
                 .rotationEffect(.degrees(turning ? 270 : -90))
         }
         .frame(width: size - 2, height: size - 2)
