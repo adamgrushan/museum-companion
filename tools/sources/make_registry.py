@@ -28,7 +28,8 @@ sys.path.insert(0, os.path.join(ROOT, "tools", "packs"))
 import import_museum_list as museum_list  # noqa: E402  (tools/packs: museum IDs and country codes)
 CSV = os.path.join(ROOT, "research", "museums", "top-1000-art-museums.csv")
 OUT = os.path.join(ROOT, "research", "museums", "museums.json")
-USER_AGENT = "MuseumCompanionPrototype/0.1 (personal research prototype)"
+# Wikimedia's policy asks automated clients for contact details; the user chose this address (2026-11-23).
+USER_AGENT = "MuseumCompanion/0.1 (personal research project; adamjgrushan@gmail.com) python-urllib"
 
 
 def sparql(query):

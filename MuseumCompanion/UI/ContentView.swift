@@ -3,7 +3,7 @@ import SwiftUI
 
 struct ContentView: View {
     @Bindable var model: AppModel
-    /// Opens the Museums tab, from the empty state shown until a museum is downloaded.
+    /// Opens Search to find museums, from the empty state shown until a museum is downloaded.
     let onChooseMuseum: @MainActor () -> Void
     @State private var pickedPhoto: PhotosPickerItem?
     /// Timings on the artwork page are hidden unless asked for; the camera shows them by default.
@@ -76,6 +76,8 @@ struct ContentView: View {
                 narrationText: model.narrator.spokenText,
                 isSpeaking: model.narrator.isSpeaking,
                 chat: model.chat,
+                myMuseum: model.myMuseum,
+                history: model.history,
                 canAsk: model.canAskFollowUp,
                 onAsk: { model.askFollowUp($0) },
                 onReplay: { model.narrator.replay() },

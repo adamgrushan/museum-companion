@@ -40,14 +40,23 @@ def make(museum_id):
     if os.path.exists(out):
         shutil.rmtree(out)
     os.makedirs(out)
-    records, seen = [], set()
+    # macOS file names ignore case, so "Inv. 287" and "inv. 287" share one image file, holding whichever
+    # work's image downloaded first. Neither record can be trusted with it: leave both out.
+    owners = {}
     for record in works + restricted:
-        if record["id"] in seen:
+        owners.setdefault(record["image"].lower(), set()).add(record["id"])
+    clashing = {path for path, ids in owners.items() if len(ids) > 1}
+    records, seen, used = [], set(), set()
+    for record in works + restricted:
+        if record["image"].lower() in clashing:
             continue
+        if record["id"] in seen or record["image"] in used:
+            continue  # a work listed twice
         seen.add(record["id"])
+        used.add(record["image"])
         src = os.path.join(source, record["image"])
-        if not os.path.isfile(src):
-            continue
+        if not os.path.isfile(src) or os.path.getsize(src) < 5000:
+            continue  # missing, or too small to be a photo of the work (Commons once sent a 960×1 strip)
         dst = os.path.join(out, record["image"])
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         os.link(src, dst)
@@ -56,8 +65,11 @@ def make(museum_id):
         json.dump(museum, f, ensure_ascii=False, indent=1)
     with open(os.path.join(out, "artworks.json"), "w", encoding="utf-8") as f:
         json.dump(records, f, ensure_ascii=False, indent=1)
-    print(f"{museum_id}: {len(records)} works ({len(works)} open, {len(records) - len(works)} in copyright) "
-          f"→ {os.path.relpath(out, ROOT)}")
+    restricted_ids = {r["id"] for r in restricted}
+    in_copyright = sum(1 for r in records if r["id"] in restricted_ids)
+    print(f"{museum_id}: {len(records)} works ({len(records) - in_copyright} open, {in_copyright} in copyright) "
+          f"→ {os.path.relpath(out, ROOT)}"
+          + (f"; left out {sum(len(owners[p]) for p in clashing)} works whose image files clash" if clashing else ""))
 
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@ API: https://api.artic.edu/docs/
 Usage: python3 tools/sources/aic.py
 """
 
-from common import Downloader, clean, details_line, query_url
+from common import USER_AGENT, Downloader, clean, details_line, query_url
 
 MUSEUM_ID = "art-institute-of-chicago"
 API = "https://api.artic.edu/api/v1/artworks/search"
@@ -16,7 +16,7 @@ FIELDS = ("id,title,main_reference_number,artist_title,artist_display,date_displ
           "image_id,is_public_domain,description,short_description,provenance_text,gallery_title,is_on_view,"
           "artwork_type_title")
 # The museum asks API users to identify themselves with this header.
-HEADERS = {"AIC-User-Agent": "MuseumCompanionPrototype/0.1 (personal research prototype)"}
+HEADERS = {"AIC-User-Agent": USER_AGENT}
 
 
 def run():
@@ -52,6 +52,8 @@ def run():
         if row.get("is_public_domain") and row.get("image_id"):
             works.append((f"{iiif}/{row['image_id']}/full/843,/0/default.jpg", rec))
         else:
+            if row.get("image_id"):  # in copyright: kept for internal use (common.py)
+                rec["_downloadURL"] = f"{iiif}/{row['image_id']}/full/843,/0/default.jpg"
             restricted.append(rec)
     d.finish(works, restricted, {
         "source": "Art Institute of Chicago API", "endpoint": API,

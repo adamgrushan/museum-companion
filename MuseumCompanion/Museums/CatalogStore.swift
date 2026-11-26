@@ -108,7 +108,7 @@ enum CatalogFetcher {
         }
         guard format.formatVersion == PackFormat.version else {
             print("The museum list from \(url) is format \(format.formatVersion); this app reads \(PackFormat.version)")
-            return .failed("This version of the app can't read the museum list. Update Museum Companion.")
+            return .failed("This version of the app can't read the museum list. Update Artroom.")
         }
         let catalog: CloudCatalog
         do {

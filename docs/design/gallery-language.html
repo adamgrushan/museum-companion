@@ -1,0 +1,894 @@
+<title>Artroom Gallery Language</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
+<style>
+:root {
+  /* Layout: a gallery wall. One wall-text column (~62ch) hung on the left, specimens hung on a shared center line, captions set as wall labels. */
+  --wall: #F7F7F4;
+  --ink: #151515;
+  --graphite: #6B6A65;
+  --hairline: #DEDDD8;
+  --floor: #D4D3CE;
+  --floor-deep: #C5C4BF;
+  --floor-line: #BEBDB8;
+  --figure: #151515;
+  --reddot: #D0342C;
+  --lamp-glow: rgba(255, 231, 181, 0);
+  --lamps: 0;
+  --art-shadow: rgba(21, 21, 21, .20);
+  --shadow-ink: #151515;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Helvetica Neue", Arial, sans-serif;
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --garamond: "EB Garamond", Garamond, "Iowan Old Style", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --wall: #303137; --ink: #EDECE8; --graphite: #A3A29C; --hairline: #45464D;
+    --floor: #2A2B30; --floor-deep: #222327; --floor-line: #0D0D0F; --figure: #111215;
+    --reddot: #E5483A; --lamp-glow: rgba(255, 231, 181, .11); --lamps: 1;
+    --art-shadow: rgba(0, 0, 0, .45); --shadow-ink: #000000; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --wall: #303137; --ink: #EDECE8; --graphite: #A3A29C; --hairline: #45464D;
+  --floor: #2A2B30; --floor-deep: #222327; --floor-line: #0D0D0F; --figure: #111215;
+  --reddot: #E5483A; --lamp-glow: rgba(255, 231, 181, .11); --lamps: 1;
+  --art-shadow: rgba(0, 0, 0, .45); --shadow-ink: #000000; color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  background: var(--wall); color: var(--ink);
+  font-family: var(--sans); font-size: 17px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+p, h1, h2, h3, figure, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { font-weight: 500; text-wrap: balance; }
+i, em { font-style: italic; }
+.serif-i { font-family: var(--serif); font-style: italic; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.inner { max-width: 1040px; margin-inline: auto; }
+
+.eyebrow { font-size: 12px; font-weight: 500; letter-spacing: .09em; text-transform: uppercase; color: var(--graphite); }
+.walltext { font-family: var(--serif); font-optical-sizing: auto; font-size: clamp(1.14rem, 2.1vw, 1.32rem); line-height: 1.46; max-width: 34em; }
+.prose { display: grid; gap: 1rem; max-width: 62ch; }
+.muted { color: var(--graphite); }
+.small { font-size: 15px; }
+
+/* ---------- Hero: the icon's room ---------- */
+.hero { container-type: inline-size; background: radial-gradient(ellipse 60% 80% at 74% 38%, var(--lamp-glow), transparent 70%), var(--wall); overflow: hidden; }
+.room { --scene: min(calc(100cqw - 32px), 400px); --floor-h: calc(var(--scene) * .2207); position: relative; }
+@container (min-width: 820px) { .room { --scene: min(42cqw, 470px); } }
+.floor { position: absolute; left: 0; right: 0; bottom: 0; height: var(--floor-h); background: linear-gradient(var(--floor), var(--floor-deep)); box-shadow: inset 0 3px 0 var(--floor-line); }
+.hero-grid { position: relative; display: grid; gap: 1.75rem; padding-top: clamp(3rem, 8vw, 6rem); }
+@container (min-width: 820px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr) var(--scene); align-items: end; gap: 3rem; }
+  .hero-text { padding-bottom: calc(var(--floor-h) + 2.75rem); }
+}
+.hero-text { display: grid; gap: 1.5rem; max-width: 36rem; min-width: 0; }
+.hero h1 { font-size: clamp(2.6rem, 6.6vw, 4.6rem); line-height: 1.0; letter-spacing: -.03em; }
+.scene { display: block; width: var(--scene); height: var(--scene); justify-self: center; }
+@container (min-width: 820px) { .scene { justify-self: end; } }
+.after-hours { opacity: var(--lamps); }
+.visitor { fill: var(--figure); }
+.fig-shadow { fill: var(--shadow-ink); opacity: .18; }
+.drop { flood-color: var(--shadow-ink); flood-opacity: .24; }
+.glow-a { stop-color: #FFE7B5; stop-opacity: .2; }
+.glow-b { stop-color: #FFE7B5; stop-opacity: 0; }
+.beam-a { stop-color: #FFE7B5; stop-opacity: .34; }
+.beam-b { stop-color: #FFE7B5; stop-opacity: 0; }
+
+/* ---------- Rooms (sections) ---------- */
+.rm { padding-top: clamp(4.5rem, 11vw, 8rem); }
+.rm-head { display: grid; gap: .9rem; max-width: 46rem; margin-bottom: 2.5rem; }
+.rm-head h2 { font-size: clamp(1.9rem, 4.4vw, 2.7rem); line-height: 1.08; letter-spacing: -.02em; }
+.sub { font-size: 19px; font-weight: 500; letter-spacing: -.01em; margin-top: 3rem; margin-bottom: 1rem; }
+
+/* ---------- The wall label ---------- */
+.label { font-family: var(--sans); font-size: 13px; line-height: 1.38; color: var(--graphite); display: grid; justify-items: start; }
+.label .artist { font-size: 15px; font-weight: 500; color: var(--ink); }
+.label .title { font-family: var(--label-serif, var(--serif)); font-size: 17px; line-height: 1.25; color: var(--ink); margin-top: .45rem; }
+.label .title i { font-style: italic; }
+.label .meta { margin-top: .45rem; }
+.label .tab { font-variant-numeric: tabular-nums; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--reddot); margin-left: .5rem; vertical-align: -.02em; }
+.ring { display: inline-block; width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink); vertical-align: -.02em; }
+
+/* ---------- Color-field artworks (drawn like the icon's painting) ---------- */
+.cf {
+  --c0: #B32B1E; --c1: #F6A348; --c2: #7E1C16; --c3: #DE3B26;
+  background: linear-gradient(to bottom, var(--c0) 0 5%, var(--c1) 11% 49%, var(--c2) 56% 65%, var(--c3) 72% 92%, var(--c0) 97% 100%);
+  box-shadow: inset 0 0 10px 7px var(--c0), 5px 8px 16px var(--art-shadow);
+  max-width: 100%;
+}
+.f-milk  { --c0: #6B6450; --c1: #D8C27E; --c2: #36507A; --c3: #8E8068; }
+.f-night { --c0: #22180F; --c1: #5A3D1E; --c2: #C2934A; --c3: #3A2815; }
+.f-blue  { --c0: #1E3350; --c1: #4573AA; --c2: #142236; --c3: #6A96C6; }
+.f-green { --c0: #36452A; --c1: #A7B562; --c2: #26301D; --c3: #6E8448; }
+.f-sun   { --c0: #A9781A; --c1: #F2C53D; --c2: #7D5112; --c3: #E1A52C; }
+.f-rose  { --c0: #A9646B; --c1: #EFC1B6; --c2: #743844; --c3: #D78B8A; }
+.f-grey  { --c0: #7E838A; --c1: #CDD1D5; --c2: #545960; --c3: #A6ABB1; }
+
+/* ---------- Principles ---------- */
+.principles { display: grid; gap: 2.25rem 3.5rem; }
+@media (min-width: 680px) { .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pr h3 { font-size: 19px; letter-spacing: -.01em; }
+.pr p { color: var(--graphite); font-size: 16px; margin-top: .35rem; max-width: 40ch; }
+
+/* ---------- Icon + swatches ---------- */
+.icon-pair { display: flex; flex-wrap: wrap; gap: 2rem 2.5rem; margin-bottom: 3rem; }
+.icon-pair figure { display: grid; gap: .9rem; }
+.icon-pair img { width: 148px; height: 148px; border-radius: 22.5%; display: block; box-shadow: 0 1px 2px rgba(0,0,0,.08), 4px 8px 18px var(--art-shadow); }
+.swatch-groups { display: grid; gap: 2rem 3rem; }
+@media (min-width: 760px) { .swatch-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.swatches { display: grid; gap: .8rem; margin-top: .9rem; }
+.sw { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: .85rem; align-items: center; }
+.chip { width: 40px; height: 40px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(128,128,128,.28); }
+.sw b { font-weight: 500; display: block; font-size: 15px; }
+.sw span { color: var(--graphite); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+/* ---------- Palettes (fixed specimens) ---------- */
+.on-light { --wall: #F7F7F4; --ink: #151515; --graphite: #6B6A65; --hairline: #DEDDD8; --reddot: #D0342C; --art-shadow: rgba(21,21,21,.2); background: var(--wall); color: var(--ink); }
+.on-dark  { --wall: #303137; --ink: #EDECE8; --graphite: #A3A29C; --hairline: #45464D; --reddot: #E5483A; --art-shadow: rgba(0,0,0,.45); background: var(--wall); color: var(--ink); }
+.palettes { display: grid; gap: 1.5rem; }
+@media (min-width: 800px) { .palettes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.palette { padding: clamp(1.25rem, 3vw, 2rem); display: grid; gap: 1.5rem; align-content: start; box-shadow: inset 0 0 0 1px rgba(128,128,128,.22); }
+.palette-head { display: flex; gap: 1.25rem; align-items: flex-end; }
+.palette-head .cf { width: 64px; height: 80px; flex: none; }
+.palette ul { display: grid; gap: .7rem; }
+.palette li { display: grid; grid-template-columns: 28px 6.5rem minmax(0, 1fr); gap: .75rem; align-items: baseline; font-size: 14px; }
+.palette li .chip { width: 28px; height: 28px; align-self: center; }
+.palette li b { font-weight: 500; }
+.palette li span { color: var(--graphite); }
+.palette li code { font-family: inherit; font-variant-numeric: tabular-nums; color: var(--graphite); display: block; font-size: 12px; }
+
+.rooms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 760px) { .rooms { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.roomwall { background: var(--wall); color: var(--ink); padding: 1.1rem 1.1rem 1rem; display: grid; gap: 1rem; min-width: 0; box-shadow: inset 0 0 0 1px rgba(128,128,128,.22); }
+.roomwall .cf { width: 46px; height: 58px; }
+.rw-white { --wall: #F7F7F4; --ink: #151515; --graphite: #6B6A65; --art-shadow: rgba(21,21,21,.2); }
+.rw-plaster { --wall: #E6E1D8; --ink: #151515; --graphite: #5E5D58; --art-shadow: rgba(21,21,21,.22); }
+.rw-after { --wall: #303137; --ink: #EDECE8; --graphite: #A3A29C; --art-shadow: rgba(0,0,0,.45); }
+.rw-red { --wall: #5C1F1D; --ink: #EDECE8; --graphite: #CDB8B4; --art-shadow: rgba(0,0,0,.45); }
+.rw-green { --wall: #2D4535; --ink: #EDECE8; --graphite: #B9C2B8; --art-shadow: rgba(0,0,0,.45); }
+.rw-prussian { --wall: #22324A; --ink: #EDECE8; --graphite: #AEB8C6; --art-shadow: rgba(0,0,0,.45); }
+
+/* ---------- Type ---------- */
+.rows { display: grid; }
+.row { display: grid; gap: .3rem 1.5rem; padding-block: 1rem; border-top: 1px solid var(--hairline); }
+.rows .row:last-child { border-bottom: 1px solid var(--hairline); }
+.row > * { min-width: 0; }
+.row .k { font-weight: 500; }
+.row .v { color: var(--graphite); }
+.rows-head { display: none; }
+@media (min-width: 780px) {
+  .rows-head { display: grid; padding-block: 0 .6rem; border-top: 0; }
+  .c4 { grid-template-columns: 7.5rem 11rem minmax(0, 1fr) 11rem; }
+  .c3 { grid-template-columns: 12rem 12rem minmax(0, 1fr); }
+  .c3v { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr); }
+}
+
+.specs { display: grid; gap: 3rem 2.5rem; }
+@media (min-width: 900px) { .specs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.spec { display: grid; gap: 1.1rem; align-content: start; border-top: 1px solid var(--hairline); padding-top: 1.1rem; min-width: 0; }
+.spec-a { --label-serif: var(--sans); --wall-serif: var(--sans); }
+.spec-b { --label-serif: var(--serif); --wall-serif: var(--serif); }
+.spec-c { --label-serif: var(--garamond); --wall-serif: var(--garamond); }
+.spec-title { font-size: 28px; font-weight: 500; letter-spacing: -.02em; line-height: 1.1; margin-top: .5rem; }
+.spec-art { width: 132px; height: 146px; margin-block: .5rem .4rem; }
+.spec-wall { font-family: var(--wall-serif); font-size: 18px; line-height: 1.45; }
+.spec-a .spec-wall { font-size: 16px; }
+.spec-c .spec-wall { font-size: 19px; }
+.rec { color: var(--ink); }
+
+.scale-list { display: grid; }
+.scale-row { display: grid; gap: .35rem 2rem; padding-block: 1rem; border-top: 1px solid var(--hairline); align-items: baseline; }
+.scale-row:last-child { border-bottom: 1px solid var(--hairline); }
+@media (min-width: 760px) { .scale-row { grid-template-columns: 15rem minmax(0, 1fr); } }
+.scale-row .spec-k { font-size: 13px; color: var(--graphite); font-variant-numeric: tabular-nums; }
+.scale-row .spec-k b { color: var(--ink); font-weight: 500; display: block; font-size: 14px; }
+.t-wall { font-size: 34px; font-weight: 500; letter-spacing: -.02em; line-height: 1.1; }
+.t-work { font-family: var(--serif); font-style: italic; font-size: 28px; line-height: 1.15; }
+.t-text { font-family: var(--serif); font-size: 19px; line-height: 1.45; max-width: 34em; }
+.t-artist { font-size: 15px; font-weight: 500; }
+.t-ltitle { font-family: var(--serif); font-size: 17px; }
+.t-detail { font-size: 13px; color: var(--graphite); font-variant-numeric: tabular-nums; }
+.t-eyebrow { font-size: 12px; font-weight: 500; letter-spacing: .09em; text-transform: uppercase; color: var(--graphite); }
+
+/* ---------- Space: the hang ---------- */
+.hang-compare { display: grid; gap: 2.5rem 3rem; }
+@media (min-width: 860px) { .hang-compare { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.hang-panel { display: grid; gap: 1.25rem; align-content: start; }
+.crop-row { display: flex; gap: 5%; align-items: center; padding-block: 6%; }
+.cropcell { position: relative; flex: 0 0 16%; aspect-ratio: 1 / 1; }
+.cropcell .ghost, .cropcell .win > .cf { position: absolute; }
+.cropcell .ghost { opacity: .22; outline: 1px dashed var(--graphite); outline-offset: 0; box-shadow: none; }
+.cropcell .win { position: absolute; inset: 0; overflow: hidden; box-shadow: 4px 6px 12px var(--art-shadow); }
+.cropcell .win > .cf { box-shadow: inset 0 0 8px 5px var(--c0); }
+.r34 { left: 0; width: 100%; top: -16.67%; height: 133.33%; }
+.r43 { top: 0; height: 100%; left: -16.67%; width: 133.33%; }
+.r11 { inset: 0; }
+.r23 { left: 0; width: 100%; top: -25%; height: 150%; }
+.r54 { top: 0; height: 100%; left: -12.5%; width: 125%; }
+.center-row { position: relative; display: flex; align-items: center; gap: 5.1%; padding-block: 3%; }
+.center-row::before { content: ""; position: absolute; left: -2%; right: -2%; top: 50%; border-top: 1px dashed var(--graphite); opacity: .7; }
+.center-row .cf { position: relative; }
+.w34 { flex: 0 0 13.9%; aspect-ratio: 3 / 4; }
+.w43 { flex: 0 0 18.6%; aspect-ratio: 4 / 3; }
+.w11 { flex: 0 0 16%; aspect-ratio: 1 / 1; }
+.w23 { flex: 0 0 13%; aspect-ratio: 2 / 3; }
+.w54 { flex: 0 0 18.1%; aspect-ratio: 5 / 4; }
+.cap { font-size: 14px; color: var(--graphite); max-width: 46ch; }
+.cap b { color: var(--ink); font-weight: 500; }
+
+.rules { display: grid; gap: 1.6rem 3.5rem; margin-top: 3.5rem; }
+@media (min-width: 760px) { .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.rules h3 { font-size: 17px; }
+.rules p { color: var(--graphite); font-size: 15px; margin-top: .3rem; max-width: 44ch; }
+
+/* ---------- Light ---------- */
+.lightpair { display: grid; gap: 1.5rem; }
+@media (min-width: 760px) { .lightpair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.lightpair figure { display: grid; gap: .9rem; }
+.lightpair svg { display: block; width: 100%; height: auto; }
+.lights-demo { display: flex; flex-wrap: wrap; gap: 1.25rem 2rem; align-items: center; margin-top: 2.5rem; }
+.lights-art { width: 84px; height: 104px; transition: opacity .7s cubic-bezier(.2, .7, .3, 1); }
+.lights-art.off { opacity: 0; transition: none; }
+.textbtn { font: inherit; font-size: 15px; font-weight: 500; color: var(--ink); background: none; border: 0; padding: .4rem 0; cursor: pointer; display: inline-flex; gap: .55rem; align-items: center; }
+@media (prefers-reduced-motion: reduce) { .lights-art { transition: none; } }
+
+/* ---------- The label anatomy ---------- */
+.anatomy { display: grid; gap: 2.5rem 4rem; }
+@media (min-width: 820px) { .anatomy { grid-template-columns: 200px minmax(0, 1fr); align-items: start; } }
+.anatomy .cf { width: 180px; height: 200px; }
+.an-rows { display: grid; }
+.an-row { display: grid; gap: .2rem 1.5rem; padding-block: .7rem; border-top: 1px solid var(--hairline); align-items: baseline; }
+.an-row:last-child { border-bottom: 1px solid var(--hairline); }
+.an-row .an { font-size: 13px; color: var(--graphite); }
+@media (min-width: 640px) { .an-row { grid-template-columns: minmax(0, 1fr) 15rem; } }
+@media (max-width: 639px) { .an-row .an { order: -1; } }
+.an-row .label { gap: 0; }
+.an-row .label .title, .an-row .label .meta { margin-top: 0; }
+.variants { display: grid; gap: 2rem 3rem; margin-top: 3rem; }
+@media (min-width: 760px) { .variants { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.variants > div { display: grid; gap: .8rem; align-content: start; }
+.oneline { display: flex; flex-wrap: wrap; gap: .1rem .6rem; align-items: baseline; }
+.oneline .serif-i { font-size: 17px; }
+.oneline span:last-child { font-size: 13px; color: var(--graphite); }
+.collect { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin-top: 2.5rem; align-items: center; }
+
+/* ---------- The visitor ---------- */
+.visitor-uses { display: grid; gap: 2.5rem 3rem; }
+@media (min-width: 820px) { .visitor-uses { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.mini { display: grid; gap: 1rem; align-content: start; }
+.mini svg { display: block; width: 100%; max-width: 340px; height: auto; }
+.avatar-row { display: flex; gap: 1.25rem; align-items: center; }
+.avatar-row svg { width: 64px; height: 64px; flex: none; }
+.scale-fig { margin-top: 3.5rem; display: grid; gap: 1.25rem; }
+.scale-fig svg { display: block; width: 100%; height: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 1.25rem 2.5rem; }
+
+/* ---------- Floor plan ---------- */
+.plan { display: block; width: 100%; max-width: 620px; height: auto; margin-bottom: 2.5rem; }
+.plan .walls { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: square; }
+.plan .rn { font-family: var(--sans); font-size: 24px; font-weight: 500; fill: var(--ink); }
+.plan .tn { font-family: var(--sans); font-size: 17px; fill: var(--graphite); }
+.plan .you { fill: var(--ink); }
+
+/* ---------- Lists ---------- */
+.nots { display: grid; gap: .9rem; max-width: 62ch; }
+.nots li { display: grid; grid-template-columns: 1.2rem minmax(0, 1fr); gap: .5rem; }
+.nots li::before { content: "×"; color: var(--graphite); }
+.qs { display: grid; }
+.q { display: grid; gap: .35rem 2rem; padding-block: 1.1rem; border-top: 1px solid var(--hairline); }
+.q:last-child { border-bottom: 1px solid var(--hairline); }
+@media (min-width: 780px) { .q { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.q p:first-child { font-weight: 500; }
+.q p:last-child { color: var(--graphite); }
+.next { margin-top: 3rem; }
+footer { padding-block: clamp(5rem, 10vw, 7rem) 3rem; }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="visitor" viewBox="-72 0 144 366">
+      <circle cx="0" cy="36" r="36"/>
+      <rect x="-12" y="60" width="24" height="24"/>
+      <path d="M -50 90 C -50 80 -42 76 -30 75 Q 0 71 30 75 C 42 76 52 80 52 90 L 67 262 Q 68 270 58 271 Q 0 280 -58 271 Q -68 270 -67 262 Z"/>
+      <rect x="-32" y="250" width="28" height="113" rx="14"/>
+      <rect x="4" y="250" width="28" height="113" rx="14"/>
+    </symbol>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="soft-s" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.5"/></filter>
+    <filter id="blur-sh" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="hang" x="-15%" y="-15%" width="140%" height="140%"><feDropShadow class="drop" dx="10" dy="14" stdDeviation="12"/></filter>
+    <filter id="hang-s" x="-20%" y="-20%" width="150%" height="150%"><feDropShadow class="drop" dx="4" dy="6" stdDeviation="5"/></filter>
+    <radialGradient id="glow"><stop offset="0" class="glow-a"/><stop offset="1" class="glow-b"/></radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="beam-a"/><stop offset="1" class="beam-b"/></linearGradient>
+  </defs>
+</svg>
+
+<header class="hero">
+  <div class="room">
+    <div class="floor"></div>
+    <div class="gutter">
+      <div class="inner hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">Artroom · Design language · First draft</p>
+          <h1>The app is the gallery.</h1>
+          <p class="walltext">Artroom's icon is a person in a white room, looking at a painting. This document takes that picture literally. Every screen is a room, every artwork hangs on a wall with a label beside it, and the interface is the building: walls, floor, light, labels and signs. The art is the only thing in the room with color.</p>
+          <div class="label">
+            <p class="artist">Artroom</p>
+            <p>Design language, brainstorm</p>
+            <p class="title"><i>The App Is the Gallery</i>, 2026</p>
+            <p class="meta">Draft of 25 November 2026. Nothing in the current app changes.</p>
+          </div>
+        </div>
+        <svg class="scene" viewBox="0 0 1024 1024" role="img" aria-label="The icon's room: a visitor seen from behind, standing in front of a red and orange painting. In dark mode, two track lights shine on it.">
+          <defs>
+            <clipPath id="canvas-hero"><rect x="322" y="150" width="380" height="540"/></clipPath>
+          </defs>
+          <g class="after-hours">
+            <ellipse cx="512" cy="430" rx="360" ry="380" fill="url(#glow)"/>
+          </g>
+          <g filter="url(#hang)"><rect x="322" y="150" width="380" height="540" fill="#B32B1E"/></g>
+          <g clip-path="url(#canvas-hero)">
+            <rect x="322" y="150" width="380" height="540" fill="#B32B1E"/>
+            <g filter="url(#soft)">
+              <rect x="354" y="180" width="316" height="230" fill="#F6A348"/>
+              <rect x="354" y="432" width="316" height="66" fill="#7E1C16"/>
+              <rect x="354" y="522" width="316" height="140" fill="#DE3B26"/>
+            </g>
+          </g>
+          <g class="after-hours">
+            <polygon points="302,112 560,300 340,560" fill="url(#beam)"/>
+            <polygon points="722,112 464,300 684,560" fill="url(#beam)"/>
+            <rect x="226" y="18" width="572" height="14" rx="7" fill="#111215"/>
+            <rect x="262" y="26" width="10" height="26" fill="#111215"/>
+            <rect x="752" y="26" width="10" height="26" fill="#111215"/>
+            <g transform="translate(286 78) rotate(-22)"><rect x="-17" y="-36" width="34" height="72" rx="17" fill="#111215"/></g>
+            <g transform="translate(738 78) rotate(22)"><rect x="-17" y="-36" width="34" height="72" rx="17" fill="#111215"/></g>
+            <circle cx="302" cy="112" r="16" fill="#FFE7B5"/>
+            <circle cx="721" cy="112" r="16" fill="#FFE7B5"/>
+          </g>
+          <ellipse cx="598" cy="894" rx="96" ry="12" class="fig-shadow" filter="url(#blur-sh)"/>
+          <use href="#visitor" class="visitor" x="526" y="530" width="144" height="366"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="gutter">
+<div class="inner">
+
+  <!-- Room 1 -->
+  <section class="rm" id="idea">
+    <div class="rm-head">
+      <p class="eyebrow">Room 1 · The idea</p>
+      <h2>Every screen is a room</h2>
+    </div>
+    <div class="prose">
+      <p class="walltext">In a good gallery the building gets out of the way. The walls are white, the labels are small, the light is even, and what you notice is the art.</p>
+      <p>Artroom can work the same way. Its content is already beautiful and very varied: a Vermeer interior, a Van Gogh orchard, a friend's odd favorite. A neutral room lets each work set its own mood, the way a white wall does for whatever hangs on it. Anything we add to a screen should behave like something a good gallery adds to a room: a label, a bit of signage, light, a place to stand.</p>
+      <p>The figure in the icon is the user. They walk in, they look, and they decide what to keep. The app is the room around them, and "curate a room of the art you love" stops being a tagline and becomes the layout.</p>
+    </div>
+  </section>
+
+  <!-- Room 2 -->
+  <section class="rm" id="principles">
+    <div class="rm-head">
+      <p class="eyebrow">Room 2 · Principles</p>
+      <h2>Eight rules for the room</h2>
+    </div>
+    <div class="principles">
+      <div class="pr"><h3>The wall is quiet</h3><p>Backgrounds are wall white or after-hours charcoal, text is ink. The saturated color on screen comes from the art.</p></div>
+      <div class="pr"><h3>Never crop the art</h3><p>Every work appears at its true proportions with wall around it, from the artwork page down to the smallest thumbnail.</p></div>
+      <div class="pr"><h3>Labels, not cards</h3><p>Information about a work sits beside it as a wall label: small, left-aligned, always in the same order. No boxes, badges or pills around it.</p></div>
+      <div class="pr"><h3>Space is the hierarchy</h3><p>Importance comes from size and distance. Borders, fills and colored backgrounds are the exception.</p></div>
+      <div class="pr"><h3>Light comes from above</h3><p>Only artworks cast shadows, all falling the same way, as in the icon. After hours, the light becomes a spotlight.</p></div>
+      <div class="pr"><h3>One red dot</h3><p>The app has a single accent, borrowed from the sticker galleries put on a label when a work is sold. It marks the works you collect.</p></div>
+      <div class="pr"><h3>Gallery look, plain words</h3><p>The metaphor lives in the visuals. Labels on buttons and screens stay in words a first-time visitor understands.</p></div>
+      <div class="pr"><h3>You are the visitor</h3><p>The silhouette from the icon stands in for the user. It appears where a person helps, in an empty room or next to a painting for scale, and nowhere else.</p></div>
+    </div>
+  </section>
+
+  <!-- Room 3 -->
+  <section class="rm" id="icon">
+    <div class="rm-head">
+      <p class="eyebrow">Room 3 · Where it starts</p>
+      <h2>The icon already has the palette</h2>
+      <p class="prose">Both versions of the icon hold a complete color system. The light one is a gallery during opening hours: an off-white wall, a warm gray floor, a soft shadow falling down and to the right. The dark one is the same room after hours, with charcoal walls and two track lights on the painting. The painting's reds and oranges belong to the art. The interface takes everything else.</p>
+    </div>
+    <div class="icon-pair">
+      <figure>
+        <img src="data:image/jpeg;base64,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" alt="The light app icon: a black silhouette in front of a red and orange color-field painting on an off-white wall">
+        <figcaption class="label"><span class="artist">Light icon</span><span>Open hours</span></figcaption>
+      </figure>
+      <figure>
+        <img src="data:image/jpeg;base64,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" alt="The dark app icon: the same scene with charcoal walls and two track lights">
+        <figcaption class="label"><span class="artist">Dark icon</span><span>After hours</span></figcaption>
+      </figure>
+    </div>
+    <div class="swatch-groups">
+      <div>
+        <p class="eyebrow">Sampled from the light icon</p>
+        <ul class="swatches">
+          <li class="sw"><span class="chip" style="background:#F7F7F4"></span><p><b>Wall</b><span>#F7F7F4 · the background</span></p></li>
+          <li class="sw"><span class="chip" style="background:#D4D3CE"></span><p><b>Floor</b><span>#D4D3CE → #C5C4BF</span></p></li>
+          <li class="sw"><span class="chip" style="background:#BEBDB8"></span><p><b>Floor line</b><span>#BEBDB8 · where wall meets floor</span></p></li>
+          <li class="sw"><span class="chip" style="background:#151515"></span><p><b>Visitor</b><span>#151515 · becomes the ink</span></p></li>
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow">Sampled from the dark icon</p>
+        <ul class="swatches">
+          <li class="sw"><span class="chip" style="background:#35363D"></span><p><b>Wall</b><span>#35363D · charcoal with a blue cast</span></p></li>
+          <li class="sw"><span class="chip" style="background:#2F3035"></span><p><b>Floor</b><span>#2F3035 → #28292E</span></p></li>
+          <li class="sw"><span class="chip" style="background:#FFE7B5"></span><p><b>Lamp</b><span>#FFE7B5 · the track-light bulbs</span></p></li>
+          <li class="sw"><span class="chip" style="background:#111215"></span><p><b>Visitor</b><span>#111215</span></p></li>
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow">The painting · never the interface</p>
+        <ul class="swatches">
+          <li class="sw"><span class="chip" style="background:#F6A348"></span><p><b>Upper field</b><span>#F6A348</span></p></li>
+          <li class="sw"><span class="chip" style="background:#DE3B26"></span><p><b>Lower field</b><span>#DE3B26</span></p></li>
+          <li class="sw"><span class="chip" style="background:#7E1C16"></span><p><b>Band</b><span>#7E1C16</span></p></li>
+          <li class="sw"><span class="chip" style="background:#B32B1E"></span><p><b>Ground</b><span>#B32B1E</span></p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Room 4 -->
+  <section class="rm" id="color">
+    <div class="rm-head">
+      <p class="eyebrow">Room 4 · Color</p>
+      <h2>White walls, ink, and one red dot</h2>
+      <p class="prose">Two palettes, named for when a gallery is open. Light mode is open hours, dark mode is after hours. There is no brand color: buttons, links and icons are ink, the same color as the visitor. The red dot is the only accent.</p>
+    </div>
+    <div class="palettes">
+      <div class="palette on-light">
+        <div class="palette-head">
+          <div class="cf f-blue"></div>
+          <div class="label"><p class="artist">Open hours</p><p>Light mode</p></div>
+        </div>
+        <ul>
+          <li><span class="chip" style="background:#F7F7F4"></span><b>Wall<code>#F7F7F4</code></b><span>Every background. Straight from the icon.</span></li>
+          <li><span class="chip" style="background:#151515"></span><b>Ink<code>#151515</code></b><span>Text, icons, buttons. 17.0:1 on the wall.</span></li>
+          <li><span class="chip" style="background:#6B6A65"></span><b>Graphite<code>#6B6A65</code></b><span>Label details and secondary text. 5.0:1.</span></li>
+          <li><span class="chip" style="background:#DEDDD8"></span><b>Hairline<code>#DEDDD8</code></b><span>The rare divider.</span></li>
+          <li><span class="chip" style="background:#D4D3CE"></span><b>Floor<code>#D4D3CE</code></b><span>Search field, sheets, pressed states.</span></li>
+          <li><span class="chip" style="background:#D0342C"></span><b>Red dot<code>#D0342C</code></b><span>Collected works only. 4.7:1.</span></li>
+        </ul>
+      </div>
+      <div class="palette on-dark">
+        <div class="palette-head">
+          <div class="cf f-blue"></div>
+          <div class="label"><p class="artist">After hours</p><p>Dark mode</p></div>
+        </div>
+        <ul>
+          <li><span class="chip" style="background:#303137"></span><b>Wall<code>#303137</code></b><span>A step darker than the icon, so a spotlight can lift it.</span></li>
+          <li><span class="chip" style="background:#EDECE8"></span><b>Ink<code>#EDECE8</code></b><span>Text, icons, buttons. 11.0:1.</span></li>
+          <li><span class="chip" style="background:#A3A29C"></span><b>Graphite<code>#A3A29C</code></b><span>Label details. 5.1:1.</span></li>
+          <li><span class="chip" style="background:#45464D"></span><b>Hairline<code>#45464D</code></b><span>The rare divider.</span></li>
+          <li><span class="chip" style="background:#FFE7B5"></span><b>Lamp<code>#FFE7B5</code></b><span>A faint glow behind featured art. Never text.</span></li>
+          <li><span class="chip" style="background:#E5483A"></span><b>Red dot<code>#E5483A</code></b><span>Brighter for the dark wall. Used only as a dot.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub">Your room's wall color</h3>
+    <div class="prose" style="margin-bottom:1.5rem">
+      <p>Museums paint rooms to suit what hangs in them: deep red or green behind old masters, white for modern work. Artroom could let people pick the wall color of their own room from a short list of historic gallery colors. The color applies inside that person's Artroom only, to them and to anyone visiting. Everything else in the app stays white or charcoal.</p>
+    </div>
+    <div class="rooms">
+      <div class="roomwall rw-white"><div class="cf f-sun"></div><div class="label"><p class="artist">Gallery White</p><p>#F7F7F4 · default</p></div></div>
+      <div class="roomwall rw-plaster"><div class="cf f-milk"></div><div class="label"><p class="artist">Plaster</p><p>#E6E1D8 · kind to older works</p></div></div>
+      <div class="roomwall rw-after"><div class="cf"></div><div class="label"><p class="artist">After Hours</p><p>#303137</p></div></div>
+      <div class="roomwall rw-red"><div class="cf f-sun"></div><div class="label"><p class="artist">Salon Red</p><p>#5C1F1D · the picture-gallery red</p></div></div>
+      <div class="roomwall rw-green"><div class="cf f-rose"></div><div class="label"><p class="artist">Cabinet Green</p><p>#2D4535</p></div></div>
+      <div class="roomwall rw-prussian"><div class="cf f-grey"></div><div class="label"><p class="artist">Prussian</p><p>#22324A</p></div></div>
+    </div>
+
+    <h3 class="sub">What the wall never does</h3>
+    <div class="prose">
+      <p>Many art apps tint the whole screen with colors pulled from the current image. A gallery never repaints the wall for each painting, and Artroom shouldn't either. The wall stays the wall, so moving from a Van Gogh to a Rembrandt feels like walking to the next work, not changing apps.</p>
+    </div>
+  </section>
+
+  <!-- Room 5 -->
+  <section class="rm" id="type">
+    <div class="rm-head">
+      <p class="eyebrow">Room 5 · Type</p>
+      <h2>Type that behaves like a wall label</h2>
+      <p class="prose">A museum uses type for four jobs, and Artroom has the same four. The split that follows from that: the serif speaks about art, the sans runs the building.</p>
+    </div>
+    <div class="rows">
+      <div class="row c4 rows-head eyebrow"><span>Job</span><span>In a museum</span><span>In Artroom</span><span>Face</span></div>
+      <div class="row c4"><span class="k">Signage</span><span class="v">Room names, directions, the shop</span><span>Screen titles, tabs, buttons, settings, forms</span><span class="v">Sans</span></div>
+      <div class="row c4"><span class="k">Label</span><span class="v">The small card beside each work</span><span>Artist, life dates, title, date, medium, size, museum</span><span class="v">Sans, title in serif italic</span></div>
+      <div class="row c4"><span class="k">Wall text</span><span class="v">The panel that opens a room or explains a work</span><span>Narration, artist bios, museum introductions, your notes</span><span class="v">Serif</span></div>
+      <div class="row c4"><span class="k">Numbers</span><span class="v">Object numbers, dates, room numbers</span><span>Years, sizes, counts, Top 5 ranks, download sizes</span><span class="v">Sans, tabular figures</span></div>
+    </div>
+
+    <div class="prose" style="margin-top:2rem">
+      <p>Two rules carry most of the personality. Titles of works are always italic, as they are in art writing; the app already does this in Activity. And there are only two weights, regular and medium. Nothing is bold, because nothing on a gallery wall shouts.</p>
+    </div>
+
+    <h3 class="sub">Three directions, same label</h3>
+    <div class="specs">
+      <div class="spec spec-a">
+        <p class="eyebrow">A · White cube</p>
+        <p class="muted small">One sans for everything, titles in its italic. The most contemporary and the most like stock iOS.</p>
+        <p class="spec-title">My Artroom</p>
+        <div class="cf f-milk spec-art"></div>
+        <div class="label">
+          <p class="artist">Johannes Vermeer</p><p>Dutch, 1632–1675</p>
+          <p class="title"><i>The Milkmaid</i>, c. 1660</p>
+          <p class="meta">Oil on canvas, 45.5 × 41 cm</p>
+          <p>Rijksmuseum, Amsterdam<span class="dot" aria-label="Collected"></span></p>
+        </div>
+        <p class="spec-wall">Vermeer gives a kitchen maid pouring milk the stillness of a saint. Up close, the crust of the bread is a scatter of small bright dots, his way of painting light on a rough surface.</p>
+      </div>
+      <div class="spec spec-b">
+        <p class="eyebrow">B · Label and catalogue · <span class="rec">recommended</span></p>
+        <p class="muted small">Sans for the building and the label, Newsreader for titles and wall text. Reads like a museum catalogue.</p>
+        <p class="spec-title">My Artroom</p>
+        <div class="cf f-milk spec-art"></div>
+        <div class="label">
+          <p class="artist">Johannes Vermeer</p><p>Dutch, 1632–1675</p>
+          <p class="title"><i>The Milkmaid</i>, c. 1660</p>
+          <p class="meta">Oil on canvas, 45.5 × 41 cm</p>
+          <p>Rijksmuseum, Amsterdam<span class="dot" aria-label="Collected"></span></p>
+        </div>
+        <p class="spec-wall">Vermeer gives a kitchen maid pouring milk the stillness of a saint. Up close, the crust of the bread is a scatter of small bright dots, his way of painting light on a rough surface.</p>
+      </div>
+      <div class="spec spec-c">
+        <p class="eyebrow">C · Old master</p>
+        <p class="muted small">The same split with EB Garamond. Warmer and more classical, a little delicate at label sizes.</p>
+        <p class="spec-title">My Artroom</p>
+        <div class="cf f-milk spec-art"></div>
+        <div class="label">
+          <p class="artist">Johannes Vermeer</p><p>Dutch, 1632–1675</p>
+          <p class="title"><i>The Milkmaid</i>, c. 1660</p>
+          <p class="meta">Oil on canvas, 45.5 × 41 cm</p>
+          <p>Rijksmuseum, Amsterdam<span class="dot" aria-label="Collected"></span></p>
+        </div>
+        <p class="spec-wall">Vermeer gives a kitchen maid pouring milk the stillness of a saint. Up close, the crust of the bread is a scatter of small bright dots, his way of painting light on a rough surface.</p>
+      </div>
+    </div>
+
+    <div class="prose" style="margin-top:2.5rem">
+      <p><b style="font-weight:500">Why B.</b> Newsreader has optical sizes, so the same italic stays sturdy at 13 pt in a list and turns finer at 34 pt on an artwork page. It's open source (OFL), so it can ship inside the app, and <code>Font.custom(_:size:relativeTo:)</code> keeps it on Dynamic Type. Apple's New York has the same optical-size trick and costs nothing to ship; it just can't be previewed on this page outside Safari.</p>
+      <p>The sans stays SF Pro. Gallery signage is nearly always a plain grotesque, which SF already is, and it keeps our type matching the Liquid Glass tab bar, alerts and keyboard. A bundled sans would add character in exactly the places where the system's own UI sits next to it.</p>
+    </div>
+
+    <h3 class="sub">Scale</h3>
+    <div class="scale-list">
+      <div class="scale-row"><p class="spec-k"><b>Wall title</b>34 pt · sans medium · largeTitle</p><p class="t-wall">My Artroom</p></div>
+      <div class="scale-row"><p class="spec-k"><b>Work title</b>28 pt · serif italic · title</p><p class="t-work">The Milkmaid</p></div>
+      <div class="scale-row"><p class="spec-k"><b>Wall text</b>19 pt · serif · 1.45 line height</p><p class="t-text">Vermeer painted this kitchen maid around 1660, in a corner lit by a single window.</p></div>
+      <div class="scale-row"><p class="spec-k"><b>Label title</b>17 pt · serif italic · body</p><p class="t-ltitle"><i>The Night Watch</i>, 1642</p></div>
+      <div class="scale-row"><p class="spec-k"><b>Label artist</b>15 pt · sans medium · subheadline</p><p class="t-artist">Rembrandt van Rijn</p></div>
+      <div class="scale-row"><p class="spec-k"><b>Label detail</b>13 pt · sans · graphite · footnote</p><p class="t-detail">Oil on canvas, 379.5 × 453.5 cm · SK-C-5</p></div>
+      <div class="scale-row"><p class="spec-k"><b>Room marker</b>12 pt · sans medium · caps, +9% tracking</p><p class="t-eyebrow">Rijksmuseum · 764 paintings on display</p></div>
+    </div>
+  </section>
+
+  <!-- Room 6 -->
+  <section class="rm" id="space">
+    <div class="rm-head">
+      <p class="eyebrow">Room 6 · Space</p>
+      <h2>Hang it like a gallery</h2>
+      <p class="prose">Museums hang works so their centers share one height, usually about 145 to 150 cm off the floor. Edges go up and down; the middle line holds the row together. Artroom can lay out rows of art the same way instead of cropping everything into squares.</p>
+    </div>
+    <div class="hang-compare">
+      <figure class="hang-panel">
+        <div class="crop-row" aria-hidden="true">
+          <div class="cropcell"><div class="cf f-blue ghost r34"></div><div class="win"><div class="cf f-blue r34"></div></div></div>
+          <div class="cropcell"><div class="cf f-green ghost r43"></div><div class="win"><div class="cf f-green r43"></div></div></div>
+          <div class="cropcell"><div class="cf ghost r11"></div><div class="win"><div class="cf r11"></div></div></div>
+          <div class="cropcell"><div class="cf f-milk ghost r23"></div><div class="win"><div class="cf f-milk r23"></div></div></div>
+          <div class="cropcell"><div class="cf f-rose ghost r54"></div><div class="win"><div class="cf f-rose r54"></div></div></div>
+        </div>
+        <figcaption class="cap"><b>Cropped to squares.</b> Tidy, but every work loses part of its composition (the faded areas).</figcaption>
+      </figure>
+      <figure class="hang-panel">
+        <div class="center-row" aria-hidden="true">
+          <div class="cf f-blue w34"></div>
+          <div class="cf f-green w43"></div>
+          <div class="cf w11"></div>
+          <div class="cf f-milk w23"></div>
+          <div class="cf f-rose w54"></div>
+        </div>
+        <figcaption class="cap"><b>Hung on a center line.</b> Every work keeps its shape, and the row still reads as one line.</figcaption>
+      </figure>
+    </div>
+    <div class="rules">
+      <div><h3>True proportions everywhere</h3><p>Thumbnails keep their ratio. Lists reserve the right space before an image loads, so nothing jumps when it arrives.</p></div>
+      <div><h3>Wall around the work</h3><p>Side margins of 24 pt across the app instead of the system's 16 to 20, and at least 32 pt of wall around a featured work. Only the viewer goes edge to edge.</p></div>
+      <div><h3>The label goes below and left</h3><p>On a wall the label sits to the right of a work. A phone is too narrow, so it goes below, lined up with the work's left edge, 16 pt beneath it.</p></div>
+      <div><h3>One line for the best, salon for the rest</h3><p>The Top 5 hangs as a single line, like the main wall of a show. Bigger sets, such as favorites or an artist's works, use a salon hang: dense, edge to edge, mixed sizes, still uncropped.</p></div>
+      <div><h3>Rooms open with wall text</h3><p>Major screens start the way a gallery room does: a title, then a line or two of context, such as "34 works, since March".</p></div>
+      <div><h3>No boxes</h3><p>Sections are separated by space and a title, not grouped backgrounds. A hairline appears only where two different kinds of thing meet, such as a label and a list of controls.</p></div>
+    </div>
+  </section>
+
+  <!-- Room 7 -->
+  <section class="rm" id="light">
+    <div class="rm-head">
+      <p class="eyebrow">Room 7 · Light and motion</p>
+      <h2>Light from above, lights that come up slowly</h2>
+      <p class="prose">The icon fixes a single light source: from above, slightly left, so shadows fall down and to the right. Only artworks are lit and only artworks cast shadows. Buttons, text and controls are flat, like paint on the wall.</p>
+    </div>
+    <div class="lightpair">
+      <figure>
+        <svg viewBox="0 0 400 300" role="img" aria-label="Open hours: a blue painting on a white wall, with a soft shadow below and to the right">
+          <defs><clipPath id="clip-open"><rect x="150" y="70" width="100" height="130"/></clipPath>
+            <linearGradient id="floor-open" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4D3CE"/><stop offset="1" stop-color="#C5C4BF"/></linearGradient></defs>
+          <rect width="400" height="300" fill="#F7F7F4"/>
+          <rect y="248" width="400" height="52" fill="url(#floor-open)"/><rect y="247" width="400" height="2" fill="#BEBDB8"/>
+          <g filter="url(#hang-s)"><rect x="150" y="70" width="100" height="130" fill="#1E3350"/></g>
+          <g clip-path="url(#clip-open)"><rect x="150" y="70" width="100" height="130" fill="#1E3350"/>
+            <g filter="url(#soft-s)"><rect x="158" y="78" width="84" height="58" fill="#4573AA"/><rect x="158" y="142" width="84" height="14" fill="#142236"/><rect x="158" y="162" width="84" height="30" fill="#6A96C6"/></g></g>
+        </svg>
+        <figcaption class="cap"><b>Open hours.</b> One soft shadow, down and to the right.</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 400 300" role="img" aria-label="After hours: the same painting on a charcoal wall, lit by two track lights">
+          <defs><clipPath id="clip-after"><rect x="150" y="70" width="100" height="130"/></clipPath></defs>
+          <rect width="400" height="300" fill="#303137"/>
+          <ellipse cx="200" cy="140" rx="150" ry="125" fill="url(#glow)"/>
+          <rect y="248" width="400" height="52" fill="#26272B"/><rect y="247" width="400" height="2" fill="#0D0D0F"/>
+          <g filter="url(#hang-s)"><rect x="150" y="70" width="100" height="130" fill="#1E3350"/></g>
+          <g clip-path="url(#clip-after)"><rect x="150" y="70" width="100" height="130" fill="#1E3350"/>
+            <g filter="url(#soft-s)"><rect x="158" y="78" width="84" height="58" fill="#4573AA"/><rect x="158" y="142" width="84" height="14" fill="#142236"/><rect x="158" y="162" width="84" height="30" fill="#6A96C6"/></g></g>
+          <polygon points="141,44 236,104 168,190" fill="url(#beam)"/>
+          <polygon points="259,44 164,104 232,190" fill="url(#beam)"/>
+          <rect x="110" y="10" width="180" height="6" rx="3" fill="#111215"/>
+          <g transform="translate(135 30) rotate(-22)"><rect x="-6" y="-13" width="12" height="26" rx="6" fill="#111215"/></g>
+          <g transform="translate(265 30) rotate(22)"><rect x="-6" y="-13" width="12" height="26" rx="6" fill="#111215"/></g>
+          <circle cx="141" cy="43" r="6" fill="#FFE7B5"/><circle cx="259" cy="43" r="6" fill="#FFE7B5"/>
+        </svg>
+        <figcaption class="cap"><b>After hours.</b> A pool of warm light on the work; the rest of the room stays dim.</figcaption>
+      </figure>
+    </div>
+
+    <div class="rules">
+      <div><h3>Lights up</h3><p>Images fade in from the wall color over about 0.4 to 0.7 s, the way gallery lights come on when you walk in. No shimmering placeholders and no spinners on top of art.</p></div>
+      <div><h3>Walk along the wall</h3><p>Moving between works in a set is a horizontal move, like taking a step to the next painting.</p></div>
+      <div><h3>Step closer</h3><p>Opening a work zooms from its place on the wall into the viewer, using iOS's zoom navigation transition, so you never lose track of where it hung.</p></div>
+      <div><h3>Calm</h3><p>No bounce and no overshoot. With Reduce Motion on, every move becomes a cross-fade.</p></div>
+    </div>
+    <div class="lights-demo">
+      <div class="cf f-green lights-art" id="lights-art"></div>
+      <button class="textbtn" id="lights-btn" type="button"><span class="ring"></span>Turn the lights off and on again</button>
+    </div>
+  </section>
+
+  <!-- Room 8 -->
+  <section class="rm" id="label">
+    <div class="rm-head">
+      <p class="eyebrow">Room 8 · The label</p>
+      <h2>The label is the core component</h2>
+      <p class="prose">Museums call the basic label the tombstone: who made it, what it is, when, in what, how big, and whose it is. It's the most recognizable object in a gallery after the art, and it can be Artroom's signature. It appears when Identify recognizes a work, on the artwork page, and in shorter forms everywhere a work is listed.</p>
+    </div>
+    <div class="anatomy">
+      <div class="cf f-milk" role="img" aria-label="The Milkmaid, drawn as a color field"></div>
+      <div class="an-rows">
+        <div class="an-row"><div class="label"><p class="artist">Johannes Vermeer</p></div><p class="an">Artist · sans medium, 15 pt</p></div>
+        <div class="an-row"><div class="label"><p>Dutch, 1632–1675</p></div><p class="an">Nationality and life dates · graphite</p></div>
+        <div class="an-row"><div class="label"><p class="title"><i>The Milkmaid</i>, c. 1660</p></div><p class="an">Title in serif italic, date in roman</p></div>
+        <div class="an-row"><div class="label"><p>Oil on canvas, 45.5 × 41 cm</p></div><p class="an">Medium and size · height before width, real units</p></div>
+        <div class="an-row"><div class="label"><p class="tab">Rijksmuseum, Amsterdam · SK-A-2344<span class="dot" aria-label="Collected"></span></p></div><p class="an">Where it hangs, object number, and the red dot where galleries put the sticker</p></div>
+      </div>
+    </div>
+
+    <div class="variants">
+      <div><p class="eyebrow">Full</p><p class="cap">Identify results and the artwork page.</p><div class="label"><p class="artist">Vincent van Gogh</p><p>Dutch, 1853–1890</p><p class="title"><i>Almond Blossom</i>, 1890</p><p class="meta">Oil on canvas</p><p>Van Gogh Museum, Amsterdam</p></div></div>
+      <div><p class="eyebrow">Short</p><p class="cap">Grids, Activity, someone's room.</p><div class="label"><p class="artist">Vincent van Gogh</p><p class="title"><i>Almond Blossom</i>, 1890</p></div></div>
+      <div><p class="eyebrow">Line</p><p class="cap">Search results and pickers.</p><p class="oneline"><span class="serif-i">Almond Blossom</span><span>Vincent van Gogh, 1890</span></p></div>
+    </div>
+
+    <h3 class="sub">Collecting: the red dot</h3>
+    <div class="prose">
+      <p>In a commercial gallery, a red sticker beside a label means someone has bought the work. In Artroom, collecting a work puts it in your room, so the dot fits. The action reads "Collect" next to an empty ring; once collected, the ring fills red. In lists, only collected works show the dot. It's never gray, never outlined in a list, and never used for anything else.</p>
+    </div>
+    <div class="collect">
+      <span class="textbtn" role="img" aria-label="Collect button"><span class="ring"></span>Collect</span>
+      <span class="textbtn" role="img" aria-label="Collected state"><span class="dot" style="margin-left:0"></span>Collected</span>
+    </div>
+  </section>
+
+  <!-- Room 9 -->
+  <section class="rm" id="visitor">
+    <div class="rm-head">
+      <p class="eyebrow">Room 9 · The visitor</p>
+      <h2>You are the figure in the icon</h2>
+      <p class="prose">The silhouette is the most ownable thing Artroom has. It works best as a sign, like the figures on a museum floor plan: one per screen at most, never animated, no face, no speech bubbles.</p>
+    </div>
+    <div class="visitor-uses">
+      <div class="mini">
+        <svg viewBox="0 0 300 250" role="img" aria-label="An empty wall with a single nail and a dashed outline where a work will hang, and the visitor looking at it">
+          <rect y="196" width="300" height="54" fill="var(--floor)"/>
+          <rect y="195" width="300" height="2" fill="var(--floor-line)"/>
+          <rect x="88" y="38" width="96" height="118" fill="none" stroke="var(--graphite)" stroke-dasharray="4 5" stroke-width="1.2"/>
+          <circle cx="136" cy="30" r="2.6" fill="var(--graphite)"/>
+          <ellipse cx="196" cy="229" rx="24" ry="4" class="fig-shadow"/>
+          <use href="#visitor" class="visitor" x="170.4" y="98" width="51.1" height="130"/>
+        </svg>
+        <div class="label"><p class="artist">Empty rooms</p><p>"Nothing on this wall yet. Works you identify or collect will hang here."</p></div>
+      </div>
+      <div class="mini">
+        <div class="avatar-row">
+          <svg viewBox="0 0 80 80" role="img" aria-label="Default profile picture: the visitor's head and shoulders in a circle">
+            <defs><clipPath id="av"><circle cx="40" cy="40" r="40"/></clipPath></defs>
+            <g clip-path="url(#av)"><rect width="80" height="80" fill="var(--floor)"/><use href="#visitor" class="visitor" x=".7" y="16" width="78.6" height="200"/></g>
+          </svg>
+          <div class="label"><p class="artist">Default profile picture</p><p>The visitor on your floor color, until you add a photo.</p></div>
+        </div>
+        <div class="label"><p class="artist">Before the first museum</p><p>On Identify, the visitor stands in front of an empty frame: "Download the museums you're visiting before you go."</p></div>
+        <div class="label"><p class="artist">View at scale</p><p>In the viewer, the work at its real size next to a 170 cm visitor. Below, the Rijksmuseum's two most famous paintings, drawn to one scale.</p></div>
+      </div>
+    </div>
+    <figure class="scale-fig">
+      <svg viewBox="0 0 800 540" role="img" aria-label="Scale comparison: The Night Watch is more than twice the visitor's height and wider than a car; The Milkmaid is smaller than the visitor's torso">
+        <defs>
+          <clipPath id="clip-nw"><rect x="40" y="40.5" width="453.5" height="379.5"/></clipPath>
+          <clipPath id="clip-mm"><rect x="670" y="307.25" width="41" height="45.5"/></clipPath>
+          <radialGradient id="nw-light" cx="42%" cy="58%" r="45%"><stop offset="0" stop-color="#C2934A" stop-opacity=".85"/><stop offset="1" stop-color="#C2934A" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect y="480" width="800" height="60" fill="var(--floor)"/>
+        <rect y="479" width="800" height="2" fill="var(--floor-line)"/>
+        <g filter="url(#hang-s)"><rect x="40" y="40.5" width="453.5" height="379.5" fill="#22180F"/></g>
+        <g clip-path="url(#clip-nw)">
+          <rect x="40" y="40.5" width="453.5" height="379.5" fill="#2A1D12"/>
+          <g filter="url(#soft)"><rect x="60" y="300" width="413" height="100" fill="#3A2815"/><rect x="70" y="90" width="150" height="190" fill="#4A3319"/></g>
+          <rect x="40" y="40.5" width="453.5" height="379.5" fill="url(#nw-light)"/>
+        </g>
+        <g filter="url(#hang-s)"><rect x="670" y="307.25" width="41" height="45.5" fill="#6B6450"/></g>
+        <g clip-path="url(#clip-mm)">
+          <rect x="670" y="307.25" width="41" height="45.5" fill="#6B6450"/>
+          <g filter="url(#soft-s)"><rect x="680" y="315" width="17" height="16" fill="#D8C27E"/><rect x="679" y="331" width="20" height="16" fill="#36507A"/></g>
+        </g>
+        <ellipse cx="590" cy="480" rx="32" ry="5" class="fig-shadow" filter="url(#blur-sh)"/>
+        <use href="#visitor" class="visitor" x="556.55" y="310" width="66.9" height="170"/>
+      </svg>
+      <figcaption class="legend">
+        <div class="label"><p class="artist">Rembrandt van Rijn</p><p class="title"><i>The Night Watch</i>, 1642</p><p class="meta tab">379.5 × 453.5 cm</p></div>
+        <div class="label"><p class="artist">Visitor</p><p class="title">The user</p><p class="meta tab">170 cm</p></div>
+        <div class="label"><p class="artist">Johannes Vermeer</p><p class="title"><i>The Milkmaid</i>, c. 1660</p><p class="meta tab">45.5 × 41 cm, hung at eye level</p></div>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- Room 10 -->
+  <section class="rm" id="words">
+    <div class="rm-head">
+      <p class="eyebrow">Room 10 · Words</p>
+      <h2>Gallery words, only where they're clearer</h2>
+      <p class="prose">A gallery word replaces a plain one only when a first-time visitor would understand it without help. Museum jargon (tombstone, accession number, didactic) stays in this document. The app shows the information, not the term.</p>
+    </div>
+    <div class="rows">
+      <div class="row c3v rows-head eyebrow"><span>Today</span><span>Gallery version</span><span>Lean</span></div>
+      <div class="row c3v"><span class="k">Favorites, the heart</span><span>Collect, the red dot</span><span class="v">Try it. The strongest single idea here, and a real question for you.</span></div>
+      <div class="row c3v"><span class="k">Recent Additions to Artroom</span><span>New acquisitions</span><span class="v">Change. It's what museums call it, and it's clear.</span></div>
+      <div class="row c3v"><span class="k">History, "Seen 2 days ago"</span><span>Visits</span><span class="v">Change. People remember museum trips, not timestamps.</span></div>
+      <div class="row c3v"><span class="k">Top 5</span><span>Top 5, hung as the main wall</span><span class="v">Keep the name, change how it hangs.</span></div>
+      <div class="row c3v"><span class="k">"@maya liked <i class="serif-i">The Milkmaid</i>"</span><span>"@maya collected <i class="serif-i">The Milkmaid</i>"</span><span class="v">Change if the red dot ships.</span></div>
+      <div class="row c3v"><span class="k">Downloaded Museums</span><span>Museums, "Ready for your visit"</span><span class="v">Keep the title, change the status text.</span></div>
+      <div class="row c3v"><span class="k">Identify</span><span>Identify</span><span class="v">Keep. It's the verb people need.</span></div>
+    </div>
+  </section>
+
+  <!-- Room 11 -->
+  <section class="rm" id="building">
+    <div class="rm-head">
+      <p class="eyebrow">Room 11 · The building</p>
+      <h2>The tab bar is a floor plan</h2>
+      <p class="prose">Each tab is a room in the same building, and each screen is something you'd find in it. This is the map for the next phase, when each screen gets its own prototype.</p>
+    </div>
+    <svg class="plan" viewBox="0 0 560 390" role="img" aria-label="Floor plan with four rooms: Your room (My Artroom), Openings (Activity), The galleries (Identify) and Information desk (Search), with the entrance (Welcome) at the bottom left">
+      <path class="walls" d="M 170 340 H 548 V 12 H 12 V 340 H 110 M 280 12 V 70 M 280 110 V 240 M 280 280 V 340 M 12 176 H 120 M 160 176 H 400 M 440 176 H 548"/>
+      <text class="rn" x="146" y="88" text-anchor="middle">Your room</text><text class="tn" x="146" y="114" text-anchor="middle">My Artroom</text>
+      <text class="rn" x="414" y="88" text-anchor="middle">Openings</text><text class="tn" x="414" y="114" text-anchor="middle">Activity</text>
+      <text class="rn" x="146" y="252" text-anchor="middle">The galleries</text><text class="tn" x="146" y="278" text-anchor="middle">Identify</text>
+      <text class="rn" x="414" y="252" text-anchor="middle">Information desk</text><text class="tn" x="414" y="278" text-anchor="middle">Search</text>
+      <circle class="you" cx="140" cy="318" r="7"/>
+      <text class="tn" x="140" y="374" text-anchor="middle">Entrance (Welcome) · you are here</text>
+    </svg>
+    <div class="rows">
+      <div class="row c3 rows-head eyebrow"><span>Screen</span><span>In the gallery</span><span>Direction</span></div>
+      <div class="row c3"><span class="k">Welcome and sign-up</span><span class="v">The entrance</span><span>The icon's room fills the screen and the lights come up on "Artroom". Fields sit directly on the wall as labeled lines, without cards.</span></div>
+      <div class="row c3"><span class="k">Identify</span><span class="v">Standing in front of a work</span><span>The camera fills the screen. When a work is recognized, its label rises from the bottom with a Collect ring and narration starts.</span></div>
+      <div class="row c3"><span class="k">Artwork page</span><span class="v">The work and its label</span><span>The work hangs with wall around it and light from above. Below it: the label, the narration as wall text, your note, then questions.</span></div>
+      <div class="row c3"><span class="k">Viewer</span><span class="v">Stepping closer</span><span>Controls fade away; the background stays the wall color. View at scale puts the visitor beside the work.</span></div>
+      <div class="row c3"><span class="k">My Artroom</span><span class="v">Your own room</span><span>Opens with wall text: name, number of works, since when. The Top 5 on one center line, then new acquisitions, then a salon hang, all on your wall color.</span></div>
+      <div class="row c3"><span class="k">Top 5 picker</span><span class="v">Rehanging the main wall</span><span>Choose a spot on the wall, then the work for it. Ranks read like object numbers: No. 1 to No. 5.</span></div>
+      <div class="row c3"><span class="k">Favorites</span><span class="v">The salon hang</span><span>Dense, edge to edge, uncropped, mixed sizes. Every work here is collected, so the dots are left off.</span></div>
+      <div class="row c3"><span class="k">History</span><span class="v">Visits</span><span>Grouped by museum and day, "Rijksmuseum · Saturday 22 November · 14 works", each work with a short label.</span></div>
+      <div class="row c3"><span class="k">Activity</span><span class="v">Openings</span><span>Each entry is a small wall: the work, its short label, and a sentence saying who collected it.</span></div>
+      <div class="row c3"><span class="k">Search</span><span class="v">The information desk</span><span>Results read like a catalogue index: titles in serif italic, artists in sans, small thumbnails at true proportions.</span></div>
+      <div class="row c3"><span class="k">Artist page</span><span class="v">A retrospective</span><span>A short biography as wall text, then the works hung in date order, with years as quiet room markers.</span></div>
+      <div class="row c3"><span class="k">Someone's Artroom</span><span class="v">Visiting a friend's room</span><span>Their wall color, their Top 5, their acquisitions. Follow is a plain text button, not a filled pill.</span></div>
+      <div class="row c3"><span class="k">Museums</span><span class="v">The museum's entrance</span><span>The name in wall-title type with the city and the number of works on display. Downloading reads like getting ready: "Ready for your visit".</span></div>
+      <div class="row c3"><span class="k">Settings and account</span><span class="v">The back office</span><span>A plain list in the house type and colors. No metaphor here.</span></div>
+    </div>
+  </section>
+
+  <!-- Room 12 -->
+  <section class="rm" id="not">
+    <div class="rm-head">
+      <p class="eyebrow">Room 12 · Not in this gallery</p>
+      <h2>What we won't do, and what could go wrong</h2>
+    </div>
+    <ul class="nots">
+      <li>Tint backgrounds or buttons with colors pulled from the artwork.</li>
+      <li>Gold frames, wood floors, velvet ropes or marble. The icon has none of them, and they date quickly.</li>
+      <li>A rounded card with a shadow around every item.</li>
+      <li>A brand color. Interactive things are ink; the red dot is the only accent.</li>
+      <li>Square thumbnails.</li>
+      <li>Turning the visitor into a mascot.</li>
+    </ul>
+    <h3 class="sub">Risks</h3>
+    <div class="rows">
+      <div class="row c3"><span class="k">Too empty</span><span class="v">White space feels calm only when the main thing is still on screen.</span><span>Check every screen prototype on the smallest supported iPhone before liking it on a big one.</span></div>
+      <div class="row c3"><span class="k">Image quality shows</span><span class="v">A big white wall exposes low-resolution images and scans with white borders.</span><span>The shadow defines the edge of white-bordered scans. Resolution has to come from the museum packs.</span></div>
+      <div class="row c3"><span class="k">Gray text</span><span class="v">Gallery labels are often too faint.</span><span>Graphite is the lightest text color: 5.0:1 on the light wall, 5.1:1 on the dark one.</span></div>
+      <div class="row c3"><span class="k">Small italics</span><span class="v">Serif italics get spindly at small sizes.</span><span>Never below 15 pt, and always on Dynamic Type.</span></div>
+      <div class="row c3"><span class="k">Liquid Glass</span><span class="v">iOS 26 draws the tab bar and toolbars in glass.</span><span>Keep them system glass, floating over the wall like the glass on a vitrine. No glass inside content.</span></div>
+    </div>
+  </section>
+
+  <!-- Room 13 -->
+  <section class="rm" id="questions">
+    <div class="rm-head">
+      <p class="eyebrow">Room 13 · Open questions</p>
+      <h2>Decisions for you</h2>
+    </div>
+    <div class="qs">
+      <div class="q"><p>Should the red dot replace the heart for favorites?</p><p>Lean: yes, with the word "Collect" next to the ring so nobody has to guess.</p></div>
+      <div class="q"><p>Type direction A, B or C?</p><p>Lean: B, SF Pro with Newsreader.</p></div>
+      <div class="q"><p>Charcoal after-hours walls in dark mode, or system black?</p><p>Lean: charcoal. It matches the dark icon, and paintings look better on dark gray than on black.</p></div>
+      <div class="q"><p>Can people choose their room's wall color?</p><p>Lean: yes, from the six colors above, applied only inside their own Artroom.</p></div>
+      <div class="q"><p>Rename Recent Additions to New acquisitions, and History to Visits?</p><p>Lean: yes to both.</p></div>
+      <div class="q"><p>Viewer background: the wall color, or black?</p><p>Lean: the wall color, so stepping closer doesn't feel like leaving the room.</p></div>
+      <div class="q"><p>Is View at scale worth adding height and width to the museum packs?</p><p>Lean: yes. The packs don't carry dimensions today, but Wikidata and most museum collection data record them.</p></div>
+    </div>
+    <div class="prose next">
+      <p class="walltext">Next: once these are settled, prototype the screens one at a time in this language, starting with the artwork page, where the label lives, then My Artroom, then Identify. They stay prototypes; the app keeps its current design until you decide otherwise.</p>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer class="gutter">
+  <div class="inner">
+    <div class="label">
+      <p class="artist">Artroom</p>
+      <p class="title"><i>The App Is the Gallery</i>, 2026</p>
+      <p class="meta">Design language, first draft. Artworks in this document are drawn as color fields, like the painting in the icon, instead of shown as reproductions. Sizes and object numbers are real.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById('lights-btn');
+  var art = document.getElementById('lights-art');
+  if (!btn || !art) return;
+  btn.addEventListener('click', function () {
+    art.classList.add('off');
+    void art.offsetWidth;
+    setTimeout(function () { art.classList.remove('off'); }, 350);
+  });
+})();
+</script>

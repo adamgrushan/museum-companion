@@ -51,8 +51,49 @@ SELECT ?work ?title ?image ?inv ?creator ?creatorItem ?date (GROUP_CONCAT(DISTIN
 }} GROUP BY ?work ?title ?image ?inv ?creator ?creatorItem ?date ?height ?width LIMIT {limit}"""
 
 
-def run(museum_id, sculpture, limit):
-    d = Downloader(museum_id, delay=1.0, workers=1)
+COMMONS_API = "https://commons.wikimedia.org/w/api.php"
+
+
+def as_number(text):
+    """A dimension as a number, or None ("unknown value" comes back as a blank-node URL)."""
+    try:
+        return float(text)
+    except (TypeError, ValueError):
+        return None
+
+
+def thumbnail_urls(d, file_names):
+    """{file name: URL of its 960 px thumbnail (or the original, if smaller)}, asked of the Commons
+    API 50 files at a time, as Wikimedia recommends instead of building image URLs. Cached.
+    Fewer than 50 when long file names would make the URL too long: Commons answers 414 (URI Too
+    Long) above about 8,190 characters (the National Palace Museum's names did)."""
+    urls = {}
+    start = 0
+    while start < len(file_names):
+        count = min(50, len(file_names) - start)
+        while True:
+            chunk = file_names[start:start + count]
+            url = COMMONS_API + "?" + urllib.parse.urlencode({
+                "action": "query", "titles": "|".join("File:" + n for n in chunk), "prop": "imageinfo",
+                "iiprop": "url", "iiurlwidth": 960, "format": "json", "formatversion": 2})
+            if len(url) <= 8150 or count == 1:
+                break
+            count -= 1
+        data = d.json(url, cache_name=f"commons/{start:05d}-{len(chunk)}.json")
+        start += count
+        query = data.get("query", {})
+        original = {n["to"]: n["from"] for n in query.get("normalized", [])}
+        for page in query.get("pages", []):
+            info = (page.get("imageinfo") or [{}])[0]
+            title = original.get(page["title"], page["title"])
+            if info:
+                urls[title[len("File:"):]] = info.get("thumburl") or info.get("url")
+    return urls
+
+
+def run(museum_id, sculpture, limit, delay=1.0, workers=1, minimum=1):
+    """Returns the number of works found; writes nothing when it's below minimum."""
+    d = Downloader(museum_id, delay=delay, workers=workers)
     qid = museum_qid(museum_id)
     types = PAINTING + (" " + SCULPTURE if sculpture else "")
     url = SPARQL + "?" + urllib.parse.urlencode({"query": query(qid, types, limit), "format": "json"})
@@ -68,10 +109,11 @@ def run(museum_id, sculpture, limit):
         object_number = value("inv") or work_qid  # the museum's inventory number when Wikidata has it
         file_name = urllib.parse.unquote(value("image").rsplit("/", 1)[1])
         year = (value("date") or "")[:4].lstrip("+") or None
-        size = " × ".join(f"{float(value(k)):g} cm" for k in ("height", "width") if value(k))
+        size = " × ".join(f"{number:g} cm" for number in (as_number(value(k)) for k in ("height", "width"))
+                          if number is not None)
         artist = value("creator")
         works.append((
-            f"https://commons.wikimedia.org/wiki/Special:FilePath/{urllib.parse.quote(file_name)}?width=1200",
+            file_name,  # replaced by the thumbnail URL below
             {
                 "id": object_number,
                 "title": value("title") or object_number,
@@ -83,12 +125,17 @@ def run(museum_id, sculpture, limit):
                 "artistWikidataID": value("creatorItem").rsplit("/", 1)[1] if value("creatorItem") else None,
             }))
     print(f"{museum_id}: {len(works)} works with an image on Wikidata")
+    if len(works) < minimum:
+        return len(works)
+    thumbs = thumbnail_urls(d, [name for name, _ in works])
+    works = [(thumbs[name], record) for name, record in works if thumbs.get(name)]
     d.finish(works, [], {
         "source": "Wikidata + Wikimedia Commons", "endpoint": SPARQL, "museumWikidata": qid,
         "selection": f"in the collection (P195, no end date), {'paintings and sculptures' if sculpture else 'paintings'} with an image (P18); not known to be on view",
         "imageLicense": "Wikimedia Commons free licences (mostly public domain; check each file page for attribution)",
         "dataLicense": "CC0 (Wikidata)",
     })
+    return len(works)
 
 
 if __name__ == "__main__":

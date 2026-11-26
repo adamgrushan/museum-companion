@@ -16,6 +16,7 @@ import sys
 from common import Downloader, creator_line, details_line, query_url
 
 API = "https://collectionapi.metmuseum.org/public/collection"
+MIRROR = "https://storage.googleapis.com/gcs-public-data--met"
 CLOISTERS_DEPARTMENT = 7
 SELECTIONS = {
     "metropolitan-museum-of-art": {"isOnView": "true", "hasImages": "true", "medium": "Paintings", "q": "*"},
@@ -55,7 +56,7 @@ def record(obj):
 def run(museum_id):
     # The Met's bot protection blocks this machine after a burst (it did at ~10 requests/s, despite
     # the documented 80/s limit), so go slowly. Cached records aren't fetched again.
-    d = Downloader(museum_id, delay=1.0, workers=1)
+    d = Downloader(museum_id, delay=1.5, workers=1)
     ids = object_ids(d, museum_id)
     print(f"{museum_id}: {len(ids)} objects match")
     works, restricted = [], []
@@ -69,13 +70,17 @@ def run(museum_id):
             continue
         rec = record(obj)
         if obj.get("isPublicDomain") and (obj.get("primaryImageSmall") or obj.get("primaryImage")):
-            works.append((obj.get("primaryImageSmall") or obj["primaryImage"], rec))
+            # images.metmuseum.org now answers this machine with a bot-check page, so the images come
+            # from the Met's Open Access mirror in Google Cloud's public datasets (full size; shrunk).
+            works.append((f"{MIRROR}/{object_id}/0.jpg", rec))
         else:
             restricted.append(rec)
         if number % 250 == 0:
             print(f"  records {number}/{len(ids)}")
+    d.delay, d.workers, d.max_side = 0.25, 4, 1200  # the mirror is a CDN, not the Met's servers
     d.finish(works, restricted, {
-        "source": "Met Collection API", "endpoint": API, "selection": SELECTIONS[museum_id],
+        "source": "Met Collection API; images from the Met Open Access mirror (Google Cloud public datasets)",
+        "endpoint": API, "imageMirror": MIRROR, "selection": SELECTIONS[museum_id],
         "imageLicense": "CC0 (Met Open Access, public-domain works only)",
         "terms": "https://www.metmuseum.org/policies/terms-and-conditions",
     })

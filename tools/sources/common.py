@@ -20,9 +20,11 @@ museum's permission (docs/scaling-plan.md, "Rights").
 """
 
 import datetime
+import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 import threading
 import time
@@ -34,7 +36,8 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 REGISTRY = os.path.join(ROOT, "research", "museums", "museums.json")
 OUT_ROOT = os.path.join(ROOT, "data", "sources")
-USER_AGENT = "MuseumCompanionPrototype/0.1 (personal research prototype)"
+# Wikimedia's policy asks automated clients for contact details; the user chose this address (2026-11-23).
+USER_AGENT = "MuseumCompanion/0.1 (personal research project; adamjgrushan@gmail.com) python-urllib"
 MUSEUM_FIELDS = ("id", "name", "city", "country", "countryCode", "latitude", "longitude", "website")
 PACK_FIELDS = ("id", "title", "image", "artist", "creatorInfo", "details", "url", "imageURL", "onView",
                "writeup", "writeupDutch", "galleryText", "provenance", "wikidataID", "artistWikidataID")
@@ -60,8 +63,13 @@ def clean(text):
 
 
 def file_name(object_number):
-    """A safe, readable image file name for an object number."""
-    return re.sub(r"[^A-Za-z0-9._-]+", "_", object_number).strip("._") or "object"
+    """A safe, readable image file name for an object number. Characters outside ASCII are dropped,
+    which could make two numbers collide ("Ж-2779" and "Б-2779" both give "-2779"), so those
+    names get a short hash of the original."""
+    name = re.sub(r"[^A-Za-z0-9._-]+", "_", object_number).strip("._") or "object"
+    if not object_number.isascii():
+        name += "-" + hashlib.sha1(object_number.encode()).hexdigest()[:8]
+    return name
 
 
 class Downloader:
@@ -76,6 +84,7 @@ class Downloader:
         os.makedirs(self.images, exist_ok=True)
         self.delay, self.workers = delay, workers
         self.image_headers = {}  # extra headers a museum's image server asks for
+        self.max_side = None  # shrink downloaded JPEGs to this many pixels on the long edge (sips)
         self._lock, self._last = threading.Lock(), 0.0
 
     def _pace(self):
@@ -85,10 +94,14 @@ class Downloader:
                 time.sleep(wait)
             self._last = time.monotonic()
 
-    def get(self, url, headers=None, retries=5):
+    def get(self, url, headers=None, retries=6):
+        # Some museums' image paths have spaces or non-ASCII characters: percent-encode them
+        # (characters that are already escaped stay as they are).
+        url = urllib.parse.quote(url, safe=":/?#[]@!$&'()*+,;=%~")
         last = None
         for attempt in range(retries):
             self._pace()
+            wait = 2.0 * (attempt + 1)
             try:
                 request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, **(headers or {})})
                 with urllib.request.urlopen(request, timeout=60) as response:
@@ -97,9 +110,14 @@ class Downloader:
                 if error.code in (403, 404, 410):
                     raise
                 last = error
+                if error.code in (429, 503):  # told to slow down: wait as long as asked, or a while
+                    retry_after = error.headers.get("Retry-After", "")
+                    wait = float(retry_after) if retry_after.isdigit() else 30.0 * (attempt + 1)
+                    with self._lock:  # hold every worker back, not just this one
+                        self._last = time.monotonic() + wait
             except Exception as error:  # network hiccups: back off and retry
                 last = error
-            time.sleep(2.0 * (attempt + 1))
+            time.sleep(wait)
         raise RuntimeError(f"{url}: {last}")
 
     def json(self, url, cache_name=None, headers=None):
@@ -123,16 +141,51 @@ class Downloader:
         path = os.path.join(self.dir, relative)
         if os.path.exists(path) and os.path.getsize(path) > 0:
             return relative
-        try:
-            data = self.get(url, headers=self.image_headers)
-        except Exception as error:
-            print(f"  image failed for {object_number}: {error}", file=sys.stderr)
+        for attempt in range(3):
+            try:
+                data = self.get(url, headers=self.image_headers)
+            except Exception as error:
+                print(f"  image failed for {object_number}: {error}", file=sys.stderr)
+                return None
+            if not re.match(rb"\s*(<!doctype|<html)", data[:200], re.I):
+                break
+            # A web page instead of the image: usually the server's bot protection. Back off, and
+            # give up on the whole download if it keeps happening rather than keep knocking.
+            with self._lock:
+                self._blocked = getattr(self, "_blocked", 0) + 1
+                blocked = self._blocked
+            if blocked > 20:
+                raise SystemExit(f"{self.museum['id']}: the image server keeps answering with a web page "
+                                 f"(bot protection?); stopped. Rerun later to resume.")
+            print(f"  got a web page instead of the image for {object_number}; waiting", file=sys.stderr)
+            with self._lock:
+                self._last = time.monotonic() + 120
+            time.sleep(120)
+        else:
             return None
-        if len(data) < 1000 or not data[:3] == b"\xff\xd8\xff":
-            print(f"  not a JPEG for {object_number} ({url})", file=sys.stderr)
+        if len(data) < 1000:
+            print(f"  not an image for {object_number} ({url})", file=sys.stderr)
             return None
+        if data[:3] != b"\xff\xd8\xff":
+            # PNG, GIF, TIFF or WebP (common on Wikimedia Commons): convert to JPEG with sips (macOS).
+            if not (data[:8] == b"\x89PNG\r\n\x1a\n" or data[:4] in (b"GIF8", b"II*\x00", b"MM\x00*")
+                    or (data[:4] == b"RIFF" and data[8:12] == b"WEBP")):
+                print(f"  not an image for {object_number} ({url})", file=sys.stderr)
+                return None
+            with open(path + ".src", "wb") as f:
+                f.write(data)
+            result = subprocess.run(["sips", "-s", "format", "jpeg", path + ".src", "--out", path + ".part"],
+                                    capture_output=True)
+            os.remove(path + ".src")
+            if result.returncode != 0 or not os.path.exists(path + ".part"):
+                print(f"  couldn't convert the image for {object_number}", file=sys.stderr)
+                return None
+            os.replace(path + ".part", path)
+            return relative
         with open(path + ".part", "wb") as f:
             f.write(data)
+        if self.max_side:  # a source that only serves full-size originals: shrink to save space
+            subprocess.run(["sips", "-Z", str(self.max_side), path + ".part"], capture_output=True)
         os.replace(path + ".part", path)
         return relative
 
@@ -183,6 +236,12 @@ class Downloader:
                 if path:
                     record["image"] = path
             return record
+        seen, unique = set(), []
+        for record in restricted:  # some sources list a work twice: keep the first
+            if record["id"] not in seen:
+                seen.add(record["id"])
+                unique.append(record)
+        restricted = unique
         wanted = sum(1 for r in restricted if r.get("_downloadURL"))
         if wanted:
             print(f"  {wanted} internal-use images (in copyright)")

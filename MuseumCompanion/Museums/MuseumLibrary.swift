@@ -4,7 +4,7 @@ import Observation
 import UIKit
 #endif
 
-// CONTRACT: this file fixes the API the UI (MuseumsView…) and AppModel code against.
+// CONTRACT: this file fixes the API the UI (DownloadedMuseumsView, Search…) and AppModel code against.
 // The data-layer implementation fills in the bodies (and may add private helpers/files), but
 // keeps every declaration below with the same name, type and meaning.
 

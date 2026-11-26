@@ -1,89 +1,43 @@
 import SwiftUI
 
-/// The Museums tab: every museum in the cloud catalog, to download ahead of a visit.
+/// Settings › Downloaded Museums: the museums on this iPhone, and any downloading, installing or
+/// failed, to update or remove. Museums are found and downloaded from Search (or a museum's page).
 ///
-/// "On This iPhone" (installed, downloading, installing or failed) comes first, then every museum
-/// by country. The catalog lists ~1,000 museums, so it's sorted and grouped once per catalog and
-/// filtered once per search, not on every redraw. Each row reads its own download status, so
-/// progress redraws the visible rows and the "On This iPhone" section, not the whole list.
-struct MuseumsView: View {
+/// Each row reads its own download status, so progress redraws the visible rows, not the list.
+struct DownloadedMuseumsView: View {
     let library: MuseumLibrary
 
-    @State private var searchText = ""
     @State private var cache = MuseumListCache()
-    /// The first appearance's catalog fetch has been started (it only happens once).
-    @State private var requestedCatalog = false
 
     var body: some View {
-        NavigationStack {
-            content
-                .navigationTitle("Museums")
-                .navigationDestination(for: MuseumListRoute.self) { route in
-                    MuseumDetailView(library: library, museumID: route.museumID)
-                }
-        }
-        .task {
-            // The fetch at launch has usually loaded the list by now. If it hasn't (it failed,
-            // and there's no saved copy yet), try once more.
-            guard !requestedCatalog else { return }
-            requestedCatalog = true
-            if library.catalog == nil, library.catalogState != .loading {
-                refreshCatalog()
-            }
-        }
-    }
-
-    @ViewBuilder
-    private var content: some View {
-        if library.catalog == nil, library.installed.isEmpty {
-            switch library.catalogState {
-            case .failed(let message):
-                ContentUnavailableView {
-                    Label("Couldn't load museums", systemImage: "wifi.exclamationmark")
-                } description: {
-                    Text(message)
-                } actions: {
-                    Button("Try Again", action: refreshCatalog)
-                }
-            case .idle, .loading:
-                ProgressView("Loading museums…")
-            }
-        } else {
-            list
-        }
-    }
-
-    private var list: some View {
-        let search = MuseumListSearch(searchText)
-        let (directory, results) = cache.results(for: library.catalog, search: search)
+        let (directory, results) = cache.results(for: library.catalog, search: MuseumListSearch(""))
         // Installed museums the catalog doesn't list: offline with no saved copy, or dropped from it.
-        let unlisted = library.installed.values.filter {
-            !directory.contains($0.id) && search.matches(name: $0.name, city: $0.city, country: $0.country)
-        }
-        return List {
-            OnThisIPhoneSection(library: library, candidates: results.byName, unlisted: unlisted)
-            ForEach(results.countries) { country in
-                Section(country.title) {
-                    ForEach(country.museums) { museum in
-                        MuseumListLink(library: library, item: .listed(museum))
+        let unlisted = Array(library.installed.values.filter { !directory.contains($0.id) })
+        let onThisIPhone = OnThisIPhoneSection.items(library: library, candidates: results.byName, unlisted: unlisted)
+        List {
+            if !onThisIPhone.isEmpty {
+                Section {
+                    ForEach(onThisIPhone) { item in
+                        MuseumListLink(library: library, item: item)
                     }
+                } footer: {
+                    Text("The camera recognizes artworks at these museums, offline.")
                 }
             }
             catalogFooter
         }
-        .searchable(text: $searchText, prompt: "Museums, cities or countries")
+        .overlay {
+            if onThisIPhone.isEmpty, library.catalog != nil {
+                ContentUnavailableView("No museums downloaded", systemImage: "building.columns",
+                                       description: Text("Find a museum on the Search tab and download it, and the camera will recognize its artworks."))
+            }
+        }
         .refreshable { [library] in
             await library.refreshCatalog()
         }
-        .overlay {
-            if library.catalog != nil, results.byName.isEmpty, unlisted.isEmpty {
-                if search.isEmpty {
-                    ContentUnavailableView("No museums to show", systemImage: "building.columns",
-                                           description: Text("Pull down to check again."))
-                } else {
-                    ContentUnavailableView.search(text: searchText)
-                }
-            }
+        .navigationTitle("Downloaded Museums")
+        .navigationDestination(for: MuseumListRoute.self) { route in
+            MuseumDetailView(library: library, museumID: route.museumID)
         }
     }
 
@@ -137,32 +91,17 @@ enum MuseumDownloadFormat {
 
 // MARK: - Rows
 
-/// "On This iPhone": installed museums, and any downloading, installing or failed. A view of its
-/// own because it reads every listed museum's status: download progress redraws this section
-/// (and the visible rows), not the whole list.
-private struct OnThisIPhoneSection: View {
-    let library: MuseumLibrary
-    /// Catalog museums matching the search, by name.
-    let candidates: [CloudMuseum]
-    /// Installed museums the catalog doesn't list, matching the search.
-    let unlisted: [InstalledMuseum]
-
-    var body: some View {
-        let items = self.items
-        if !items.isEmpty {
-            Section("On This iPhone") {
-                ForEach(items) { item in
-                    MuseumListLink(library: library, item: item)
-                }
-            }
-        }
-    }
-
-    private var items: [MuseumListItem] {
+/// "On This iPhone": installed museums, and any downloading, installing or failed.
+enum OnThisIPhoneSection {
+    /// - Parameters:
+    ///   - candidates: Catalog museums, by name.
+    ///   - unlisted: Installed museums the catalog doesn't list.
+    @MainActor
+    static func items(library: MuseumLibrary, candidates: [CloudMuseum], unlisted: [InstalledMuseum]) -> [MuseumListItem] {
         // Installed ones stay here whatever the catalog now says about them (pack withdrawn,
         // or rebuilt for a newer app).
         let listed = candidates
-            .filter { library.installed[$0.id] != nil || Self.isOnItsWay(library.status(of: $0)) }
+            .filter { library.installed[$0.id] != nil || isOnItsWay(library.status(of: $0)) }
             .map(MuseumListItem.listed)
         guard !unlisted.isEmpty else { return listed }
         return (listed + unlisted.map(MuseumListItem.unlisted)).sorted(by: MuseumListItem.byName)
@@ -177,7 +116,7 @@ private struct OnThisIPhoneSection: View {
 }
 
 /// A museum's row, opening its page. The trailing control downloads, cancels or retries in place.
-private struct MuseumListLink: View {
+struct MuseumListLink: View {
     let library: MuseumLibrary
     let item: MuseumListItem
 
@@ -365,8 +304,8 @@ private struct MuseumDownloadRing: View {
 
 // MARK: - Model
 
-/// A row of the Museums list: a museum in the catalog, or an installed one the catalog doesn't list.
-private enum MuseumListItem: Identifiable, Hashable {
+/// A row of a museum list: a museum in the catalog, or an installed one the catalog doesn't list.
+enum MuseumListItem: Identifiable, Hashable {
     case listed(CloudMuseum)
     case unlisted(InstalledMuseum)
 
@@ -397,13 +336,13 @@ private enum MuseumListItem: Identifiable, Hashable {
 }
 
 /// Opens a museum's page by museum ID; the page looks the museum up itself, so it stays current.
-private struct MuseumListRoute: Hashable {
+struct MuseumListRoute: Hashable {
     let museumID: String
 }
 
-/// A search of the museum list. Every word typed has to appear in the museum's name, city or
+/// A search of the museum list (on Search, over the catalog on this iPhone). Every word typed has to appear in the museum's name, city or
 /// country, ignoring case and accents: "musee paris" finds the Musée d'Orsay.
-private struct MuseumListSearch: Equatable {
+struct MuseumListSearch: Equatable {
     let words: [String]
 
     init(_ text: String) {
@@ -436,7 +375,7 @@ private struct MuseumListSearch: Equatable {
 
 /// The catalog's museums in list order: by name, and grouped by country (A–Z, then "Other" for
 /// museums without one), with what search matches against folded ahead of time.
-private struct MuseumListDirectory {
+struct MuseumListDirectory {
     struct Country: Identifiable {
         let id: String
         let title: String
@@ -542,7 +481,7 @@ private struct MuseumListDirectory {
 /// The sorted catalog and the current search's results, kept between redraws: rebuilt only when
 /// the catalog or the search changes, never because a row's download status did.
 @MainActor
-private final class MuseumListCache {
+final class MuseumListCache {
     private var catalog: CloudCatalog?
     private var search = MuseumListSearch("")
     private var directory = MuseumListDirectory(catalog: nil)

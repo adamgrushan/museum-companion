@@ -103,7 +103,7 @@ struct MuseumDetailView: View {
             case .installed:
                 // The library says "installed" when the catalog's newer pack needs a newer app.
                 if museum.updateNeedsNewerApp {
-                    note("Update Museum Companion to get this museum's latest version.")
+                    note("Update Artroom to get this museum's latest version.")
                 }
             case .updateAvailable(_, let size):
                 primaryButton("Update (\(MuseumDownloadFormat.size(size)))") { download(museum) }
@@ -117,7 +117,7 @@ struct MuseumDetailView: View {
                     note("This museum isn't available to download yet.")
                 }
             case .needsAppUpdate:
-                note("Update Museum Companion to download this museum.")
+                note("Update Artroom to download this museum.")
             }
             if museum.canRemove {
                 removeButton(museum)

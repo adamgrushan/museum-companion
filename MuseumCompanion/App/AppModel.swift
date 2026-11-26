@@ -24,10 +24,23 @@ final class AppModel {
     let storyteller: Storyteller
     /// The visitor's typed follow-up questions about the artwork on screen.
     let chat: FollowUpChat
-    /// Every artwork identified, saved on device.
-    let history = IdentificationHistory()
+    /// Who's signed in. Everything below that's the visitor's own belongs to their account.
+    let account: Account
+    /// Every artwork the signed-in person identified, saved on this device (`AccountData`).
+    private(set) var history: IdentificationHistory
+    /// The signed-in person's profile photo, Top 5 and favorites, saved on this device and on
+    /// their account.
+    private(set) var myMuseum: MyMuseum
+    /// Whom the signed-in person follows, for Follow buttons and the Activity tab.
+    private(set) var following: Following
+    /// Keeps `myMuseum` and the account's profile the same while someone's signed in.
+    @ObservationIgnored private var sync: MuseumSync?
+    /// Whose history and museum are loaded; nil while signed out.
+    @ObservationIgnored private var loadedUserID: UUID?
     /// The museums on this device and in the cloud catalog: downloads, updates and removals.
     let library = MuseumLibrary()
+    /// Search and browse over everything in the cloud (the Search tab).
+    let search = CloudSearch()
     /// The history entry for the artwork on screen, so its narration can be saved once written.
     @ObservationIgnored private var currentEntry: (id: HistoryEntry.ID, artworkID: String)?
     /// Every installed museum's artworks. Empty until the installed packs have loaded, and
@@ -36,6 +49,13 @@ final class AppModel {
     /// Nil only when the identifier couldn't be set up (`setupError` says why).
     let pipeline: RecognitionPipeline?
     let setupError: String?
+
+    /// `start()` has finished: the installed museums and the model have loaded (the catalog may
+    /// still be being prepared).
+    private(set) var hasStarted = false
+    /// "Open Camera Automatically" asked for the camera before identification was ready (at
+    /// launch): it opens once the catalog is prepared, unless the visitor did something meanwhile.
+    @ObservationIgnored private var opensCameraWhenReady = false
 
     private(set) var cameraState: CameraState = .off
     /// From tapping Scan to the camera running (permission, configuration, start-up).
@@ -70,6 +90,11 @@ final class AppModel {
     var hasMuseums: Bool { !library.installed.isEmpty }
 
     init() {
+        let account = Account()
+        self.account = account
+        history = IdentificationHistory(directory: AccountData.signedOutDirectory)
+        myMuseum = MyMuseum(directory: AccountData.signedOutDirectory)
+        following = Following(client: account.client)
         let storyteller = Storyteller(writer: FoundationModelsWriter())
         self.storyteller = storyteller
         self.chat = FollowUpChat(answerer: Self.makeAnswerer(), storyteller: storyteller)
@@ -89,12 +114,78 @@ final class AppModel {
             self.history.setNarration(text, for: entry.id)
         }
         library.onPacksChanged = { [weak self] packs in self?.packsDidChange(packs) }
+        account.onUserChanged = { [weak self] user in self?.load(user) }
+    }
+
+    // MARK: Account
+
+    /// Someone signed in or out: load their history and museum, from this iPhone and their account.
+    private func load(_ user: Account.User?) {
+        guard user?.id != loadedUserID else { return }
+        // Leave nothing of the last person's on screen or playing.
+        sync?.stop()
+        sync = nil
+        if loadedUserID != nil {
+            cancelScan()
+            narrator.reset()
+            chat.reset(for: nil)
+            pipeline?.clearResult()
+            currentEntry = nil
+        }
+        loadedUserID = user?.id
+        following = Following(client: account.client)
+
+        guard let user else {
+            history = IdentificationHistory(directory: AccountData.signedOutDirectory)
+            myMuseum = MyMuseum(directory: AccountData.signedOutDirectory)
+            return
+        }
+        AccountData.claimLegacyData(for: user.id)
+        let directory = AccountData.directory(for: user.id)
+        history = IdentificationHistory(directory: directory)
+        myMuseum = MyMuseum(directory: directory)
+        history.resolveLegacyIDs(in: catalog)
+        myMuseum.refreshSavedArtworks(in: catalog)
+
+        let sync = MuseumSync(client: account.client, user: user, myMuseum: myMuseum) { [weak self] in
+            self?.recentActivity()
+        }
+        myMuseum.onChange = { [weak sync] in sync?.scheduleUpload() }
+        history.onChange = { [weak sync] in sync?.scheduleUpload() }
+        self.sync = sync
+        sync.refresh()
+        let following = following
+        Task { await following.refresh() }
+    }
+
+    /// The last artworks identified, for the profile: nil until the installed museums have loaded
+    /// (before then, entries can't be matched to their images).
+    private func recentActivity() -> [SeenArtwork]? {
+        guard hasStarted else { return nil }
+        return history.seenArtworks(in: catalog, limit: MyMuseum.recentCount)
+            .map { SeenArtwork(artwork: $0.artwork, date: $0.visit.date) }
+    }
+
+    /// The app came back: catch up with changes made on another iPhone, and send any made offline.
+    func refreshAccountData() {
+        sync?.refresh()
+        guard loadedUserID != nil else { return }
+        let following = following
+        Task { await following.refresh() }
+    }
+
+    /// Deletes the account, then its data on this iPhone.
+    func deleteAccount() async throws {
+        guard let id = account.user?.id else { return }
+        try await account.deleteAccount()
+        AccountData.remove(for: id)
     }
 
     /// At launch, side by side: the installed museums, the identification model, the voice and
     /// the narration writer. The model loads even with no museums installed, so the first scan
     /// after a download is quick. The camera stays off.
     func start() async {
+        account.start()
         async let voice: Void = narrator.prepare()
         async let writer: Void = storyteller.prewarm()
         async let museums: Void = library.start()
@@ -102,6 +193,9 @@ final class AppModel {
         await voice
         await writer
         await museums
+        hasStarted = true
+        // Recent Activity can be told now that the museums have loaded.
+        sync?.scheduleUpload()
     }
 
     /// The installed museums changed (or were loaded at launch): rebuild the catalog from their
@@ -109,8 +203,56 @@ final class AppModel {
     private func packsDidChange(_ packs: [MuseumPack]) {
         let catalog = ArtworkCatalog(packs: packs)
         self.catalog = catalog
+        history.resolveLegacyIDs(in: catalog)
+        myMuseum.refreshSavedArtworks(in: catalog)
+        sync?.scheduleUpload()
         guard let pipeline else { return }
-        Task { await pipeline.update(catalog: catalog) }
+        Task {
+            await pipeline.update(catalog: catalog)
+            openCameraIfWaiting()
+        }
+    }
+
+    // MARK: Open Camera Automatically
+
+    /// Whether an artwork's narration is still being written or spoken.
+    var isNarrating: Bool { narrator.isSpeaking || storyteller.isWriting }
+
+    /// "Open Camera Automatically" (Settings) is on and nothing stands in its way: a museum is
+    /// installed, no artwork is still being narrated (opening the camera would cut it off), no
+    /// note is being written (it would close the editor and lose the draft), and no artwork is
+    /// open full screen (it would switch tabs or replace the result under it).
+    var shouldOpenCameraAutomatically: Bool {
+        AppSettings.opensCameraAutomatically && hasMuseums && !isNarrating && history.openNoteEditors == 0
+            && ArtworkViewer.openCount == 0
+    }
+
+    /// The app opened or came back with "Open Camera Automatically" on: start identifying as if
+    /// Identify had been tapped, now or once identification is ready. The caller shows Identify.
+    func openCameraAutomatically() {
+        guard let pipeline else { return }
+        if pipeline.isReady {
+            Task { await scan() }
+        } else {
+            opensCameraWhenReady = true
+        }
+    }
+
+    /// The visitor left the Identify tab: stop the camera, and don't open one that was waiting.
+    func leftIdentify() {
+        opensCameraWhenReady = false
+        if pipeline?.phase == .scanning {
+            cancelScan()
+        }
+    }
+
+    /// Identification is ready after a catalog update: open the camera if it was waiting to.
+    private func openCameraIfWaiting() {
+        guard opensCameraWhenReady, let pipeline, pipeline.isReady else { return }
+        opensCameraWhenReady = false
+        // The visitor identified a photo or tapped Identify meanwhile: leave that be.
+        guard pipeline.phase == .idle else { return }
+        Task { await scan() }
     }
 
     /// Open the camera and identify frames until an artwork is recognized.

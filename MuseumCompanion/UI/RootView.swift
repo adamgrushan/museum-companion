@@ -1,37 +1,94 @@
 import SwiftUI
 
-/// The app's three tabs: Identify (camera and the recognized artwork), History, and Museums
-/// (choosing which museums to download before a visit).
+/// Welcome until you've signed in, then the app's four tabs: Identify (camera and the recognized
+/// artwork), Activity (what the people you follow have liked), Search (every artwork, artist and
+/// museum in the cloud, and people) and My Artroom (your profile, Top 5, favorites and History).
 struct RootView: View {
     @Bindable var model: AppModel
 
     enum AppTab: Hashable {
         case identify
-        case history
-        case museums
+        case activity
+        case search
+        case myMuseum
     }
 
     @State private var tab: AppTab = .identify
+    @Environment(\.scenePhase) private var scenePhase
+    /// The app went to the background since it was last active: becoming active again is
+    /// "opening the app" (pulling down Notification Center isn't).
+    @State private var wasInBackground = false
+
+    /// Opens the camera on Identify, unless the setting is off or a narration is still playing.
+    private func openCameraAutomatically() {
+        guard model.shouldOpenCameraAutomatically else { return }
+        tab = .identify
+        model.openCameraAutomatically()
+    }
 
     var body: some View {
+        Group {
+            switch model.account.state {
+            case .restoring:
+                // A moment at launch, while the saved session is read.
+                Color(uiColor: .systemBackground).ignoresSafeArea()
+            case .signedOut:
+                WelcomeView(account: model.account)
+            case .signedIn:
+                tabs
+            }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { model.refreshAccountData() }
+        }
+        .onChange(of: model.account.user?.id) { _, _ in
+            // Someone else's app now: start them on Identify.
+            tab = .identify
+        }
+    }
+
+    private var tabs: some View {
         TabView(selection: $tab) {
             Tab("Identify", systemImage: "viewfinder", value: AppTab.identify) {
-                // With no museums downloaded, Identify sends the visitor here to choose some.
-                ContentView(model: model, onChooseMuseum: { tab = .museums })
+                // With no museums downloaded, Identify sends the visitor to Search to find some.
+                ContentView(model: model, onChooseMuseum: { tab = .search })
             }
-            Tab("History", systemImage: "clock.arrow.circlepath", value: AppTab.history) {
-                HistoryView(history: model.history, catalog: model.catalog)
+            Tab("Activity", systemImage: "person.2", value: AppTab.activity) {
+                ActivityView(following: model.following, account: model.account, catalog: model.catalog,
+                             myMuseum: model.myMuseum, onFindPeople: { tab = .search })
             }
-            Tab("Museums", systemImage: "building.columns", value: AppTab.museums) {
-                MuseumsView(library: model.library)
+            Tab("Search", systemImage: "magnifyingglass", value: AppTab.search) {
+                SearchView(search: model.search, library: model.library, myMuseum: model.myMuseum,
+                           account: model.account, following: model.following, catalog: model.catalog)
+            }
+            Tab("My Artroom", systemImage: "person.crop.circle", value: AppTab.myMuseum) {
+                MyMuseumView(model: model)
             }
         }
         // Always the full tab bar, even while scrolling a long narration.
         .tabBarMinimizeBehavior(.never)
         .onChange(of: tab) { _, tab in
             // Don't keep the camera running behind the other tabs.
-            if tab != .identify, model.pipeline?.phase == .scanning {
-                model.cancelScan()
+            if tab != .identify {
+                model.leftIdentify()
+            }
+        }
+        // "Open Camera Automatically" (Settings): at launch, once the app has loaded, unless the
+        // visitor has already gone to another tab…
+        .onChange(of: model.hasStarted) { _, started in
+            if started, scenePhase == .active, !wasInBackground, tab == .identify { openCameraAutomatically() }
+        }
+        // …and whenever the visitor comes back to it. `initial` catches a launch in the background
+        // (iOS relaunches the app for museum downloads), so opening it afterwards counts.
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            switch phase {
+            case .background:
+                wasInBackground = true
+            case .active where wasInBackground:
+                wasInBackground = false
+                if model.hasStarted { openCameraAutomatically() }
+            default:
+                break
             }
         }
     }

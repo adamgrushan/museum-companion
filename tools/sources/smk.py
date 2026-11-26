@@ -60,6 +60,10 @@ def run():
         if row.get("public_domain") and iiif:
             works.append((f"{iiif}/full/!1200,1200/0/default.jpg", rec))
         else:
+            if iiif:  # in copyright: kept for internal use (common.py)
+                rec["_downloadURL"] = f"{iiif}/full/!1200,1200/0/default.jpg"
+            elif row.get("image_thumbnail"):
+                rec["_downloadURL"] = row["image_thumbnail"]
             restricted.append(rec)
     d.finish(works, restricted, {
         "source": "SMK Open API", "endpoint": API, "selection": "on_display, has_image",

@@ -1,13 +1,17 @@
 import SwiftUI
 
-/// The History tab: every artwork identified, newest first, grouped by day and timestamped.
+/// Every artwork identified, newest first, grouped by day and timestamped. Opened as a sheet from
+/// the History button on My Artroom.
 struct HistoryView: View {
     let history: IdentificationHistory
     /// The installed museums' artworks, for each entry's image and details. An entry whose museum
     /// was removed still shows the title, artist and narration saved with it.
     let catalog: ArtworkCatalog?
+    /// For the hearts on favorited artworks, and favoriting from an entry's page.
+    let myMuseum: MyMuseum
 
     @State private var confirmsClear = false
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
@@ -20,12 +24,21 @@ struct HistoryView: View {
                 }
             }
             .navigationTitle("History")
-            .navigationDestination(for: HistoryEntry.self) { entry in
-                HistoryDetailView(entry: entry, artwork: catalog?.artwork(withID: entry.artworkID))
+            .navigationDestination(for: HistoryEntry.self) { pushed in
+                // The entry as it is now (its ID may have been resolved, its narration saved since).
+                let entry = history.entries.first { $0.id == pushed.id } ?? pushed
+                let artwork = catalog?.artwork(withID: entry.artworkID)
+                SavedArtworkView(item: SavedArtwork(entry, artwork: artwork), visit: entry, narration: entry.narration,
+                                 artwork: artwork, myMuseum: myMuseum, notes: history)
             }
             .toolbar {
                 if !history.entries.isEmpty {
-                    Button("Clear") { confirmsClear = true }
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button("Clear") { confirmsClear = true }
+                    }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { dismiss() }
                 }
             }
             .confirmationDialog("Clear your history?", isPresented: $confirmsClear, titleVisibility: .visible) {
@@ -41,8 +54,11 @@ struct HistoryView: View {
             ForEach(days, id: \.day) { group in
                 Section(Self.title(for: group.day)) {
                     ForEach(group.entries) { entry in
+                        let artwork = catalog?.artwork(withID: entry.artworkID)
                         NavigationLink(value: entry) {
-                            HistoryRow(entry: entry, artwork: catalog?.artwork(withID: entry.artworkID))
+                            HistoryRow(entry: entry, artwork: artwork,
+                                       isFavorite: myMuseum.isFavorite(artwork?.id ?? entry.artworkID),
+                                       note: history.note(for: entry.artworkID))
                         }
                     }
                     .onDelete { offsets in
@@ -81,6 +97,9 @@ private struct HistoryRow: View {
     let entry: HistoryEntry
     /// Nil when its museum isn't installed (any more).
     let artwork: Artwork?
+    let isFavorite: Bool
+    /// The visitor's note on the artwork (the same on every visit to it).
+    let note: String?
 
     var body: some View {
         HStack(spacing: 12) {
@@ -109,69 +128,29 @@ private struct HistoryRow: View {
                         .font(.caption)
                         .foregroundStyle(.tertiary)
                 }
+                if let note {
+                    // The icon inline, so the note wraps under it rather than beside it.
+                    Text("\(Image(systemName: "note.text")) \(Text(note).italic())")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(2)
+                        .padding(.top, 3)
+                        .accessibilityLabel("Your note: \(note)")
+                }
             }
             Spacer(minLength: 8)
-            Text(entry.date, format: .dateTime.hour().minute())
-                .font(.caption.monospacedDigit())
-                .foregroundStyle(.secondary)
-        }
-        .padding(.vertical, 2)
-    }
-}
-
-/// A past identification: the artwork, when it was seen, and the narration from that visit.
-private struct HistoryDetailView: View {
-    let entry: HistoryEntry
-    /// Nil when its museum isn't installed (any more).
-    let artwork: Artwork?
-
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                if let artwork {
-                    ArtworkImageView(artwork: artwork)
-                        .frame(maxWidth: .infinity)
-                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                }
-
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(entry.title)
-                        .font(.title.weight(.bold))
-                    if let creator = entry.creatorInfo {
-                        Text(creator).font(.headline).foregroundStyle(.secondary)
-                    }
-                    if let details {
-                        Text(details).font(.subheadline).foregroundStyle(.secondary)
-                    }
-                    Label(entry.date.formatted(date: .complete, time: .shortened), systemImage: "clock")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .padding(.top, 2)
-                }
-
-                if let text = entry.narration ?? artwork?.narration ?? artwork?.writeup {
-                    Text(text)
-                        .font(.body)
-                        .lineSpacing(3)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }
-
-                if let artwork, let url = artwork.url {
-                    Link(destination: url) {
-                        Label("View on the \(artwork.museumName) website", systemImage: "arrow.up.right.square")
-                            .font(.footnote)
-                    }
+            VStack(alignment: .trailing, spacing: 6) {
+                Text(entry.date, format: .dateTime.hour().minute())
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(.secondary)
+                if isFavorite {
+                    Image(systemName: "heart.fill")
+                        .font(.caption)
+                        .foregroundStyle(.favorite)
+                        .accessibilityLabel("Favorite")
                 }
             }
-            .padding(.horizontal, 20)
-            .padding(.bottom, 24)
         }
-        .navigationBarTitleDisplayMode(.inline)
-    }
-
-    /// Medium and size, and the museum (saved with the entry, so it's known even once removed).
-    private var details: String? {
-        let parts = [artwork?.details, artwork?.museumName ?? entry.museumName].compactMap { $0 }.filter { !$0.isEmpty }
-        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+        .padding(.vertical, 2)
     }
 }

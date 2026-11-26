@@ -3,7 +3,7 @@ import Foundation
 // CONTRACT (with MuseumLibrary.swift): Foundation only, because the Mac research harness compiles
 // this file too. `MuseumPack.load(from:)` lives in MuseumPackLoader.swift (also Foundation only).
 
-/// A museum pack installed on this device, as listed on the Museums tab.
+/// A museum pack installed on this device, as listed in Settings › Downloaded Museums.
 struct InstalledMuseum: Sendable, Hashable, Identifiable {
     /// The museum's slug, e.g. "rijksmuseum".
     let id: String

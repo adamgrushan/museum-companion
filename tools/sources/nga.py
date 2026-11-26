@@ -60,6 +60,8 @@ def run():
         if image and image["openaccess"] == "1":
             works.append((f"{image['iiifurl']}/full/!1200,1200/0/default.jpg", rec))
         else:
+            if image:  # not open access: kept for internal use (common.py)
+                rec["_downloadURL"] = f"{image['iiifurl']}/full/!1200,1200/0/default.jpg"
             restricted.append(rec)
     d.finish(works, restricted, {
         "source": "National Gallery of Art open data (GitHub)", "endpoint": RAW,

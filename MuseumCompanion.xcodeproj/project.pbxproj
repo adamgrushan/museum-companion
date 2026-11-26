@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		AC0000000000000000000022 /* FluidAudio in Frameworks */ = {isa = PBXBuildFile; productRef = AC0000000000000000000021 /* FluidAudio */; };
+		AC0000000000000000000025 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = AC0000000000000000000024 /* Supabase */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -28,6 +29,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				AC0000000000000000000022 /* FluidAudio in Frameworks */,
+				AC0000000000000000000025 /* Supabase in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -71,6 +73,7 @@
 			name = MuseumCompanion;
 			packageProductDependencies = (
 				AC0000000000000000000021 /* FluidAudio */,
+				AC0000000000000000000024 /* Supabase */,
 			);
 			productName = MuseumCompanion;
 			productReference = AC0000000000000000000001 /* MuseumCompanion.app */;
@@ -102,6 +105,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				AC0000000000000000000020 /* XCRemoteSwiftPackageReference "FluidAudio" */,
+				AC0000000000000000000023 /* XCRemoteSwiftPackageReference "supabase-swift" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = AC0000000000000000000005 /* Products */;
@@ -189,15 +193,15 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 6MJ5X655TT;
+				DEVELOPMENT_TEAM = 85P56D6855;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Museum Companion";
-				INFOPLIST_KEY_NSCameraUsageDescription = "Museum Companion uses the camera to recognize the artwork you point it at.";
+				INFOPLIST_KEY_CFBundleDisplayName = Artroom;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Artroom uses the camera to recognize the artwork you point it at.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -218,15 +222,15 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 6MJ5X655TT;
+				DEVELOPMENT_TEAM = 85P56D6855;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Museum Companion";
-				INFOPLIST_KEY_NSCameraUsageDescription = "Museum Companion uses the camera to recognize the artwork you point it at.";
+				INFOPLIST_KEY_CFBundleDisplayName = Artroom;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Artroom uses the camera to recognize the artwork you point it at.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -272,6 +276,14 @@
 				version = 0.18.3;
 			};
 		};
+		AC0000000000000000000023 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase/supabase-swift.git";
+			requirement = {
+				kind = exactVersion;
+				version = 2.55.6;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -279,6 +291,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = AC0000000000000000000020 /* XCRemoteSwiftPackageReference "FluidAudio" */;
 			productName = FluidAudio;
+		};
+		AC0000000000000000000024 /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AC0000000000000000000023 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

@@ -1,23 +1,19 @@
 import SwiftUI
 
 /// An artwork's image: the copy in its museum pack on this device, else the museum's larger
-/// remote image (such as a IIIF server), else a placeholder (e.g. a history entry whose museum
-/// was removed and has no remote image).
+/// remote image (such as a IIIF server or Wikimedia Commons), else a placeholder (e.g. a history
+/// entry whose museum was removed and has no remote image).
 struct ArtworkImageView: View {
     let artwork: Artwork
-    /// Width to request from a IIIF server.
-    var remoteWidth = 1200
+    /// Size to ask the museum's server for, where it lets the app choose (`MuseumImageURL`).
+    var remoteWidth = ArtworkImageSource.screenPixels
     var contentMode: ContentMode = .fit
 
     var body: some View {
         if let image = packImage {
             Image(uiImage: image).resizable().aspectRatio(contentMode: contentMode)
         } else if let remote = remoteURL {
-            AsyncImage(url: remote) { image in
-                image.resizable().aspectRatio(contentMode: contentMode)
-            } placeholder: {
-                placeholder
-            }
+            RemoteImage(url: remote, contentMode: contentMode) { placeholder }
         } else {
             placeholder
         }
@@ -33,9 +29,8 @@ struct ArtworkImageView: View {
         return UIImage(contentsOfFile: url.path(percentEncoded: false))
     }
 
-    /// Museums' IIIF URLs are often 400 px wide; ask for the width this view needs.
+    /// The museum's image at the size this view needs (a Commons file page as an image, say).
     private var remoteURL: URL? {
-        guard let url = artwork.imageURL else { return nil }
-        return URL(string: url.absoluteString.replacingOccurrences(of: "/full/400,/", with: "/full/\(remoteWidth),/")) ?? url
+        artwork.imageURL.flatMap { MuseumImageURL.image(from: $0, pixels: remoteWidth) }
     }
 }
