@@ -52,6 +52,9 @@ struct RootView: View {
             Tab("Identify", systemImage: "viewfinder", value: AppTab.identify) {
                 // With no museums downloaded, Identify sends the visitor to Search to find some.
                 ContentView(model: model, onChooseMuseum: { tab = .search })
+                    // Today's camera screen is drawn for a dark backdrop; it stays dark until it's
+                    // rebuilt on the gallery wall (docs/design/HANDOFF.md, step 2).
+                    .environment(\.colorScheme, .dark)
             }
             Tab("Activity", systemImage: "person.2", value: AppTab.activity) {
                 ActivityView(following: model.following, account: model.account, catalog: model.catalog,

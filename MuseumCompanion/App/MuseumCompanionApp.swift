@@ -9,16 +9,36 @@ struct MuseumCompanionApp: App {
     init() {
         // Room for Search's artwork images, so rows scroll back without downloading them again.
         URLCache.shared = URLCache(memoryCapacity: 32 * 1024 * 1024, diskCapacity: 512 * 1024 * 1024)
+        // Newsreader, before anything draws text, and in the chrome UIKit draws (bars, tab labels).
+        GalleryAppearance.apply()
     }
 
     var body: some Scene {
         WindowGroup {
-            RootView(model: model)
-                // The full-screen viewer looks up an artwork's sharper image in Search's details.
-                .environment(model.search)
-                // A camera app on a dark backdrop: keep text and materials legible in any system appearance.
-                .preferredColorScheme(.dark)
-                .task { await model.start() }
+            app
+                // Newsreader for everything Artroom draws. The app follows the device's appearance
+                // (white walls by day, After Hours in dark mode); the accent color is ink.
+                .font(.galleryBody)
+                .tint(.galleryInk)
         }
+    }
+
+    @ViewBuilder private var app: some View {
+        #if DEBUG
+        if UserDefaults.standard.bool(forKey: "GalleryKit") {
+            GalleryKitView()
+        } else {
+            root
+        }
+        #else
+        root
+        #endif
+    }
+
+    private var root: some View {
+        RootView(model: model)
+            // The full-screen viewer looks up an artwork's sharper image in Search's details.
+            .environment(model.search)
+            .task { await model.start() }
     }
 }

@@ -17,6 +17,20 @@ Build the app to match the screen prototypes. Work on a branch, `gallery-redesig
    - Collects in Activity (Supabase).
    - Wall colors, Play Narration Automatically, the onboarding gesture steps.
 
+## Step 1: what's built
+Everything is in `MuseumCompanion/UI/Gallery/`. To see it all, launch a debug build with `-GalleryKit YES` (add `-GalleryKitTab 0…3` to pick a tab).
+- **Colors:** `.foregroundStyle(.ink)`, `.background(.wall)`, `.graphite`, `.hairline`, `.floor`, `.figure`, `.redDot`. They follow the device and the room's wall. `.roomWall(.salonRed)` hangs a screen in a room; `.wallBackground()` paints the wall behind lists and bars.
+- **Type:** `.wallTitle`, `.workTitle`, `.wallText`, `.galleryBody` (the app's default), `.galleryHeadline`, `.labelTitle`, `.labelArtist`, `.detail`, `.textButton`; `.eyebrow()` for section headings; `.newsreader(size, weight:, italic:)` for anything else.
+- **Pieces:**
+  - Labels: `Tombstone` (full and short), `TombstoneLine`, `CollectedLine`. `TombstoneLabel` reads today's free-text `creatorInfo` and `details`.
+  - Marks: `RedDot`, `InkStar`, `LikedMark`, `LikeButton`.
+  - Art and the visitor: `HungWork` (true proportions, shadow, fades up as it loads), `VisitorShape`, `VisitorAvatar`, `EmptyWall`.
+  - States: `EmptyRoom`, `LoadingMessage`, `ErrorMessage`, `GallerySpinner`, `ProgressRing`.
+  - Controls: `.buttonStyle(.inkText)`, `.buttonStyle(.inkFill)`, `.toggleStyle(.gallery)`, `SectionHeading`, `ViewAtScaleButton`, `.confirmSheet(…)`.
+- **Not yet:** the View at scale screen moved to step 3, with the work sizes it needs. `TombstoneLabel` already reads sizes from `details` where packs have them.
+- **App-wide:** the app follows the device (light by day), its tint is ink and its default font is Newsreader. Identify stays dark until it's rebuilt. Existing `.font(.headline)`-style calls stay SF until each screen is rebuilt.
+
 ## Open
 - How Top 5 View at scale shows there are more works to the right.
-- Whether iOS 26 keeps Newsreader in the glass tab bar.
+- ~~Whether iOS 26 keeps Newsreader in the glass tab bar.~~ It does, set through `UITabBarAppearance` (`UITabBarItem`'s own text attributes are ignored).
+- SwiftUI ignores the AccentColor asset on iOS 27, so the app sets `.tint(.galleryInk)` on its root.
