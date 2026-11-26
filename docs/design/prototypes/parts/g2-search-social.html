@@ -1,0 +1,862 @@
+<section class="group" id="g2">
+  <style>
+    /* Section spacing: room markers get 32 px of wall above them. */
+    #g2 .g2-sec { margin-top: 32px; margin-bottom: 12px; }
+    /* Search field while searching: field + glass close button. */
+    #g2 .g2-q { display: flex; align-items: center; gap: 10px; padding: 6px 16px 0 24px; }
+    #g2 .g2-q .search { flex: 1; min-width: 0; }
+    #g2 .g2-pin { position: absolute; top: 0; left: 0; right: 0; height: 68px; z-index: 4; background: linear-gradient(var(--wall) 80%, transparent); }
+    /* A sideways-scrolling wall that runs off the right edge. */
+    #g2 .g2-strip { display: flex; gap: 20px; align-items: flex-start; padding-left: 24px; width: max-content; }
+    #g2 .g2-item { flex: none; display: grid; gap: 12px; align-content: start; }
+    /* Every work sits in a slot as tall as the row's tallest work, so all centers share one line. */
+    #g2 .g2-slot { height: var(--h); display: flex; align-items: center; }
+    #g2 .g2-slot .cf { flex: none; }
+    #g2 .g2-lab { font: 400 13px/1.3 var(--ui); color: var(--graphite); font-variant-numeric: tabular-nums; }
+    #g2 .g2-lab i { display: block; font: italic 400 15px/1.25 var(--voice); color: var(--ink); }
+    #g2 .g2-row { display: grid; column-gap: 20px; }
+    #g2 .g2-row > div { display: grid; gap: 12px; align-content: start; }
+    #g2 .g2-artist { flex: none; width: 84px; display: grid; justify-items: center; gap: 10px; text-align: center; font: 400 15px/1.25 var(--ui); }
+    /* Rows for artists, museums, people. */
+    #g2 .g2-r { display: flex; align-items: center; gap: 14px; min-height: 64px; padding-block: 8px; }
+    #g2 .g2-r + .g2-r { border-top: 1px solid var(--hairline); }
+    #g2 .g2-r .grow { flex: 1; min-width: 0; }
+    #g2 .g2-nm { font: 500 17px/1.25 var(--ui); }
+    #g2 .g2-un { font: 400 17px/1.25 var(--ui); }
+    #g2 .g2-ready { display: flex; align-items: center; gap: 5px; }
+    #g2 .g2-ready .ic { width: 16px; height: 16px; }
+    /* Quiet two-word switch: Proportions / Scale. */
+    #g2 .g2-head { display: flex; justify-content: space-between; align-items: baseline; margin-top: 24px; margin-bottom: 14px; }
+    #g2 .g2-head.g2-sec { margin-top: 32px; margin-bottom: 12px; }
+    #g2 .g2-seg { display: flex; gap: 18px; font: 400 15px/1 var(--ui); color: var(--graphite); }
+    #g2 .g2-seg span { padding-bottom: 5px; }
+    #g2 .g2-seg .on { color: var(--ink); font-weight: 500; box-shadow: inset 0 -1.5px 0 var(--ink); }
+    #g2 .chev.inl { width: 12px; height: 12px; margin-left: -2px; }
+    /* View at scale: a wall with a floor and the visitor, drawn to one scale (1.05 px per cm). */
+    #g2 .g2-wall { position: relative; height: 300px; }
+    #g2 .g2-wall > * { position: absolute; }
+    #g2 .g2-wall > .floor { left: 0; right: 0; bottom: 0; height: 44px; }
+    #g2 .g2-wall .g2-lab { top: 148px; }
+    #g2 .g2-under { display: grid; gap: 4px; justify-items: start; margin-top: 12px; }
+    /* Artist page */
+    #g2 .g2-ctx { font: 400 17px/1.3 var(--ui); color: var(--graphite); font-variant-numeric: tabular-nums; margin-top: 6px; }
+    #g2 .btn-text.sm { font-size: 15px; }
+    /* Artwork page: artist and museum as quiet links inside the tombstone. */
+    /* Action line, then your record (visit line and note), lined up with the label. */
+    #g2 .g2-actions { display: flex; gap: 26px; margin-top: 20px; }
+    #g2 .g2-actions .ic { width: 20px; height: 20px; }
+    #g2 .g2-actions .star { width: 17px; height: 16px; }
+    #g2 .g2-visit { display: flex; gap: 10px; align-items: flex-start; font: 400 15px/1.4 var(--ui); color: var(--graphite); margin-top: 22px; }
+    #g2 .g2-visit .ic { width: 18px; height: 18px; margin-top: 2px; }
+    #g2 .g2-note { display: grid; gap: 4px; margin-top: 16px; }
+    /* Activity: each entry is a small wall. */
+    #g2 .g2-act { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 12px; padding-inline: 24px; }
+    #g2 .g2-act + .g2-act { margin-top: 30px; }
+    #g2 .g2-say { font: 400 17px/1.35 var(--ui); padding-top: 5px; }
+    #g2 .g2-say .k { font-weight: 500; }
+    #g2 .g2-say .dot { vertical-align: 1px; margin-left: 3px; }
+    #g2 .g2-say .star { margin-left: 3px; }
+    #g2 .g2-act .g2-hang { display: flex; align-items: center; gap: 14px; margin-top: 14px; height: var(--h); }
+    #g2 .g2-act .detail { margin-top: 12px; }
+    /* Empty state */
+    #g2 .g2-empty { display: grid; justify-items: center; text-align: center; gap: 8px; padding: 0 40px; }
+    #g2 .g2-empty .t { font: 500 17px/1.3 var(--ui); margin-top: 14px; }
+    #g2 .g2-empty .s { font: 400 15px/1.4 var(--ui); color: var(--graphite); }
+    #g2 .g2-empty .btn-text { margin-top: 12px; }
+    /* Following list: swipe to Unfollow (iOS draws the action). */
+    #g2 .g2-swipe { position: relative; }
+    #g2 .g2-swipe .g2-slide { display: flex; align-items: center; gap: 14px; flex: 1; transform: translateX(-72px); }
+    #g2 .g2-swipe .g2-action { position: absolute; right: -12px; top: 10px; bottom: 10px; width: 78px; border-radius: 24px; background: var(--ink); color: var(--wall); display: grid; place-items: center; font: 600 15px/1 var(--sys); }
+    /* Someone's Artroom. The kit's glass tokens are computed from the root wall, so re-derive them on a room color. */
+    #g2 .phone.rw-red { --glass: color-mix(in srgb, var(--wall) 70%, transparent); --glass-edge: color-mix(in srgb, var(--ink) 14%, transparent); --glass-shadow: var(--art-shadow); --selected: color-mix(in srgb, var(--ink) 12%, transparent); }
+    /* Top 5: a wall you scroll sideways, hung like My Artroom's (equal area, true proportions, one center line). */
+    #g2 .g2-t5 { gap: 40px; margin-top: 18px; }
+    #g2 .g2-t5 .g2-item { gap: 16px; }
+    #g2 .g2-t5 .g2-lab { display: grid; gap: 1px; line-height: 1.3; }
+    #g2 .g2-t5 .g2-lab i { line-height: 1.3; }
+    #g2 .g2-no { font: 500 12px/1.3 var(--ui); letter-spacing: .05em; font-variant-numeric: tabular-nums; color: var(--ink); }
+    /* Salon hang: positioned by hand, uncropped; marks sit on the wall under each work's lower-right corner. */
+    #g2 .g2-salon { position: relative; margin-inline: 24px; }
+    #g2 .g2-salon > .w { position: absolute; }
+    #g2 .g2-salon .mk { position: absolute; right: 0; top: calc(100% + 6px); display: flex; align-items: center; gap: 5px; }
+    #g2 .g2-salon .mk .dot { width: 8px; height: 8px; }
+    #g2 .g2-salon .mk .star { width: 13px; height: 12px; }
+    /* Section heading with View at scale: take the button's baseline from its text, not its icon, so it lines up with the room marker. */
+    #g2 .sechead .btn-text { align-items: baseline; }
+    /* Scale on browse and Activity: one true scale for the whole screen (0.4 px per cm), so works compare across rows and entries.
+       The visitor stands once, in the first wall. Works hang centered 147 cm up; very tall works hang 40 cm off the floor. */
+    #g2 .g2-swall { position: relative; height: var(--h); }
+    #g2 .g2-swall > * { position: absolute; }
+    #g2 .g2-swall > .floor { left: 0; right: 0; top: var(--f); bottom: 0; }
+    #g2 .g2-swall > .g2-lab { top: calc(var(--f) + 8px); width: 92px; }
+    #g2 .g2-act .g2-swall { margin-top: 14px; margin-right: -24px; }
+    #g2 .g2-act .hint { margin-top: 10px; }
+    /* Search and Activity: the Proportions / Scale switch sits across from the screen title and applies to the whole screen. On Search the title stays while searching. */
+    #g2 .g2-titlerow { display: flex; align-items: baseline; justify-content: space-between; padding-right: 24px; }
+    #g2 .g2-pin .g2-titlerow { padding-top: 6px; }
+    /* Activity: tap the title for a menu with Following and Find People (decided 2026-11-26). */
+    #g2 .g2-menu-title { display: inline-flex; align-items: center; gap: 8px; }
+    #g2 .g2-down { width: 16px; height: 16px; transform: rotate(90deg); color: var(--graphite); }
+    #g2 .g2-amenu { left: 24px; top: 166px; width: 230px; }
+    #g2 .g2-amenu .ic { width: 20px; height: 20px; }
+    /* Artist page: the portrait, a large circle left-aligned like every profile photo (initials stand in for the photo). Proportions / Scale sits on the Works heading. */
+    #g2 .g2-artisthead { display: flex; justify-content: flex-start; margin-top: 4px; }
+
+    /* Activity with Scale on: the room's View at scale screen (Close, the visitor, the full label on the floor), with the activity
+       written under the label. Swipe right to go back in time; each work snaps into place and its note and label follow.
+       One scale for the whole feed (0.64 px per cm), fitted so the widest work, The Night Watch, fits beside the visitor. */
+    #g2 .g2-vs { position: absolute; inset: 0; }
+    #g2 .g2-vs > .floor { position: absolute; left: 0; right: 0; top: 540px; bottom: 0; }
+    #g2 .g2-vs-scroll { position: absolute; inset: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+    #g2 .g2-vs-scroll::-webkit-scrollbar { display: none; }
+    #g2 .g2-vs-track { position: relative; width: 1184.4px; height: 100%; }
+    #g2 .g2-vs-track .cf { position: absolute; z-index: 2; max-width: none; scroll-snap-align: start; }
+    #g2 .g2-vs-walker { position: absolute; z-index: 1; top: 431.2px; left: 326.7px; width: 42.8px; height: 108.8px; }
+    #g2 .g2-vs-walker svg { display: block; width: 100%; height: 100%; }
+    /* The Activity title and the switch stay at the top, as on Search; Proportions returns to the feed. */
+    #g2 .g2-vs-head { position: absolute; top: 54px; left: 0; right: 0; z-index: 7; background: var(--wall); }
+    #g2 .g2-vs-notes { position: absolute; left: 24px; right: 24px; top: 676px; z-index: 6; pointer-events: none; }
+    #g2 .g2-vs-notes .g2-vs-step { position: absolute; left: 0; right: 0; top: 0; display: grid; gap: 4px; }
+    #g2 .g2-vs-notes .g2-say { padding-top: 0; font-size: 17px; line-height: 1.35; }
+    #g2 .g2-vs-labels { position: absolute; left: 24px; right: 24px; top: 556px; z-index: 6; pointer-events: none; }
+    #g2 .g2-vs-labels .g2-vs-step { position: absolute; left: 0; top: 0; }
+    #g2 .g2-vs-step { opacity: 0; }
+    #g2 .g2-vs-step.on, #g2 .g2-vs-live .g2-vs-step.s1 { opacity: 1; }
+    @supports (animation-timeline: scroll()) {
+      #g2 .g2-vs-live { timeline-scope: --g2-walk; }
+      #g2 .g2-vs-live .g2-vs-scroll { scroll-timeline: --g2-walk x; }
+      #g2 .g2-vs-live .g2-vs-walker, #g2 .g2-vs-live .g2-vs-step { animation-duration: auto; animation-fill-mode: both; animation-timeline: --g2-walk; animation-timing-function: linear; }
+      #g2 .g2-vs-live .g2-vs-walker { animation-name: g2-walk; animation-timing-function: ease-in-out; }
+      #g2 .g2-vs-live .g2-vs-step.s1 { animation-name: g2-s1; }
+      #g2 .g2-vs-live .g2-vs-step.s2 { animation-name: g2-s2; }
+      #g2 .g2-vs-live .g2-vs-step.s3 { animation-name: g2-s3; }
+      #g2 .g2-vs-live .g2-vs-step.s4 { animation-name: g2-s4; }
+      #g2 .g2-vs-live .g2-vs-step.s5 { animation-name: g2-s5; }
+      #g2 .g2-vs-live .g2-vs-step.s6 { animation-name: g2-s6; }
+    }
+    @keyframes g2-walk { 0%, 2% { transform: none; } 30.36%, 34.36% { transform: translateX(125.0px); } 46.22%, 50.22% { transform: translateX(252.0px); } 62.00%, 66.00% { transform: translateX(375.8px); } 78.94%, 82.94% { transform: translateX(521.3px); } 98%, 100% { transform: translateX(678.5px); } }
+    @keyframes g2-s1 { 0%, 14.68% { opacity: 1; } 17.68%, 100% { opacity: 0; } }
+    @keyframes g2-s2 { 0%, 14.68% { opacity: 0; } 17.68%, 38.79% { opacity: 1; } 41.79%, 100% { opacity: 0; } }
+    @keyframes g2-s3 { 0%, 38.79% { opacity: 0; } 41.79%, 54.61% { opacity: 1; } 57.61%, 100% { opacity: 0; } }
+    @keyframes g2-s4 { 0%, 54.61% { opacity: 0; } 57.61%, 70.97% { opacity: 1; } 73.97%, 100% { opacity: 0; } }
+    @keyframes g2-s5 { 0%, 70.97% { opacity: 0; } 73.97%, 88.97% { opacity: 1; } 91.97%, 100% { opacity: 0; } }
+    @keyframes g2-s6 { 0%, 88.97% { opacity: 0; } 91.97%, 100% { opacity: 1; } }
+  </style>
+
+  <div class="group-head">
+    <p class="eyebrow">Search, Activity and people</p>
+    <h2>Finding art, and other people's rooms</h2>
+    <p>Search hangs results at true proportions, or at true scale beside you. Activity and other people's rooms show what people collected (red dot) and liked (star).</p>
+  </div>
+  <div class="frames">
+
+    <!-- 1. Search, browse -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="navbar"></div>
+          <div class="g2-titlerow"><p class="large-title">Search</p><p class="g2-seg"><span class="on">Proportions</span><span>Scale</span></p></div>
+          <div class="pad" style="margin-top: 12px;"><div class="search"><svg class="ic"><use href="#i-search"/></svg><span>Works, artists, museums or people</span></div></div>
+
+          <p class="eyebrow pad g2-sec">Most Popular</p>
+          <div class="g2-strip" style="--h: 146px;">
+            <div class="g2-item" style="width: 140px;"><div class="g2-slot"><div class="cf f-night" style="width: 140px; aspect-ratio: 453.5 / 379.5;"></div></div><p class="g2-lab"><i>The Night Watch</i>Rembrandt van Rijn</p></div>
+            <div class="g2-item" style="width: 122px;"><div class="g2-slot"><div class="cf f-milk" style="width: 122px; aspect-ratio: 41 / 45.5;"></div></div><p class="g2-lab"><i>The Milkmaid</i>Johannes Vermeer</p></div>
+            <div class="g2-item" style="width: 112px;"><div class="g2-slot"><div class="cf f-sun" style="width: 112px; aspect-ratio: 73 / 95;"></div></div><p class="g2-lab"><i>Sunflowers</i>Vincent van Gogh</p></div>
+            <div class="g2-item" style="width: 150px;"><div class="g2-slot"><div class="cf f-bride" style="width: 150px; aspect-ratio: 166.5 / 121.5;"></div></div><p class="g2-lab"><i>The Jewish Bride</i>Rembrandt van Rijn</p></div>
+          </div>
+
+          <p class="eyebrow pad g2-sec">Famous Artists</p>
+          <div class="g2-strip" style="gap: 14px;">
+            <div class="g2-artist"><span class="initials" style="width: 76px; height: 76px; font-size: 23px;">VG</span><p>Vincent van Gogh</p></div>
+            <div class="g2-artist"><span class="initials" style="width: 76px; height: 76px; font-size: 23px;">RR</span><p>Rembrandt van Rijn</p></div>
+            <div class="g2-artist"><span class="initials" style="width: 76px; height: 76px; font-size: 23px;">JV</span><p>Johannes Vermeer</p></div>
+            <div class="g2-artist"><span class="initials" style="width: 76px; height: 76px; font-size: 23px;">CM</span><p>Claude Monet</p></div>
+            <div class="g2-artist"><span class="initials" style="width: 76px; height: 76px; font-size: 23px;">FK</span><p>Frida Kahlo</p></div>
+          </div>
+
+          <p class="eyebrow pad g2-sec">Post-Impressionism</p>
+          <div class="g2-strip" style="--h: 93px;">
+            <div class="g2-item" style="width: 117px;"><div class="g2-slot"><div class="cf f-house" style="width: 117px; aspect-ratio: 91.5 / 72;"></div></div><p class="g2-lab"><i>The Yellow House</i>Vincent van Gogh</p></div>
+            <div class="g2-item" style="width: 117px;"><div class="g2-slot"><div class="cf f-almond" style="width: 117px; aspect-ratio: 92.4 / 73.3;"></div></div><p class="g2-lab"><i>Almond Blossom</i>Vincent van Gogh</p></div>
+            <div class="g2-item" style="width: 149px;"><div class="g2-slot"><div class="cf f-wheat" style="width: 149px; aspect-ratio: 103 / 50.5;"></div></div><p class="g2-lab"><i>Wheatfield with Crows</i>Vincent van Gogh</p></div>
+          </div>
+        </div>
+        <nav class="tabbar">
+          <span class="tab"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          <span class="tab"><svg class="ic"><use href="#i-activity"/></svg>Activity</span>
+          <span class="tab is-active"><svg class="ic"><use href="#i-search"/></svg>Search</span>
+          <span class="tab"><svg class="ic"><use href="#i-myartroom"/></svg>My Artroom</span>
+        </nav>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Search, browse</p>
+        <p class="today">Today: sideways rows of 3:4 posters (Most Popular, Famous Artists, movements, centuries).</p>
+        <p>Gallery version: each row is a short wall of works at true proportions on a center line, title and artist below. Artists are round initials. Proportions / Scale sits across from the Search title, as on every Search screen; Scale works as in results, for every row: Scale rehangs each row at true scale beside the visitor. While loading: "Loading art…", then images light up in place. Errors: "Couldn't load art" and Try Again.</p>
+        <p class="uses">BUILT FROM · center line · true proportions · tombstone line · lights up</p>
+      </figcaption>
+    </figure>
+
+    <!-- 1b. Search, browse with Scale on -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="navbar"></div>
+          <div class="g2-titlerow"><p class="large-title">Search</p><p class="g2-seg"><span>Proportions</span><span class="on">Scale</span></p></div>
+          <div class="pad" style="margin-top: 12px;"><div class="search"><svg class="ic"><use href="#i-search"/></svg><span>Works, artists, museums or people</span></div></div>
+
+          <p class="eyebrow pad g2-sec">Most Popular</p>
+          <div class="g2-swall" style="--h: 216px; --f: 180px;" aria-label="Most popular works at one true scale beside the visitor">
+            <div class="floor"></div>
+            <svg viewBox="-72 0 144 366" style="left: 24px; top: 112px; width: 26.8px; height: 68px;" aria-hidden="true"><use href="#visitor" class="visitor" x="-72" y="0" width="144" height="366"/></svg>
+            <div class="cf sm f-night" style="left: 64px; top: 12.2px; width: 181.4px; aspect-ratio: 453.5 / 379.5;"></div>
+            <div class="cf sm f-milk" style="left: 265px; top: 112.1px; width: 16.4px; aspect-ratio: 41 / 45.5;"></div>
+            <div class="cf sm f-sun" style="left: 365px; top: 102.2px; width: 29.2px; aspect-ratio: 73 / 95;"></div>
+            <p class="g2-lab" style="left: 64px; width: 175px;"><i>The Night Watch</i></p>
+            <p class="g2-lab" style="left: 265px;"><i>The Milkmaid</i></p>
+            <p class="g2-lab" style="left: 365px;"><i>Sunflowers</i></p>
+          </div>
+
+          <p class="eyebrow pad g2-sec">Famous Artists</p>
+          <div class="g2-strip" style="gap: 14px;">
+            <div class="g2-artist"><span class="initials" style="width: 76px; height: 76px; font-size: 23px;">VG</span><p>Vincent van Gogh</p></div>
+            <div class="g2-artist"><span class="initials" style="width: 76px; height: 76px; font-size: 23px;">RR</span><p>Rembrandt van Rijn</p></div>
+            <div class="g2-artist"><span class="initials" style="width: 76px; height: 76px; font-size: 23px;">JV</span><p>Johannes Vermeer</p></div>
+            <div class="g2-artist"><span class="initials" style="width: 76px; height: 76px; font-size: 23px;">CM</span><p>Claude Monet</p></div>
+            <div class="g2-artist"><span class="initials" style="width: 76px; height: 76px; font-size: 23px;">FK</span><p>Frida Kahlo</p></div>
+          </div>
+
+          <p class="eyebrow pad g2-sec">Post-Impressionism</p>
+          <div class="g2-swall" style="--h: 116px; --f: 80px;" aria-label="Post-Impressionist works at the same scale">
+            <div class="floor"></div>
+            <div class="cf sm f-house" style="left: 24px; top: 6.8px; width: 36.6px; aspect-ratio: 91.5 / 72;"></div>
+            <div class="cf sm f-almond" style="left: 144px; top: 6.55px; width: 37px; aspect-ratio: 92.4 / 73.3;"></div>
+            <div class="cf sm f-wheat" style="left: 264px; top: 11.1px; width: 41.2px; aspect-ratio: 103 / 50.5;"></div>
+            <p class="g2-lab" style="left: 24px; width: 112px;"><i>The Yellow House</i></p>
+            <p class="g2-lab" style="left: 144px; width: 112px;"><i>Almond Blossom</i></p>
+            <p class="g2-lab" style="left: 264px; width: 112px;"><i>Wheatfield with Crows</i></p>
+          </div>
+        </div>
+        <nav class="tabbar">
+          <span class="tab"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          <span class="tab"><svg class="ic"><use href="#i-activity"/></svg>Activity</span>
+          <span class="tab is-active"><svg class="ic"><use href="#i-search"/></svg>Search</span>
+          <span class="tab"><svg class="ic"><use href="#i-myartroom"/></svg>My Artroom</span>
+        </nav>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Search, browse · Scale</p>
+        <p class="today">Today: doesn't exist.</p>
+        <p>Gallery version: with Scale on, every row hangs at one true scale, the same for the whole screen, so a work in one row compares with any other. The visitor stands once, at the start of the first row. Each title moves to the floor; no sizes, since the scale shows them. Rows still scroll sideways.</p>
+        <p class="uses">BUILT FROM · view at scale · visitor · floor · center line · tombstone line</p>
+      </figcaption>
+    </figure>
+
+    <!-- 2. Search results, true proportions -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="navbar"></div>
+          <div class="g2-titlerow"><p class="large-title">Search</p><p class="g2-seg"><span class="on">Proportions</span><span>Scale</span></p></div>
+          <div class="g2-q" style="padding-top: 12px;"><div class="search"><svg class="ic"><use href="#i-search"/></svg><span class="q">van gogh</span></div><span class="glassbtn"><svg class="ic"><use href="#i-close"/></svg></span></div>
+          <div class="pad g2-head"><p class="eyebrow">Artworks</p></div>
+          <div class="pad">
+            <div class="g2-row" style="grid-template-columns: 83px 136px 83px; --h: 108px;">
+              <div><div class="g2-slot"><div class="cf sm f-sun" style="width: 83px; aspect-ratio: 73 / 95;"></div></div><p class="g2-lab"><i>Sunflowers</i>1889</p></div>
+              <div><div class="g2-slot"><div class="cf sm f-wheat" style="width: 136px; aspect-ratio: 103 / 50.5;"></div></div><p class="g2-lab"><i>Wheatfield with Crows</i>1890</p></div>
+              <div><div class="g2-slot"><div class="cf sm f-self" style="width: 83px; aspect-ratio: 50 / 65.1;"></div></div><p class="g2-lab"><i>Self-Portrait as a Painter</i>1887–88</p></div>
+            </div>
+            <div class="g2-row" style="grid-template-columns: 99px 99px 104px; --h: 79px; margin-top: 24px;">
+              <div><div class="g2-slot"><div class="cf sm f-bed" style="width: 99px; aspect-ratio: 91.3 / 72.4;"></div></div><p class="g2-lab"><i>The Bedroom</i>1888</p></div>
+              <div><div class="g2-slot"><div class="cf sm f-almond" style="width: 99px; aspect-ratio: 92.4 / 73.3;"></div></div><p class="g2-lab"><i>Almond Blossom</i>1890</p></div>
+              <div><div class="g2-slot"><div class="cf sm f-potato" style="width: 104px; aspect-ratio: 114 / 82;"></div></div><p class="g2-lab"><i>The Potato Eaters</i>1885</p></div>
+            </div>
+            <p style="margin-top: 20px;"><span class="btn-text">All 864 works<svg class="chev inl"><use href="#i-chevron"/></svg></span></p>
+          </div>
+          <p class="eyebrow pad g2-sec">Artists</p>
+          <div class="pad">
+            <div class="g2-r"><span class="initials" style="width: 48px; height: 48px;">VG</span><div class="grow"><p class="g2-nm">Vincent van Gogh</p><p class="detail">1853–1890 · 864 works</p></div></div>
+          </div>
+        </div>
+        <nav class="tabbar">
+          <span class="tab"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          <span class="tab"><svg class="ic"><use href="#i-activity"/></svg>Activity</span>
+          <span class="tab is-active"><svg class="ic"><use href="#i-search"/></svg>Search</span>
+          <span class="tab"><svg class="ic"><use href="#i-myartroom"/></svg>My Artroom</span>
+        </nav>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Search results, "van gogh"</p>
+        <p class="today">Today: Museums, People, Artists, then Artworks as small thumbnails.</p>
+        <p>Gallery version: the Search title stays while you search, with Proportions / Scale across from it. Works come first, because most searches are for art. They hang in rows of three at true proportions, with title and year. Artists, Museums and People follow as plain rows; a query naming a museum ("rijks") or starting with @ puts that section first.</p>
+        <p class="uses">BUILT FROM · true proportions · center line · tombstone line · museum row</p>
+      </figcaption>
+    </figure>
+
+    <!-- 2b. Search results, scrolled -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="g2-pin" style="height: 124px;"><div class="g2-titlerow"><p class="large-title">Search</p><p class="g2-seg"><span class="on">Proportions</span><span>Scale</span></p></div><div class="g2-q" style="padding-top: 12px;"><div class="search"><svg class="ic"><use href="#i-search"/></svg><span class="q">van gogh</span></div><span class="glassbtn"><svg class="ic"><use href="#i-close"/></svg></span></div></div>
+          <div class="pad" style="margin-top: 50px;">
+            <div class="g2-row" style="grid-template-columns: 99px 99px 104px; --h: 79px;">
+              <div><div class="g2-slot"><div class="cf sm f-bed" style="width: 99px; aspect-ratio: 91.3 / 72.4;"></div></div><p class="g2-lab"><i>The Bedroom</i>1888</p></div>
+              <div><div class="g2-slot"><div class="cf sm f-almond" style="width: 99px; aspect-ratio: 92.4 / 73.3;"></div></div><p class="g2-lab"><i>Almond Blossom</i>1890</p></div>
+              <div><div class="g2-slot"><div class="cf sm f-potato" style="width: 104px; aspect-ratio: 114 / 82;"></div></div><p class="g2-lab"><i>The Potato Eaters</i>1885</p></div>
+            </div>
+            <p style="margin-top: 20px;"><span class="btn-text">All 864 works<svg class="chev inl"><use href="#i-chevron"/></svg></span></p>
+          </div>
+          <p class="eyebrow pad g2-sec">Artists</p>
+          <div class="pad">
+            <div class="g2-r"><span class="initials" style="width: 48px; height: 48px;">VG</span><div class="grow"><p class="g2-nm">Vincent van Gogh</p><p class="detail">1853–1890 · 864 works</p></div></div>
+          </div>
+          <p class="eyebrow pad g2-sec">Museums</p>
+          <div class="pad">
+            <div class="g2-r"><div class="grow"><p class="g2-nm">Van Gogh Museum</p><p class="detail">Amsterdam, Netherlands</p></div><span class="g2-ready"><svg class="ic"><use href="#i-check"/></svg><span class="detail">Ready for your visit</span></span></div>
+          </div>
+          <p class="eyebrow pad g2-sec">People</p>
+          <div class="pad">
+            <div class="g2-r"><span class="avatar a5" style="width: 40px; height: 40px;"></span><div class="grow"><p class="g2-un">@vangogh_walks</p><p class="detail">12 works collected</p></div><span class="btn-text">Follow</span></div>
+          </div>
+        </div>
+        <nav class="tabbar">
+          <span class="tab"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          <span class="tab"><svg class="ic"><use href="#i-activity"/></svg>Activity</span>
+          <span class="tab is-active"><svg class="ic"><use href="#i-search"/></svg>Search</span>
+          <span class="tab"><svg class="ic"><use href="#i-myartroom"/></svg>My Artroom</span>
+        </nav>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Search results, scrolled</p>
+        <p class="today">Today: museum rows with download controls, people, index progress, then artists.</p>
+        <p>Gallery version: the shared museum and person rows, with a plain Follow. Until the index downloads, one graphite line sits above Artists: "Getting search ready… 64%". Searching, errors and no results use the shared patterns.</p>
+        <p class="uses">BUILT FROM · museum row · person row · room marker</p>
+      </figcaption>
+    </figure>
+
+    <!-- 3. Search results at true scale -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="navbar"></div>
+          <div class="g2-titlerow"><p class="large-title">Search</p><p class="g2-seg"><span>Proportions</span><span class="on">Scale</span></p></div>
+          <div class="g2-q" style="padding-top: 12px;"><div class="search"><svg class="ic"><use href="#i-search"/></svg><span class="q">van gogh</span></div><span class="glassbtn"><svg class="ic"><use href="#i-close"/></svg></span></div>
+          <div class="pad g2-head"><p class="eyebrow">Artworks</p></div>
+          <!-- Opens fitted to the largest thing on the wall: one scale, 1.05 px per cm; floor top at 236; centers 147 cm above the floor (y 81.7). -->
+          <div class="g2-wall" style="height: 280px;" aria-label="Van Gogh works at true scale beside the visitor">
+            <div class="floor"></div>
+            <svg viewBox="-72 0 144 366" style="left: 22px; top: 57.5px; width: 70.2px; height: 178.5px;" aria-hidden="true"><use href="#visitor" class="visitor" x="-72" y="0" width="144" height="366"/></svg>
+            <div class="cf sm f-sun" style="left: 122px; top: 31.8px; width: 76.7px; aspect-ratio: 73 / 95;"></div>
+            <div class="cf sm f-wheat" style="left: 222px; top: 55.1px; width: 108.2px; aspect-ratio: 103 / 50.5;"></div>
+            <div class="cf sm f-self" style="left: 354px; top: 47.5px; width: 52.5px; aspect-ratio: 50 / 65.1;"></div>
+            <p class="g2-lab" style="left: 122px; width: 92px;"><i>Sunflowers</i></p>
+            <p class="g2-lab" style="left: 222px; width: 118px;"><i>Wheatfield with Crows</i></p>
+            <p class="g2-lab" style="left: 354px; width: 130px;"><i>Self-Portrait as a Painter</i></p>
+          </div>
+          <p class="eyebrow pad g2-sec">Artists</p>
+          <div class="pad">
+            <div class="g2-r"><span class="initials" style="width: 48px; height: 48px;">VG</span><div class="grow"><p class="g2-nm">Vincent van Gogh</p><p class="detail">1853–1890 · 864 works</p></div></div>
+          </div>
+          <p class="eyebrow pad g2-sec">Museums</p>
+          <div class="pad">
+            <div class="g2-r"><div class="grow"><p class="g2-nm">Van Gogh Museum</p><p class="detail">Amsterdam, Netherlands</p></div><span class="g2-ready"><svg class="ic"><use href="#i-check"/></svg><span class="detail">Ready for your visit</span></span></div>
+          </div>
+        </div>
+        <nav class="tabbar">
+          <span class="tab"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          <span class="tab"><svg class="ic"><use href="#i-activity"/></svg>Activity</span>
+          <span class="tab is-active"><svg class="ic"><use href="#i-search"/></svg>Search</span>
+          <span class="tab"><svg class="ic"><use href="#i-myartroom"/></svg>My Artroom</span>
+        </nav>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Search results at true scale</p>
+        <p class="today">Today: not in the app; museum downloads and search don't include sizes yet.</p>
+        <p>Gallery version: "Scale" rehangs the results on one wall at true scale, beside the visitor. It opens fitted to the largest work, so small works stay small; pinch to see them. As you scroll, the visitor walks along and stops only between works. Works with no known size are listed below the wall.</p>
+        <p class="uses">BUILT FROM · view at scale · visitor · floor · center line · tombstone line</p>
+      </figcaption>
+    </figure>
+
+    <!-- 4. Artist page -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="navbar"><span class="glassbtn"><svg class="ic"><use href="#i-back"/></svg></span><span class="navspacer"></span></div>
+          <div class="pad">
+            <div class="g2-artisthead"><span class="initials" style="width: 176px; height: 176px; font-size: 52px; flex: none;">VG</span></div>
+            <p class="wall-title" style="margin-top: 16px;">Vincent van Gogh</p>
+            <p class="g2-ctx">Dutch, 1853–1890 · 864 works</p>
+            <p class="wall-text" style="margin-top: 16px;">He painted for only ten years and sold almost nothing in his lifetime, moving from the dark farm scenes of Nuenen to the bright, thickly painted canvases of Arles and Saint-Rémy.</p>
+            <p style="margin-top: 12px;"><span class="btn-text sm">From Wikipedia<svg class="chev inl"><use href="#i-chevron"/></svg></span></p>
+            <p class="detail" style="margin-top: 6px;">Portrait: Wikimedia Commons, public domain</p>
+          </div>
+          <div class="pad g2-head g2-sec"><p class="eyebrow">Works</p><p class="g2-seg"><span class="on">Proportions</span><span>Scale</span></p></div>
+          <p class="eyebrow pad g2-sec">1885</p>
+          <div class="pad" style="display: grid; gap: 12px; justify-items: start;">
+            <div class="cf f-potato" style="width: 150px; aspect-ratio: 114 / 82;"></div>
+            <p class="tline"><i>The Potato Eaters</i><span>Van Gogh Museum</span></p>
+          </div>
+          <p class="eyebrow pad g2-sec">1887</p>
+          <div class="pad">
+            <div class="g2-row" style="grid-template-columns: 114px 111px; --h: 145px;">
+              <div><div class="g2-slot"><div class="cf f-vgself" style="width: 114px; aspect-ratio: 34 / 42;"></div></div><p class="g2-lab"><i>Self-Portrait</i>Rijksmuseum</p></div>
+              <div><div class="g2-slot"><div class="cf f-self" style="width: 111px; aspect-ratio: 50 / 65.1;"></div></div><p class="g2-lab"><i>Self-Portrait as a Painter</i>Van Gogh Museum</p></div>
+            </div>
+          </div>
+        </div>
+        <nav class="tabbar">
+          <span class="tab"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          <span class="tab"><svg class="ic"><use href="#i-activity"/></svg>Activity</span>
+          <span class="tab is-active"><svg class="ic"><use href="#i-search"/></svg>Search</span>
+          <span class="tab"><svg class="ic"><use href="#i-myartroom"/></svg>My Artroom</span>
+        </nav>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Artist page: Vincent van Gogh</p>
+        <p class="today">Today: portrait, name, a Wikipedia bio, then Most Popular and Recent Works tiles.</p>
+        <p>Gallery version: a retrospective. The bio is wall text; then the works hang by year, each year a room marker, best-known first, with a link to the rest. Most Popular and Recent Works fold into this one hang. The portrait is a large upright oval. A Works heading follows the bio, with Proportions / Scale across from it: Scale hangs each year's works at true scale beside the visitor.</p>
+        <p class="uses">BUILT FROM · wall text · room marker · center line · true proportions · tombstone line</p>
+      </figcaption>
+    </figure>
+
+    <!-- 4b. Artist page with Scale on -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="navbar"><span class="glassbtn"><svg class="ic"><use href="#i-back"/></svg></span><span class="navspacer"></span></div>
+          <div class="pad">
+            <div class="g2-artisthead"><span class="initials" style="width: 176px; height: 176px; font-size: 52px; flex: none;">VG</span></div>
+            <p class="wall-title" style="margin-top: 16px;">Vincent van Gogh</p>
+            <p class="g2-ctx">Dutch, 1853–1890 · 864 works</p>
+            <p class="wall-text" style="margin-top: 16px;">He painted for only ten years and sold almost nothing in his lifetime, moving from the dark farm scenes of Nuenen to the bright, thickly painted canvases of Arles and Saint-Rémy.</p>
+            <p style="margin-top: 12px;"><span class="btn-text sm">From Wikipedia<svg class="chev inl"><use href="#i-chevron"/></svg></span></p>
+            <p class="detail" style="margin-top: 6px;">Portrait: Wikimedia Commons, public domain</p>
+          </div>
+          <div class="pad g2-head g2-sec"><p class="eyebrow">Works</p><p class="g2-seg"><span>Proportions</span><span class="on">Scale</span></p></div>
+          <p class="eyebrow pad g2-sec">1885</p>
+          <!-- One scale for the whole page, 1 px per cm; the visitor stands once, in the first year. Works centered 147 cm up. -->
+          <div class="g2-swall" style="--h: 236px; --f: 200px;" aria-label="1885 at true scale beside the visitor">
+            <div class="floor"></div>
+            <svg viewBox="-72 0 144 366" style="left: 24px; top: 30px; width: 66.9px; height: 170px;" aria-hidden="true"><use href="#visitor" class="visitor" x="-72" y="0" width="144" height="366"/></svg>
+            <div class="cf sm f-potato" style="left: 107px; top: 12px; width: 114px; aspect-ratio: 114 / 82;"></div>
+            <p class="g2-lab" style="left: 107px; width: 160px;"><i>The Potato Eaters</i></p>
+          </div>
+          <p class="eyebrow pad g2-sec">1887</p>
+          <div class="g2-swall" style="--h: 226px; --f: 190px;" aria-label="1887 at the same scale">
+            <div class="floor"></div>
+            <div class="cf sm f-vgself" style="left: 24px; top: 22px; width: 34px; aspect-ratio: 34 / 42;"></div>
+            <div class="cf sm f-self" style="left: 140px; top: 10.5px; width: 50px; aspect-ratio: 50 / 65.1;"></div>
+            <p class="g2-lab" style="left: 24px; width: 110px;"><i>Self-Portrait</i></p>
+            <p class="g2-lab" style="left: 140px; width: 210px;"><i>Self-Portrait as a Painter</i></p>
+          </div>
+        </div>
+        <nav class="tabbar">
+          <span class="tab"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          <span class="tab"><svg class="ic"><use href="#i-activity"/></svg>Activity</span>
+          <span class="tab is-active"><svg class="ic"><use href="#i-search"/></svg>Search</span>
+          <span class="tab"><svg class="ic"><use href="#i-myartroom"/></svg>My Artroom</span>
+        </nav>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Artist page · Scale</p>
+        <p class="today">Today: doesn't exist.</p>
+        <p>Gallery version: with Scale on, each year's works hang at one true scale for the whole page, so <i>The Potato Eaters</i> towers over the self-portraits two years later. The visitor stands once, in the first year. Titles move to the floor.</p>
+        <p class="uses">BUILT FROM · view at scale · visitor · floor · room marker</p>
+      </figcaption>
+    </figure>
+
+    <!-- 5. Artwork page from Search -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="navbar"><span class="glassbtn"><svg class="ic"><use href="#i-back"/></svg></span></div>
+          <div style="padding: 16px 24px 0;">
+            <div class="cf f-bride" style="width: 100%; aspect-ratio: 166.5 / 121.5;"></div>
+            <div class="tomb" style="margin-top: 16px;">
+              <p class="artist"><span class="tlink">Rembrandt van Rijn</span></p>
+              <p>Dutch, 1606–1669</p>
+              <p class="title"><i>The Jewish Bride</i>, c. 1665–69</p>
+              <p class="meta">Oil on canvas, 121.5 × 166.5 cm</p>
+              <p><span class="tlink">Rijksmuseum</span>, Amsterdam · SK-C-216</p>
+              <p class="meta marks">Collected 22 November 2026 <span class="dot" aria-label="Collected"></span></p>
+            </div>
+            <div class="g2-actions">
+              <span class="btn-text"><svg class="star"><use href="#star-off"/></svg>Like</span>
+              <span class="btn-text"><svg class="ic"><use href="#i-note"/></svg>Edit note</span>
+            </div>
+            <p class="g2-visit"><svg class="ic"><use href="#i-clock"/></svg><span>Seen 22 November 2026, 15:58, at the Rijksmuseum</span></p>
+            <div class="g2-note"><p class="eyebrow">Your note</p><p class="body">Their hands say everything.</p></div>
+          </div>
+          <div class="pad" style="margin-top: 24px;">
+            <p class="wall-text">Nobody knows who these two are. The title dates from the 19th century, when a collector read the scene as a Jewish father giving his daughter a necklace on her wedding day. Up close, the man's golden sleeve is built of thick ridges of paint.</p>
+            <p class="detail" style="margin-top: 10px;">From the Rijksmuseum</p>
+          </div>
+        </div>
+        <nav class="tabbar">
+          <span class="tab"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          <span class="tab"><svg class="ic"><use href="#i-activity"/></svg>Activity</span>
+          <span class="tab is-active"><svg class="ic"><use href="#i-search"/></svg>Search</span>
+          <span class="tab"><svg class="ic"><use href="#i-myartroom"/></svg>My Artroom</span>
+        </nav>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Artwork page from Search: <i>The Jewish Bride</i></p>
+        <p class="today">Today: rounded image, title, artist and museum links, a heart and the museum's description.</p>
+        <p>Gallery version: the shared artwork page, spaced exactly like Identify's; tap the art to step closer, long-press it for View at scale. The artist and museum are links, with no underline. "Collected" and the red dot show because Sam identified the work at the Rijksmuseum. A work Sam hasn't seen has no visit line or note. While the description loads: a spinner and "Loading the description…"; if it fails: "Couldn't load the description." and Try Again.</p>
+        <p class="uses">BUILT FROM · tombstone · red dot · star · wall text · step closer · view at scale</p>
+      </figcaption>
+    </figure>
+
+    <!-- 6. Activity feed -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="navbar"></div>
+          <div class="g2-titlerow"><p class="large-title g2-menu-title">Activity<svg class="g2-down"><use href="#i-chevron"/></svg></p><p class="g2-seg"><span class="on">Proportions</span><span>Scale</span></p></div>
+
+          <p class="eyebrow pad g2-sec">Today</p>
+          <div class="g2-act">
+            <span class="avatar a2" style="width: 36px; height: 36px;"></span>
+            <div>
+              <p class="g2-say"><span class="k">@jonas</span> collected <i>The Night Watch</i> at the Rijksmuseum<span class="dot" aria-label="Collected"></span></p>
+              <div class="g2-hang" style="--h: 101px;"><div class="cf sm f-night" style="width: 120px; aspect-ratio: 453.5 / 379.5;"></div></div>
+              <p class="detail">Rembrandt van Rijn, 1642</p>
+            </div>
+          </div>
+          <div class="g2-act">
+            <span class="avatar a3" style="width: 36px; height: 36px;"></span>
+            <div>
+              <p class="g2-say"><span class="k">@maya</span> liked <i>The Milkmaid</i>, <i>The Little Street</i> and <i>Woman Reading a Letter</i><svg class="star" aria-label="Liked"><use href="#star-on"/></svg></p>
+              <div class="g2-hang" style="--h: 80px;">
+                <div class="cf sm f-milk" style="width: 68px; aspect-ratio: 41 / 45.5;"></div>
+                <div class="cf sm f-street" style="width: 65px; aspect-ratio: 44 / 54.3;"></div>
+                <div class="cf sm f-letter" style="width: 66px; aspect-ratio: 39 / 46.5;"></div>
+              </div>
+              <p class="detail">Johannes Vermeer</p>
+            </div>
+          </div>
+
+          <p class="eyebrow pad g2-sec">Yesterday</p>
+          <div class="g2-act">
+            <span class="avatar a1" style="width: 36px; height: 36px;"></span>
+            <div>
+              <p class="g2-say"><span class="k">@priya</span> collected <i>Sunflowers</i> and <i>The Bedroom</i> at the Van Gogh Museum<span class="dot" aria-label="Collected"></span></p>
+              <div class="g2-hang" style="--h: 87px;">
+                <div class="cf sm f-sun" style="width: 67px; aspect-ratio: 73 / 95;"></div>
+                <div class="cf sm f-bed" style="width: 85px; aspect-ratio: 91.3 / 72.4;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <nav class="tabbar">
+          <span class="tab"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          <span class="tab is-active"><svg class="ic"><use href="#i-activity"/></svg>Activity</span>
+          <span class="tab"><svg class="ic"><use href="#i-search"/></svg>Search</span>
+          <span class="tab"><svg class="ic"><use href="#i-myartroom"/></svg>My Artroom</span>
+        </nav>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Activity</p>
+        <p class="today">Today: "@cleo liked <i>Title</i>", "2 hours ago", over a row of 3:4 cards.</p>
+        <p>Gallery version: each entry is one sentence, who collected (red dot) or liked (star) what, with the works hung small below. Days are room markers; no times. Tap the sentence for their Artroom, a work for its page. More than four works scroll sideways. Proportions / Scale sits across from the Activity title; Scale opens the feed as a View at scale screen (Activity · Scale).</p>
+        <p class="uses">BUILT FROM · red dot · star · center line · true proportions · room marker · wall text</p>
+      </figcaption>
+    </figure>
+
+    <!-- 6a. Activity, title menu open -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="navbar"></div>
+          <div class="g2-titlerow"><p class="large-title g2-menu-title">Activity<svg class="g2-down"><use href="#i-chevron"/></svg></p><p class="g2-seg"><span class="on">Proportions</span><span>Scale</span></p></div>
+
+          <p class="eyebrow pad g2-sec">Today</p>
+          <div class="g2-act">
+            <span class="avatar a2" style="width: 36px; height: 36px;"></span>
+            <div>
+              <p class="g2-say"><span class="k">@jonas</span> collected <i>The Night Watch</i> at the Rijksmuseum<span class="dot" aria-label="Collected"></span></p>
+              <div class="g2-hang" style="--h: 101px;"><div class="cf sm f-night" style="width: 120px; aspect-ratio: 453.5 / 379.5;"></div></div>
+              <p class="detail">Rembrandt van Rijn, 1642</p>
+            </div>
+          </div>
+          <div class="g2-act">
+            <span class="avatar a3" style="width: 36px; height: 36px;"></span>
+            <div>
+              <p class="g2-say"><span class="k">@maya</span> liked <i>The Milkmaid</i>, <i>The Little Street</i> and <i>Woman Reading a Letter</i><svg class="star" aria-label="Liked"><use href="#star-on"/></svg></p>
+              <div class="g2-hang" style="--h: 80px;">
+                <div class="cf sm f-milk" style="width: 68px; aspect-ratio: 41 / 45.5;"></div>
+                <div class="cf sm f-street" style="width: 65px; aspect-ratio: 44 / 54.3;"></div>
+                <div class="cf sm f-letter" style="width: 66px; aspect-ratio: 39 / 46.5;"></div>
+              </div>
+              <p class="detail">Johannes Vermeer</p>
+            </div>
+          </div>
+
+          <p class="eyebrow pad g2-sec">Yesterday</p>
+          <div class="g2-act">
+            <span class="avatar a1" style="width: 36px; height: 36px;"></span>
+            <div>
+              <p class="g2-say"><span class="k">@priya</span> collected <i>Sunflowers</i> and <i>The Bedroom</i> at the Van Gogh Museum<span class="dot" aria-label="Collected"></span></p>
+              <div class="g2-hang" style="--h: 87px;">
+                <div class="cf sm f-sun" style="width: 67px; aspect-ratio: 73 / 95;"></div>
+                <div class="cf sm f-bed" style="width: 85px; aspect-ratio: 91.3 / 72.4;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="menu g2-amenu"><span>Following<svg class="ic"><use href="#i-activity"/></svg></span><span>Find People<svg class="ic"><use href="#i-search"/></svg></span></div>
+        <nav class="tabbar">
+          <span class="tab"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          <span class="tab is-active"><svg class="ic"><use href="#i-activity"/></svg>Activity</span>
+          <span class="tab"><svg class="ic"><use href="#i-search"/></svg>Search</span>
+          <span class="tab"><svg class="ic"><use href="#i-myartroom"/></svg>My Artroom</span>
+        </nav>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Activity · title menu</p>
+        <p class="today">Today: a "Following" button at the top right.</p>
+        <p>Gallery version: tap "Activity" (the small chevron is the hint) for an iOS menu: Following opens the list of people you follow, Find People opens Search. The top of the screen keeps only the title and the switch.</p>
+        <p class="uses">BUILT FROM · system menu · wall title</p>
+      </figcaption>
+    </figure>
+
+    <!-- 6b. Activity with Scale on: the View at scale screen, swiping back through the feed -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view g2-vs g2-vs-live" style="inset: 0">
+          <div class="floor"></div>
+          <div class="g2-vs-scroll" tabindex="0" role="region" aria-label="Activity at true scale, scrolls sideways, newest first">
+            <div class="g2-vs-track">
+              <span class="cf f-night" style="left: 20.5px; top: 271.5px; width: 290.2px; aspect-ratio: 453.5 / 379.5; scroll-margin-left: 20.5px"></span>
+              <span class="cf f-milk" style="left: 409.5px; top: 429.4px; width: 26.2px; aspect-ratio: 41 / 45.5; scroll-margin-left: 152.5px"></span>
+              <span class="cf f-street" style="left: 534.6px; top: 426.6px; width: 28.2px; aspect-ratio: 44 / 54.3; scroll-margin-left: 151.5px"></span>
+              <span class="cf f-letter" style="left: 661.5px; top: 429.1px; width: 25.0px; aspect-ratio: 39 / 46.5; scroll-margin-left: 153.1px"></span>
+              <span class="cf f-sun" style="left: 785.3px; top: 413.6px; width: 46.7px; aspect-ratio: 73 / 95; scroll-margin-left: 142.2px"></span>
+              <span class="cf f-bed" style="left: 930.8px; top: 420.8px; width: 58.4px; aspect-ratio: 91.3 / 72.4; scroll-margin-left: 136.4px"></span>
+              <span class="g2-vs-walker"><svg viewBox="-72 0 144 366" aria-label="You, 170 cm"><use href="#visitor" class="visitor" x="-72" y="0" width="144" height="366"/></svg></span>
+            </div>
+          </div>
+          <div class="g2-vs-head"><div class="navbar"></div><div class="g2-titlerow"><p class="large-title g2-menu-title">Activity<svg class="g2-down"><use href="#i-chevron"/></svg></p><p class="g2-seg"><span>Proportions</span><span class="on">Scale</span></p></div></div>
+          <div class="g2-vs-labels"><div class="tomb g2-vs-step s1"><p class="artist"><span class="tlink">Rembrandt van Rijn</span></p><p>Dutch, 1606–1669</p><p class="title"><i>The Night Watch</i>, 1642</p><p class="meta">Oil on canvas, 379.5 × 453.5 cm</p><p><span class="tlink">Rijksmuseum</span>, Amsterdam · SK-C-5</p></div><div class="tomb g2-vs-step s2"><p class="artist"><span class="tlink">Johannes Vermeer</span></p><p>Dutch, 1632–1675</p><p class="title"><i>The Milkmaid</i>, c. 1660</p><p class="meta">Oil on canvas, 45.5 × 41 cm</p><p><span class="tlink">Rijksmuseum</span>, Amsterdam · SK-A-2344</p></div><div class="tomb g2-vs-step s3"><p class="artist"><span class="tlink">Johannes Vermeer</span></p><p>Dutch, 1632–1675</p><p class="title"><i>The Little Street</i>, c. 1658</p><p class="meta">Oil on canvas, 54.3 × 44 cm</p><p><span class="tlink">Rijksmuseum</span>, Amsterdam · SK-A-2860</p></div><div class="tomb g2-vs-step s4"><p class="artist"><span class="tlink">Johannes Vermeer</span></p><p>Dutch, 1632–1675</p><p class="title"><i>Woman Reading a Letter</i>, c. 1663</p><p class="meta">Oil on canvas, 46.5 × 39 cm</p><p><span class="tlink">Rijksmuseum</span>, Amsterdam · SK-C-251</p></div><div class="tomb g2-vs-step s5"><p class="artist"><span class="tlink">Vincent van Gogh</span></p><p>Dutch, 1853–1890</p><p class="title"><i>Sunflowers</i>, 1889</p><p class="meta">Oil on canvas, 95 × 73 cm</p><p><span class="tlink">Van Gogh Museum</span>, Amsterdam · s0031V1962</p></div><div class="tomb g2-vs-step s6"><p class="artist"><span class="tlink">Vincent van Gogh</span></p><p>Dutch, 1853–1890</p><p class="title"><i>The Bedroom</i>, 1888</p><p class="meta">Oil on canvas, 72.4 × 91.3 cm</p><p><span class="tlink">Van Gogh Museum</span>, Amsterdam · s0047V1962</p></div></div>
+          <div class="g2-vs-notes" aria-live="polite"><div class="g2-vs-step s1"><p class="g2-say"><span class="k">@jonas</span> collected <i>The Night Watch</i> at the Rijksmuseum<span class="dot" aria-label="Collected"></span></p><p class="detail">Today</p></div><div class="g2-vs-step s2"><p class="g2-say"><span class="k">@maya</span> liked <i>The Milkmaid</i><svg class="star" aria-label="Liked"><use href="#star-on"/></svg></p><p class="detail">Today</p></div><div class="g2-vs-step s3"><p class="g2-say"><span class="k">@maya</span> liked <i>The Little Street</i><svg class="star" aria-label="Liked"><use href="#star-on"/></svg></p><p class="detail">Today</p></div><div class="g2-vs-step s4"><p class="g2-say"><span class="k">@maya</span> liked <i>Woman Reading a Letter</i><svg class="star" aria-label="Liked"><use href="#star-on"/></svg></p><p class="detail">Today</p></div><div class="g2-vs-step s5"><p class="g2-say"><span class="k">@priya</span> collected <i>Sunflowers</i> at the Van Gogh Museum<span class="dot" aria-label="Collected"></span></p><p class="detail">Yesterday</p></div><div class="g2-vs-step s6"><p class="g2-say"><span class="k">@priya</span> collected <i>The Bedroom</i> at the Van Gogh Museum<span class="dot" aria-label="Collected"></span></p><p class="detail">Yesterday</p></div></div>
+        </div>
+        <nav class="tabbar">
+          <span class="tab"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          <span class="tab is-active"><svg class="ic"><use href="#i-activity"/></svg>Activity</span>
+          <span class="tab"><svg class="ic"><use href="#i-search"/></svg>Search</span>
+          <span class="tab"><svg class="ic"><use href="#i-myartroom"/></svg>My Artroom</span>
+        </nav>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Activity · Scale</p>
+        <p class="today">Today: doesn't exist.</p>
+        <p>Gallery version: Scale opens the same View at scale screen as Top 5, Collection and Liked, with the activity written under the label: who collected or liked it, and the day. Swipe right to go back in time, one work per stop; the full label and the note change with it. One scale for the whole feed, fitted to <i>The Night Watch</i>, so the Vermeers @maya liked are tiny beside it. The Activity title and switch stay at the top, as on Search; Proportions returns to the feed. Scroll this wall with a trackpad or shift + scroll.</p>
+        <p class="uses">BUILT FROM · view at scale · visitor · floor · tombstone · red dot · star</p>
+      </figcaption>
+    </figure>
+
+    <!-- 7. Activity, not following anyone -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="navbar"></div>
+          <p class="large-title g2-menu-title">Activity<svg class="g2-down"><use href="#i-chevron"/></svg></p>
+          <div class="g2-empty" style="margin-top: 104px;">
+            <svg viewBox="0 0 300 250" width="260" aria-hidden="true">
+              <rect y="196" width="300" height="54" style="fill:var(--floor)"/>
+              <rect y="195" width="300" height="2" style="fill:var(--floor-line)"/>
+              <rect x="88" y="38" width="96" height="118" fill="none" style="stroke:var(--graphite)" stroke-dasharray="4 5" stroke-width="1.2"/>
+              <circle cx="136" cy="30" r="2.6" style="fill:var(--graphite)"/>
+              <use href="#visitor" class="visitor" x="170.4" y="98" width="51.1" height="130"/>
+            </svg>
+            <p class="t">Follow people</p>
+            <p class="s">See the works they collect and like here.</p>
+            <span class="btn-text"><svg class="ic" style="width: 18px; height: 18px;"><use href="#i-search"/></svg>Find People</span>
+          </div>
+        </div>
+        <nav class="tabbar">
+          <span class="tab"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          <span class="tab is-active"><svg class="ic"><use href="#i-activity"/></svg>Activity</span>
+          <span class="tab"><svg class="ic"><use href="#i-search"/></svg>Search</span>
+          <span class="tab"><svg class="ic"><use href="#i-myartroom"/></svg>My Artroom</span>
+        </nav>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Activity, not following anyone</p>
+        <p class="today">Today: a system empty view, "Follow people", with a "Find People" button.</p>
+        <p>Gallery version: the shared empty room. Following people but nothing yet: "Nothing new yet" / "Works they collect or like show up here." Loading: "Loading activity…"; failure: "Couldn't load activity." and Try Again.</p>
+        <p class="uses">BUILT FROM · visitor · empty room</p>
+      </figcaption>
+    </figure>
+
+    <!-- 8. Following list -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="navbar"><span class="glassbtn"><svg class="ic"><use href="#i-back"/></svg></span><span class="inline-title">Following</span><span class="navspacer"></span></div>
+          <div class="pad" style="margin-top: 12px;">
+            <div class="g2-r"><span class="avatar a2" style="width: 40px; height: 40px;"></span><div class="grow"><p class="g2-un">@jonas</p><p class="detail">18 works collected</p></div></div>
+            <div class="g2-r"><svg class="avatar" width="40" height="40" viewBox="0 0 80 80" aria-hidden="true"><use href="#visitor" class="visitor" x=".7" y="16" width="78.6" height="200"/></svg><div class="grow"><p class="g2-un">@lena</p><p class="detail">3 works collected</p></div></div>
+            <div class="g2-r"><span class="avatar a3" style="width: 40px; height: 40px;"></span><div class="grow"><p class="g2-un">@maya</p><p class="detail">41 works collected</p></div></div>
+            <div class="g2-r g2-swipe"><div class="g2-slide"><span class="avatar a1" style="width: 40px; height: 40px;"></span><div class="grow"><p class="g2-un">@priya</p><p class="detail">27 works collected</p></div></div><span class="g2-action">Unfollow</span></div>
+            <div class="g2-r"><span class="avatar a4" style="width: 40px; height: 40px;"></span><div class="grow"><p class="g2-un">@theo</p><p class="detail">9 works collected</p></div></div>
+          </div>
+          <p class="pad detail" style="margin-top: 20px;">Only you can see who you follow.</p>
+        </div>
+        <nav class="tabbar">
+          <span class="tab"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          <span class="tab is-active"><svg class="ic"><use href="#i-activity"/></svg>Activity</span>
+          <span class="tab"><svg class="ic"><use href="#i-search"/></svg>Search</span>
+          <span class="tab"><svg class="ic"><use href="#i-myartroom"/></svg>My Artroom</span>
+        </nav>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Following</p>
+        <p class="today">Today: avatars and usernames; swipe to Unfollow.</p>
+        <p>Gallery version: opened from the menu under the Activity title. Person rows with each person's collected count; tap one for their Artroom. Unfollow is ink, not red, because Follow undoes it. If it fails: "Couldn't unfollow @priya. Check your connection." Empty: "Not following anyone" / "Find people on Search."</p>
+        <p class="uses">BUILT FROM · person row · type and color</p>
+      </figcaption>
+    </figure>
+
+    <!-- 9. Someone's Artroom -->
+    <figure class="frame">
+      <div class="phone rw-red">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="navbar"><span class="glassbtn"><svg class="ic"><use href="#i-back"/></svg></span><span class="navspacer"></span></div>
+          <div class="pad">
+            <span class="avatar a3" style="width: 72px; height: 72px; margin-top: 4px;"></span>
+            <p class="wall-title" style="margin-top: 16px;">@maya</p>
+            <p class="wall-text" style="margin-top: 4px;">41 works collected since June</p>
+            <p style="margin-top: 14px;"><span class="btn-text"><svg class="ic" style="width: 18px; height: 18px;"><use href="#i-plus"/></svg>Follow</span></p>
+          </div>
+
+          <div class="pad sechead g2-sec" style="margin-bottom: 0;"><p class="eyebrow">Top 5</p><span class="btn-text"><svg class="ic"><use href="#i-scale"/></svg>View at scale</span></div>
+          <!-- Hung as in My Artroom (g3): equal area (about 205 × 205 px each), true proportions, 40 px apart; the slot is as tall as the tallest work, so all five share one center line. -->
+          <div class="g2-strip g2-t5" style="--h: 229px;">
+            <div class="g2-item" style="width: 195px;"><div class="g2-slot"><div class="cf f-milk" style="width: 195px; aspect-ratio: 41 / 45.5;"></div></div><p class="g2-lab"><span class="g2-no">No. 1</span><i>The Milkmaid</i>Johannes Vermeer</p></div>
+            <div class="g2-item" style="width: 240.5px;"><div class="g2-slot"><div class="cf f-bride" style="width: 240.5px; aspect-ratio: 166.5 / 121.5;"></div></div><p class="g2-lab"><span class="g2-no">No. 2</span><i>The Jewish Bride</i>Rembrandt van Rijn</p></div>
+            <div class="g2-item" style="width: 230.6px;"><div class="g2-slot"><div class="cf f-almond" style="width: 230.6px; aspect-ratio: 92.4 / 73.3;"></div></div><p class="g2-lab"><span class="g2-no">No. 3</span><i>Almond Blossom</i>Vincent van Gogh</p></div>
+            <div class="g2-item" style="width: 184.8px;"><div class="g2-slot"><div class="cf f-vgself" style="width: 184.8px; aspect-ratio: 34 / 42;"></div></div><p class="g2-lab"><span class="g2-no">No. 4</span><i>Self-Portrait</i>Vincent van Gogh</p></div>
+            <div class="g2-item" style="width: 223.9px;"><div class="g2-slot"><div class="cf f-swan" style="width: 223.9px; aspect-ratio: 171 / 144;"></div></div><p class="g2-lab"><span class="g2-no">No. 5</span><i>The Threatened Swan</i>Jan Asselijn</p></div>
+          </div>
+
+          <div class="pad sechead g2-sec"><p class="eyebrow">Collection</p><span class="btn-text"><svg class="ic"><use href="#i-scale"/></svg>View at scale</span></div>
+          <div class="g2-salon" style="height: 300px;">
+            <!-- row 1, centers on y 75 -->
+            <div class="w" style="left: 0; top: 12px;"><div class="cf sm f-night" style="width: 150px; aspect-ratio: 453.5 / 379.5;"></div><span class="mk"><span class="dot"></span></span></div>
+            <div class="w" style="left: 164px; top: 0;"><div class="cf sm f-street" style="width: 58px; aspect-ratio: 44 / 54.3;"></div><span class="mk"><span class="dot"></span></span></div>
+            <div class="w" style="left: 164px; top: 88px;"><div class="cf sm f-letter" style="width: 52px; aspect-ratio: 39 / 46.5;"></div><span class="mk"><span class="dot"></span></span></div>
+            <div class="w" style="left: 236px; top: 30px;"><div class="cf sm f-swan" style="width: 106px; aspect-ratio: 171 / 144;"></div><span class="mk"><span class="dot"></span></span></div>
+            <!-- row 2, centers on y 222 -->
+            <div class="w" style="left: 0; top: 175px;"><div class="cf sm f-house" style="width: 120px; aspect-ratio: 91.5 / 72;"></div><span class="mk"><span class="dot"></span></span></div>
+            <div class="w" style="left: 134px; top: 192px;"><div class="cf sm f-wheat" style="width: 120px; aspect-ratio: 103 / 50.5;"></div><span class="mk"><span class="dot"></span></span></div>
+            <div class="w" style="left: 268px; top: 176px;"><div class="cf sm f-vgself" style="width: 74px; aspect-ratio: 34 / 42;"></div><span class="mk"><span class="dot"></span></span></div>
+          </div>
+        </div>
+        <nav class="tabbar">
+          <span class="tab"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          <span class="tab is-active"><svg class="ic"><use href="#i-activity"/></svg>Activity</span>
+          <span class="tab"><svg class="ic"><use href="#i-search"/></svg>Search</span>
+          <span class="tab"><svg class="ic"><use href="#i-myartroom"/></svg>My Artroom</span>
+        </nav>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Someone's Artroom: @maya</p>
+        <p class="today">Today: avatar, a filled Follow capsule, Top 5 and Recent Additions tiles, a Favorites card.</p>
+        <p>Gallery version: her whole room in her wall color, Salon Red, with a plain Follow. Top 5 is a sideways wall, as in your own Artroom; her Collection is a salon hang with a red dot under each work. Each heading has View at scale (the My Artroom group draws it). No Top 5 yet: dashed outlines and "@maya hasn't picked a Top 5 yet."</p>
+        <p class="uses">BUILT FROM · wall color · wall text · center line · red dot · salon hang · true proportions · view at scale</p>
+      </figcaption>
+    </figure>
+
+    <!-- 10. Someone's Artroom, scrolled to Liked -->
+    <figure class="frame">
+      <div class="phone rw-red">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="g2-pin" style="height: 60px;"><div class="navbar"><span class="glassbtn"><svg class="ic"><use href="#i-back"/></svg></span><span class="inline-title">@maya</span><span class="navspacer"></span></div></div>
+          <!-- end of the Collection hang, scrolled up under the navbar -->
+          <div class="g2-salon" style="height: 116px; margin-top: 6px;">
+            <div class="w" style="left: 0; top: 0;"><div class="cf sm f-house" style="width: 120px; aspect-ratio: 91.5 / 72;"></div><span class="mk"><span class="dot"></span></span></div>
+            <div class="w" style="left: 134px; top: 17px;"><div class="cf sm f-wheat" style="width: 120px; aspect-ratio: 103 / 50.5;"></div><span class="mk"><span class="dot"></span></span></div>
+            <div class="w" style="left: 268px; top: 1px;"><div class="cf sm f-vgself" style="width: 74px; aspect-ratio: 34 / 42;"></div><span class="mk"><span class="dot"></span></span></div>
+          </div>
+          <p class="pad"><span class="btn-text">All 41 works<svg class="chev inl"><use href="#i-chevron"/></svg></span></p>
+
+          <div class="pad sechead" style="margin-top: 32px; margin-bottom: 14px;"><p class="eyebrow">Liked</p><span class="btn-text"><svg class="ic"><use href="#i-scale"/></svg>View at scale</span></div>
+          <div class="g2-salon" style="height: 420px;">
+            <!-- row 1, centers on y 63 -->
+            <div class="w" style="left: 0; top: 0;"><div class="cf sm f-sun" style="width: 96px; aspect-ratio: 73 / 95;"></div><span class="mk"><svg class="star"><use href="#star-on"/></svg></span></div>
+            <div class="w" style="left: 110px; top: 11px;"><div class="cf sm f-almond" style="width: 130px; aspect-ratio: 92.4 / 73.3;"></div><span class="mk"><span class="dot"></span><svg class="star"><use href="#star-on"/></svg></span></div>
+            <div class="w" style="left: 254px; top: 5px;"><div class="cf sm f-self" style="width: 88px; aspect-ratio: 50 / 65.1;"></div><span class="mk"><svg class="star"><use href="#star-on"/></svg></span></div>
+            <!-- row 2, centers on y 210 -->
+            <div class="w" style="left: 0; top: 166px;"><div class="cf sm f-milk" style="width: 80px; aspect-ratio: 41 / 45.5;"></div><span class="mk"><span class="dot"></span><svg class="star"><use href="#star-on"/></svg></span></div>
+            <div class="w" style="left: 94px; top: 161px;"><div class="cf sm f-bed" style="width: 124px; aspect-ratio: 91.3 / 72.4;"></div><span class="mk"><svg class="star"><use href="#star-on"/></svg></span></div>
+            <div class="w" style="left: 232px; top: 170px;"><div class="cf sm f-bride" style="width: 110px; aspect-ratio: 166.5 / 121.5;"></div><span class="mk"><svg class="star"><use href="#star-on"/></svg></span></div>
+            <!-- row 3, centers on y 345 -->
+            <div class="w" style="left: 0; top: 290px;"><div class="cf sm f-potato" style="width: 152px; aspect-ratio: 114 / 82;"></div><span class="mk"><svg class="star"><use href="#star-on"/></svg></span></div>
+            <div class="w" style="left: 166px; top: 296px;"><div class="cf sm f-letter" style="width: 82px; aspect-ratio: 39 / 46.5;"></div><span class="mk"><svg class="star"><use href="#star-on"/></svg></span></div>
+            <div class="w" style="left: 262px; top: 296px;"><div class="cf sm f-street" style="width: 80px; aspect-ratio: 44 / 54.3;"></div><span class="mk"><svg class="star"><use href="#star-on"/></svg></span></div>
+          </div>
+          <p class="pad" style="margin-top: 8px;"><span class="btn-text">All 23 liked works<svg class="chev inl"><use href="#i-chevron"/></svg></span></p>
+        </div>
+        <nav class="tabbar">
+          <span class="tab"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          <span class="tab is-active"><svg class="ic"><use href="#i-activity"/></svg>Activity</span>
+          <span class="tab"><svg class="ic"><use href="#i-search"/></svg>Search</span>
+          <span class="tab"><svg class="ic"><use href="#i-myartroom"/></svg>My Artroom</span>
+        </nav>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Someone's Artroom, scrolled to Liked</p>
+        <p class="today">Today: a Favorites card that opens a grid titled "Favorites".</p>
+        <p>Gallery version: Liked is a salon hang with a star under each work, plus a red dot where she also collected it. The full pages behind "All 41 works" and "All 23 liked works" stay Salon Red and have View at scale at the top right too. Empty: "@maya hasn't liked any works yet."</p>
+        <p class="uses">BUILT FROM · wall color · salon hang · star · red dot · true proportions · view at scale</p>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>

@@ -1,0 +1,619 @@
+<section class="group" id="g3">
+  <style>
+    #g3 .g3-fill { position: absolute; inset: 0; background: var(--wall); }
+    #g3 .view[class*="rw-"] { color: var(--ink); }
+    #g3 .g3-tools { display: flex; gap: 8px; }
+    /* Visits and Settings sit on the title row, in line with "My Artroom" (they stay in the bar once the title collapses on scroll). */
+    #g3 .g3-titlerow { display: flex; align-items: center; justify-content: space-between; padding-right: 16px; }
+    #g3 .g3-left96 { width: 96px; flex: none; }
+    #g3 .g3-hdr { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+    #g3 .g3-who { font: 500 19px/1.25 var(--ui); }
+    #g3 .g3-ctx { font: 400 15px/1.35 var(--ui); color: var(--graphite); }
+    #g3 .g3-sechead { display: flex; justify-content: space-between; align-items: center; margin-top: 32px; min-height: 22px; }
+    /* Room headings use the kit's .sechead: View at scale across from each; Top 5 also keeps Edit */
+    #g3 .g3-sh { margin-top: 32px; min-height: 22px; }
+    #g3 .g3-acts { display: inline-flex; align-items: baseline; gap: 20px; }
+    #g3 .g3-mark { display: inline-flex; align-items: center; gap: 8px; }
+    #g3 .g3-sub { margin-top: 3px; }
+    /* Top 5: the main wall */
+    #g3 .g3-wall { display: flex; gap: 40px; padding-inline: 24px; width: max-content; margin-top: 18px; }
+    #g3 .g3-slot { display: grid; gap: 16px; align-content: start; position: relative; }
+    #g3 .g3-hook { display: flex; align-items: center; }
+    #g3 .g3-lab { display: grid; gap: 1px; min-width: 0; }
+    #g3 .g3-no { font: 500 12px/1.3 var(--ui); letter-spacing: .05em; font-variant-numeric: tabular-nums; color: var(--ink); }
+    #g3 .g3-lab i { font: italic 400 15px/1.3 var(--voice); color: var(--ink); }
+    #g3 .g3-by { font-size: 13px; line-height: 1.3; color: var(--graphite); }
+    /* Collection: salon hang (positions solved so every work keeps its true proportions) */
+    #g3 .g3-salon { position: relative; height: 487px; margin-top: 16px; }
+    #g3 .g3-salon .cf { position: absolute; }
+    /* Rows where the art meets controls */
+    #g3 .g3-rows { border-top: 1px solid var(--hairline); }
+    #g3 .g3-rows .row { min-height: 56px; }
+    #g3 .g3-rl { display: flex; align-items: center; gap: 12px; font-size: 17px; }
+    #g3 .g3-rl .ic { width: 20px; height: 20px; }
+    #g3 .g3-rl .star { width: 21px; height: 18px; }
+    #g3 .g3-rl .detail { display: block; }
+    #g3 .g3-rr { display: flex; align-items: center; gap: 6px; font-size: 15px; color: var(--graphite); }
+    /* Scrolled: content slides under a transparent navbar with the iOS 26 edge fade */
+    #g3 .g3-edge { position: absolute; left: 0; right: 0; top: 0; height: 70px; background: linear-gradient(var(--wall) 44px, transparent); z-index: 2; }
+    #g3 .g3-over { position: relative; z-index: 3; }
+    #g3 .g3-scrolled { position: absolute; left: 0; right: 0; z-index: 1; }
+    /* Wall color picker */
+    #g3 .g3-swgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; margin-top: 20px; }
+    #g3 .g3-sw { display: grid; gap: 2px; align-content: start; }
+    #g3 .g3-swbox { height: 92px; margin-bottom: 8px; }
+    #g3 .g3-sw.is-on .g3-swbox { outline: 2px solid var(--ink); outline-offset: 3px; }
+    #g3 .g3-swwall { height: 100%; display: grid; place-items: center; background: var(--wall); box-shadow: inset 0 0 0 1px var(--hairline); }
+    #g3 .g3-swname { font: 500 15px/1.3 var(--ui); display: flex; align-items: center; gap: 6px; }
+    #g3 .g3-swname .ic { width: 18px; height: 18px; }
+    /* New user */
+    #g3 .g3-ghosts { display: flex; justify-content: space-between; margin-top: 30px; }
+    #g3 .g3-ghost { border: 1.2px dashed var(--graphite); position: relative; }
+    #g3 .g3-ghost::before { content: ""; position: absolute; top: -12px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--graphite); }
+    #g3 .g3-ghosts .g3-no { color: var(--graphite); }
+    #g3 .g3-emptyline { margin-top: 12px; font: 400 15px/1.4 var(--ui); color: var(--graphite); }
+    #g3 .g3-empty { text-align: center; margin-top: 36px; display: grid; gap: 4px; justify-items: center; }
+    /* Lists in sheets */
+    #g3 .g3-prow { display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--hairline); }
+    #g3 .g3-thumb { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
+    #g3 .g3-prow .tline { flex-direction: column; }
+    #g3 .g3-rank { font: 500 13px/1 var(--ui); font-variant-numeric: tabular-nums; color: var(--ink); }
+    #g3 .g3-vrow { display: grid; grid-template-columns: 48px 1fr auto; gap: 14px; align-items: start; padding: 11px 0; border-bottom: 1px solid var(--hairline); }
+    #g3 .g3-vrow .g3-thumb { width: 48px; height: 48px; }
+    #g3 .g3-time { font-size: 13px; color: var(--graphite); font-variant-numeric: tabular-nums; padding-top: 3px; }
+    #g3 .g3-note { display: flex; gap: 6px; align-items: center; margin-top: 4px; font: italic 400 15px/1.35 var(--voice); color: var(--graphite); }
+    #g3 .g3-note .ic { width: 14px; height: 14px; }
+    #g3 .g3-vhead { margin-top: 26px; }
+    #g3 .g3-vhead + .g3-vrow { padding-top: 8px; }
+    #g3 .g3-vplace { font: 500 17px/1.3 var(--ui); }
+    #g3 .g3-searchpad { margin-top: 6px; }
+    /* Saved artwork page: work, label, actions, then your record on the label's left edge */
+    #g3 .g3-art { padding: 16px 24px 0 24px; }
+    #g3 .g3-art .tomb { margin-top: 16px; }
+    #g3 .g3-actions { display: flex; gap: 26px; margin-top: 20px; }
+    #g3 .g3-actions .ic { width: 20px; height: 20px; }
+    #g3 .g3-actions .star { width: 17px; height: 16px; }
+    #g3 .g3-visit { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.4; color: var(--graphite); margin-top: 22px; }
+    #g3 .g3-visit .ic { width: 18px; height: 18px; margin-top: 2px; }
+    #g3 .g3-mynote { margin-top: 16px; display: grid; gap: 4px; }
+    /* Liked */
+    #g3 .g3-lrow { display: flex; gap: 24px; margin-top: 30px; }
+    #g3 .g3-lrow .tomb .artist { white-space: nowrap; }
+    #g3 .g3-lifted { z-index: 18; transform: scale(1.05); }
+    #g3 .g3-menu { left: 0; width: 230px; }
+    #g3 .g3-wide { width: calc(100% + 12px); }
+    #g3 .g3-nw { white-space: nowrap; }
+    #g3 .g3-inl .dot { margin-left: 7px; vertical-align: .02em; }
+    #g3 .g3-menu .star { width: 21px; height: 18px; }
+    /* View at scale for the Top 5: the single-work View at scale screen (floor at 663, full label at 679)
+       on one wall that scrolls sideways and snaps to each work. One scale for the whole wall (2.0 px per cm), set so the widest work
+       fits beside the visitor (340 px tall); each stop centers its work and the visitor. Snaps at 0.0, 342.1, 716.1, 1091.3, 1443.5. */
+    #g3 .g3-vs { position: absolute; inset: 0; }
+    #g3 .g3-vs > .floor { position: absolute; left: 0; right: 0; top: 663px; bottom: 0; }
+    #g3 .g3-vs-scroll { position: absolute; inset: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+    #g3 .g3-vs-scroll::-webkit-scrollbar { display: none; }
+    #g3 .g3-vs-track { position: relative; width: 1833.5px; height: 100%; }
+    #g3 .g3-vs-track .cf { position: absolute; z-index: 2; max-width: none; scroll-snap-align: start; }
+    #g3 .g3-vs-walker { position: absolute; z-index: 1; top: 323px; left: 177.1px; width: 133.8px; height: 340px; }
+    #g3 .g3-vs-walker svg { display: block; width: 100%; height: 100%; }
+    #g3 .g3-vs-close { position: absolute; top: 58px; left: 16px; z-index: 6; }
+    #g3 .g3-vs-text { position: absolute; left: 24px; right: 24px; top: 679px; z-index: 6; pointer-events: none; }
+    #g3 .g3-vs-text .tomb { position: absolute; left: 0; top: 0; opacity: 0; }
+    #g3 .g3-vs-text .tomb.on, #g3 .g3-vs-live .g3-vs-text .t1 { opacity: 1; }
+    @supports (animation-timeline: scroll()) {
+      #g3 .g3-vs-live { timeline-scope: --g3-walk; }
+      #g3 .g3-vs-live .g3-vs-scroll { scroll-timeline: --g3-walk x; }
+      #g3 .g3-vs-live .g3-vs-walker, #g3 .g3-vs-live .g3-vs-text .tomb { animation-duration: auto; animation-fill-mode: both; animation-timeline: --g3-walk; animation-timing-function: linear; }
+      #g3 .g3-vs-live .g3-vs-walker { animation-name: g3-walk; animation-timing-function: ease-in-out; }
+      #g3 .g3-vs-live .g3-vs-text .t1 { animation-name: g3-t1; }
+      #g3 .g3-vs-live .g3-vs-text .t2 { animation-name: g3-t2; }
+      #g3 .g3-vs-live .g3-vs-text .t3 { animation-name: g3-t3; }
+      #g3 .g3-vs-live .g3-vs-text .t4 { animation-name: g3-t4; }
+      #g3 .g3-vs-live .g3-vs-text .t5 { animation-name: g3-t5; }
+    }
+    @keyframes g3-walk { 0%, 3% { transform: none; } 20.70%, 26.70% { transform: translateX(392.4px); } 46.61%, 52.61% { transform: translateX(748.1px); } 72.60%, 78.60% { transform: translateX(1142.7px); } 97%, 100% { transform: translateX(1452.5px); } }
+    @keyframes g3-t1 { 0%, 9.85% { opacity: 1; } 13.85%, 100% { opacity: 0; } }
+    @keyframes g3-t2 { 0%, 9.85% { opacity: 0; } 13.85%, 34.65% { opacity: 1; } 38.65%, 100% { opacity: 0; } }
+    @keyframes g3-t3 { 0%, 34.65% { opacity: 0; } 38.65%, 60.61% { opacity: 1; } 64.61%, 100% { opacity: 0; } }
+    @keyframes g3-t4 { 0%, 60.61% { opacity: 0; } 64.61%, 85.80% { opacity: 1; } 89.80%, 100% { opacity: 0; } }
+    @keyframes g3-t5 { 0%, 85.80% { opacity: 0; } 89.80%, 100% { opacity: 1; } }
+  </style>
+  <div class="group-head">
+    <p class="eyebrow">My Artroom</p>
+    <h2>Your own room</h2>
+    <p>Sam's room: Top 5, Collection, Liked and Visits, on a wall color Sam picks.</p>
+  </div>
+  <div class="frames">
+
+    <!-- 1. Top 5 as a wall you scroll sideways -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="navbar"></div>
+          <div class="g3-titlerow"><p class="large-title">My Artroom</p><span class="g3-tools"><span class="glassbtn" aria-label="Visits"><svg class="ic"><use href="#i-clock"/></svg></span><span class="glassbtn" aria-label="Settings"><svg class="ic"><use href="#i-gear"/></svg></span></span></div>
+          <div class="pad g3-hdr">
+            <span class="avatar a1" style="width:56px;height:56px"></span>
+            <div><p class="g3-who">@samr</p><p class="g3-ctx">34 works collected since March</p></div>
+          </div>
+          <div class="pad sechead g3-sh"><p class="eyebrow">Top 5</p><span class="g3-acts"><span class="btn-text">Edit</span><span class="btn-text"><svg class="ic"><use href="#i-scale"/></svg>View at scale</span></span></div>
+          <div class="g3-wall">
+            <div class="g3-slot" style="width:195px"><div class="g3-hook" style="height:235px"><span class="cf f-milk" style="width:195px;aspect-ratio:41/45.5"></span></div><p class="g3-lab"><span class="g3-no">No. 1</span><i>The Milkmaid</i><span class="g3-by">Johannes Vermeer</span></p></div>
+            <div class="g3-slot" style="width:230.7px"><div class="g3-hook" style="height:235px"><span class="cf f-bed" style="width:230.7px;aspect-ratio:91.3/72.4"></span></div><p class="g3-lab"><span class="g3-no">No. 2</span><i>The Bedroom</i><span class="g3-by">Vincent van Gogh</span></p></div>
+            <div class="g3-slot" style="width:180.2px"><div class="g3-hook" style="height:235px"><span class="cf f-sun" style="width:180.2px;aspect-ratio:73/95"></span></div><p class="g3-lab"><span class="g3-no">No. 3</span><i>Sunflowers</i><span class="g3-by">Vincent van Gogh</span></p></div>
+            <div class="g3-slot" style="width:230.7px"><div class="g3-hook" style="height:235px"><span class="cf f-almond" style="width:230.7px;aspect-ratio:92.4/73.3"></span></div><p class="g3-lab"><span class="g3-no">No. 4</span><i>Almond Blossom</i><span class="g3-by">Vincent van Gogh</span></p></div>
+            <div class="g3-slot" style="width:180.2px"><div class="g3-hook" style="height:235px"><span class="cf f-self" style="width:180.2px;aspect-ratio:50/65.1"></span></div><p class="g3-lab"><span class="g3-no">No. 5</span><i>Self-Portrait as a Painter</i><span class="g3-by">Vincent van Gogh</span></p></div>
+          </div>
+          <div class="pad sechead g3-sh"><p class="eyebrow g3-mark">Collection <span class="dot" aria-label="Collected"></span></p><span class="btn-text"><svg class="ic"><use href="#i-scale"/></svg>View at scale</span></div>
+          <p class="pad detail g3-sub">Identified at the museum where each hangs</p>
+          <div class="pad">
+            <div class="g3-salon">
+              <span class="cf sm f-night"  style="left:0;top:0;width:250.8px;aspect-ratio:453.5/379.5"></span>
+              <span class="cf sm f-letter" style="left:258.8px;top:0;width:83.2px;aspect-ratio:39/46.5"></span>
+              <span class="cf sm f-vgself" style="left:258.8px;top:107.2px;width:83.2px;aspect-ratio:34/42"></span>
+            </div>
+          </div>
+        </div>
+        <nav class="tabbar">
+          <span class="tab"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          <span class="tab"><svg class="ic"><use href="#i-activity"/></svg>Activity</span>
+          <span class="tab"><svg class="ic"><use href="#i-search"/></svg>Search</span>
+          <span class="tab is-active"><svg class="ic"><use href="#i-myartroom"/></svg>My Artroom</span>
+        </nav>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">My Artroom</p>
+        <p class="today">Today: a large photo, five equal Top 5 tiles, Recent Additions and a Favorites card.</p>
+        <p>Gallery version: the Top 5 hangs in one line at true proportions, on a wall you scroll sideways. Every Artroom's Top 5 hangs this way. Each section heading has View at scale. Long-press a work to replace or remove it; tap the photo to change it.</p>
+        <p class="uses">BUILT FROM · wall text · center line · true proportions · red dot · salon hang · view at scale</p>
+      </figcaption>
+    </figure>
+
+    <!-- 2. Scrolled: Collection salon hang, then Liked, Visits, Wall color -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="g3-edge"></div>
+          <div class="navbar g3-over">
+            <span class="g3-left96"></span>
+            <span class="inline-title">My Artroom</span>
+            <span class="g3-tools"><span class="glassbtn" aria-label="Visits"><svg class="ic"><use href="#i-clock"/></svg></span><span class="glassbtn" aria-label="Settings"><svg class="ic"><use href="#i-gear"/></svg></span></span>
+          </div>
+          <div class="g3-scrolled" style="top:-220px">
+            <div class="pad">
+              <div class="g3-salon" style="margin-top:0">
+                <span class="cf sm f-night"  style="left:0;top:0;width:250.8px;aspect-ratio:453.5/379.5"></span>
+                <span class="cf sm f-letter" style="left:258.8px;top:0;width:83.2px;aspect-ratio:39/46.5"></span>
+                <span class="cf sm f-vgself" style="left:258.8px;top:107.2px;width:83.2px;aspect-ratio:34/42"></span>
+                <span class="cf sm f-bride"  style="left:0;top:217.9px;width:151.3px;aspect-ratio:166.5/121.5"></span>
+                <span class="cf sm f-milk"   style="left:159.3px;top:217.9px;width:43.7px;aspect-ratio:41/45.5"></span>
+                <span class="cf sm f-street" style="left:159.3px;top:274.4px;width:43.7px;aspect-ratio:44/54.3"></span>
+                <span class="cf sm f-swan"   style="left:210.9px;top:217.9px;width:131.1px;aspect-ratio:171/144"></span>
+                <span class="cf sm f-sun"    style="left:0;top:336.3px;width:115.8px;aspect-ratio:73/95"></span>
+                <span class="cf sm f-bed"    style="left:123.8px;top:336.3px;width:94.4px;aspect-ratio:91.3/72.4"></span>
+                <span class="cf sm f-potato" style="left:123.8px;top:419.1px;width:94.4px;aspect-ratio:114/82"></span>
+                <span class="cf sm f-self"   style="left:226.2px;top:336.3px;width:115.8px;aspect-ratio:50/65.1"></span>
+              </div>
+              <p style="margin-top:22px"><span class="btn-text">All 34 works<svg class="chev" style="color:var(--ink)"><use href="#i-chevron"/></svg></span></p>
+            </div>
+            <div class="pad sechead g3-sh"><p class="eyebrow g3-mark">Liked <svg class="star" aria-label="Liked"><use href="#star-on"/></svg></p><span class="btn-text"><svg class="ic"><use href="#i-scale"/></svg>View at scale</span></div>
+            <div class="pad">
+              <div class="hang" style="--hang-gap:10px;margin-top:16px">
+                <span class="cf sm f-almond" style="width:138.5px;aspect-ratio:92.4/73.3"></span>
+                <span class="cf sm f-milk"   style="width:99px;aspect-ratio:41/45.5"></span>
+                <span class="cf sm f-sun"    style="width:84.4px;aspect-ratio:73/95"></span>
+              </div>
+              <p style="margin-top:20px"><span class="btn-text">All 12 liked works<svg class="chev" style="color:var(--ink)"><use href="#i-chevron"/></svg></span></p>
+            </div>
+            <div class="pad" style="margin-top:36px">
+              <div class="g3-rows">
+                <div class="row"><span class="g3-rl"><svg class="ic"><use href="#i-clock"/></svg><span>Visits<span class="detail">Last at the Rijksmuseum, Saturday</span></span></span><span class="g3-rr"><svg class="chev"><use href="#i-chevron"/></svg></span></div>
+                <div class="row"><span class="g3-rl"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3.6a8.4 8.4 0 0 0 0 16.8z" fill="currentColor"/></svg>Wall color</span><span class="g3-rr">Gallery White<svg class="chev"><use href="#i-chevron"/></svg></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <nav class="tabbar">
+          <span class="tab"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          <span class="tab"><svg class="ic"><use href="#i-activity"/></svg>Activity</span>
+          <span class="tab"><svg class="ic"><use href="#i-search"/></svg>Search</span>
+          <span class="tab is-active"><svg class="ic"><use href="#i-myartroom"/></svg>My Artroom</span>
+        </nav>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">My Artroom · scrolled</p>
+        <p class="today">Today: Recent Additions tiles, then a Favorites card.</p>
+        <p>Gallery version: the Collection hangs salon style, uncropped, newest first; tap a work for its label. Every work here is collected, so the red dot appears once, on the heading. Liked follows, with the ink star.</p>
+        <p class="uses">BUILT FROM · salon hang · true proportions · red dot · star · view at scale</p>
+      </figcaption>
+    </figure>
+
+    <!-- 3. The same room on Cabinet Green -->
+    <figure class="frame">
+      <div class="phone rw-green">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="navbar"></div>
+          <div class="g3-titlerow"><p class="large-title">My Artroom</p><span class="g3-tools"><span class="glassbtn" aria-label="Visits"><svg class="ic"><use href="#i-clock"/></svg></span><span class="glassbtn" aria-label="Settings"><svg class="ic"><use href="#i-gear"/></svg></span></span></div>
+          <div class="pad g3-hdr">
+            <span class="avatar a1" style="width:56px;height:56px"></span>
+            <div><p class="g3-who">@samr</p><p class="g3-ctx">34 works collected since March</p></div>
+          </div>
+          <div class="pad sechead g3-sh"><p class="eyebrow">Top 5</p><span class="g3-acts"><span class="btn-text">Edit</span><span class="btn-text"><svg class="ic"><use href="#i-scale"/></svg>View at scale</span></span></div>
+          <div class="g3-wall">
+            <div class="g3-slot" style="width:195px"><div class="g3-hook" style="height:235px"><span class="cf f-milk" style="width:195px;aspect-ratio:41/45.5"></span></div><p class="g3-lab"><span class="g3-no">No. 1</span><i>The Milkmaid</i><span class="g3-by">Johannes Vermeer</span></p></div>
+            <div class="g3-slot" style="width:230.7px"><div class="g3-hook" style="height:235px"><span class="cf f-bed" style="width:230.7px;aspect-ratio:91.3/72.4"></span></div><p class="g3-lab"><span class="g3-no">No. 2</span><i>The Bedroom</i><span class="g3-by">Vincent van Gogh</span></p></div>
+            <div class="g3-slot" style="width:180.2px"><div class="g3-hook" style="height:235px"><span class="cf f-sun" style="width:180.2px;aspect-ratio:73/95"></span></div><p class="g3-lab"><span class="g3-no">No. 3</span><i>Sunflowers</i><span class="g3-by">Vincent van Gogh</span></p></div>
+          </div>
+          <div class="pad sechead g3-sh"><p class="eyebrow g3-mark">Collection <span class="dot" aria-label="Collected"></span></p><span class="btn-text"><svg class="ic"><use href="#i-scale"/></svg>View at scale</span></div>
+          <p class="pad detail g3-sub">Identified at the museum where each hangs</p>
+          <div class="pad">
+            <div class="g3-salon">
+              <span class="cf sm f-night"  style="left:0;top:0;width:250.8px;aspect-ratio:453.5/379.5"></span>
+              <span class="cf sm f-letter" style="left:258.8px;top:0;width:83.2px;aspect-ratio:39/46.5"></span>
+              <span class="cf sm f-vgself" style="left:258.8px;top:107.2px;width:83.2px;aspect-ratio:34/42"></span>
+            </div>
+          </div>
+        </div>
+        <nav class="tabbar">
+          <span class="tab"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          <span class="tab"><svg class="ic"><use href="#i-activity"/></svg>Activity</span>
+          <span class="tab"><svg class="ic"><use href="#i-search"/></svg>Search</span>
+          <span class="tab is-active"><svg class="ic"><use href="#i-myartroom"/></svg>My Artroom</span>
+        </nav>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">My Artroom · on Cabinet Green</p>
+        <p class="today">Today: every Artroom is the same dark screen with an amber accent.</p>
+        <p>Gallery version: Sam's wall color covers the whole room: My Artroom, Collection, Liked and the Top 5 picker. Type and glass follow the wall; the art and the red dot don't change. Visitors to @samr see the same green, in light and dark mode.</p>
+        <p class="uses">BUILT FROM · wall color · center line · true proportions · red dot</p>
+      </figcaption>
+    </figure>
+
+    <!-- 4. Wall color picker -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="g3-fill rw-green"></div>
+        <div class="sb rw-green"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view rw-green">
+          <div class="navbar"></div>
+          <div class="g3-titlerow"><p class="large-title">My Artroom</p><span class="g3-tools"><span class="glassbtn"><svg class="ic"><use href="#i-clock"/></svg></span><span class="glassbtn"><svg class="ic"><use href="#i-gear"/></svg></span></span></div>
+          <div class="pad g3-hdr">
+            <span class="avatar a1" style="width:56px;height:56px"></span>
+            <div><p class="g3-who">@samr</p><p class="g3-ctx">34 works collected since March</p></div>
+          </div>
+        </div>
+        <div class="scrim"></div>
+        <div class="sheet" style="--sheet-top:142px">
+          <div class="grabber"></div>
+          <div class="navbar">
+            <span class="glassbtn" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></span>
+            <span class="inline-title">Wall Color</span>
+            <span class="glassbtn" aria-label="Done"><svg class="ic"><use href="#i-check"/></svg></span>
+          </div>
+          <div class="pad">
+            <p class="g3-ctx" style="margin-top:2px">Your whole Artroom hangs on this color. Visitors see it too.</p>
+            <div class="g3-swgrid">
+              <div class="g3-sw"><div class="g3-swbox"><div class="g3-swwall rw-white"><span class="cf sm f-milk" style="width:44px;aspect-ratio:41/45.5"></span></div></div><p class="g3-swname">Gallery White</p><p class="detail">Charcoal in dark mode</p></div>
+              <div class="g3-sw"><div class="g3-swbox"><div class="g3-swwall rw-plaster"><span class="cf sm f-milk" style="width:44px;aspect-ratio:41/45.5"></span></div></div><p class="g3-swname">Plaster</p><p class="detail">Kind to older works</p></div>
+              <div class="g3-sw"><div class="g3-swbox"><div class="g3-swwall rw-after"><span class="cf sm f-milk" style="width:44px;aspect-ratio:41/45.5"></span></div></div><p class="g3-swname">After Hours</p><p class="detail">Stays dark all day</p></div>
+              <div class="g3-sw"><div class="g3-swbox"><div class="g3-swwall rw-red"><span class="cf sm f-milk" style="width:44px;aspect-ratio:41/45.5"></span></div></div><p class="g3-swname">Salon Red</p><p class="detail">The picture-gallery red</p></div>
+              <div class="g3-sw is-on"><div class="g3-swbox"><div class="g3-swwall rw-green"><span class="cf sm f-milk" style="width:44px;aspect-ratio:41/45.5"></span></div></div><p class="g3-swname">Cabinet Green<svg class="ic" aria-label="Current"><use href="#i-check"/></svg></p><p class="detail">Quiet behind small works</p></div>
+              <div class="g3-sw"><div class="g3-swbox"><div class="g3-swwall rw-prussian"><span class="cf sm f-milk" style="width:44px;aspect-ratio:41/45.5"></span></div></div><p class="g3-swname">Prussian</p><p class="detail">Cool behind warm color</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Wall Color (new)</p>
+        <p class="today">Today: doesn't exist.</p>
+        <p>Gallery version: a sheet from "Wall color" in My Artroom. Each color is a small wall hung with Sam's No. 1, so they compare like with like. Picking one repaints the room behind the sheet. Gallery White follows the device; the others look the same in light and dark mode.</p>
+        <p class="uses">BUILT FROM · wall color · true proportions</p>
+      </figcaption>
+    </figure>
+
+    <!-- 5. New user -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="navbar"></div>
+          <div class="g3-titlerow"><p class="large-title">My Artroom</p><span class="g3-tools"><span class="glassbtn" aria-label="Visits"><svg class="ic"><use href="#i-clock"/></svg></span><span class="glassbtn" aria-label="Settings"><svg class="ic"><use href="#i-gear"/></svg></span></span></div>
+          <div class="pad g3-hdr">
+            <svg class="avatar" width="56" height="56" viewBox="0 0 80 80" aria-label="No photo yet"><use href="#visitor" class="visitor" x=".7" y="16" width="78.6" height="200"/></svg>
+            <div><p class="g3-who">@samr</p><p class="g3-ctx">Joined today</p></div>
+          </div>
+          <div class="pad sechead g3-sh"><p class="eyebrow">Top 5</p></div>
+          <div class="pad">
+            <div class="g3-ghosts">
+              <div class="g3-slot"><div class="g3-hook" style="height:66px"><span class="g3-ghost" style="width:50px;height:62px"></span></div><span class="g3-no">No. 1</span></div>
+              <div class="g3-slot"><div class="g3-hook" style="height:66px"><span class="g3-ghost" style="width:64px;height:50px"></span></div><span class="g3-no">No. 2</span></div>
+              <div class="g3-slot"><div class="g3-hook" style="height:66px"><span class="g3-ghost" style="width:46px;height:60px"></span></div><span class="g3-no">No. 3</span></div>
+              <div class="g3-slot"><div class="g3-hook" style="height:66px"><span class="g3-ghost" style="width:64px;height:50px"></span></div><span class="g3-no">No. 4</span></div>
+              <div class="g3-slot"><div class="g3-hook" style="height:66px"><span class="g3-ghost" style="width:50px;height:62px"></span></div><span class="g3-no">No. 5</span></div>
+            </div>
+            <p class="g3-emptyline">Tap an outline to hang a work there.</p>
+          </div>
+          <div class="pad sechead g3-sh"><p class="eyebrow g3-mark">Collection <span class="dot" aria-label="Collected"></span></p></div>
+          <div class="pad"><p class="g3-emptyline">Identify a work at the museum where it hangs, and it joins your Collection.</p></div>
+          <div class="pad sechead g3-sh"><p class="eyebrow g3-mark">Liked <svg class="star" aria-label="Liked"><use href="#star-on"/></svg></p></div>
+          <div class="pad"><p class="g3-emptyline">Tap Like on a work to hang it here.</p></div>
+          <div class="pad" style="margin-top:32px">
+            <div class="g3-rows">
+              <div class="row"><span class="g3-rl"><svg class="ic"><use href="#i-clock"/></svg>Visits</span><span class="g3-rr">None yet<svg class="chev"><use href="#i-chevron"/></svg></span></div>
+              <div class="row"><span class="g3-rl"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3.6a8.4 8.4 0 0 0 0 16.8z" fill="currentColor"/></svg>Wall color</span><span class="g3-rr">Gallery White<svg class="chev"><use href="#i-chevron"/></svg></span></div>
+            </div>
+          </div>
+        </div>
+        <nav class="tabbar">
+          <span class="tab"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          <span class="tab"><svg class="ic"><use href="#i-activity"/></svg>Activity</span>
+          <span class="tab"><svg class="ic"><use href="#i-search"/></svg>Search</span>
+          <span class="tab is-active"><svg class="ic"><use href="#i-myartroom"/></svg>My Artroom</span>
+        </nav>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">My Artroom · new user</p>
+        <p class="today">Today: a placeholder photo, dashed "+" slots and "The artworks you identify will show up here."</p>
+        <p>Gallery version: the same sections as a full room, each empty. Top 5 is five dashed outlines with their nails; tap one to choose a work. Collection and Liked each say in one line how a work gets there. No View at scale until there's something to see. The visitor appears once, as the default photo.</p>
+        <p class="uses">BUILT FROM · visitor · center line · wall text</p>
+      </figcaption>
+    </figure>
+
+    <!-- 6. Top 5 picker -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="navbar"><span class="navspacer"></span></div>
+          <p class="large-title">My Artroom</p>
+        </div>
+        <div class="scrim"></div>
+        <div class="sheet" style="--sheet-top:60px">
+          <div class="grabber"></div>
+          <div class="navbar">
+            <span class="glassbtn" aria-label="Cancel"><svg class="ic"><use href="#i-close"/></svg></span>
+            <span class="inline-title">Top 5 · No. 3</span>
+            <span class="navspacer"></span>
+          </div>
+          <div class="pad">
+            <div class="search g3-searchpad"><svg class="ic"><use href="#i-search"/></svg><span>Search all works</span></div>
+            <div class="g3-sechead" style="margin-top:28px"><p class="eyebrow g3-mark">Collection <span class="dot" aria-label="Collected"></span></p></div>
+            <div class="g3-prow"><span class="g3-thumb"><span class="cf sm f-milk" style="width:39.6px;aspect-ratio:41/45.5"></span></span><p class="tline"><i>The Milkmaid</i><span>Johannes Vermeer, c. 1660</span></p><span class="g3-rank">No. 1</span></div>
+            <div class="g3-prow"><span class="g3-thumb"><span class="cf sm f-bed" style="width:44px;aspect-ratio:91.3/72.4"></span></span><p class="tline"><i>The Bedroom</i><span>Vincent van Gogh, 1888</span></p><span class="g3-rank">No. 2</span></div>
+            <div class="g3-prow"><span class="g3-thumb"><span class="cf sm f-night" style="width:44px;aspect-ratio:453.5/379.5"></span></span><p class="tline"><i>The Night Watch</i><span>Rembrandt van Rijn, 1642</span></p><span></span></div>
+            <div class="g3-prow"><span class="g3-thumb"><span class="cf sm f-street" style="width:35.7px;aspect-ratio:44/54.3"></span></span><p class="tline"><i>The Little Street</i><span>Johannes Vermeer, c. 1658</span></p><span></span></div>
+            <div class="g3-sechead" style="margin-top:28px"><p class="eyebrow g3-mark">Liked <svg class="star" aria-label="Liked"><use href="#star-on"/></svg></p></div>
+            <div class="g3-prow"><span class="g3-thumb"><span class="cf sm f-almond" style="width:44px;aspect-ratio:92.4/73.3"></span></span><p class="tline"><i>Almond Blossom</i><span>Vincent van Gogh, 1890</span></p><span class="g3-rank">No. 4</span></div>
+            <div class="g3-prow"><span class="g3-thumb"><span class="cf sm f-wheat" style="width:44px;aspect-ratio:103/50.5"></span></span><p class="tline"><i>Wheatfield with Crows</i><span>Vincent van Gogh, 1890</span></p><span></span></div>
+            <div class="g3-sechead" style="margin-top:28px"><p class="eyebrow">Everything else in Visits</p></div>
+            <div class="g3-prow"><span class="g3-thumb"><span class="cf sm f-house" style="width:44px;aspect-ratio:91.5/72"></span></span><p class="tline"><i>The Yellow House</i><span>Vincent van Gogh, 1888</span></p><span></span></div>
+          </div>
+        </div>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Top 5 picker</p>
+        <p class="today">Today: a sheet with Favorites, Seen and All Artworks, in 3:4 tiles.</p>
+        <p>Gallery version: the sections become Collection, Liked and the rest of Visits, each work a one-line label with a true-proportion thumbnail. "No. 1" marks a work already on the wall; picking it swaps the two. The sheet takes the room's wall color. Empty, searching and error states work as today.</p>
+        <p class="uses">BUILT FROM · tombstone line · true proportions · red dot · star</p>
+      </figcaption>
+    </figure>
+
+    <!-- 7. Liked, with the long-press menu, in Sam's Cabinet Green room -->
+    <figure class="frame">
+      <div class="phone rw-green">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="navbar">
+            <span class="glassbtn" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></span>
+            <span class="inline-title">Liked</span>
+            <span class="glassbtn" aria-label="View at scale"><svg class="ic"><use href="#i-scale"/></svg></span>
+          </div>
+          <div class="pad">
+            <p class="g3-ctx" style="margin-top:6px">12 works, newest first. A red dot means collected.</p>
+            <div class="g3-lrow">
+              <div class="g3-slot" style="width:150px"><div class="g3-hook" style="height:187px"><span class="cf f-almond g3-lifted" style="width:150px;aspect-ratio:92.4/73.3"></span></div>
+                <div class="tomb short g3-wide"><p class="artist">Vincent van Gogh</p><p class="title"><i>Almond Blossom</i>, 1890</p></div>
+                <div class="menu g3-menu" style="top:278px"><span>Remove from Liked<svg class="star"><use href="#star-off"/></svg></span></div>
+              </div>
+              <div class="g3-slot" style="width:168px"><div class="g3-hook" style="height:187px"><span class="cf f-milk" style="width:168px;aspect-ratio:41/45.5"></span></div>
+                <div class="tomb short"><p class="artist">Johannes Vermeer</p><p class="title g3-inl"><i>The Milkmaid</i>, <span class="g3-nw">c. 1660<span class="dot" aria-label="Collected"></span></span></p></div></div>
+            </div>
+            <div class="g3-lrow">
+              <div class="g3-slot" style="width:126px"><div class="g3-hook" style="height:164px"><span class="cf f-sun" style="width:126px;aspect-ratio:73/95"></span></div>
+                <div class="tomb short g3-wide"><p class="artist">Vincent van Gogh</p><p class="title g3-inl"><i>Sunflowers</i>, <span class="g3-nw">1889<span class="dot" aria-label="Collected"></span></span></p></div></div>
+              <div class="g3-slot" style="width:192px"><div class="g3-hook" style="height:164px"><span class="cf f-wheat" style="width:192px;aspect-ratio:103/50.5"></span></div>
+                <div class="tomb short"><p class="artist">Vincent van Gogh</p><p class="title"><i>Wheatfield with Crows</i>, 1890</p></div></div>
+            </div>
+            <div class="g3-lrow">
+              <div class="g3-slot" style="width:98px"><div class="g3-hook" style="height:184px"><span class="cf f-self" style="width:98px;aspect-ratio:50/65.1"></span></div></div>
+              <div class="g3-slot" style="width:220px"><div class="g3-hook" style="height:184px"><span class="cf f-night" style="width:220px;aspect-ratio:453.5/379.5"></span></div></div>
+            </div>
+          </div>
+        </div>
+        <nav class="tabbar">
+          <span class="tab"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          <span class="tab"><svg class="ic"><use href="#i-activity"/></svg>Activity</span>
+          <span class="tab"><svg class="ic"><use href="#i-search"/></svg>Search</span>
+          <span class="tab is-active"><svg class="ic"><use href="#i-myartroom"/></svg>My Artroom</span>
+        </nav>
+        <div class="scrim"></div>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Liked · long-press</p>
+        <p class="today">Today: "Favorites", a grid of 3:4 tiles, "Remove from Favorites" on long-press.</p>
+        <p>Gallery version: pushed from "All 12 liked works", on Sam's wall color. Pairs hang on center lines with short labels; a red dot marks works Sam also collected. View at scale is at the top right, as on the full Collection page. Long-press for "Remove from Liked"; empty, it reads "No liked works yet. Tap Like on a work to hang it here."</p>
+        <p class="uses">BUILT FROM · wall color · star · red dot · tombstone (short) · center line · true proportions</p>
+      </figcaption>
+    </figure>
+
+    <!-- 8. Visits -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="navbar"><span class="navspacer"></span></div>
+          <p class="large-title">My Artroom</p>
+        </div>
+        <div class="scrim"></div>
+        <div class="sheet" style="--sheet-top:60px">
+          <div class="grabber"></div>
+          <div class="navbar">
+            <span class="navspacer"></span>
+            <span class="glassbtn text">Done</span>
+          </div>
+          <p class="large-title" style="margin-top:8px">Visits</p>
+          <div class="pad">
+            <p class="g3-ctx" style="margin-top:4px">Every work you've identified, newest first.</p>
+            <div class="g3-vhead"><p class="g3-vplace">Away from a museum</p><p class="detail">Tuesday 25 November · 2 works</p></div>
+            <div class="g3-vrow"><span class="g3-thumb"><span class="cf sm f-almond" style="width:48px;aspect-ratio:92.4/73.3"></span></span>
+              <div class="tomb short"><p class="artist">Vincent van Gogh</p><p class="title marks"><span><i>Almond Blossom</i>, 1890</span><svg class="star" aria-label="Liked"><use href="#star-on"/></svg></p></div><span class="g3-time">21:14</span></div>
+            <div class="g3-vrow"><span class="g3-thumb"><span class="cf sm f-house" style="width:48px;aspect-ratio:91.5/72"></span></span>
+              <div class="tomb short"><p class="artist">Vincent van Gogh</p><p class="title"><i>The Yellow House</i>, 1888</p></div><span class="g3-time">21:09</span></div>
+            <div class="g3-vhead"><p class="g3-vplace">Rijksmuseum</p><p class="detail">Saturday 22 November · 14 works</p></div>
+            <div class="g3-vrow"><span class="g3-thumb"><span class="cf sm f-milk" style="width:43.3px;aspect-ratio:41/45.5"></span></span>
+              <div><div class="tomb short"><p class="artist">Johannes Vermeer</p><p class="title marks"><span><i>The Milkmaid</i>, c. 1660</span><span class="dot" aria-label="Collected"></span><svg class="star" aria-label="Liked"><use href="#star-on"/></svg></p></div>
+              <p class="g3-note"><svg class="ic"><use href="#i-note"/></svg>The bread looks wet with light.</p></div><span class="g3-time">15:42</span></div>
+            <div class="g3-vrow"><span class="g3-thumb"><span class="cf sm f-street" style="width:38.9px;aspect-ratio:44/54.3"></span></span>
+              <div class="tomb short"><p class="artist">Johannes Vermeer</p><p class="title marks"><span><i>The Little Street</i>, c. 1658</span><span class="dot" aria-label="Collected"></span></p></div><span class="g3-time">15:31</span></div>
+            <div class="g3-vrow"><span class="g3-thumb"><span class="cf sm f-night" style="width:48px;aspect-ratio:453.5/379.5"></span></span>
+              <div class="tomb short"><p class="artist">Rembrandt van Rijn</p><p class="title marks"><span><i>The Night Watch</i>, 1642</span><span class="dot" aria-label="Collected"></span><svg class="star" aria-label="Liked"><use href="#star-on"/></svg></p></div><span class="g3-time">14:58</span></div>
+            <div class="g3-vrow"><span class="g3-thumb"><span class="cf sm f-bride" style="width:48px;aspect-ratio:166.5/121.5"></span></span>
+              <div class="tomb short"><p class="artist">Rembrandt van Rijn</p><p class="title marks"><span><i>The Jewish Bride</i>, c. 1665–69</span><span class="dot" aria-label="Collected"></span></p></div><span class="g3-time">14:40</span></div>
+            <div class="g3-vrow"><span class="g3-thumb"><span class="cf sm f-swan" style="width:48px;aspect-ratio:171/144"></span></span>
+              <div class="tomb short"><p class="artist">Jan Asselijn</p><p class="title marks"><span><i>The Threatened Swan</i>, c. 1650</span><span class="dot" aria-label="Collected"></span></p></div><span class="g3-time">14:31</span></div>
+          </div>
+        </div>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Visits (sheet)</p>
+        <p class="today">Today: "History", by day, with square thumbnails and pink hearts.</p>
+        <p>Gallery version: grouped by place and day, like a guestbook. Each visit is a short label with a true-proportion thumbnail and the time, plus a red dot if collected, a star if liked and your note. Works identified away from a museum get their own group, with no dot.</p>
+        <p class="uses">BUILT FROM · tombstone (short) · red dot · star · true proportions</p>
+      </figcaption>
+    </figure>
+
+    <!-- 9. Saved artwork page from Visits (work, label, actions, your record, narration) -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="navbar"><span class="navspacer"></span></div>
+          <p class="large-title">My Artroom</p>
+        </div>
+        <div class="scrim"></div>
+        <div class="sheet" style="--sheet-top:60px">
+          <div class="grabber"></div>
+          <div class="navbar">
+            <span class="glassbtn" aria-label="Back to Visits"><svg class="ic"><use href="#i-back"/></svg></span>
+            
+          </div>
+          <div class="g3-art">
+            <span class="cf f-milk" style="width:342px;aspect-ratio:41/45.5"></span>
+            <div class="tomb">
+              <p class="artist"><span class="tlink">Johannes Vermeer</span></p>
+              <p>Dutch, 1632–1675</p>
+              <p class="title"><i>The Milkmaid</i>, c. 1660</p>
+              <p class="meta">Oil on canvas, 45.5 × 41 cm</p>
+              <p><span class="tlink">Rijksmuseum</span>, Amsterdam · SK-A-2344</p>
+              <p class="meta marks">Collected 22 November 2026 <span class="dot" aria-label="Collected"></span></p>
+            </div>
+            <div class="g3-actions">
+              <span class="btn-text"><svg class="star"><use href="#star-on"/></svg>Liked</span>
+              <span class="btn-text"><svg class="ic"><use href="#i-note"/></svg>Edit note</span>
+            </div>
+            <p class="g3-visit"><svg class="ic"><use href="#i-clock"/></svg><span>Seen 22 November 2026, 15:42, at the Rijksmuseum</span></p>
+            <div class="g3-mynote"><p class="eyebrow">Your note</p><p class="body">The bread looks wet with light. Stood with her for twenty minutes.</p></div>
+          </div>
+          <div class="pad">
+            <p class="wall-text" style="margin-top:24px">Vermeer gives a kitchen maid pouring milk the stillness of a saint. Up close, the crust of the bread is a scatter of small bright dots, his way of painting light on a rough surface.</p>
+          </div>
+        </div>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Saved artwork page · from Visits</p>
+        <p class="today">Today: image, bold title, visit time, heart, note card and narration.</p>
+        <p>Gallery version: the same artwork page as in Identify and Search. Your record sits with the label: when and where you saw it, then your note, before the narration. Tap the art to step closer; long-press it for View at scale, this one work beside the 170 cm visitor.</p>
+        <p class="uses">BUILT FROM · tombstone · red dot · star · wall text · step closer · view at scale</p>
+      </figcaption>
+    </figure>
+
+    <!-- 10. View at scale for the Top 5: the single-work View at scale screen, on a wall that scrolls sideways and snaps to each work -->
+    <figure class="frame">
+      <div class="phone rw-green">
+        <div class="island"></div>
+        <div class="view g3-vs g3-vs-live" style="inset: 0">
+          <div class="floor"></div>
+          <div class="g3-vs-scroll" tabindex="0" role="region" aria-label="Top 5 at true scale, scrolls sideways">
+            <div class="g3-vs-track">
+              <span class="cf f-milk" style="left: 79.1px; top: 317.5px; width: 82.0px; aspect-ratio: 41 / 45.5; scroll-margin-left: 79.1px"></span>
+              <span class="cf f-bed" style="left: 370.9px; top: 290.6px; width: 182.6px; aspect-ratio: 91.3 / 72.4; scroll-margin-left: 28.8px"></span>
+              <span class="cf f-sun" style="left: 763.3px; top: 268.0px; width: 146.0px; aspect-ratio: 73 / 95; scroll-margin-left: 47.1px"></span>
+              <span class="cf f-almond" style="left: 1119.0px; top: 289.7px; width: 184.8px; aspect-ratio: 92.4 / 73.3; scroll-margin-left: 27.7px"></span>
+              <span class="cf f-self" style="left: 1513.6px; top: 297.9px; width: 100.0px; aspect-ratio: 50 / 65.1; scroll-margin-left: 70.1px"></span>
+              <span class="g3-vs-walker"><svg viewBox="-72 0 144 366" aria-label="You, 170 cm"><use href="#visitor" class="visitor" x="-72" y="0" width="144" height="366"/></svg></span>
+            </div>
+          </div>
+          <span class="glassbtn g3-vs-close" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></span>
+          <div class="g3-vs-text" aria-live="polite"><div class="tomb t1"><p class="artist"><span class="tlink">Johannes Vermeer</span></p><p>Dutch, 1632–1675</p><p class="title"><i>The Milkmaid</i>, c. 1660</p><p class="meta">Oil on canvas, 45.5 × 41 cm</p><p><span class="tlink">Rijksmuseum</span>, Amsterdam · SK-A-2344</p><p class="meta marks">Collected 22 November 2026 <span class="dot" aria-label="Collected"></span></p></div><div class="tomb t2"><p class="artist"><span class="tlink">Vincent van Gogh</span></p><p>Dutch, 1853–1890</p><p class="title"><i>The Bedroom</i>, 1888</p><p class="meta">Oil on canvas, 72.4 × 91.3 cm</p><p><span class="tlink">Van Gogh Museum</span>, Amsterdam · s0047V1962</p></div><div class="tomb t3"><p class="artist"><span class="tlink">Vincent van Gogh</span></p><p>Dutch, 1853–1890</p><p class="title"><i>Sunflowers</i>, 1889</p><p class="meta">Oil on canvas, 95 × 73 cm</p><p><span class="tlink">Van Gogh Museum</span>, Amsterdam · s0031V1962</p></div><div class="tomb t4"><p class="artist"><span class="tlink">Vincent van Gogh</span></p><p>Dutch, 1853–1890</p><p class="title"><i>Almond Blossom</i>, 1890</p><p class="meta">Oil on canvas, 73.3 × 92.4 cm</p><p><span class="tlink">Van Gogh Museum</span>, Amsterdam · s0176V1962</p></div><div class="tomb t5"><p class="artist"><span class="tlink">Vincent van Gogh</span></p><p>Dutch, 1853–1890</p><p class="title"><i>Self-Portrait as a Painter</i>, 1887–88</p><p class="meta">Oil on canvas, 65.1 × 50 cm</p><p><span class="tlink">Van Gogh Museum</span>, Amsterdam · s0022V1962</p></div></div>
+        </div>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Top 5, Collection and Liked · View at scale</p>
+        <p class="today">Today: doesn't exist; downloaded museums don't include sizes yet.</p>
+        <p>Gallery version: the same screen as View at scale from an artwork page: one true scale beside the 170 cm visitor, the full label on the floor and Close. The scale fits the widest of the five beside the visitor, so the visitor stays the same size as you swipe. The only difference: swipe sideways to walk to the next work. Each work snaps into place with the visitor beside it, and the label changes to match. Collection and Liked open the same screen from their View at scale, with all of that section's works on the wall. Scroll this wall with a trackpad or shift + scroll.</p>
+        <p class="uses">BUILT FROM · view at scale · visitor · floor · wall color · tombstone</p>
+      </figcaption>
+    </figure>
+
+    <!-- 11. The same, swiped to No. 3 (scroll 716.1) -->
+    <figure class="frame">
+      <div class="phone rw-green">
+        <div class="island"></div>
+        <div class="view g3-vs" style="inset: 0">
+          <div class="floor"></div>
+          <div class="g3-vs-scroll" style="overflow: hidden">
+            <div class="g3-vs-track" style="left: -716.1px">
+              <span class="cf f-milk" style="left: 79.1px; top: 317.5px; width: 82.0px; aspect-ratio: 41 / 45.5; scroll-margin-left: 79.1px"></span>
+              <span class="cf f-bed" style="left: 370.9px; top: 290.6px; width: 182.6px; aspect-ratio: 91.3 / 72.4; scroll-margin-left: 28.8px"></span>
+              <span class="cf f-sun" style="left: 763.3px; top: 268.0px; width: 146.0px; aspect-ratio: 73 / 95; scroll-margin-left: 47.1px"></span>
+              <span class="cf f-almond" style="left: 1119.0px; top: 289.7px; width: 184.8px; aspect-ratio: 92.4 / 73.3; scroll-margin-left: 27.7px"></span>
+              <span class="cf f-self" style="left: 1513.6px; top: 297.9px; width: 100.0px; aspect-ratio: 50 / 65.1; scroll-margin-left: 70.1px"></span>
+              <span class="g3-vs-walker" style="left: 925.3px"><svg viewBox="-72 0 144 366" aria-label="You, 170 cm"><use href="#visitor" class="visitor" x="-72" y="0" width="144" height="366"/></svg></span>
+            </div>
+          </div>
+          <span class="glassbtn g3-vs-close" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></span>
+          <div class="g3-vs-text"><div class="tomb t3 on"><p class="artist"><span class="tlink">Vincent van Gogh</span></p><p>Dutch, 1853–1890</p><p class="title"><i>Sunflowers</i>, 1889</p><p class="meta">Oil on canvas, 95 × 73 cm</p><p><span class="tlink">Van Gogh Museum</span>, Amsterdam · s0031V1962</p></div></div>
+        </div>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Top 5, Collection and Liked · View at scale, walked along</p>
+        <p class="today">Today: doesn't exist.</p>
+        <p>Gallery version: swiped to No. 3. <i>Sunflowers</i> snaps into place with the visitor beside it and its label on the floor. On the way, the visitor walked behind <i>The Bedroom</i>.</p>
+        <p class="uses">BUILT FROM · view at scale · visitor · floor · wall color · tombstone</p>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>

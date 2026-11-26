@@ -1,0 +1,906 @@
+<section class="group" id="g4">
+  <style>
+    /* ---------- Welcome: the icon's room ---------- */
+    #g4 .g4-floor { position: absolute; left: 0; right: 0; top: 586px; bottom: 0; }
+    #g4 .g4-glow { position: absolute; left: -60px; right: -60px; top: 150px; height: 500px; background: radial-gradient(ellipse 50% 50% at 50% 50%, var(--lamp-glow), transparent 72%); }
+    #g4 .g4-lamps { position: absolute; left: 0; top: 0; width: 390px; height: 844px; opacity: 0; pointer-events: none; }
+    #g4:is([data-theme="dark"] *) .g4-lamps { opacity: 1; }
+    @media (prefers-color-scheme: dark) { #g4:not([data-theme="light"] *) .g4-lamps { opacity: 1; } }
+    #g4 .g4-lamps .fixture { fill: var(--figure); }
+    #g4 .g4-lamps .bulb { fill: var(--lamp); }
+    #g4 .g4-painting { position: absolute; left: 100px; top: 262px; width: 190px; aspect-ratio: 380 / 540; box-shadow: inset 0 0 11px 8px var(--c0), 6px 10px 18px var(--art-shadow); }
+    #g4 .g4-figshadow { position: absolute; left: 191px; top: 627px; width: 104px; height: 14px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--figure) 26%, transparent), transparent); }
+    #g4 .g4-visitor { position: absolute; left: 207px; top: 452px; width: 72px; height: 183px; }
+    #g4 .g4-welcome-text { position: absolute; left: 24px; right: 24px; top: 118px; display: grid; gap: 10px; }
+    #g4 .g4-welcome-actions { position: absolute; left: 24px; right: 24px; bottom: 44px; display: grid; gap: 6px; }
+
+    /* ---------- Forms: labeled lines on the wall ---------- */
+    #g4 .g4-form { padding: 26px 24px 0; display: grid; align-content: start; }
+    #g4 .g4-foot { font-size: 13px; line-height: 1.4; color: var(--graphite); }
+    #g4 .g4-note { display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 1.4; color: var(--graphite); margin-top: 8px; }
+    #g4 .g4-note .ic { width: 15px; height: 15px; }
+    #g4 .g4-note.is-ink { color: var(--ink); }
+    #g4 .g4-err { display: grid; gap: 1px; font-size: 15px; line-height: 1.4; }
+    #g4 .g4-err .detail { font-size: 15px; }
+    #g4 .field .input.g4-attn { border-bottom: 1.5px solid var(--ink); padding-bottom: 8.5px; }
+    #g4 .g4-at { color: var(--graphite); margin-right: 1px; }
+    #g4 .g4-dots { letter-spacing: 3px; }
+    #g4 .g4-dim { opacity: .32; }
+    #g4 .g4-center { justify-self: center; min-height: 44px; }
+    #g4 .g4-code { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+    #g4 .g4-code span { display: grid; place-items: center; min-height: 54px; padding-bottom: 4px; border-bottom: 1px solid var(--hairline); font: 400 28px/1 var(--ui); font-variant-numeric: tabular-nums lining-nums; }
+    #g4 .g4-code span.is-next { border-bottom: 1.5px solid var(--ink); }
+
+    /* ---------- Sign-up: the location step ---------- */
+    #g4 .g4-ask { position: absolute; left: 0; right: 0; top: 52px; bottom: 0; padding: 4px 24px 40px; display: grid; grid-template-rows: auto auto auto 1fr auto; }
+    #g4 .g4-ask .wall-title { text-wrap: balance; }
+    #g4 .g4-ask .wall-text { margin-top: 14px; }
+    #g4 .g4-fine { margin-top: 12px; font-size: 15px; line-height: 1.45; color: var(--graphite); }
+    #g4 .g4-example { align-self: center; display: grid; justify-items: start; }
+    #g4 .g4-example .cf { width: 104px; aspect-ratio: 41 / 45.5; }
+    #g4 .g4-example .tomb { margin-top: 16px; }
+    #g4 .g4-btns { display: grid; gap: 4px; }
+    #g4 .g4-btns .btn-text { justify-content: center; height: 48px; }
+    /* iOS location alert: the map iOS shows, drawn quietly */
+    #g4 .g4-map { position: relative; height: 128px; margin: 10px 0 2px; border-radius: 16px; overflow: hidden; background: var(--hairline); }
+    #g4 .g4-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #g4 .g4-map .g4-precise { position: absolute; left: 10px; top: 10px; padding: 4px 9px; border-radius: 12px; font: 600 12px/1.2 var(--sys); background: var(--glass); }
+    #g4 .g4-here { position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px var(--wall), 0 0 0 22px color-mix(in srgb, var(--ink) 12%, transparent); }
+
+    /* ---------- Settings and museum lists ---------- */
+    #g4 .g4-hide { visibility: hidden; }
+    #g4 .g4-scroll { position: absolute; left: 0; right: 0; top: 69px; bottom: 0; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, var(--ink) 28px); mask-image: linear-gradient(transparent, var(--ink) 28px); }
+    #g4 .g4-settings { padding: 4px 24px 40px; display: grid; align-content: start; }
+    #g4 .g4-settings > .eyebrow { margin-top: 30px; margin-bottom: 4px; }
+    #g4 .g4-settings > .eyebrow:first-child { margin-top: 10px; }
+    #g4 .g4-rows .row { font-size: 17px; }
+    #g4 .g4-rows .row:last-child { border-bottom: 0; }
+    #g4 .g4-rows .btn-text { font-size: 17px; }
+    #g4 .g4-val { display: inline-flex; align-items: center; gap: 6px; color: var(--graphite); font-variant-numeric: tabular-nums; }
+    #g4 .g4-settings .g4-foot { margin-top: 2px; }
+    #g4 .g4-settings .g4-foot + .g4-rows { margin-top: 10px; }
+    #g4 .g4-inline-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--reddot); margin-left: 5px; vertical-align: .05em; }
+    #g4 .g4-solid { position: relative; z-index: 2; background: var(--wall); }
+    #g4 .g4-mrows { display: grid; }
+    #g4 .g4-mrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 66px; padding: 10px 0; border-bottom: 1px solid var(--hairline); }
+    #g4 .g4-mrow:last-child { border-bottom: 0; }
+    #g4 .g4-mname { font: 500 17px/1.25 var(--ui); }
+    #g4 .g4-mrow .detail { line-height: 1.35; }
+    #g4 .g4-status { display: inline-flex; align-items: center; gap: 7px; flex: none; color: var(--ink); font-size: 13px; font-variant-numeric: tabular-nums; }
+    #g4 .g4-status .ic { width: 17px; height: 17px; }
+    #g4 .g4-status .detail { color: var(--graphite); }
+
+    /* ---------- Museum page ---------- */
+    #g4 .g4-museum { padding: 14px 24px 0; display: grid; align-content: start; }
+    #g4 .g4-museum .wall-title { margin-bottom: 6px; }
+    #g4 .g4-loc { font-size: 17px; color: var(--graphite); }
+    #g4 .g4-link { margin-top: 6px; font-size: 16px; }
+    #g4 .g4-link .ic { width: 15px; height: 15px; }
+    #g4 .g4-facts { display: grid; gap: 2px; }
+    #g4 .g4-facts p { display: flex; gap: 6px; font-size: 13px; line-height: 1.4; color: var(--graphite); font-variant-numeric: tabular-nums; }
+    #g4 .g4-facts b { font-weight: 400; color: var(--ink); }
+    #g4 .g4-ready { display: inline-flex; align-items: center; gap: 8px; font: 500 17px/1.3 var(--ui); }
+    #g4 .g4-ready .ic { width: 19px; height: 19px; }
+    #g4 .g4-strip { background: var(--wall); box-shadow: inset 0 0 0 1px var(--hairline); padding: 14px 16px 12px; display: grid; gap: 9px; margin-top: .3rem; }
+    #g4 .g4-strip .detail { color: var(--ink); }
+    #g4 .g4-strip .row { min-height: 38px; font-size: 15px; }
+    #g4 .g4-strip .g4-foot { margin: 0; }
+    /* Highlights: a wall you scroll sideways, every work on one center line */
+    #g4 .g4-hlwrap { min-width: 0; margin-top: 14px; }
+    #g4 .g4-hl { display: flex; gap: 28px; width: max-content; }
+    #g4 .g4-slot { display: grid; gap: 14px; align-content: start; flex: none; }
+    #g4 .g4-hook { display: flex; align-items: center; height: 124px; }
+    #g4 .g4-hook .cf { flex: none; }
+    #g4 .g4-lab { display: grid; gap: 1px; }
+    #g4 .g4-lab i { font: italic 400 15px/1.3 var(--voice); color: var(--ink); }
+    #g4 .g4-lab span { font-size: 13px; line-height: 1.3; color: var(--graphite); }
+    #g4 .g4-lab > * { white-space: nowrap; }
+
+    /* Onboarding: two gesture steps after location. Each has a work to try and a short looping demo of what the gesture does. */
+    #g4 .g4-try { position: relative; align-self: center; height: 330px; margin-inline: -24px; overflow: hidden; }
+    #g4 .g4-try > * { position: absolute; }
+    #g4 .g4-try .floor { left: 0; right: 0; top: 300px; bottom: 0; }
+    #g4 .g4-try .cf { max-width: none; transform-origin: 0 0; }
+    #g4 .g4-ring { width: 56px; height: 56px; filter: drop-shadow(0 1px 4px rgba(0,0,0,.45)); }
+    #g4 .g4-ring circle { fill: none; stroke-width: 3; }
+    #g4 .g4-ring .trk { stroke: rgba(255,255,255,.4); }
+    #g4 .g4-ring .arc { stroke: #fff; stroke-linecap: round; stroke-dasharray: 138.2; stroke-dashoffset: 138.2; transform: rotate(-90deg); transform-origin: 28px 28px; }
+    /* Tap: a quick ripple, the work steps closer (grows to fill the space), then settles back. 5 s loop. */
+    #g4 .g4-tap-work { left: 105px; top: 50px; width: 180px; animation: g4-tap-work 5s ease-in-out infinite; }
+    #g4 .g4-tap-ring { left: 167px; top: 122px; animation: g4-tap-ring 5s ease-out infinite; }
+    #g4 .g4-tap-ring .arc { stroke-dashoffset: 0; }
+    @keyframes g4-tap-ring { 0%, 18% { opacity: 0; transform: scale(.6); } 22% { opacity: 1; transform: scale(1); } 32%, 100% { opacity: 0; transform: scale(1.4); } }
+    @keyframes g4-tap-work { 0%, 26% { transform: none; } 44%, 76% { transform: translate(-58.5px, -50px) scale(1.65); } 94%, 100% { transform: none; } }
+    /* Press and hold: the ring fills, the work settles to true size, the visitor steps in. Same motion as on the artwork page. 7 s loop.
+       Visitor 170 cm = 240 px (1.41 px/cm): The Milkmaid becomes 58 px wide, its center 150 cm up from the floor at 300 px. */
+    #g4 .g4-hold-floor { opacity: 0; animation: g4-hold-in 7s ease-in-out infinite; }
+    #g4 .g4-hold-work { left: 105px; top: 50px; width: 180px; animation: g4-hold-work 7s ease-in-out infinite; }
+    #g4 .g4-hold-ring { left: 167px; top: 122px; opacity: 0; animation: g4-hold-ring 7s ease-in-out infinite; }
+    #g4 .g4-hold-ring .arc { animation: g4-hold-arc 7s ease-in-out infinite; }
+    #g4 .g4-hold-vis { left: 190px; top: 60px; width: 94.4px; height: 240px; opacity: 0; animation: g4-hold-vis 7s ease-in-out infinite; }
+    @keyframes g4-hold-ring { 0%, 12% { opacity: 0; } 15%, 36% { opacity: 1; } 41%, 100% { opacity: 0; } }
+    @keyframes g4-hold-arc { 0%, 15% { stroke-dashoffset: 138.2; } 36%, 100% { stroke-dashoffset: 0; } }
+    @keyframes g4-hold-work { 0%, 14% { transform: none; } 17%, 36% { transform: translate(3px, 3.3px) scale(.97); } 58%, 86% { transform: translate(-14px, 6.3px) scale(.3222); } 97%, 100% { transform: none; } }
+    @keyframes g4-hold-in { 0%, 40% { opacity: 0; } 56%, 86% { opacity: 1; } 92%, 100% { opacity: 0; } }
+    @keyframes g4-hold-vis { 0%, 54% { opacity: 0; transform: translateX(24px); } 68%, 86% { opacity: 1; transform: none; } 91%, 100% { opacity: 0; transform: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      #g4 .g4-tap-work, #g4 .g4-tap-ring, #g4 .g4-hold-floor, #g4 .g4-hold-work, #g4 .g4-hold-ring, #g4 .g4-hold-ring .arc, #g4 .g4-hold-vis { animation: none; }
+    }
+    /* Pinch: starts where press-and-hold ends (The Milkmaid at true size beside the visitor). Two fingertips spread from the
+       work's center (120, 88.5) and the whole wall zooms 2.6x around it, then settles back. 6 s loop. */
+    #g4 .g4-zoom { position: absolute; inset: 0; transform-origin: 120px 88.5px; animation: g4-zoom 6s ease-in-out infinite; }
+    #g4 .g4-zoom > * { position: absolute; }
+    #g4 .g4-zoom .floor { left: -400px; right: -400px; top: 300px; height: 240px; }
+    #g4 .g4-zoom .cf { max-width: none; }
+    #g4 .g4-touch { left: 105px; top: 73.5px; width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.78); box-shadow: 0 1px 6px rgba(0,0,0,.35), inset 0 0 0 1px rgba(0,0,0,.08); opacity: 0; z-index: 2; }
+    #g4 .g4-touch.a { animation: g4-touch-a 6s ease-in-out infinite; }
+    #g4 .g4-touch.b { animation: g4-touch-b 6s ease-in-out infinite; }
+    @keyframes g4-zoom { 0%, 22% { transform: none; } 55%, 80% { transform: scale(2.6); } 95%, 100% { transform: none; } }
+    @keyframes g4-touch-a { 0%, 14% { opacity: 0; transform: translate(-16px, 16px); } 20% { opacity: 1; transform: translate(-16px, 16px); } 55% { opacity: 1; transform: translate(-80px, 80px); } 62%, 100% { opacity: 0; transform: translate(-80px, 80px); } }
+    @keyframes g4-touch-b { 0%, 14% { opacity: 0; transform: translate(16px, -16px); } 20% { opacity: 1; transform: translate(16px, -16px); } 55% { opacity: 1; transform: translate(80px, -80px); } 62%, 100% { opacity: 0; transform: translate(80px, -80px); } }
+    @media (prefers-reduced-motion: reduce) { #g4 .g4-zoom, #g4 .g4-touch { animation: none; } }
+  </style>
+
+  <div class="group-head">
+    <p class="eyebrow">Entrance, account, settings and museums</p>
+    <h2>The way in, and the back of house</h2>
+    <p>The icon's room is the front door. After it, forms and settings are labeled lines on the wall. The only red is the dot.</p>
+  </div>
+  <div class="frames">
+
+    <!-- 1 · Welcome -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="floor g4-floor"></div>
+        <div class="g4-glow"></div>
+        <svg class="g4-lamps" viewBox="0 0 390 844" aria-hidden="true">
+          <defs>
+            <linearGradient id="g4-beam" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" style="stop-color: var(--lamp); stop-opacity: .16"/>
+              <stop offset="1" style="stop-color: var(--lamp); stop-opacity: 0"/>
+            </linearGradient>
+            <filter id="g4-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+          </defs>
+          <g filter="url(#g4-soft)">
+            <polygon points="90,100 206,290 102,540" fill="url(#g4-beam)"/>
+            <polygon points="300,100 184,290 288,540" fill="url(#g4-beam)"/>
+          </g>
+          <rect class="fixture" x="52" y="60" width="286" height="7" rx="3.5"/>
+          <rect class="fixture" x="66" y="64" width="5" height="12"/>
+          <rect class="fixture" x="319" y="64" width="5" height="12"/>
+          <g transform="translate(83 84) rotate(-24)"><rect class="fixture" x="-8.5" y="-17" width="17" height="34" rx="8.5"/></g>
+          <g transform="translate(307 84) rotate(24)"><rect class="fixture" x="-8.5" y="-17" width="17" height="34" rx="8.5"/></g>
+          <circle class="bulb" cx="90" cy="100" r="7"/>
+          <circle class="bulb" cx="300" cy="100" r="7"/>
+        </svg>
+        <div class="cf g4-painting" role="img" aria-label="A red and orange color-field painting, as in the icon"></div>
+        <div class="g4-figshadow"></div>
+        <svg class="g4-visitor" viewBox="0 0 144 366" aria-hidden="true"><use href="#visitor" class="visitor" width="144" height="366"/></svg>
+        <div class="g4-welcome-text">
+          <p class="wall-title">Artroom</p>
+          <p class="wall-text">Curate a room of the art you love, and visit everyone else's.</p>
+        </div>
+        <div class="g4-welcome-actions">
+          <span class="btn-ink">Create Account</span>
+          <span class="btn-text g4-center">Sign In</span>
+        </div>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Welcome</p>
+        <p class="today">Today: an amber columns icon, a bold "Artroom", the tagline and two buttons.</p>
+        <p>Gallery version: you walk into the icon. Its painting hangs on the wall and the visitor stands on the floor. After Hours, two track lights light the wall, never the painting.</p>
+        <p class="uses">BUILT FROM · visitor · wall text · true proportions · wall color · the floor</p>
+      </figcaption>
+    </figure>
+
+    <!-- 2 · Create Account -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="navbar">
+            <span class="glassbtn"><svg class="ic"><use href="#i-back"/></svg></span>
+            <span class="navspacer"></span>
+          </div>
+          <p class="large-title">Create Account</p>
+          <div class="g4-form">
+            <div class="field">
+              <span class="flabel">Username</span>
+              <span class="input"><span class="g4-at">@</span>samr</span>
+            </div>
+            <p class="g4-note"><svg class="ic"><use href="#i-check"/></svg>@samr is available</p>
+            <p class="g4-foot" style="margin-top: 2px">Letters, numbers and underscores. It can't be changed.</p>
+            <div class="field" style="margin-top: 28px">
+              <span class="flabel">Email</span>
+              <span class="input">sam@example.com</span>
+            </div>
+            <div class="field" style="margin-top: 20px">
+              <span class="flabel">Password</span>
+              <span class="input g4-dots">••••••••••</span>
+            </div>
+            <p class="g4-foot" style="margin-top: 8px">At least 8 characters. Your email stays private.</p>
+            <span class="btn-ink" style="margin-top: 32px">Create Account</span>
+            <p class="g4-foot" style="margin-top: 14px">Anyone on Artroom can find you by username and see your profile photo, Top 5, Collection and Liked.</p>
+          </div>
+        </div>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Create Account</p>
+        <p class="today">Today: a grey grouped form with a green ✓ by a free username.</p>
+        <p>Gallery version: fields are lines on the wall, not boxes. A free name gets a graphite ✓. The rule under it stays, so "can't be changed" is always there.</p>
+        <p class="uses">BUILT FROM · wall color · labeled lines · footnotes in graphite · one ink button</p>
+      </figcaption>
+    </figure>
+
+    <!-- 3 · Create Account, username taken + error -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="navbar">
+            <span class="glassbtn"><svg class="ic"><use href="#i-back"/></svg></span>
+            <span class="navspacer"></span>
+          </div>
+          <p class="large-title">Create Account</p>
+          <div class="g4-form">
+            <div class="field">
+              <span class="flabel">Username</span>
+              <span class="input g4-attn"><span class="g4-at">@</span>samr</span>
+            </div>
+            <p class="g4-note is-ink"><svg class="ic"><use href="#i-close"/></svg>@samr is taken</p>
+            <p class="g4-foot" style="margin-top: 2px">Letters, numbers and underscores. It can't be changed.</p>
+            <div class="field" style="margin-top: 28px">
+              <span class="flabel">Email</span>
+              <span class="input">sam@example.com</span>
+            </div>
+            <div class="field" style="margin-top: 20px">
+              <span class="flabel">Password</span>
+              <span class="input g4-dots">••••••••••</span>
+            </div>
+            <p class="g4-foot" style="margin-top: 8px">At least 8 characters. Your email stays private.</p>
+            <span class="btn-ink g4-dim" style="margin-top: 32px">Create Account</span>
+            <div class="g4-err" style="margin-top: 16px">
+              <p>That username was just taken.</p>
+              <p class="detail">Choose another.</p>
+            </div>
+          </div>
+        </div>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Create Account · username taken</p>
+        <p class="today">Today: a red ✗ "@samr is taken" under the field and a red footer error.</p>
+        <p>Gallery version: no red. What went wrong is ink, what to do is graphite, and the button dims until the name is free. Other errors work the same, e.g. "There's already an account with that email." / "Sign in instead."</p>
+        <p class="uses">BUILT FROM · wall color · labeled lines · ink + graphite errors</p>
+      </figcaption>
+    </figure>
+
+    <!-- 4 · Check Your Email -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="navbar">
+            <span class="glassbtn"><svg class="ic"><use href="#i-back"/></svg></span>
+            <span class="navspacer"></span>
+          </div>
+          <p class="large-title">Check Your Email</p>
+          <div class="g4-form" style="padding-top: 14px">
+            <p class="wall-text">Enter the code sent to <span class="k">sam@example.com</span>.</p>
+            <div class="field" style="margin-top: 32px">
+              <span class="flabel">Code</span>
+              <div class="g4-code"><span>4</span><span>8</span><span>1</span><span>2</span><span>0</span><span>7</span></div>
+            </div>
+            <span class="btn-ink" style="margin-top: 36px">Continue</span>
+          </div>
+        </div>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Check Your Email</p>
+        <p class="today">Today: the same form, retitled, with a Code field and Continue.</p>
+        <p>Gallery version: Continue turns on at six digits and leads to the location step. A bad code reads "That code is wrong or has expired." in ink, "Go back to get a new one." in graphite.</p>
+        <p class="uses">BUILT FROM · wall text · labeled lines · one ink button</p>
+      </figcaption>
+    </figure>
+
+    <!-- 4b · Create Account, the location step -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="g4-ask">
+            <p class="wall-title">Collect what you see in person</p>
+            <p class="wall-text">Identify a work at the museum where it hangs, and it joins your Collection with a red dot.</p>
+            <p class="g4-fine">Artroom checks your location only when you identify. Without it, works are identified but not collected.</p>
+            <div class="g4-example">
+              <div class="cf sm f-milk" role="img" aria-label="The Milkmaid"></div>
+              <div class="tomb short">
+                <p class="artist">Johannes Vermeer</p>
+                <p class="title"><i>The Milkmaid</i>, c. 1660</p>
+                <p class="meta marks">Collected 22 November 2026 <span class="dot" aria-label="Collected"></span></p>
+              </div>
+            </div>
+            <div class="g4-btns">
+              <span class="btn-ink">Allow Location</span>
+              <span class="btn-text">Not Now</span>
+            </div>
+          </div>
+        </div>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Create Account · location</p>
+        <p class="today">Today: none; the app doesn't use location.</p>
+        <p>Gallery version: the last sign-up step explains the red dot before iOS asks. Allow Location shows the iOS alert. Not Now moves on with Collect at Museums off. Identify never asks on a screen of its own.</p>
+        <p class="uses">BUILT FROM · wall text · tombstone · red dot · true proportions · one ink button</p>
+      </figcaption>
+    </figure>
+
+    <!-- 4c · Create Account, the iOS location alert -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="g4-ask">
+            <p class="wall-title">Collect what you see in person</p>
+            <p class="wall-text">Identify a work at the museum where it hangs, and it joins your Collection with a red dot.</p>
+            <p class="g4-fine">Artroom checks your location only when you identify. Without it, works are identified but not collected.</p>
+            <div class="g4-example">
+              <div class="cf sm f-milk"></div>
+              <div class="tomb short">
+                <p class="artist">Johannes Vermeer</p>
+                <p class="title"><i>The Milkmaid</i>, c. 1660</p>
+                <p class="meta marks">Collected 22 November 2026 <span class="dot"></span></p>
+              </div>
+            </div>
+            <div class="g4-btns">
+              <span class="btn-ink">Allow Location</span>
+              <span class="btn-text">Not Now</span>
+            </div>
+          </div>
+        </div>
+        <div class="scrim"></div>
+        <div class="alert" role="alertdialog">
+          <p class="at">Allow “Artroom” to use your location?</p>
+          <p class="am">When you identify a work, Artroom checks if you're at the museum where it hangs. If you are, you collect it.</p>
+          <div class="g4-map" aria-hidden="true">
+            <svg viewBox="0 0 264 128" preserveAspectRatio="none">
+              <g style="stroke:var(--wall)" fill="none" stroke-linecap="round">
+                <path d="M-10 92 C 60 80, 120 96, 280 70" stroke-width="7"/>
+                <path d="M70 -10 L 104 140" stroke-width="5"/>
+                <path d="M190 -10 C 176 40, 186 90, 170 140" stroke-width="4"/>
+                <path d="M-10 30 L 280 44" stroke-width="3"/>
+              </g>
+              <rect x="116" y="50" width="44" height="28" rx="3" style="fill:var(--floor-deep)"/>
+            </svg>
+            <span class="g4-precise">Precise: On</span>
+            <span class="g4-here"></span>
+          </div>
+          <div class="ab stack">
+            <span>Allow Once</span>
+            <span>Allow While Using App</span>
+            <span>Don't Allow</span>
+          </div>
+        </div>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Create Account · location alert</p>
+        <p class="today">Today: none; the app doesn't use location.</p>
+        <p>Gallery version: iOS draws this alert; Artroom writes only the purpose line. It asks for While Using App with Precise on, never Always: approximate location can't tell the museum from the street. Any answer moves on to the two gesture steps.</p>
+        <p class="uses">BUILT FROM · system alert · red dot, in words</p>
+      </figcaption>
+    </figure>
+
+    <!-- 4d · Create Account, teach tap: step closer -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="g4-ask">
+            <p class="wall-title">Step closer</p>
+            <p class="wall-text">Tap a work to see it up close.</p>
+            <p class="g4-fine">Try it on <i>The Milkmaid</i>.</p>
+            <div class="g4-try" aria-label="The Milkmaid, to try it on">
+              <span class="cf f-milk g4-tap-work" style="aspect-ratio: 41 / 45.5"></span>
+              <svg class="g4-ring g4-tap-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="trk" cx="28" cy="28" r="22"/><circle class="arc" cx="28" cy="28" r="22"/></svg>
+            </div>
+            <div class="g4-btns">
+              <span class="btn-ink">Next</span>
+              <span class="btn-text">Skip</span>
+            </div>
+          </div>
+        </div>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Create Account · step closer</p>
+        <p class="today">Today: none; the app has no onboarding after sign-up.</p>
+        <p>Gallery version: the first of three short steps that teach the gestures on an artwork page. Tap <i>The Milkmaid</i> and it steps closer, the same as on any artwork page; the small demo loops until you try it. Skip goes straight to Identify. Shown once, after sign-up.</p>
+        <p class="uses">BUILT FROM · wall text · true proportions · step closer · one ink button</p>
+      </figcaption>
+    </figure>
+
+    <!-- 4e · Create Account, teach press and hold: View at scale -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="g4-ask">
+            <p class="wall-title">See its true size</p>
+            <p class="wall-text">Press and hold a work to stand beside it.</p>
+            <p class="g4-fine">Try it on <i>The Milkmaid</i>.</p>
+            <div class="g4-try" aria-label="The Milkmaid, to try it on">
+              <div class="floor g4-hold-floor"></div>
+              <span class="cf f-milk g4-hold-work" style="aspect-ratio: 41 / 45.5"></span>
+              <svg class="g4-hold-vis" viewBox="-72 0 144 366" aria-hidden="true"><use href="#visitor" class="visitor" x="-72" y="0" width="144" height="366"/></svg>
+              <svg class="g4-ring g4-hold-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="trk" cx="28" cy="28" r="22"/><circle class="arc" cx="28" cy="28" r="22"/></svg>
+            </div>
+            <div class="g4-btns">
+              <span class="btn-ink">Next</span>
+            </div>
+          </div>
+        </div>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Create Account · View at scale</p>
+        <p class="today">Today: none; the app has no onboarding after sign-up.</p>
+        <p>Gallery version: press and hold <i>The Milkmaid</i>: a ring fills under your finger, the work settles to its true size and the visitor steps in beside it, the same motion as on an artwork page. Next moves on to the last step.</p>
+        <p class="uses">BUILT FROM · wall text · view at scale · visitor · floor · one ink button</p>
+      </figcaption>
+    </figure>
+
+    <!-- 4f · Create Account, teach pinch to zoom -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="g4-ask">
+            <p class="wall-title">Zoom in</p>
+            <p class="wall-text">Pinch to see a work up close.</p>
+            <p class="g4-fine">Try it on <i>The Milkmaid</i>.</p>
+            <div class="g4-try" aria-label="The Milkmaid beside the visitor, to try it on">
+              <div class="g4-zoom">
+                <div class="floor"></div>
+                <span class="cf f-milk" style="left: 91px; top: 56.3px; width: 58px; aspect-ratio: 41 / 45.5"></span>
+                <svg viewBox="-72 0 144 366" style="left: 190px; top: 60px; width: 94.4px; height: 240px" aria-hidden="true"><use href="#visitor" class="visitor" x="-72" y="0" width="144" height="366"/></svg>
+              </div>
+              <span class="g4-touch a" aria-hidden="true"></span>
+              <span class="g4-touch b" aria-hidden="true"></span>
+            </div>
+            <div class="g4-btns">
+              <span class="btn-ink">Start</span>
+            </div>
+          </div>
+        </div>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Create Account · pinch to zoom</p>
+        <p class="today">Today: none; the app has no onboarding after sign-up.</p>
+        <p>Gallery version: the last step picks up where press and hold left off, <i>The Milkmaid</i> at its true size beside the visitor. Two fingertips spread over the work and the wall zooms in, the same as in View at scale and the viewer. Start opens Identify.</p>
+        <p class="uses">BUILT FROM · wall text · view at scale · visitor · floor · one ink button</p>
+      </figcaption>
+    </figure>
+
+    <!-- 5 · Sign In -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="navbar">
+            <span class="glassbtn"><svg class="ic"><use href="#i-back"/></svg></span>
+            <span class="navspacer"></span>
+          </div>
+          <p class="large-title">Sign In</p>
+          <div class="g4-form">
+            <div class="field">
+              <span class="flabel">Email</span>
+              <span class="input">sam@example.com</span>
+            </div>
+            <div class="field" style="margin-top: 20px">
+              <span class="flabel">Password</span>
+              <span class="input g4-dots">••••••••••</span>
+            </div>
+            <span class="btn-ink" style="margin-top: 36px">Sign In</span>
+            <span class="btn-text g4-center" style="margin-top: 8px">Forgot Password?</span>
+          </div>
+        </div>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Sign In</p>
+        <p class="today">Today: Email and Password in a grey group, a filled Sign In, then Forgot Password? on its own.</p>
+        <p>Gallery version: a failed try reads "That email and password don't match an account." in ink. If iOS hasn't asked for location on this iPhone yet, the sign-up location step shows once.</p>
+        <p class="uses">BUILT FROM · wall color · labeled lines · one ink button · text button</p>
+      </figcaption>
+    </figure>
+
+    <!-- 6 · Reset Password, step 2 -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="navbar">
+            <span class="glassbtn"><svg class="ic"><use href="#i-back"/></svg></span>
+            <span class="navspacer"></span>
+          </div>
+          <p class="large-title">Reset Password</p>
+          <div class="g4-form" style="padding-top: 14px">
+            <p class="wall-text">Enter the code sent to <span class="k">sam@example.com</span> and a new password of at least 8 characters.</p>
+            <div class="field" style="margin-top: 30px">
+              <span class="flabel">Code</span>
+              <div class="g4-code"><span>9</span><span>0</span><span>3</span><span>5</span><span>1</span><span>6</span></div>
+            </div>
+            <div class="field" style="margin-top: 22px">
+              <span class="flabel">New Password</span>
+              <span class="input g4-dots">•••••••••••</span>
+            </div>
+            <span class="btn-ink" style="margin-top: 36px">Set Password</span>
+          </div>
+        </div>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Reset Password · step 2</p>
+        <p class="today">Today: a greyed-out Email, then Code, New Password and Set Password.</p>
+        <p>Gallery version: the instruction is wall text, so the locked Email field goes. The code slots match Check Your Email, and Set Password signs you in. Step 1 is the same page with one Email line and Send Code.</p>
+        <p class="uses">BUILT FROM · wall text · labeled lines · one ink button</p>
+      </figcaption>
+    </figure>
+
+    <!-- 7 · Settings -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view"></div>
+        <div class="scrim"></div>
+        <div class="sheet" style="--sheet-top: 60px">
+          <div class="grabber"></div>
+          <div class="navbar">
+            <span class="glassbtn text g4-hide">Done</span>
+            <span class="inline-title">Settings</span>
+            <span class="glassbtn text">Done</span>
+          </div>
+          <div class="g4-settings">
+            <p class="eyebrow">Account</p>
+            <div class="g4-rows">
+              <div class="row"><span>Username</span><span class="g4-val">@samr</span></div>
+              <div class="row"><span>Email</span><span class="g4-val">sam@example.com</span></div>
+              <div class="row"><span class="btn-text">Sign Out</span></div>
+            </div>
+            <p class="eyebrow">Identify</p>
+            <div class="g4-rows">
+              <div class="row"><span>Open Camera Automatically</span><span class="switch on"></span></div>
+            </div>
+            <p class="g4-foot">Opens to the camera, except while narration plays.</p>
+            <div class="g4-rows">
+              <div class="row"><span>Play Narration Automatically</span><span class="switch"></span></div>
+            </div>
+            <p class="g4-foot">Reads the narration aloud as soon as a work is identified.</p>
+            <div class="g4-rows">
+              <div class="row"><span>Collect at Museums</span><span class="switch on"></span></div>
+            </div>
+            <p class="g4-foot">Identify a work where it hangs to collect it.<span class="g4-inline-dot" aria-hidden="true"></span> Location is checked only when you identify.</p>
+            <p class="eyebrow">Museums</p>
+            <div class="g4-rows">
+              <div class="row"><span>Downloaded Museums</span><span class="g4-val">3<svg class="chev"><use href="#i-chevron"/></svg></span></div>
+            </div>
+            <p class="g4-foot">Identify works at downloaded museums, even offline. Find more in Search.</p>
+            <p class="eyebrow">Developer</p>
+            <div class="g4-rows">
+              <div class="row"><span>Show Timing Overlay</span><span class="switch"></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Settings</p>
+        <p class="today">Today: a sheet from My Artroom's gear, in grey grouped boxes, ending in a red Delete Account.</p>
+        <p>Gallery version: no grey boxes, just eyebrows, hairlines and ink switches. New: Play Narration Automatically, off by default: an identified work shows its narration as text, with a Play button to hear it; turned on, it's read aloud as soon as a work is identified. And Collect at Museums, on when Location is allowed While Using with Precise on. If iOS hasn't asked yet, turning it on shows the iOS alert. The timing overlay moves here, under Developer.</p>
+        <p class="uses">BUILT FROM · wall color · red dot (as a key) · eyebrows · footnotes in graphite</p>
+      </figcaption>
+    </figure>
+
+    <!-- 7b · Settings, Collect at Museums switched on with Location off -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view"></div>
+        <div class="scrim"></div>
+        <div class="sheet" style="--sheet-top: 60px">
+          <div class="grabber"></div>
+          <div class="navbar">
+            <span class="glassbtn text g4-hide">Done</span>
+            <span class="inline-title">Settings</span>
+            <span class="glassbtn text">Done</span>
+          </div>
+          <div class="g4-settings">
+            <p class="eyebrow">Account</p>
+            <div class="g4-rows">
+              <div class="row"><span>Username</span><span class="g4-val">@samr</span></div>
+              <div class="row"><span>Email</span><span class="g4-val">sam@example.com</span></div>
+              <div class="row"><span class="btn-text">Sign Out</span></div>
+            </div>
+            <p class="eyebrow">Identify</p>
+            <div class="g4-rows">
+              <div class="row"><span>Open Camera Automatically</span><span class="switch on"></span></div>
+            </div>
+            <p class="g4-foot">Opens to the camera, except while narration plays.</p>
+            <div class="g4-rows">
+              <div class="row"><span>Play Narration Automatically</span><span class="switch"></span></div>
+            </div>
+            <p class="g4-foot">Reads the narration aloud as soon as a work is identified.</p>
+            <div class="g4-rows">
+              <div class="row"><span>Collect at Museums</span><span class="switch on"></span></div>
+            </div>
+            <p class="g4-foot">Identify a work where it hangs to collect it.<span class="g4-inline-dot" aria-hidden="true"></span> Location is checked only when you identify.</p>
+            <p class="eyebrow">Museums</p>
+            <div class="g4-rows">
+              <div class="row"><span>Downloaded Museums</span><span class="g4-val">3<svg class="chev"><use href="#i-chevron"/></svg></span></div>
+            </div>
+            <p class="g4-foot">Identify works at downloaded museums, even offline. Find more in Search.</p>
+            <p class="eyebrow">Developer</p>
+            <div class="g4-rows">
+              <div class="row"><span>Show Timing Overlay</span><span class="switch"></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="scrim" style="z-index: 18"></div>
+        <div class="confirm" style="z-index: 19" role="dialog">
+          <p class="ct">Turn on Location</p>
+          <p class="cm">To collect works, turn on Location and Precise Location in Settings.</p>
+          <div class="cb">
+            <span class="btn-ink">Open Settings</span>
+            <span class="btn-text">Cancel</span>
+          </div>
+        </div>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Settings · Collect at Museums, Location or Precise off</p>
+        <p class="today">Today: none; the app doesn't use location.</p>
+        <p>Gallery version: if Location was denied, or is on with Precise off, turning on Collect at Museums opens Artroom's own sheet, not iOS's one-time Precise prompt. Open Settings goes to Artroom in iOS Settings; Cancel turns the switch back off. With Location off, labels don't remind you.</p>
+        <p class="uses">BUILT FROM · wall color · Artroom's confirm sheet · one ink button</p>
+      </figcaption>
+    </figure>
+
+    <!-- 8 · Delete account confirmation -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view"></div>
+        <div class="scrim"></div>
+        <div class="sheet" style="--sheet-top: 60px">
+          <div class="grabber"></div>
+          <div class="navbar g4-solid">
+            <span class="glassbtn text g4-hide">Done</span>
+            <span class="inline-title">Settings</span>
+            <span class="glassbtn text">Done</span>
+          </div>
+          <div class="g4-scroll">
+            <div class="g4-settings" style="transform: translateY(-340px)">
+              <p class="eyebrow">Account</p>
+              <div class="g4-rows">
+                <div class="row"><span>Username</span><span class="g4-val">@samr</span></div>
+                <div class="row"><span>Email</span><span class="g4-val">sam@example.com</span></div>
+                <div class="row"><span class="btn-text">Sign Out</span></div>
+              </div>
+              <p class="eyebrow">Identify</p>
+              <div class="g4-rows">
+                <div class="row"><span>Open Camera Automatically</span><span class="switch on"></span></div>
+              </div>
+              <p class="g4-foot">Opens to the camera, except while narration plays.</p>
+              <div class="g4-rows">
+                <div class="row"><span>Play Narration Automatically</span><span class="switch"></span></div>
+              </div>
+              <p class="g4-foot">Reads the narration aloud as soon as a work is identified.</p>
+              <div class="g4-rows">
+                <div class="row"><span>Collect at Museums</span><span class="switch on"></span></div>
+              </div>
+              <p class="g4-foot">Identify a work where it hangs to collect it.<span class="g4-inline-dot" aria-hidden="true"></span> Location is checked only when you identify.</p>
+              <p class="eyebrow">Museums</p>
+              <div class="g4-rows">
+                <div class="row"><span>Downloaded Museums</span><span class="g4-val">3<svg class="chev"><use href="#i-chevron"/></svg></span></div>
+              </div>
+              <p class="g4-foot">Identify works at downloaded museums, even offline. Find more in Search.</p>
+              <p class="eyebrow">Developer</p>
+              <div class="g4-rows">
+                <div class="row"><span>Show Timing Overlay</span><span class="switch"></span></div>
+              </div>
+              <div class="g4-rows" style="margin-top: 36px">
+                <div class="row"><span class="btn-text">Delete Account</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="scrim" style="z-index: 18"></div>
+        <div class="confirm" style="z-index: 19" role="dialog">
+          <p class="ct">Delete your account?</p>
+          <p class="cm">This deletes your username, profile photo, Artroom, the people you follow and your Visits on this iPhone. It can't be undone.</p>
+          <div class="cb">
+            <span class="btn-ink">Delete Account</span>
+            <span class="btn-text">Cancel</span>
+          </div>
+        </div>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Settings · delete account (scrolled)</p>
+        <p class="today">Today: a red Delete Account, confirmed in an iOS dialog with a red button.</p>
+        <p>Gallery version: Delete Account is an ink text button, confirmed on Artroom's own sheet with no red. Sign Out uses the same sheet: "Sign out?" / "Your Artroom stays with your account and your Visits stay on this iPhone." While it works, the button shows a spinner. A failure reads "Couldn't delete your account." in ink, the reason in graphite.</p>
+        <p class="uses">BUILT FROM · wall color · Artroom's confirm sheet · ink + graphite errors</p>
+      </figcaption>
+    </figure>
+
+    <!-- 9 · Downloaded Museums -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view"></div>
+        <div class="scrim"></div>
+        <div class="sheet" style="--sheet-top: 60px">
+          <div class="grabber"></div>
+          <div class="navbar">
+            <span class="glassbtn"><svg class="ic"><use href="#i-back"/></svg></span>
+            <span class="inline-title">Downloaded Museums</span>
+            <span class="navspacer"></span>
+          </div>
+          <div class="g4-settings" style="padding-top: 8px">
+            <div class="g4-mrows">
+              <div class="g4-mrow">
+                <div><p class="g4-mname">Kröller-Müller Museum</p><p class="detail">Otterlo, Netherlands</p></div>
+                <span class="btn-text">Update</span>
+              </div>
+              <div class="g4-mrow">
+                <div><p class="g4-mname">Mauritshuis</p><p class="detail">The Hague, Netherlands</p></div>
+                <span class="g4-status"><span class="pring" style="--p: 37"></span>37%</span>
+              </div>
+              <div class="g4-mrow">
+                <div><p class="g4-mname">Rijksmuseum</p><p class="detail">Amsterdam, Netherlands</p></div>
+                <span class="g4-status"><svg class="ic"><use href="#i-check"/></svg><span class="detail">Ready for your visit</span></span>
+              </div>
+              <div class="g4-mrow">
+                <div><p class="g4-mname">Van Gogh Museum</p><p class="detail">Amsterdam, Netherlands</p></div>
+                <span class="g4-status"><svg class="ic"><use href="#i-check"/></svg><span class="detail">Ready for your visit</span></span>
+              </div>
+            </div>
+            <p class="g4-foot" style="margin-top: 10px">Identify works at these museums, even offline.</p>
+          </div>
+        </div>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Downloaded Museums</p>
+        <p class="today">Today: museum rows with amber checkmarks, a progress ring and an "Update" capsule.</p>
+        <p>Gallery version: the same museum rows as Search, status in ink at the right. Update is a text button; tap the ring to stop a download. A failed download shows Try Again, with the reason as a third line.</p>
+        <p class="uses">BUILT FROM · wall color · museum rows · hairlines between rows · "Ready for your visit"</p>
+      </figcaption>
+    </figure>
+
+    <!-- 10 · Museum page, not downloaded -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="navbar">
+            <span class="glassbtn"><svg class="ic"><use href="#i-back"/></svg></span>
+            <span class="navspacer"></span>
+          </div>
+          <div class="g4-museum">
+            <p class="wall-title">Rijksmuseum</p>
+            <p class="g4-loc">Amsterdam, Netherlands</p>
+            <span class="btn-text g4-link">rijksmuseum.nl<svg class="ic" viewBox="0 0 24 24"><path d="M7.5 16.5l9-9M9.5 7.5h7v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <p class="wall-text" style="margin-top: 20px">764 paintings on display</p>
+            <p class="eyebrow" style="margin-top: 28px">Highlights</p>
+            <div class="g4-hlwrap">
+              <div class="g4-hl">
+                <div class="g4-slot" style="width: 119.7px"><div class="g4-hook"><span class="cf sm f-night" style="width: 119.7px; aspect-ratio: 453.5 / 379.5"></span></div><p class="g4-lab"><i>The Night Watch</i><span>Rembrandt van Rijn</span></p></div>
+                <div class="g4-slot" style="width: 104px"><div class="g4-hook"><span class="cf sm f-milk" style="width: 104px; aspect-ratio: 41 / 45.5"></span></div><p class="g4-lab"><i>The Milkmaid</i><span>Johannes Vermeer</span></p></div>
+                <div class="g4-slot" style="width: 128.2px"><div class="g4-hook"><span class="cf sm f-bride" style="width: 128.2px; aspect-ratio: 166.5 / 121.5"></span></div><p class="g4-lab"><i>The Jewish Bride</i><span>Rembrandt van Rijn</span></p></div>
+                <div class="g4-slot" style="width: 119.4px"><div class="g4-hook"><span class="cf sm f-swan" style="width: 119.4px; aspect-ratio: 171 / 144"></span></div><p class="g4-lab"><i>The Threatened Swan</i><span>Jan Asselijn</span></p></div>
+                <div class="g4-slot" style="width: 98.6px"><div class="g4-hook"><span class="cf sm f-street" style="width: 98.6px; aspect-ratio: 44 / 54.3"></span></div><p class="g4-lab"><i>The Little Street</i><span>Johannes Vermeer</span></p></div>
+              </div>
+            </div>
+            <div class="g4-facts" style="margin-top: 22px">
+              <p>Download size <b>412 MB</b></p>
+              <p>Last updated <b>14 November 2026</b></p>
+            </div>
+            <span class="btn-ink" style="margin-top: 32px">Download (412 MB)</span>
+            <p class="g4-foot" style="margin-top: 14px">Download before your visit. Identify and narration then work offline.</p>
+          </div>
+        </div>
+        <nav class="tabbar">
+          <span class="tab"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          <span class="tab"><svg class="ic"><use href="#i-activity"/></svg>Activity</span>
+          <span class="tab is-active"><svg class="ic"><use href="#i-search"/></svg>Search</span>
+          <span class="tab"><svg class="ic"><use href="#i-myartroom"/></svg>My Artroom</span>
+        </nav>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Museum page · not downloaded</p>
+        <p class="today">Today: name, location, website, a filled "Download (42 MB)" and a grey facts card.</p>
+        <p>Gallery version: the museum's entrance. Its highlights hang on one center line, a wall you scroll sideways; tap one for its page. The facts are detail lines, not a card.</p>
+        <p class="uses">BUILT FROM · wall title · wall text · center line · true proportions · detail lines · one ink button</p>
+      </figcaption>
+    </figure>
+
+    <!-- 11 · Museum page, downloaded -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view"></div>
+        <div class="scrim"></div>
+        <div class="sheet" style="--sheet-top: 60px">
+          <div class="grabber"></div>
+          <div class="navbar">
+            <span class="glassbtn"><svg class="ic"><use href="#i-back"/></svg></span>
+            <span class="navspacer"></span>
+          </div>
+          <div class="g4-museum">
+            <p class="wall-title">Rijksmuseum</p>
+            <p class="g4-loc">Amsterdam, Netherlands</p>
+            <span class="btn-text g4-link">rijksmuseum.nl<svg class="ic" viewBox="0 0 24 24"><path d="M7.5 16.5l9-9M9.5 7.5h7v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <p class="wall-text" style="margin-top: 20px">764 paintings on display</p>
+            <p class="eyebrow" style="margin-top: 28px">Highlights</p>
+            <div class="g4-hlwrap">
+              <div class="g4-hl">
+                <div class="g4-slot" style="width: 119.7px"><div class="g4-hook"><span class="cf sm f-night" style="width: 119.7px; aspect-ratio: 453.5 / 379.5"></span></div><p class="g4-lab"><i>The Night Watch</i><span>Rembrandt van Rijn</span></p></div>
+                <div class="g4-slot" style="width: 104px"><div class="g4-hook"><span class="cf sm f-milk" style="width: 104px; aspect-ratio: 41 / 45.5"></span></div><p class="g4-lab"><i>The Milkmaid</i><span>Johannes Vermeer</span></p></div>
+                <div class="g4-slot" style="width: 128.2px"><div class="g4-hook"><span class="cf sm f-bride" style="width: 128.2px; aspect-ratio: 166.5 / 121.5"></span></div><p class="g4-lab"><i>The Jewish Bride</i><span>Rembrandt van Rijn</span></p></div>
+                <div class="g4-slot" style="width: 119.4px"><div class="g4-hook"><span class="cf sm f-swan" style="width: 119.4px; aspect-ratio: 171 / 144"></span></div><p class="g4-lab"><i>The Threatened Swan</i><span>Jan Asselijn</span></p></div>
+                <div class="g4-slot" style="width: 98.6px"><div class="g4-hook"><span class="cf sm f-street" style="width: 98.6px; aspect-ratio: 44 / 54.3"></span></div><p class="g4-lab"><i>The Little Street</i><span>Johannes Vermeer</span></p></div>
+              </div>
+            </div>
+            <div class="g4-facts" style="margin-top: 22px">
+              <p>Size on this iPhone <b>1.1 GB</b></p>
+              <p>Download size <b>418 MB</b></p>
+              <p>Last updated <b>24 November 2026</b></p>
+            </div>
+            <p class="g4-ready" style="margin-top: 20px"><svg class="ic"><use href="#i-check"/></svg>Ready for your visit</p>
+            <span class="btn-ink" style="margin-top: 16px">Update (418 MB)</span>
+            <span class="btn-text g4-center" style="margin-top: 4px"><svg class="ic" style="width: 18px; height: 18px"><use href="#i-trash"/></svg>Remove from This iPhone</span>
+            <p class="g4-foot" style="margin-top: 8px">Identify and narration work here, even offline.</p>
+          </div>
+        </div>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Museum page · downloaded</p>
+        <p class="today">Today: a checkmark, "Update (…)" when newer and a red Remove from This iPhone.</p>
+        <p>Gallery version: "Ready for your visit" takes Download's place. Update is the ink button only when there's a newer version. Remove is an ink text button, confirmed on Artroom's sheet: "Remove Rijksmuseum?" / "You can download it again later." While downloading:</p>
+        <div class="g4-strip" aria-label="The museum page while downloading">
+          <p class="detail tnum">Downloading… 37%</p>
+          <div class="pbar" style="--w: 37%"><span></span></div>
+          <span class="btn-text">Cancel Download</span>
+        </div>
+        <p class="uses">BUILT FROM · wall title · wall text · center line · true proportions · detail lines · one ink button · "Ready for your visit"</p>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>

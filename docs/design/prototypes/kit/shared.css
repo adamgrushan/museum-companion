@@ -1,0 +1,287 @@
+/* Artroom prototype kit — the draft 2 gallery language as CSS.
+   Everything a screen needs: tokens, the phone frame, iOS 26 chrome, the tombstone label,
+   color-field artworks, red dot, star, visitor. Use tokens only; never literal colors in screens
+   (except artwork palettes), so After hours (dark) works automatically. */
+
+:root {
+  /* Open hours (light) */
+  --wall: #F7F7F4;
+  --ink: #151515;
+  --graphite: #6B6A65;
+  --hairline: #DEDDD8;
+  --floor: #D4D3CE;
+  --floor-deep: #C5C4BF;
+  --floor-line: #BEBDB8;
+  --figure: #151515;
+  --reddot: #D0342C;
+  --lamp: #FFE7B5;
+  --lamp-glow: rgba(255, 231, 181, 0);
+  --art-shadow: rgba(21, 21, 21, .20);
+  --scrim: rgba(21, 21, 21, .28);
+  --page: #E9E8E3;
+  --bezel: #0E0E10;
+  --glass: color-mix(in srgb, var(--wall) 70%, transparent);
+  --glass-edge: rgba(255, 255, 255, .75);
+  --glass-shadow: rgba(0, 0, 0, .12);
+  --selected: rgba(120, 120, 120, .16);
+  /* Type: Newsreader for everything Artroom draws; SF only where iOS draws its own chrome. */
+  --voice: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --ui: var(--voice);
+  --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --wall: #303137; --ink: #EDECE8; --graphite: #A3A29C; --hairline: #45464D;
+    --floor: #2A2B30; --floor-deep: #222327; --floor-line: #0D0D0F; --figure: #111215;
+    --reddot: #E5483A; --lamp-glow: rgba(255, 231, 181, .09); --art-shadow: rgba(0, 0, 0, .45);
+    --scrim: rgba(0, 0, 0, .45); --page: #1C1D21; --bezel: #050506;
+    --glass-edge: rgba(255, 255, 255, .14); --glass-shadow: rgba(0, 0, 0, .35); --selected: rgba(255, 255, 255, .12);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --wall: #303137; --ink: #EDECE8; --graphite: #A3A29C; --hairline: #45464D;
+  --floor: #2A2B30; --floor-deep: #222327; --floor-line: #0D0D0F; --figure: #111215;
+  --reddot: #E5483A; --lamp-glow: rgba(255, 231, 181, .09); --art-shadow: rgba(0, 0, 0, .45);
+  --scrim: rgba(0, 0, 0, .45); --page: #1C1D21; --bezel: #050506;
+  --glass-edge: rgba(255, 255, 255, .14); --glass-shadow: rgba(0, 0, 0, .35); --selected: rgba(255, 255, 255, .12);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--ui); font-size: 17px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+p, h1, h2, h3, h4, figure, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+i, em { font-style: italic; }
+a { color: inherit; }
+
+/* ---------- Page (outside the phones) ---------- */
+.gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.inner { max-width: 1760px; margin-inline: auto; }
+.page-head { padding-block: clamp(2.5rem, 6vw, 4.5rem) 1rem; display: grid; gap: 1rem; max-width: 60rem; }
+.page-head h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 500; letter-spacing: -.025em; line-height: 1.02; text-wrap: balance; }
+.page-head p { max-width: 62ch; }
+.themes { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; align-items: baseline; }
+.themes button { font: inherit; font-size: 15px; color: var(--graphite); background: none; border: 0; border-bottom: 1.5px solid transparent; padding: .3rem 0; cursor: pointer; }
+.themes button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.group { padding-top: clamp(3.5rem, 8vw, 6rem); }
+.group-head { display: grid; gap: .6rem; max-width: 52rem; margin-bottom: 2rem; }
+.group-head h2 { font-size: clamp(1.8rem, 3.6vw, 2.4rem); font-weight: 500; letter-spacing: -.02em; line-height: 1.08; }
+.group-head p { color: var(--graphite); max-width: 62ch; }
+.frames { display: flex; flex-wrap: wrap; gap: 3.5rem 2.75rem; align-items: flex-start; }
+.frame { display: grid; gap: 1.1rem; width: min(390px, 100%); }
+.frame-cap { display: grid; gap: .35rem; font-size: 14px; line-height: 1.4; }
+.frame-cap .name { font-size: 17px; font-weight: 500; }
+.frame-cap .today { color: var(--graphite); }
+.frame-cap .uses { color: var(--graphite); font-size: 12px; letter-spacing: .04em; }
+.page-foot { padding-block: 5rem 3rem; color: var(--graphite); font-size: 14px; }
+
+/* ---------- The phone ---------- */
+.phone {
+  position: relative; width: 100%; max-width: 390px; height: 844px; overflow: hidden;
+  border-radius: 48px; background: var(--wall); color: var(--ink);
+  box-shadow: 0 0 0 9px var(--bezel), 0 26px 60px rgba(0, 0, 0, .28);
+  font-family: var(--ui);
+}
+.island { position: absolute; top: 11px; left: 50%; width: 124px; height: 36px; margin-left: -62px; border-radius: 20px; background: #000; z-index: 20; }
+.sb { position: absolute; top: 0; left: 0; right: 0; height: 54px; padding: 16px 30px 0 44px; display: flex; justify-content: space-between; align-items: center; font: 600 16px/1 var(--sys); z-index: 19; color: var(--ink); }
+.sb svg { width: 72px; height: 13px; }
+.sb.on-dark-media { color: #fff; }
+.home { position: absolute; bottom: 8px; left: 50%; width: 140px; margin-left: -70px; height: 5px; border-radius: 3px; background: var(--ink); opacity: .35; z-index: 19; }
+.home.on-dark-media { background: #fff; opacity: .7; }
+/* The scrolling content area: starts under the status bar. Put a .pad inside for the 24 pt margins. */
+.view { position: absolute; inset: 54px 0 0 0; overflow: hidden; }
+.pad { padding-inline: 24px; }
+.stack { display: grid; gap: var(--gap, 16px); align-content: start; }
+
+/* Navigation bar (iOS 26): glass circle buttons at the edges, inline or large title. */
+.navbar { height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-inline: 16px; }
+.navbar .inline-title { font: 500 17px/1.2 var(--ui); text-align: center; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.glassbtn { width: 44px; height: 44px; flex: none; border-radius: 22px; display: grid; place-items: center; background: var(--glass); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); box-shadow: inset 0 0 0 .5px var(--glass-edge), 0 4px 14px var(--glass-shadow); color: var(--ink); }
+.glassbtn.text { width: auto; padding-inline: 16px; font: 500 16px/1 var(--ui); }
+.glassbtn .ic { width: 20px; height: 20px; }
+.navspacer { width: 44px; flex: none; }
+.large-title { font: 500 34px/1.1 var(--ui); letter-spacing: -.02em; padding: 4px 24px 0; }
+
+/* Tab bar (iOS 26 Liquid Glass): floating capsule, today's four tabs. Add .is-active to one .tab. */
+.tabbar { position: absolute; left: 16px; right: 16px; bottom: 24px; height: 64px; border-radius: 32px; padding: 4px; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--glass); -webkit-backdrop-filter: blur(22px) saturate(170%); backdrop-filter: blur(22px) saturate(170%); box-shadow: inset 0 0 0 .5px var(--glass-edge), 0 10px 30px var(--glass-shadow); z-index: 15; }
+.tab { display: grid; justify-items: center; align-content: center; gap: 3px; border-radius: 28px; color: var(--ink); opacity: .62; font: 500 11px/1 var(--ui); letter-spacing: .01em; } /* Newsreader, a point larger than SF's 10 pt (decided 2026-11-26) */
+.tab .ic { width: 24px; height: 24px; }
+.tab.is-active { opacity: 1; background: var(--selected); }
+
+/* Sheets and overlays */
+.scrim { position: absolute; inset: 0; background: var(--scrim); z-index: 16; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; top: var(--sheet-top, 120px); z-index: 17; background: var(--wall); border-radius: 30px 30px 0 0; box-shadow: 0 -10px 40px var(--glass-shadow); overflow: hidden; }
+.sheet.inset { left: 8px; right: 8px; bottom: 8px; border-radius: 34px; }
+.grabber { width: 36px; height: 5px; border-radius: 3px; background: var(--graphite); opacity: .45; margin: 8px auto 4px; }
+
+/* ---------- Type roles (iOS points = CSS px here) ---------- */
+.wall-title { font: 500 34px/1.1 var(--ui); letter-spacing: -.02em; }
+.work-title { font: italic 400 28px/1.15 var(--voice); }
+.wall-text { font: 400 19px/1.45 var(--voice); }
+.body { font: 400 17px/1.45 var(--ui); }
+.small { font-size: 15px; }
+.detail { font-size: 13px; color: var(--graphite); font-variant-numeric: tabular-nums; }
+.eyebrow { font: 500 12px/1.2 var(--ui); letter-spacing: .09em; text-transform: uppercase; color: var(--graphite); }
+.muted { color: var(--graphite); }
+.k { font-weight: 500; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* ---------- The tombstone label ---------- */
+.tomb { font: 400 13px/1.38 var(--ui); color: var(--graphite); display: grid; justify-items: start; }
+.tomb .artist { font-size: 15px; font-weight: 500; color: var(--ink); }
+.tomb .title { font-size: 17px; line-height: 1.25; color: var(--ink); margin-top: 6px; }
+.tomb .title i { font-style: italic; }
+.tomb .meta { margin-top: 6px; }
+.tomb .marks { display: inline-flex; align-items: center; gap: 7px; }
+.tomb.short .title { margin-top: 2px; }
+/* One-line form: italic title, then artist in graphite */
+.tline { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; }
+.tline i { font: italic 400 17px/1.3 var(--voice); color: var(--ink); }
+.tline span { font-size: 13px; color: var(--graphite); }
+
+/* Marks: the red dot (collected = identified at the museum where it hangs) and the ink star (liked). */
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--reddot); flex: none; }
+.dot.lg { width: 14px; height: 14px; }
+.star { display: inline-block; width: 15px; height: 14px; color: var(--ink); flex: none; vertical-align: -.12em; }
+.star.lg { width: 22px; height: 20px; }
+
+/* ---------- Buttons and fields ---------- */
+/* Default: plain ink text buttons. .btn-ink is the one primary action on a screen, used sparingly. */
+.btn-text { font: 500 16px/1.2 var(--ui); color: var(--ink); display: inline-flex; align-items: center; gap: 8px; }
+.btn-ink { display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; border-radius: 26px; background: var(--ink); color: var(--wall); font: 500 17px/1 var(--ui); }
+.btn-glass { display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; border-radius: 26px; background: var(--glass); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: inset 0 0 0 .5px var(--glass-edge), 0 4px 14px var(--glass-shadow); color: var(--ink); font: 500 17px/1 var(--ui); }
+.btn-destructive { color: var(--reddot); }
+.field { display: grid; gap: 6px; }
+.field .flabel { font: 500 12px/1.2 var(--ui); letter-spacing: .09em; text-transform: uppercase; color: var(--graphite); }
+.field .input { font: 400 17px/1.3 var(--ui); padding: 10px 0 9px; border-bottom: 1px solid var(--hairline); color: var(--ink); min-height: 44px; display: flex; align-items: center; }
+.field .input.placeholder { color: var(--graphite); }
+.search { display: flex; align-items: center; gap: 8px; height: 44px; border-radius: 22px; padding-inline: 14px; background: var(--floor); color: var(--graphite); font: 400 17px/1 var(--ui); }
+.search .ic { width: 18px; height: 18px; }
+.search .q { color: var(--ink); }
+.rule { height: 1px; background: var(--hairline); }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; border-bottom: 1px solid var(--hairline); }
+.chev { width: 14px; height: 14px; color: var(--graphite); flex: none; }
+
+/* ---------- Icons (use: <svg class="ic"><use href="#i-search"/></svg>) ---------- */
+.ic { width: 22px; height: 22px; flex: none; }
+
+/* ---------- Color-field artworks (drawn like the icon's painting, never reproductions) ----------
+   Size them with width + aspect-ratio from the work's real height × width. */
+.cf {
+  --c0: #B32B1E; --c1: #F6A348; --c2: #7E1C16; --c3: #DE3B26;
+  display: block; position: relative;
+  background: linear-gradient(to bottom, var(--c0) 0 5%, var(--c1) 11% 49%, var(--c2) 56% 65%, var(--c3) 72% 92%, var(--c0) 97% 100%);
+  box-shadow: inset 0 0 10px 7px var(--c0), 5px 8px 16px var(--art-shadow);
+  max-width: 100%;
+}
+.cf.sm { box-shadow: inset 0 0 6px 4px var(--c0), 3px 5px 10px var(--art-shadow); }
+.cf.flat { box-shadow: inset 0 0 6px 4px var(--c0); }
+.f-milk     { --c0: #6B6450; --c1: #D8C27E; --c2: #36507A; --c3: #8E8068; }
+.f-night    { --c0: #22180F; --c1: #5A3D1E; --c2: #C2934A; --c3: #3A2815; }
+.f-street   { --c0: #6E4A3A; --c1: #C9B8A0; --c2: #7A3B2A; --c3: #9AA28A; }
+.f-letter   { --c0: #4E5A6A; --c1: #7F9AB8; --c2: #2F3D52; --c3: #B8B0A0; }
+.f-bride    { --c0: #4A2A14; --c1: #C0862E; --c2: #8E2A1C; --c3: #6B4A22; }
+.f-drinker  { --c0: #3A3426; --c1: #B8A27A; --c2: #2A241A; --c3: #7A6A4A; }
+.f-swan     { --c0: #3A4A5A; --c1: #E8E6E0; --c2: #2A3440; --c3: #9AA6B0; }
+.f-sun      { --c0: #A9781A; --c1: #F2C53D; --c2: #7D5112; --c3: #E1A52C; }
+.f-bed      { --c0: #2C4C7A; --c1: #5F86B8; --c2: #1E3350; --c3: #D9A93C; }
+.f-almond   { --c0: #3F7A8C; --c1: #A9D0CF; --c2: #2E5A68; --c3: #DCE6DC; }
+.f-potato   { --c0: #2B271A; --c1: #4A4026; --c2: #9A8448; --c3: #3A3220; }
+.f-self     { --c0: #2F4A63; --c1: #C97B3C; --c2: #22374A; --c3: #7A9AB5; }
+.f-wheat    { --c0: #1F3A6B; --c1: #2B4E8A; --c2: #D2A83A; --c3: #B8902E; }
+.f-house    { --c0: #3A6AA8; --c1: #E2B93A; --c2: #2A4E80; --c3: #D9A040; }
+.f-vgself   { --c0: #3E5466; --c1: #B9894E; --c2: #2B3A47; --c3: #8DA3A0; }
+.f-blue     { --c0: #1E3350; --c1: #4573AA; --c2: #142236; --c3: #6A96C6; }
+.f-green    { --c0: #36452A; --c1: #A7B562; --c2: #26301D; --c3: #6E8448; }
+.f-rose     { --c0: #A9646B; --c1: #EFC1B6; --c2: #743844; --c3: #D78B8A; }
+.f-grey     { --c0: #7E838A; --c1: #CDD1D5; --c2: #545960; --c3: #A6ABB1; }
+
+/* A wall row hung on one center line: children are .cf works with width + aspect-ratio. */
+.hang { display: flex; align-items: center; gap: var(--hang-gap, 18px); }
+.hang.show-line { position: relative; }
+.hang.show-line::before { content: ""; position: absolute; left: -6px; right: -6px; top: 50%; border-top: 1px dashed var(--graphite); opacity: .5; }
+
+/* The floor, as in the icon (use at the bottom of an empty room or a scale view). */
+.floor { background: linear-gradient(var(--floor), var(--floor-deep)); box-shadow: inset 0 2px 0 var(--floor-line); }
+.visitor { fill: var(--figure); }
+
+/* Room wall colors for someone's Artroom: put one on the .phone (or any container). */
+.rw-white    { --wall: #F7F7F4; --ink: #151515; --graphite: #6B6A65; --hairline: #DEDDD8; --art-shadow: rgba(21,21,21,.2); --reddot: #D0342C; }
+.rw-plaster  { --wall: #E6E1D8; --ink: #151515; --graphite: #5E5D58; --hairline: #D2CCC1; --art-shadow: rgba(21,21,21,.22); --reddot: #D0342C; }
+.rw-after    { --wall: #303137; --ink: #EDECE8; --graphite: #A3A29C; --hairline: #45464D; --art-shadow: rgba(0,0,0,.45); --reddot: #E5483A; }
+.rw-red      { --wall: #5C1F1D; --ink: #EDECE8; --graphite: #CDB8B4; --hairline: #74302D; --art-shadow: rgba(0,0,0,.45); --reddot: #F0675A; }
+.rw-green    { --wall: #2D4535; --ink: #EDECE8; --graphite: #B9C2B8; --hairline: #3D5846; --art-shadow: rgba(0,0,0,.45); --reddot: #E5483A; }
+.rw-prussian { --wall: #22324A; --ink: #EDECE8; --graphite: #AEB8C6; --hairline: #33465F; --art-shadow: rgba(0,0,0,.45); --reddot: #E5483A; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ---------- Shared bits added for the four groups ---------- */
+/* Avatars: people with a photo get a soft two-tone stand-in (no real photos); people without get the visitor. */
+.avatar { display: block; border-radius: 50%; overflow: hidden; background: var(--floor); flex: none; }
+.avatar.a1 { background: linear-gradient(160deg, #C9A27E, #6E5A4A); }
+.avatar.a2 { background: linear-gradient(160deg, #9FB3C2, #3E5466); }
+.avatar.a3 { background: linear-gradient(160deg, #D8B4A6, #8A5A52); }
+.avatar.a4 { background: linear-gradient(160deg, #B8C29A, #56603E); }
+.avatar.a5 { background: linear-gradient(160deg, #C8C2D8, #5E5874); }
+.initials { display: grid; place-items: center; border-radius: 50%; background: var(--floor); color: var(--ink); font: 500 17px/1 var(--ui); flex: none; }
+
+/* Progress: a spinner and a determinate ring (set --p: 0–100). */
+.spinner { display: inline-block; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--hairline); border-top-color: var(--ink); flex: none; }
+.pring { --p: 37; display: inline-block; width: 22px; height: 22px; border-radius: 50%; flex: none;
+  background: conic-gradient(var(--ink) calc(var(--p) * 1%), var(--hairline) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px)); }
+.pbar { height: 3px; border-radius: 2px; background: var(--hairline); overflow: hidden; }
+.pbar > span { display: block; height: 100%; width: var(--w, 37%); background: var(--ink); }
+
+/* iOS switch, tinted ink */
+.switch { display: inline-block; width: 51px; height: 31px; border-radius: 16px; background: var(--hairline); position: relative; flex: none; }
+.switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.2); }
+.switch.on { background: var(--ink); }
+.switch.on::after { left: 22px; background: var(--wall); }
+
+/* System UI that iOS draws (SF font, glass): alerts and context menus. Put over a .scrim. */
+.alert { position: absolute; left: 50%; top: 50%; width: 300px; transform: translate(-50%, -50%); z-index: 18; border-radius: 30px; padding: 22px 18px 16px; display: grid; gap: 6px; text-align: center; font-family: var(--sys); color: var(--ink); background: var(--glass); -webkit-backdrop-filter: blur(30px) saturate(180%); backdrop-filter: blur(30px) saturate(180%); box-shadow: inset 0 0 0 .5px var(--glass-edge), 0 24px 60px rgba(0,0,0,.3); }
+.alert .at { font-size: 17px; font-weight: 600; }
+.alert .am { font-size: 13px; line-height: 1.35; }
+.alert .ab { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.alert .ab.stack { grid-template-columns: 1fr; }
+.alert .ab span { height: 46px; border-radius: 23px; display: grid; place-items: center; background: var(--selected); font-size: 17px; font-weight: 600; }
+.alert .ab .destructive { color: var(--reddot); }
+.menu { position: absolute; z-index: 18; width: 250px; border-radius: 24px; overflow: hidden; font-family: var(--sys); color: var(--ink); background: var(--glass); -webkit-backdrop-filter: blur(30px) saturate(180%); backdrop-filter: blur(30px) saturate(180%); box-shadow: inset 0 0 0 .5px var(--glass-edge), 0 20px 50px rgba(0,0,0,.28); }
+.menu > span { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 18px; font-size: 17px; border-bottom: .5px solid var(--hairline); }
+.menu > span:last-child { border-bottom: 0; }
+.menu .destructive { color: var(--reddot); }
+
+/* Room colors: re-derive the glass from the room's own wall (custom properties computed at :root don't follow a new --wall). */
+.rw-white, .rw-plaster, .rw-after, .rw-red, .rw-green, .rw-prussian { --glass: color-mix(in srgb, var(--wall) 70%, transparent); }
+.rw-white, .rw-plaster { --glass-edge: rgba(255, 255, 255, .75); --glass-shadow: rgba(0, 0, 0, .12); --selected: rgba(120, 120, 120, .16); --floor: #D4D3CE; --floor-deep: #C5C4BF; --floor-line: #BEBDB8; --figure: #151515; }
+.rw-after, .rw-red, .rw-green, .rw-prussian { --glass-edge: rgba(255, 255, 255, .14); --glass-shadow: rgba(0, 0, 0, .35); --selected: rgba(255, 255, 255, .12); --floor: color-mix(in srgb, var(--wall) 82%, #000); --floor-deep: color-mix(in srgb, var(--wall) 70%, #000); --floor-line: rgba(0, 0, 0, .5); --figure: #111215; }
+.rw-white, .rw-plaster, .rw-after, .rw-red, .rw-green, .rw-prussian { color: var(--ink); }
+
+/* Artroom's own confirmation sheet (decided 2026-11-26): replaces system alerts for destructive actions
+   (Delete Account, Sign Out, Clear Visits). No red: the action is one solid ink button, Cancel is a text button. */
+.confirm { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 18; border-radius: 34px; padding: 28px 24px 12px; background: var(--wall); color: var(--ink); box-shadow: 0 -10px 40px var(--glass-shadow), inset 0 0 0 .5px var(--hairline); display: grid; gap: 8px; }
+.confirm .ct { font: 500 22px/1.2 var(--ui); letter-spacing: -.01em; }
+.confirm .cm { font: 400 16px/1.45 var(--voice); color: var(--graphite); }
+.confirm .cb { display: grid; gap: 4px; margin-top: 16px; }
+.confirm .cb .btn-text { justify-content: center; height: 48px; }
+
+/* A one-line hint, graphite, with an icon (e.g. #i-pinch: "Pinch to see small works up close" in View at scale). Not glass. */
+.hint { display: inline-flex; align-items: center; gap: 7px; font: 400 14px/1.2 var(--ui); color: var(--graphite); }
+.hint .ic { width: 16px; height: 16px; flex: none; }
+
+/* Artwork page toolbar (decided 2026-11-26): View (#i-fullscreen, the full-screen viewer) and View at scale (#i-scale),
+   grouped in one glass capsule at the top right, as iOS 26 groups toolbar items. */
+.glassgroup { height: 44px; flex: none; border-radius: 22px; display: inline-flex; align-items: center; gap: 2px; padding-inline: 4px; background: var(--glass); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); box-shadow: inset 0 0 0 .5px var(--glass-edge), 0 4px 14px var(--glass-shadow); color: var(--ink); }
+.glassgroup > span { width: 40px; height: 40px; display: grid; place-items: center; }
+.glassgroup .ic { width: 20px; height: 20px; }
+
+/* Section heading with a trailing action, e.g. "TOP 5 .......... [scale] View at scale" in an Artroom. */
+.sechead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.sechead .btn-text { font-size: 15px; gap: 6px; align-items: baseline; }
+.sechead .btn-text .ic { width: 18px; height: 18px; align-self: center; }
+
+/* Links inside a label (artist, museum): tappable, drawn like the rest of the label, no underline (decided 2026-11-26). */
+.tlink { color: inherit; text-decoration: none; }

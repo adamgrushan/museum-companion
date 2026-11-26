@@ -1,0 +1,687 @@
+<section class="group" id="g1">
+  <style>
+    /* The sign: today's status pill as a room marker (small caps, tracked, no capsule). */
+    #g1 .g1-top { position: absolute; top: 0; left: 0; right: 0; height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px 0 24px; z-index: 6; }
+    #g1 .g1-sign { display: inline-flex; align-items: center; gap: 8px; font: 500 12px/1.2 var(--ui); letter-spacing: .09em; text-transform: uppercase; color: var(--ink); font-variant-numeric: tabular-nums; }
+    #g1 .g1-sign .ic { width: 16px; height: 16px; }
+    #g1 .g1-sign .pring { width: 15px; height: 15px; }
+    /* Artwork page bar, right side: Identify a photo, then the View / View at scale group in the corner. */
+    #g1 .g1-tools { display: flex; align-items: center; gap: 10px; }
+    /* Over the camera feed (media), like the kit's .on-dark-media status bar. */
+    #g1 .g1-sign.on-dark-media { color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
+    /* Your photo, as the sign's pictogram: 3:4, flat, no shadow (only art casts shadows). */
+    #g1 .g1-snap { display: block; width: 24px; height: 32px; border-radius: 3px; overflow: hidden; box-shadow: 0 0 0 .5px var(--hairline); flex: none; }
+    #g1 .g1-snap svg { display: block; width: 100%; height: 100%; }
+
+    /* Bottom of Identify: wall text, the one ink button. */
+    #g1 .g1-dock { position: absolute; left: 24px; right: 24px; bottom: 112px; display: grid; }
+    #g1 .g1-dock .detail { margin-top: 8px; }
+    #g1 .g1-dock.g1-center { text-align: center; }
+    #g1 .g1-dock.g1-center .detail { justify-self: center; max-width: 260px; margin-top: 0; }
+    #g1 .g1-dock .btn-ink { margin-top: 26px; }
+    #g1 .g1-off { opacity: .32; }
+    #g1 .g1-wallaim { position: absolute; left: 77px; top: 136px; width: 236px; height: 268px; opacity: .5; }
+
+    /* Empty state */
+    #g1 .g1-empty { position: absolute; left: 24px; right: 24px; top: 150px; display: grid; justify-items: center; text-align: center; }
+    #g1 .g1-empty .k { margin-top: 22px; }
+    #g1 .g1-empty .muted { font-size: 15px; margin-top: 4px; max-width: 300px; }
+    #g1 .g1-empty .btn-text { margin-top: 20px; }
+
+    /* Camera feed (a photo, so literal colors like an artwork palette) */
+    #g1 .g1-feed { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+    #g1 .g1-feed > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #g1 .g1-feedart { position: absolute; left: 92px; top: 296px; width: 206px; aspect-ratio: 41 / 45.5; transform: perspective(900px) rotateY(16deg); transform-origin: 30% 50%; box-shadow: inset 0 0 10px 7px var(--c0), 6px 10px 22px rgba(0, 0, 0, .55); }
+    #g1 .g1-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 62% at 50% 46%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .55) 100%); }
+    #g1 .g1-aim { position: absolute; left: 70px; top: 268px; width: 250px; height: 284px; z-index: 2; }
+    #g1 .g1-cancel { position: absolute; left: 0; right: 0; bottom: 112px; display: flex; justify-content: center; z-index: 6; }
+    #g1 .g1-cancel .btn-glass { padding-inline: 24px; height: 48px; font-size: 16px; }
+    #g1 .g1-cancel .ic { width: 18px; height: 18px; }
+
+    /* Artwork page: the work fills the text column (24 px margins), label lined up with its left edge. */
+    #g1 .g1-page { padding-top: 68px; } /* 16 below the 52 pt top bar, as on every artwork page */
+    #g1 .g1-work { padding-left: var(--L); }
+    #g1 .g1-work .cf { width: var(--W); }
+    #g1 .g1-label { padding: 16px 24px 0 var(--L); }
+    #g1 .g1-why { font-size: 13px; line-height: 1.38; color: var(--graphite); margin-top: 10px; }
+    #g1 .g1-why .btn-text { font-size: 15px; line-height: 1.2; margin-left: 3px; }
+    #g1 .g1-balance { text-wrap: balance; }
+    #g1 .g1-actions { display: flex; gap: 26px; margin-top: 20px; }
+    #g1 .g1-actions .ic { width: 20px; height: 20px; }
+    #g1 .g1-actions .star { width: 17px; height: 16px; }
+    #g1 .g1-narr { margin-top: 24px; }
+    #g1 .g1-narr i { font-style: italic; }
+
+    /* Glass controls over the content, above the tab bar */
+    #g1 .g1-controls { position: absolute; left: 20px; right: 20px; bottom: 100px; display: flex; gap: 10px; z-index: 6; }
+    #g1 .g1-controls .btn-glass { flex: 1; font-size: 16px; }
+    #g1 .g1-controls .g1-play { flex: 0 0 134px; }
+    #g1 .g1-controls .ic { width: 19px; height: 19px; }
+
+    /* Scrolled page */
+    #g1 .g1-fade { position: absolute; left: 0; right: 0; top: 0; height: 96px; z-index: 5; background: linear-gradient(to bottom, var(--wall) 0, var(--wall) 54px, color-mix(in srgb, var(--wall) 0%, transparent) 96px); }
+    #g1 .g1-scrolled { position: absolute; left: 0; right: 0; top: 34px; }
+    #g1 .g1-scrolled .wall-text + .wall-text { margin-top: 14px; }
+    #g1 .g1-q { margin-top: 34px; font: italic 400 17px/1.4 var(--voice); color: var(--graphite); }
+    #g1 .g1-a { margin-top: 8px; }
+    #g1 .g1-ask { margin-top: 30px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--hairline); padding: 6px 0 9px; }
+    #g1 .g1-ask .muted { flex: 1; font-size: 17px; }
+    #g1 .g1-send { width: 32px; height: 32px; border-radius: 16px; display: grid; place-items: center; box-shadow: inset 0 0 0 1.2px var(--hairline); color: var(--graphite); flex: none; }
+    #g1 .g1-send .ic { width: 18px; height: 18px; }
+    #g1 .g1-site { margin-top: 26px; }
+    #g1 .g1-site .ic { width: 18px; height: 18px; }
+
+    /* Sheets */
+    #g1 .g1-sheethead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 16px 0; height: 60px; }
+    #g1 .g1-sheethead .t { font: italic 400 17px/1.2 var(--voice); flex: 1; text-align: center; }
+    #g1 .g1-sheethead .glassbtn.text { font-size: 16px; }
+    #g1 .g1-disabled { color: var(--graphite); }
+    #g1 .g1-note { padding: 22px 24px 0; display: flex; align-items: flex-start; gap: 2px; }
+    #g1 .g1-caret { width: 2px; height: 25px; margin-top: 2px; background: var(--ink); flex: none; }
+
+    /* Viewer and View at scale: the wall is the backdrop; the only chrome is a glass Close button. */
+    #g1 .g1-vtop { position: absolute; top: 58px; left: 16px; right: 16px; display: flex; justify-content: space-between; z-index: 6; }
+    #g1 .g1-full { position: absolute; left: 0; top: 206px; width: 390px; aspect-ratio: 41 / 45.5; }
+    #g1 .g1-vline { position: absolute; left: 24px; right: 24px; bottom: 46px; z-index: 6; }
+    /* View at scale: the one work from the artwork page beside the 170 cm visitor, at one true scale (cm x s),
+       fitted to the taller of the two. Small works centered at eye level (150 cm), The Night Watch hung 40 cm
+       off the floor, the visitor standing on the floor (at 620) in the gap beside the work, never in front of it. */
+    #g1 .g1-scene { position: absolute; inset: 0; }
+    #g1 .g1-scene > * { position: absolute; }
+    #g1 .g1-scene .cf { max-width: none; }
+    #g1 .g1-scene .floor { left: 0; right: 0; bottom: 0; }
+    #g1 .g1-scaletext { position: absolute; left: 24px; right: 24px; z-index: 6; display: grid; justify-items: start; }
+    #g1 .g1-scaletext .hint { margin-top: 10px; }
+
+    /* Frame 1's small alternate: a museum installing */
+    #g1 .g1-alt { margin-top: .5rem; border-radius: 22px; background: var(--wall); padding: 16px 20px 18px; display: grid; gap: 14px; box-shadow: 0 0 0 1px var(--hairline); }
+    #g1 .g1-alt .btn-ink { height: 46px; }
+
+    /* Long-press demo (loops, 9 s): ring fills, the page fades, the work settles to true scale, the visitor steps in, then Close reverses it.
+       Start: work at left 24, top 120, 342 wide. End (same as the View at scale frame): left 48, top 231.1, 102.5 wide -> scale .2997. */
+    #g1 .g1-lp { position: absolute; inset: 0; }
+    #g1 .g1-lp-page, #g1 .g1-lp-chrome, #g1 .g1-lp-scene .floor, #g1 .g1-lp-vis, #g1 .g1-lp-ring, #g1 .g1-lp-work { animation-duration: 9s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+    #g1 .g1-lp-page { position: absolute; inset: 0; z-index: 2; animation-name: g1-lp-page; }
+    #g1 .g1-lp-page .g1-work .cf { visibility: hidden; }
+    #g1 .g1-lp-scene { z-index: 1; }
+    #g1 .g1-lp-scene .floor { top: 663px; opacity: 0; animation-name: g1-lp-in; }
+    #g1 .g1-lp-work { left: 24px; top: 120px; width: 342px; transform-origin: 0 0; animation-name: g1-lp-work; }
+    #g1 .g1-lp-vis { left: 180.7px; top: 238px; width: 167.2px; height: 425px; opacity: 0; animation-name: g1-lp-vis; }
+    #g1 .g1-lp-chrome { position: absolute; inset: 0; z-index: 3; opacity: 0; pointer-events: none; animation-name: g1-lp-chrome; }
+    #g1 .g1-lp-ring { position: absolute; left: 165px; top: 280px; width: 60px; height: 60px; z-index: 4; opacity: 0; filter: drop-shadow(0 1px 4px rgba(0,0,0,.45)); animation-name: g1-lp-ring; }
+    #g1 .g1-lp-ring circle { fill: none; stroke-width: 3; }
+    #g1 .g1-lp-ring .trk { stroke: rgba(255,255,255,.35); }
+    #g1 .g1-lp-ring .arc { stroke: #fff; stroke-linecap: round; stroke-dasharray: 150.8; stroke-dashoffset: 150.8; transform: rotate(-90deg); transform-origin: 30px 30px; animation: g1-lp-arc 9s ease-in-out infinite; }
+    @keyframes g1-lp-ring { 0%, 11% { opacity: 0; } 13%, 26% { opacity: 1; } 30%, 100% { opacity: 0; } }
+    @keyframes g1-lp-arc { 0%, 13% { stroke-dashoffset: 150.8; } 26%, 100% { stroke-dashoffset: 0; } }
+    @keyframes g1-lp-work { 0%, 12% { transform: none; } 15%, 27% { transform: translate(5px, 5.7px) scale(.97); } 50%, 84% { transform: translate(24px, 111.1px) scale(.2997); } 96%, 100% { transform: none; } }
+    @keyframes g1-lp-page { 0%, 27% { opacity: 1; } 37%, 86% { opacity: 0; } 96%, 100% { opacity: 1; } }
+    @keyframes g1-lp-in { 0%, 38% { opacity: 0; } 50%, 84% { opacity: 1; } 90%, 100% { opacity: 0; } }
+    @keyframes g1-lp-vis { 0%, 48% { opacity: 0; transform: translateX(28px); } 62%, 84% { opacity: 1; transform: none; } 89%, 100% { opacity: 0; transform: none; } }
+    @keyframes g1-lp-chrome { 0%, 58% { opacity: 0; } 66%, 84% { opacity: 1; } 88%, 100% { opacity: 0; } }
+
+    /* View at scale keeps the full tombstone, under the visitor on the floor. In the long-press demo the page's own label
+       moves there (517.5 -> 679, with the work) instead of fading; the page copy is hidden so the layout doesn't shift. */
+    #g1 .g1-lp-page .g1-label .tomb { visibility: hidden; }
+    #g1 .g1-lp-tomb { position: absolute; left: 24px; right: 24px; top: 517.5px; z-index: 3; animation: g1-lp-tomb 9s ease-in-out infinite; }
+    @keyframes g1-lp-tomb { 0%, 27% { transform: none; } 50%, 84% { transform: translateY(161.5px); } 96%, 100% { transform: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      #g1 .g1-lp-tomb { animation: none; }
+      #g1 .g1-lp-page, #g1 .g1-lp-chrome, #g1 .g1-lp-scene .floor, #g1 .g1-lp-vis, #g1 .g1-lp-ring, #g1 .g1-lp-work, #g1 .g1-lp-ring .arc { animation: none; }
+    }
+  </style>
+
+  <div class="group-head">
+    <p class="eyebrow">Identify</p>
+    <h2>Standing in front of a work</h2>
+    <p>From the camera to an identified work, with its label and red dot, and two ways to look closer.</p>
+  </div>
+  <div class="frames">
+
+    <!-- 1. Identify, ready -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="g1-top">
+            <span class="g1-sign"><svg class="ic"><use href="#i-check"/></svg>Ready</span>
+            <span class="glassbtn" aria-label="Identify a photo"><svg class="ic"><use href="#i-photo"/></svg></span>
+          </div>
+          <svg class="g1-wallaim" viewBox="0 0 236 268" fill="none" aria-hidden="true">
+            <path d="M1 28V12A11 11 0 0 1 12 1H28M208 1H224A11 11 0 0 1 235 12V28M235 240V256A11 11 0 0 1 224 267H208M28 267H12A11 11 0 0 1 1 256V240" style="stroke:var(--graphite)" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <div class="g1-dock g1-center">
+            <p class="detail g1-balance">Identifies works at museums you have downloaded.</p>
+            <span class="btn-ink"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          </div>
+        </div>
+        <nav class="tabbar">
+          <span class="tab is-active"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          <span class="tab"><svg class="ic"><use href="#i-activity"/></svg>Activity</span>
+          <span class="tab"><svg class="ic"><use href="#i-search"/></svg>Search</span>
+          <span class="tab"><svg class="ic"><use href="#i-myartroom"/></svg>My Artroom</span>
+        </nav>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Identify, ready</p>
+        <p class="today">Today: a dark screen with a status pill, a timing overlay and a big Identify button.</p>
+        <p>Gallery version: with the camera off, the tab is a plain wall. Four faint corners mark where the camera will open. One centered line above the button says what Identify covers. The pill becomes a small-caps sign, and the timing overlay moves to a developer setting. Without camera access, the wall text points to Settings.</p>
+        <div class="g1-alt" aria-label="Alternate state: a museum installing">
+          <span class="g1-sign"><span class="pring" style="--p: 64"></span>Preparing the Rijksmuseum · 64%</span>
+          <span class="btn-ink g1-off"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+        </div>
+        <p class="today">Above: while a museum installs, Identify waits.</p>
+        <p class="uses">BUILT FROM · wall color · wall text · room marker</p>
+      </figcaption>
+    </figure>
+
+    <!-- 2. First run -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="g1-empty">
+            <svg viewBox="0 0 300 250" width="260" aria-hidden="true">
+              <rect y="196" width="300" height="54" style="fill:var(--floor)"/>
+              <rect y="195" width="300" height="2" style="fill:var(--floor-line)"/>
+              <rect x="88" y="38" width="96" height="118" fill="none" style="stroke:var(--graphite)" stroke-dasharray="4 5" stroke-width="1.2"/>
+              <circle cx="136" cy="30" r="2.6" style="fill:var(--graphite)"/>
+              <use href="#visitor" class="visitor" x="170.4" y="98" width="51.1" height="130"/>
+            </svg>
+            <p class="k">No museums yet</p>
+            <p class="muted g1-balance">Download a museum before you go to identify its works.</p>
+            <span class="btn-text">Choose Museums</span>
+          </div>
+        </div>
+        <nav class="tabbar">
+          <span class="tab is-active"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          <span class="tab"><svg class="ic"><use href="#i-activity"/></svg>Activity</span>
+          <span class="tab"><svg class="ic"><use href="#i-search"/></svg>Search</span>
+          <span class="tab"><svg class="ic"><use href="#i-myartroom"/></svg>My Artroom</span>
+        </nav>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Identify, first run</p>
+        <p class="today">Today: a columns icon, "No museums yet" and a "Choose Museums" button.</p>
+        <p>Gallery version: the visitor stands before an empty wall. "Choose Museums" is a text button that opens Search. No sign or photo button until a museum is ready.</p>
+        <p class="uses">BUILT FROM · visitor · wall color</p>
+      </figcaption>
+    </figure>
+
+    <!-- 3. Scanning -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb on-dark-media"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view" style="inset: 0">
+          <div class="g1-feed" aria-hidden="true">
+            <svg viewBox="0 0 390 844" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="g1-wallg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#47423B"/><stop offset="1" stop-color="#26241F"/></linearGradient>
+                <radialGradient id="g1-spot" cx="196" cy="392" r="270" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B4A891" stop-opacity=".55"/><stop offset=".55" stop-color="#B4A891" stop-opacity=".14"/><stop offset="1" stop-color="#B4A891" stop-opacity="0"/></radialGradient>
+                <linearGradient id="g1-floorg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C2925"/><stop offset="1" stop-color="#151311"/></linearGradient>
+                <linearGradient id="g1-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9DFC8" stop-opacity=".18"/><stop offset="1" stop-color="#E9DFC8" stop-opacity="0"/></linearGradient>
+              </defs>
+              <rect width="390" height="844" fill="url(#g1-wallg)"/>
+              <polygon points="150,0 250,0 330,330 70,330" fill="url(#g1-beam)"/>
+              <rect width="390" height="844" fill="url(#g1-spot)"/>
+              <polygon points="0,636 390,596 390,606 0,648" fill="#34302B"/>
+              <polygon points="0,648 390,606 390,844 0,844" fill="url(#g1-floorg)"/>
+              <polyline points="0,648 390,606" stroke="#5A554C" stroke-width="1.5" fill="none"/>
+              <polygon points="331,452 349,451 349,464 331,466" fill="#DCD6CA" fill-opacity=".62"/>
+            </svg>
+            <div class="cf f-milk g1-feedart"></div>
+            <div class="g1-vignette"></div>
+          </div>
+          <div class="g1-top" style="top: 54px">
+            <span class="g1-sign on-dark-media">Point at a work</span>
+          </div>
+          <svg class="g1-aim" viewBox="0 0 250 284" fill="none" aria-hidden="true">
+            <g stroke="#fff" stroke-opacity=".62" stroke-width="1.6" stroke-linecap="round">
+              <path d="M1 30V12A11 11 0 0 1 12 1H30M220 1H238A11 11 0 0 1 249 12V30M249 254V272A11 11 0 0 1 238 283H220M30 283H12A11 11 0 0 1 1 272V254"/>
+            </g>
+          </svg>
+          <div class="g1-cancel"><span class="btn-glass"><svg class="ic"><use href="#i-close"/></svg>Cancel</span></div>
+        </div>
+        <nav class="tabbar">
+          <span class="tab is-active"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          <span class="tab"><svg class="ic"><use href="#i-activity"/></svg>Activity</span>
+          <span class="tab"><svg class="ic"><use href="#i-search"/></svg>Search</span>
+          <span class="tab"><svg class="ic"><use href="#i-myartroom"/></svg>My Artroom</span>
+        </nav>
+        <div class="home on-dark-media"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Scanning</p>
+        <p class="today">Today: the live camera, a "Point at an artwork" pill and a Cancel capsule.</p>
+        <p>Gallery version: the feed fills the screen and the sign turns white. Four faint corners, taken from the Identify icon, show where to aim. Nothing tracks or boxes the work. Once two frames agree, the artwork page replaces the feed.</p>
+        <p class="uses">BUILT FROM · room marker · glass controls</p>
+      </figcaption>
+    </figure>
+
+    <!-- 4. Identified at the museum: collected -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="g1-top">
+            <span class="g1-sign">
+              <span class="g1-snap" aria-label="Your photo"><svg viewBox="0 0 24 32" preserveAspectRatio="none"><rect width="24" height="32" fill="#2F2C27"/><rect y="25" width="24" height="7" fill="#1C1A17"/><rect x="6" y="9" width="12" height="13.3" fill="#6B6450"/><rect x="7.5" y="11" width="9" height="5" fill="#D8C27E"/><rect x="7.5" y="16.5" width="9" height="3" fill="#36507A"/></svg></span>
+              Identified
+            </span>
+            <span class="g1-tools">
+              <span class="glassbtn" aria-label="Identify a photo"><svg class="ic"><use href="#i-photo"/></svg></span>
+              
+            </span>
+          </div>
+          <div class="g1-page" style="--W: 342px; --L: 24px">
+            <div class="g1-work"><div class="cf f-milk" style="aspect-ratio: 41 / 45.5"></div></div>
+            <div class="g1-label">
+              <div class="tomb">
+                <p class="artist"><span class="tlink">Johannes Vermeer</span></p>
+                <p>Dutch, 1632–1675</p>
+                <p class="title"><i>The Milkmaid</i>, c. 1660</p>
+                <p class="meta">Oil on canvas, 45.5 × 41 cm</p>
+                <p><span class="tlink">Rijksmuseum</span>, Amsterdam · SK-A-2344</p>
+                <p class="meta marks">Collected today <span class="dot" aria-label="Collected"></span></p>
+              </div>
+              <div class="g1-actions">
+                <span class="btn-text"><svg class="star"><use href="#star-off"/></svg>Like</span>
+                <span class="btn-text"><svg class="ic"><use href="#i-note"/></svg>Add a note</span>
+              </div>
+            </div>
+            <p class="wall-text pad g1-narr"><i>The Milkmaid</i>, by Johannes Vermeer. Vermeer gives a kitchen maid pouring milk the stillness of a saint. Up close, the crust of the bread is a scatter of small bright dots.</p>
+          </div>
+          <div class="g1-controls">
+            <span class="btn-glass g1-play"><svg class="ic"><use href="#i-play"/></svg>Play</span>
+            <span class="btn-glass"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          </div>
+        </div>
+        <nav class="tabbar">
+          <span class="tab is-active"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          <span class="tab"><svg class="ic"><use href="#i-activity"/></svg>Activity</span>
+          <span class="tab"><svg class="ic"><use href="#i-search"/></svg>Search</span>
+          <span class="tab"><svg class="ic"><use href="#i-myartroom"/></svg>My Artroom</span>
+        </nav>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Identified at the museum: collected</p>
+        <p class="today">Today: a rounded image with your photo inset, a bold title, a heart, narration and a Stop / Identify bar.</p>
+        <p>Gallery version: the work hangs at true proportions; tap it to step closer. Your photo moves off the art and becomes the sign's icon. You're at the Rijksmuseum, so the label ends "Collected today" with the red dot. Long-press it for View at scale. The artist and museum in the label are links, with no underline. The narration's text shows right away, and Play reads it aloud. Play Narration Automatically is off by default; turned on in Settings, it reads aloud right away and the bar shows Stop.</p>
+        <p class="uses">BUILT FROM · tombstone · red dot · star · wall text · true proportions · step closer · view at scale</p>
+      </figcaption>
+    </figure>
+
+    <!-- 4b. Identified at the museum: Precise Location off -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="g1-top">
+            <span class="g1-sign">
+              <span class="g1-snap" aria-label="Your photo"><svg viewBox="0 0 24 32" preserveAspectRatio="none"><rect width="24" height="32" fill="#2F2C27"/><rect y="25" width="24" height="7" fill="#1C1A17"/><rect x="6" y="9" width="12" height="13.3" fill="#6B6450"/><rect x="7.5" y="11" width="9" height="5" fill="#D8C27E"/><rect x="7.5" y="16.5" width="9" height="3" fill="#36507A"/></svg></span>
+              Identified
+            </span>
+            <span class="g1-tools">
+              <span class="glassbtn" aria-label="Identify a photo"><svg class="ic"><use href="#i-photo"/></svg></span>
+              
+            </span>
+          </div>
+          <div class="g1-page" style="--W: 342px; --L: 24px">
+            <div class="g1-work"><div class="cf f-milk" style="aspect-ratio: 41 / 45.5"></div></div>
+            <div class="g1-label">
+              <div class="tomb">
+                <p class="artist"><span class="tlink">Johannes Vermeer</span></p>
+                <p>Dutch, 1632–1675</p>
+                <p class="title"><i>The Milkmaid</i>, c. 1660</p>
+                <p class="meta">Oil on canvas, 45.5 × 41 cm</p>
+                <p><span class="tlink">Rijksmuseum</span>, Amsterdam · SK-A-2344</p>
+              </div>
+              <p class="g1-why g1-balance">Turn on Precise Location to collect works here. <span class="btn-text">Settings</span></p>
+              <div class="g1-actions">
+                <span class="btn-text"><svg class="star"><use href="#star-off"/></svg>Like</span>
+                <span class="btn-text"><svg class="ic"><use href="#i-note"/></svg>Add a note</span>
+              </div>
+            </div>
+            <p class="wall-text pad g1-narr"><i>The Milkmaid</i>, by Johannes Vermeer. Vermeer gives a kitchen maid pouring milk the stillness of a saint. Up close, the crust of the bread is a scatter of small bright dots.</p>
+          </div>
+          <div class="g1-controls">
+            <span class="btn-glass g1-play"><svg class="ic"><use href="#i-play"/></svg>Play</span>
+            <span class="btn-glass"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          </div>
+        </div>
+        <nav class="tabbar">
+          <span class="tab is-active"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          <span class="tab"><svg class="ic"><use href="#i-activity"/></svg>Activity</span>
+          <span class="tab"><svg class="ic"><use href="#i-search"/></svg>Search</span>
+          <span class="tab"><svg class="ic"><use href="#i-myartroom"/></svg>My Artroom</span>
+        </nav>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Identified at the museum · Precise Location off</p>
+        <p class="today">Today: the same page. The app doesn't use location.</p>
+        <p>Gallery version: approximate location can't tell the museum from the street outside, so there's no red dot. One graphite line under the label says how to fix it. With Location fully off the label says nothing, and "Collect at Museums" in Settings turns it back on. The work still goes to your Visits.</p>
+        <p class="uses">BUILT FROM · tombstone · star · wall text · true proportions</p>
+      </figcaption>
+    </figure>
+
+    <!-- 5. Identified away from the museum: not collected -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="g1-top">
+            <span class="g1-sign">
+              <span class="g1-snap" aria-label="Your photo"><svg viewBox="0 0 24 32" preserveAspectRatio="none"><rect width="24" height="32" fill="#D9D2C3"/><rect x="2" y="3" width="20" height="26" fill="#EFEAE0"/><rect x="5.5" y="7" width="13" height="16.9" fill="#A9781A"/><rect x="7" y="9" width="10" height="7" fill="#F2C53D"/><rect x="7" y="17" width="10" height="4.5" fill="#E1A52C"/></svg></span>
+              Identified
+            </span>
+            <span class="g1-tools">
+              <span class="glassbtn" aria-label="Identify a photo"><svg class="ic"><use href="#i-photo"/></svg></span>
+              
+            </span>
+          </div>
+          <div class="g1-page" style="--W: 342px; --L: 24px">
+            <div class="g1-work"><div class="cf f-sun" style="aspect-ratio: 73 / 95"></div></div>
+            <div class="g1-label">
+              <div class="tomb">
+                <p class="artist"><span class="tlink">Vincent van Gogh</span></p>
+                <p>Dutch, 1853–1890</p>
+                <p class="title marks"><span><i>Sunflowers</i>, 1889</span><svg class="star" aria-label="Liked"><use href="#star-on"/></svg></p>
+                <p class="meta">Oil on canvas, 95 × 73 cm</p>
+                <p><span class="tlink">Van Gogh Museum</span>, Amsterdam</p>
+              </div>
+              <p class="g1-why">Not collected: you weren't at the Van Gogh Museum. It's in your Visits.</p>
+              <div class="g1-actions">
+                <span class="btn-text"><svg class="star"><use href="#star-on"/></svg>Liked</span>
+                <span class="btn-text"><svg class="ic"><use href="#i-note"/></svg>Add a note</span>
+              </div>
+            </div>
+            <p class="wall-text pad g1-narr"><i>Sunflowers</i>, by Vincent van Gogh. He painted this one in Arles in 1889, repeating a picture he had made the summer before.</p>
+          </div>
+          <div class="g1-controls">
+            <span class="btn-glass g1-play"><svg class="ic"><use href="#i-play"/></svg>Play</span>
+            <span class="btn-glass"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          </div>
+        </div>
+        <nav class="tabbar">
+          <span class="tab is-active"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          <span class="tab"><svg class="ic"><use href="#i-activity"/></svg>Activity</span>
+          <span class="tab"><svg class="ic"><use href="#i-search"/></svg>Search</span>
+          <span class="tab"><svg class="ic"><use href="#i-myartroom"/></svg>My Artroom</span>
+        </nav>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Identified away from the museum</p>
+        <p class="today">Today: the same page. Nothing says where you were.</p>
+        <p>Gallery version: identified from a photo at home, it gets the same label and narration but no red dot. One graphite line says why, and that it's in your Visits. It's also liked, so the ink star sits on the title line.</p>
+        <p class="uses">BUILT FROM · tombstone · star · wall text · true proportions</p>
+      </figcaption>
+    </figure>
+
+    <!-- 6. Result, scrolled: narration finished + asking -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="g1-fade"></div>
+          <div class="g1-top">
+            <span class="g1-sign">
+              <span class="g1-snap" aria-label="Your photo"><svg viewBox="0 0 24 32" preserveAspectRatio="none"><rect width="24" height="32" fill="#2F2C27"/><rect y="25" width="24" height="7" fill="#1C1A17"/><rect x="6" y="9" width="12" height="13.3" fill="#6B6450"/><rect x="7.5" y="11" width="9" height="5" fill="#D8C27E"/><rect x="7.5" y="16.5" width="9" height="3" fill="#36507A"/></svg></span>
+              Identified
+            </span>
+            <span class="g1-tools">
+              <span class="glassbtn" aria-label="Identify a photo"><svg class="ic"><use href="#i-photo"/></svg></span>
+              
+            </span>
+          </div>
+          <div class="g1-scrolled pad">
+            <p class="wall-text"><i>The Milkmaid</i>, by Johannes Vermeer. Vermeer gives a kitchen maid pouring milk the stillness of a saint. Up close, the crust of the bread is a scatter of small bright dots, his way of painting light on a rough surface.</p>
+            <p class="wall-text">Light falls from the window across a bare wall, where he kept the nail and the small holes other painters would have left out.</p>
+            <p class="g1-q">What's the little box on the floor?</p>
+            <p class="wall-text g1-a">A foot warmer: a wooden box holding a pot of hot coals. Dutch painters often used it as a hint of love, and the Cupid on the tile just behind it says the same.</p>
+            <div class="g1-ask"><span class="muted">Ask about this work</span><span class="g1-send" aria-label="Ask"><svg class="ic" viewBox="0 0 24 24"><path d="M12 18.5V6M6.8 11.2L12 6l5.2 5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <p class="g1-site"><span class="btn-text">Rijksmuseum website<svg class="ic" viewBox="0 0 24 24"><path d="M8 16L16.5 7.5M10 7.5h6.5V14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></p>
+          </div>
+          <div class="g1-controls">
+            <span class="btn-glass g1-play"><svg class="ic"><use href="#i-play"/></svg>Play again</span>
+            <span class="btn-glass"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          </div>
+        </div>
+        <nav class="tabbar">
+          <span class="tab is-active"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          <span class="tab"><svg class="ic"><use href="#i-activity"/></svg>Activity</span>
+          <span class="tab"><svg class="ic"><use href="#i-search"/></svg>Search</span>
+          <span class="tab"><svg class="ic"><use href="#i-myartroom"/></svg>My Artroom</span>
+        </nav>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Result, scrolled: asking</p>
+        <p class="today">Today: narration, questions in chat bubbles, an "Ask about this artwork" field and the website link.</p>
+        <p>Gallery version: no chat bubbles. Your question is an italic line, and the answer is more wall text ("Thinking…" in graphite until it arrives). The ask field is a line on the wall, shown after the narration ends and only with Apple Intelligence.</p>
+        <p class="uses">BUILT FROM · wall text</p>
+      </figcaption>
+    </figure>
+
+    <!-- 8. Note editor -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="g1-top">
+            <span class="g1-sign">Identified</span>
+            <span class="g1-tools">
+              <span class="glassbtn" aria-label="Identify a photo"><svg class="ic"><use href="#i-photo"/></svg></span>
+              
+            </span>
+          </div>
+          <div class="g1-page" style="--W: 342px; --L: 24px">
+            <div class="g1-work"><div class="cf f-milk" style="aspect-ratio: 41 / 45.5"></div></div>
+          </div>
+        </div>
+        <div class="scrim"></div>
+        <div class="sheet" style="--sheet-top: 64px">
+          <div class="grabber"></div>
+          <div class="g1-sheethead">
+            <span class="glassbtn text">Cancel</span>
+            <span class="t">The Milkmaid</span>
+            <span class="glassbtn text g1-disabled">Save</span>
+          </div>
+          <div class="g1-note">
+            <span class="g1-caret"></span>
+            <span class="wall-text muted">What did you notice?</span>
+          </div>
+        </div>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Note editor</p>
+        <p class="today">Today: a sheet with Cancel, Save and a text field, plus "Delete Note" when editing.</p>
+        <p>Gallery version: you write onto the wall in the wall-text voice, under the work's italic title. Save stays graphite until you type. Editing a note adds a "Delete Note" text button. The saved note sits under the action line, before the narration.</p>
+        <p class="uses">BUILT FROM · wall text · wall color</p>
+      </figcaption>
+    </figure>
+
+    <!-- 9. Step closer: the viewer -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="view" style="inset: 0">
+          <div class="g1-vtop">
+            <span class="glassbtn" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></span>
+          </div>
+          <div class="cf f-milk g1-full"></div>
+          <p class="tline g1-vline"><i>The Milkmaid</i><span>Johannes Vermeer, c. 1660</span></p>
+        </div>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Step closer</p>
+        <p class="today">Today: a black full-screen cover with a white title and a Close button.</p>
+        <p>Gallery version: tap the work and it moves off the wall into the viewer. The backdrop is the wall color, not black. Pinch or double-tap to zoom, drag down to put it back, tap to hide Close and the label. It still turns to landscape.</p>
+        <p class="uses">BUILT FROM · step closer · wall color · tombstone line · true proportions</p>
+      </figcaption>
+    </figure>
+
+    <!-- 9b. Long-press the art: the page gives way to View at scale (animated, loops) -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="g1-lp">
+          <div class="g1-scene g1-lp-scene" aria-hidden="true">
+            <div class="floor"></div>
+            <span class="cf f-milk g1-lp-work" style="aspect-ratio: 41 / 45.5"></span>
+            <svg class="g1-lp-vis" viewBox="-72 0 144 366"><use href="#visitor" class="visitor" x="-72" y="0" width="144" height="366"/></svg>
+          </div>
+          <div class="g1-lp-page">
+            <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+            <div class="view">
+          <div class="g1-top">
+            <span class="g1-sign">
+              <span class="g1-snap" aria-label="Your photo"><svg viewBox="0 0 24 32" preserveAspectRatio="none"><rect width="24" height="32" fill="#2F2C27"/><rect y="25" width="24" height="7" fill="#1C1A17"/><rect x="6" y="9" width="12" height="13.3" fill="#6B6450"/><rect x="7.5" y="11" width="9" height="5" fill="#D8C27E"/><rect x="7.5" y="16.5" width="9" height="3" fill="#36507A"/></svg></span>
+              Identified
+            </span>
+            <span class="g1-tools">
+              <span class="glassbtn" aria-label="Identify a photo"><svg class="ic"><use href="#i-photo"/></svg></span>
+              
+            </span>
+          </div>
+          <div class="g1-page" style="--W: 342px; --L: 24px">
+            <div class="g1-work"><div class="cf f-milk" style="aspect-ratio: 41 / 45.5"></div></div>
+            <div class="g1-label">
+              <div class="tomb">
+                <p class="artist"><span class="tlink">Johannes Vermeer</span></p>
+                <p>Dutch, 1632–1675</p>
+                <p class="title"><i>The Milkmaid</i>, c. 1660</p>
+                <p class="meta">Oil on canvas, 45.5 × 41 cm</p>
+                <p><span class="tlink">Rijksmuseum</span>, Amsterdam · SK-A-2344</p>
+                <p class="meta marks">Collected today <span class="dot" aria-label="Collected"></span></p>
+              </div>
+              <div class="g1-actions">
+                <span class="btn-text"><svg class="star"><use href="#star-off"/></svg>Like</span>
+                <span class="btn-text"><svg class="ic"><use href="#i-note"/></svg>Add a note</span>
+              </div>
+            </div>
+            <p class="wall-text pad g1-narr"><i>The Milkmaid</i>, by Johannes Vermeer. Vermeer gives a kitchen maid pouring milk the stillness of a saint. Up close, the crust of the bread is a scatter of small bright dots.</p>
+          </div>
+          <div class="g1-controls">
+            <span class="btn-glass g1-play"><svg class="ic"><use href="#i-play"/></svg>Play</span>
+            <span class="btn-glass"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          </div>
+            </div>
+            <nav class="tabbar">
+          <span class="tab is-active"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          <span class="tab"><svg class="ic"><use href="#i-activity"/></svg>Activity</span>
+          <span class="tab"><svg class="ic"><use href="#i-search"/></svg>Search</span>
+          <span class="tab"><svg class="ic"><use href="#i-myartroom"/></svg>My Artroom</span>
+        </nav>
+          </div>
+          <svg class="g1-lp-ring" viewBox="0 0 60 60" aria-hidden="true"><circle class="trk" cx="30" cy="30" r="24"/><circle class="arc" cx="30" cy="30" r="24"/></svg>
+          <div class="g1-lp-tomb">
+            <div class="tomb">
+              <p class="artist"><span class="tlink">Johannes Vermeer</span></p>
+              <p>Dutch, 1632–1675</p>
+              <p class="title"><i>The Milkmaid</i>, c. 1660</p>
+              <p class="meta">Oil on canvas, 45.5 × 41 cm</p>
+              <p><span class="tlink">Rijksmuseum</span>, Amsterdam · SK-A-2344</p>
+              <p class="meta marks">Collected today <span class="dot" aria-label="Collected"></span></p>
+            </div>
+          </div>
+          <div class="g1-lp-chrome">
+            <div class="g1-vtop">
+              <span class="glassbtn" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></span>
+            </div>
+          </div>
+        </div>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Long-press the art · animated</p>
+        <p class="today">Today: doesn't exist.</p>
+        <p>Gallery version: press and hold the work on its page. A ring fills under your finger, then the narration and controls fade away. The work settles to its true size on the wall, its label moves down to the floor under the visitor, and the visitor steps in beside it. Close plays it backwards. This frame loops.</p>
+        <p class="uses">BUILT FROM · view at scale · visitor · floor · lights up</p>
+      </figcaption>
+    </figure>
+
+    <!-- 10. View at scale from The Milkmaid's page: fitted to the visitor, the taller (s = 2.5 px per cm, floor at 663, set so the label ends just above the home bar) -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="view" style="inset: 0">
+          <div class="g1-scene" aria-label="The Milkmaid beside the visitor, at true scale">
+            <div class="floor" style="top: 663px"></div>
+            <span class="cf f-milk" style="left: 48px; top: 231.1px; width: 102.5px; aspect-ratio: 41 / 45.5"></span>
+            <svg viewBox="-72 0 144 366" style="left: 180.7px; top: 238px; width: 167.2px; height: 425px" aria-hidden="true"><use href="#visitor" class="visitor" x="-72" y="0" width="144" height="366"/></svg>
+          </div>
+          <div class="g1-vtop">
+            <span class="glassbtn" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></span>
+          </div>
+          <div class="g1-scaletext" style="top: 679px">
+            <div class="tomb">
+              <p class="artist"><span class="tlink">Johannes Vermeer</span></p>
+              <p>Dutch, 1632–1675</p>
+              <p class="title"><i>The Milkmaid</i>, c. 1660</p>
+              <p class="meta">Oil on canvas, 45.5 × 41 cm</p>
+              <p><span class="tlink">Rijksmuseum</span>, Amsterdam · SK-A-2344</p>
+              <p class="meta marks">Collected today <span class="dot" aria-label="Collected"></span></p>
+            </div>
+          </div>
+        </div>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">View at scale</p>
+        <p class="today">Today: doesn't exist.</p>
+        <p>Gallery version: long-press the art on its page and <i>The Milkmaid</i> hangs alone beside a 170 cm visitor, at true scale and eye level. The view fits the taller of the two, here the visitor, so the painting looks as small as it is. Its full label sits on the floor under the visitor. Pinch to zoom; the visitor scales along. Needs each work's size in the museum downloads.</p>
+        <p class="uses">BUILT FROM · view at scale · visitor · floor · tombstone line</p>
+      </figcaption>
+    </figure>
+
+    <!-- 11. View at scale from The Night Watch's page: fitted to the painting, the taller; upright, its width sets the fit
+         (s = 0.64 px per cm, floor at 687, hung 40 cm off the floor) -->
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="view" style="inset: 0">
+          <div class="g1-scene" aria-label="The Night Watch beside the visitor, at true scale">
+            <div class="floor" style="top: 687px"></div>
+            <span class="cf f-night" style="left: 20.5px; top: 418.5px; width: 290.2px; aspect-ratio: 453.5 / 379.5"></span>
+            <svg viewBox="-72 0 144 366" style="left: 326.7px; top: 578.2px; width: 42.8px; height: 108.8px" aria-hidden="true"><use href="#visitor" class="visitor" x="-72" y="0" width="144" height="366"/></svg>
+          </div>
+          <div class="g1-vtop">
+            <span class="glassbtn" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></span>
+          </div>
+          <div class="g1-scaletext" style="top: 703px">
+            <div class="tomb">
+              <p class="artist"><span class="tlink">Rembrandt van Rijn</span></p>
+              <p>Dutch, 1606–1669</p>
+              <p class="title"><i>The Night Watch</i>, 1642</p>
+              <p class="meta">Oil on canvas, 379.5 × 453.5 cm</p>
+              <p><span class="tlink">Rijksmuseum</span>, Amsterdam · SK-C-5</p>
+            </div>
+          </div>
+        </div>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">View at scale · a large work</p>
+        <p class="today">Today: doesn't exist.</p>
+        <p>Gallery version: long-press <i>The Night Watch</i> on its page and the view fits the painting, the taller of the two. The visitor reaches about a third of the way up the canvas. The full label sits on the floor under the visitor.</p>
+        <p class="uses">BUILT FROM · view at scale · visitor · floor · tombstone line</p>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>

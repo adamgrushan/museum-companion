@@ -1,0 +1,42 @@
+<title>Artroom Screen Prototypes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
+<style>
+/*KIT_CSS*/
+</style>
+<!--KIT_DEFS-->
+<header class="gutter">
+  <div class="inner"><div class="page-head">
+    <p class="eyebrow">Artroom · Screen prototypes · Gallery language, draft 2</p>
+    <h1>Every screen, hung as a gallery</h1>
+    <p>Every screen in the app, redrawn in the gallery language (draft 2). These are mockups: the app itself hasn't changed. Works are drawn as color fields, but their titles, dates and sizes are real.</p>
+    <div class="themes" role="group" aria-label="Show the screens in">
+      <button type="button" data-set="light">Open hours (light)</button>
+      <button type="button" data-set="dark">After hours (dark)</button>
+      <button type="button" data-set="system">Match my device</button>
+    </div>
+  </div></div>
+</header>
+<main class="gutter">
+  <div class="inner">
+<!--PARTS-->
+  </div>
+</main>
+<footer class="gutter">
+  <div class="inner page-foot">Artroom screen prototypes, built from the gallery language draft 2. Mockups only.</div>
+</footer>
+<script>
+(function () {
+  var root = document.documentElement;
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.themes button'));
+  function set(mode) {
+    if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); else root.removeAttribute('data-theme');
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-set') === mode)); });
+  }
+  var q = (location.search.match(/theme=(light|dark)/) || [])[1];
+  set(q || (root.getAttribute('data-theme') || 'system'));
+  buttons.forEach(function (b) { b.addEventListener('click', function () { set(b.getAttribute('data-set')); }); });
+})();
+</script>

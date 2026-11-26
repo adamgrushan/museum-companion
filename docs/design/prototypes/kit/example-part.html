@@ -1,0 +1,68 @@
+<!-- Example part: copy this structure. Your file is parts/g<N>-<slug>.html and contains ONE <section class="group" id="g<N>">.
+     Any extra CSS goes in a <style> inside your section, and every selector must start with #g<N> so it can't leak. -->
+<section class="group" id="g9">
+  <style>
+    #g9 .demo-hang .cf { width: 96px; }
+  </style>
+  <div class="group-head">
+    <p class="eyebrow">Kit sampler</p>
+    <h2>The parts every screen is built from</h2>
+    <p>Not a real screen. It shows the kit's pieces in place so you can copy the markup.</p>
+  </div>
+  <div class="frames">
+
+    <figure class="frame">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><svg><use href="#i-status"/></svg></div>
+        <div class="view">
+          <div class="navbar">
+            <span class="glassbtn"><svg class="ic"><use href="#i-back"/></svg></span>
+            <span class="inline-title">Inline title</span>
+            <span class="glassbtn"><svg class="ic"><use href="#i-more"/></svg></span>
+          </div>
+          <p class="large-title">Large title</p>
+          <div class="pad stack" style="--gap: 22px; margin-top: 18px;">
+            <div class="hang show-line demo-hang">
+              <div class="cf f-milk" style="aspect-ratio: 41 / 45.5"></div>
+              <div class="cf f-bed" style="aspect-ratio: 91.3 / 72.4"></div>
+              <div class="cf f-sun" style="aspect-ratio: 73 / 95; width: 70px"></div>
+            </div>
+            <div class="tomb">
+              <p class="artist">Johannes Vermeer</p>
+              <p>Dutch, 1632–1675</p>
+              <p class="title"><i>The Milkmaid</i>, c. 1660</p>
+              <p class="meta">Oil on canvas, 45.5 × 41 cm</p>
+              <p>Rijksmuseum, Amsterdam · SK-A-2344</p>
+              <p class="meta marks">Collected 22 November 2026 <span class="dot" aria-label="Collected"></span></p>
+            </div>
+            <div class="tomb short">
+              <p class="artist">Vincent van Gogh</p>
+              <p class="title marks"><span><i>Sunflowers</i>, 1889</span><svg class="star" aria-label="Liked"><use href="#star-on"/></svg></p>
+            </div>
+            <p class="tline"><i>Almond Blossom</i><span>Vincent van Gogh, 1890</span></p>
+            <p class="wall-text">Wall text: narration, bios, intros. Newsreader, 19 pt.</p>
+            <div class="search"><svg class="ic"><use href="#i-search"/></svg><span class="q">van gogh</span></div>
+            <div class="field"><span class="flabel">Username</span><span class="input placeholder">@yourname</span></div>
+            <span class="btn-text"><svg class="star"><use href="#star-off"/></svg>Like</span>
+            <span class="btn-ink">The one primary action</span>
+          </div>
+        </div>
+        <nav class="tabbar">
+          <span class="tab is-active"><svg class="ic"><use href="#i-identify"/></svg>Identify</span>
+          <span class="tab"><svg class="ic"><use href="#i-activity"/></svg>Activity</span>
+          <span class="tab"><svg class="ic"><use href="#i-search"/></svg>Search</span>
+          <span class="tab"><svg class="ic"><use href="#i-myartroom"/></svg>My Artroom</span>
+        </nav>
+        <div class="home"></div>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="name">Kit sampler</p>
+        <p class="today">Today: (one line on what the current screen is and does).</p>
+        <p>Gallery version: (one or two sentences on what changed and why).</p>
+        <p class="uses">BUILT FROM · tombstone · center line · red dot · star</p>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
