@@ -3,9 +3,9 @@
 Build the app to match the screen prototypes. Work on a branch, `gallery-redesign`. `main` and the tag `pre-gallery-redesign` are the app before the redesign.
 
 ## Sources
-- `docs/design/prototypes/screens.html`: every screen, light and dark. Open it in a browser.
+- [Artroom Screen Prototypes](https://claude.ai/artifact/UJpG4E1dCpG3eBcYh6XHHf): every screen, light and dark. The same page is in the repo as `docs/design/prototypes/screens.html`, built from `parts/` by `build.py`.
 - `docs/design/prototypes/BRIEF.md`: the rules. Later "Decisions" sections override earlier ones.
-- `docs/design/gallery-language-v2.html`: the design language and why.
+- [Gallery language, draft 2](https://claude.ai/artifact/G88E49WrNzJigScEMMeeFd): the design language and why. In the repo as `docs/design/gallery-language-v2.html`.
 - `docs/design/prototypes/SCREENS.md`: today's screens and where they live in the code.
 
 ## Order
