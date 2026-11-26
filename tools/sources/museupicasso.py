@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Museu Picasso, Barcelona: the online collection on museupicassobcn.cat.
 
-Source: the "Collection > Artworks" list at https://museupicassobcn.cat/en/collection/artworks (about
-4,500 works, 24 per page) and each work page (/en/collection/artwork/... or /en/node/N); robots.txt
+Source: the "Collection > Artworks" list at https://museupicassobcn.cat/en/collection/artworks (4,810
+works in 201 pages of 24 in November 2026) and each work page (/en/collection/artwork/... or /en/node/N); robots.txt
 allows both. The site marks no works as on view, so we take every collection work that has an image.
 Work pages give the inventory number (MPB ...), medium, dimensions, date and a web image served
 through colleccions.eicub.net (the "large" rendition, about 1,200 px long edge).

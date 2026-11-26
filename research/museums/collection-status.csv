@@ -1,0 +1,1001 @@
+Rank,Museum,City,Country,Status,Groups,Works pulled,Of which internal use only,Complete?,Completeness note,Reason / notes,Source
+1,Louvre Museum,Paris,France,Live,Museum's own site,2999,2999,Capped,"paintings and sculpture on display in Paris, stopped at 3,000; listed via Wikidata's Louvre IDs",,"collections.louvre.fr object JSON, listed via Wikidata P9394"
+2,Vatican Museums,Vatican City,Vatican City,Live,Wikimedia,69,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+3,Metropolitan Museum of Art,New York City,United States,Live,Museum's own site,1483,0,Partial,paintings on view only; 164 images failed to download,,Met Collection API; images from the Met Open Access mirror (Google Cloud public datasets)
+4,Russian Museum,Saint Petersburg,Russia,Live,Wikimedia,795,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+5,Tate Modern,London,United Kingdom,Live,Museum's own site,396,396,Yes,every work on view with an image,,tate.org.uk artwork API (the JSON the artwork pages load; collection page data)
+6,National Gallery of Art,"Washington, D.C.",United States,Live,Museum's own site,1373,255,Partial,paintings in the public galleries only,,National Gallery of Art open data (GitHub)
+7,Hermitage Museum,Saint Petersburg,Russia,Live,Wikimedia,2879,0,Capped,"our Wikidata query stopped at its 3,000-row limit (our setting, not Wikidata's); paintings and sculptures with a free image only",,Wikidata + Wikimedia Commons
+8,Musée d'Orsay,Paris,France,Live,Wikimedia; Blocked,1905,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded","the Orsay's site is behind Cloudflare, so it's from Wikidata (STATUS.md)",Wikidata + Wikimedia Commons
+9,Victoria and Albert Museum,London,United Kingdom,Live,Museum's own site,3000,3000,Capped,"works on display at South Kensington, stopped at 3,000",,V&A Collections API v2
+10,Museo del Prado,Madrid,Spain,Live,Wikimedia; Blocked,2409,0,Capped,"our Wikidata query stopped at its 3,000-row limit (our setting, not Wikidata's); paintings and sculptures with a free image only","its own site blocks us, so it's from Wikidata (BLOCKED.md)",Wikidata + Wikimedia Commons
+11,Centre Georges Pompidou,Paris,France,Not live,Not available,,,,,closed until 2030; Wikidata has only 3 works with an image (the minimum is 20),
+12,National Gallery,London,United Kingdom,Live,Wikimedia,2666,0,Capped,"our Wikidata query stopped at its 3,000-row limit (our setting, not Wikidata's); paintings and sculptures with a free image only",,Wikidata + Wikimedia Commons
+13,Tretyakov Gallery,Moscow,Russia,Live,Wikimedia,1008,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+14,Uffizi Gallery,Florence,Italy,Live,Wikimedia,768,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+15,Museum of Modern Art,New York City,United States,Live,Museum's own site,1273,1273,Yes,every work on view with an image,,MoMA open data (GitHub)
+16,M+,Hong Kong,China,Live,Museum's own site,1464,1464,Capped,"visual art with an image, first 1,500 (cap lowered for download time)",,"M+ open collection data (GitHub, CC0) plus mplus.org.hk object pages"
+17,Rijksmuseum,Amsterdam,Netherlands,Live,Museum's own site,764,,Partial,paintings in the galleries only (scrape_rijks.py); other works on view left out,,Rijksmuseum open data (data.rijksmuseum.nl)
+18,Tokyo National Museum,Tokyo,Japan,Live,Wikimedia,71,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+19,Art Gallery of New South Wales,Sydney,Australia,Live,Wikimedia,275,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+20,Shanghai Museum,Shanghai,China,Live,Wikimedia,445,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+21,National Gallery of Victoria,Melbourne,Australia,Live,Wikimedia,295,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+22,Museo Soumaya,Mexico City,Mexico,Live,Wikimedia,184,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+23,National Gallery Singapore,Singapore,Singapore,Not live,Needs key or token,,,,,search key embedded in the page,
+24,Scottish National Gallery,Edinburgh,United Kingdom,Live,Wikimedia; Blocked,111,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded","its own site blocks us, so it's from Wikidata (BLOCKED.md)",Wikidata + Wikimedia Commons
+25,Kunsthistorisches Museum,Vienna,Austria,Live,Wikimedia,2651,0,Capped,"our Wikidata query stopped at its 3,000-row limit (our setting, not Wikidata's); paintings and sculptures with a free image only",,Wikidata + Wikimedia Commons
+26,National Palace Museum,Taipei,Taiwan,Live,Wikimedia,793,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+27,National Museum in Kraków,Kraków,Poland,Live,Wikimedia,1790,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+28,Van Gogh Museum,Amsterdam,Netherlands,Live,Museum's own site,608,,Yes,"everything on view, plus every painting (scrape_vgm.py)",,vangoghmuseum.nl collection
+29,Hong Kong Museum of Art,Hong Kong,China,Live,Museum's own site,115,115,Partial,"records found by material keyword (oil, sculpture, acrylic, bronze); watercolour and ink left out",,LCSD Museums Collection Search Portal (Hong Kong Museum of Art records)
+30,"National Museum of Modern and Contemporary Art, South Korea",Seoul,South Korea,Live,Museum's own site,1422,1422,Capped,"everything marked on display, plus up to 300 per type; about 1,400 for download time",,mmca.go.kr collection search (AjaxCollectionsList.do and English detail pages)
+31,National Portrait Gallery,London,United Kingdom,Live,Wikimedia; Blocked,2447,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded","its own site blocks us, so it's from Wikidata (BLOCKED.md)",Wikidata + Wikimedia Commons
+32,Pushkin Museum of Fine Arts,Moscow,Russia,Live,Wikimedia,396,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+33,Museo Nacional Centro de Arte Reina Sofía,Madrid,Spain,Live,Museum's own site,806,806,Yes,every work on view with an image,,museoreinasofia.es page-data JSON (room pages and artwork pages)
+34,National Museum in Warsaw,Warsaw,Poland,Live,Wikimedia,2985,0,Capped,"our Wikidata query stopped at its 3,000-row limit (our setting, not Wikidata's); paintings and sculptures with a free image only",,Wikidata + Wikimedia Commons
+35,Belvedere,Vienna,Austria,Not live,Blocked,,,,,bot protection: bot check,
+36,Petit Palais,Paris,France,Live,Museum's own site,294,62,Capped,"nothing marked on view: a sample of 300 paintings, sculpture and drawings",,parismuseescollections.paris.fr (public website pages)
+37,Louvre Abu Dhabi,Abu Dhabi,United Arab Emirates,Not live,Blocked,,,,,bot protection: Cloudflare; its API needs a token embedded in the site's code,
+38,National Museum of Western Art,Tokyo,Japan,Live,Wikimedia,197,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+39,Art Institute of Chicago,Chicago,United States,Live,Museum's own site,752,244,Partial,paintings on view only,,Art Institute of Chicago API
+40,Guggenheim Museum Bilbao,Bilbao,Spain,Live,Museum's own site,42,42,Yes,every work on view with an image,,guggenheim-bilbao.eus collection work pages (embedded page JSON)
+41,Musée du quai Branly,Paris,France,Live,Wikimedia,88,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+42,Tate Britain,London,United Kingdom,Live,Museum's own site,702,702,Yes,every work on view with an image,,tate.org.uk artwork API (the JSON the artwork pages load; collection page data)
+43,Louis Vuitton Foundation,Paris,France,Not live,Blocked,,,,,"bot protection: Akamai ""Access Denied""",
+44,Musée de l'Orangerie,Paris,France,Live,Wikimedia; Blocked,16,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded","its own site and the Orsay's are behind Cloudflare, so it's from Wikidata (STATUS.md)",Wikidata + Wikimedia Commons
+45,São Paulo Museum of Art,São Paulo,Brazil,Live,Wikimedia,280,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+46,Kelvingrove Art Gallery and Museum,Glasgow City,United Kingdom,Live,Wikimedia,304,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+47,"The Huntington Library, Art Museum, and Botanical Gardens",San Marino,United States,Live,Wikimedia,49,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+48,Museu Picasso,Barcelona,Spain,Live,Museum's own site,2995,2995,Capped,"every work with an image, stopped at 3,000",,museupicassobcn.cat online collection (website pages)
+49,Albertina,Vienna,Austria,Live,Wikimedia,84,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+50,National Gallery of Ireland,Dublin City,Ireland,Live,Wikimedia,1845,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+51,Tel Aviv Museum of Art,Tel Aviv,Israel,Live,Wikimedia,79,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+52,Museum of Fine Arts Boston,Boston,United States,Live,Wikimedia,2504,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+53,İstanbul Modern,Istanbul,Turkey,Not live,Not available,,,,,no collection online: highlights only,
+54,Thyssen-Bornemisza Museum,Madrid,Spain,Live,Museum's own site,731,731,Yes,every work on view with an image,,"museothyssen.org work pages, listed by the site's sitemap"
+55,"National Museum of Art, Architecture and Design",Oslo,Norway,Live,Wikimedia,2647,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+56,Ashmolean Museum,Oxford,United Kingdom,Live,Wikimedia,1153,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+57,Hong Kong Palace Museum,Hong Kong,China,Not live,Not available,,,,,"no collection online: collection still being digitised, not yet online",
+58,Palazzo Pitti,Florence,Italy,Live,Wikimedia,50,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+59,Whitney Museum of American Art,New York City,United States,Live,Museum's own site,80,80,Yes,every work on view with an image,,Whitney open access (GitHub) + whitney.org work pages
+60,Los Angeles County Museum of Art,Los Angeles,United States,Live,Wikimedia,903,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+61,Israel Museum,Jerusalem,Israel,Live,Wikimedia,144,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+62,"Museum of Fine Arts, Houston",Houston,United States,Live,Wikimedia,681,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+63,Museu Nacional d'Art de Catalunya,Barcelona,Spain,Live,Wikimedia,883,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+64,Frederik Meijer Gardens & Sculpture Park,Michigan,United States,Not live,Blocked,,,,,"bot protection (403 to our User-Agent, even for robots.txt)",
+65,The Broad,Los Angeles,United States,Live,Museum's own site,86,86,Yes,every work on view with an image,,www.thebroad.org (collection list and work pages)
+66,Palace of Fine arts,Cuauhtémoc,Mexico,Not live,Not available,,,,,no collection online: no permanent collection (murals only),
+67,Museum of Contemporary Art Australia,New South Wales,Australia,Live,Museum's own site,47,47,Yes,every work on view with an image,,"www.mca.com.au collection JSON (/api/query-artworks/, used by the collection page)"
+68,Pinacoteca de São Paulo,São Paulo,Brazil,Live,Wikimedia,295,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+69,Derby Museum and Art Gallery,Derby,United Kingdom,Live,Wikimedia,193,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+70,National Art Museum of Azerbaijan,Baku,Azerbaijan,Live,Wikimedia,48,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+71,Gemäldegalerie Berlin,Berlin,Germany,Live,Museum's own site,1431,0,Yes,every work with a photo in its online collection (no display status),,search.smb.museum (SMB's collection site: its search JSON and object pages)
+72,Glyptothek,Munich,Germany,Live,Wikimedia,21,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+73,Nationalmuseum,Stockholm,Sweden,Live,Wikimedia,2887,0,Capped,"our Wikidata query stopped at its 3,000-row limit (our setting, not Wikidata's); paintings and sculptures with a free image only",,Wikidata + Wikimedia Commons
+74,Musée Marmottan Monet,Paris,France,Live,Wikimedia,147,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+75,Pergamon Museum,Berlin,Germany,Not live,Not available,,,,,closed,
+76,Munch Museum,Oslo,Norway,Live,Wikimedia,1072,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+77,Academy of Fine Arts Vienna,Vienna,Austria,Live,Wikimedia,97,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+78,"Museum of Fine Arts, Budapest",Budapest,Hungary,Live,Wikimedia,757,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+79,Solomon R. Guggenheim Museum,New York City,United States,Live,Museum's own site,92,92,Yes,every work on view with an image,,"guggenheim.org Collection Online (WordPress REST API, artwork post type)"
+80,National Museum of Women in the Arts,"Washington, D.C.",United States,Live,Wikimedia,31,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+81,Ca' d'Oro,Venice,Italy,Live,Wikimedia,36,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+82,Hamburger Kunsthalle,Hamburg,Germany,Live,Wikimedia,433,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+83,J. Paul Getty Museum,Los Angeles,United States,Live,Wikimedia,492,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+84,Royal Academy of Arts,London,United Kingdom,Live,Wikimedia,403,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+85,Städel Museum,Frankfurt,Germany,Live,Wikimedia,1077,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+86,Royal Museums of Fine Arts of Belgium,Brussels,Belgium,Live,Wikimedia,919,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+87,Azerbaijan Carpet Museum,Baku,Azerbaijan,Live,Museum's own site,617,617,Yes,every work with a photo in its online collection (no display status),,azcarpet.culture.az/api/site (the JSON API behind azcarpetmuseum.az)
+88,Altes Museum,Berlin,Germany,Live,Museum's own site,2997,2997,Capped,"SMB collection objects with images, stopped at 3,000",,search.smb.museum (SMB's collection site: its search JSON and object pages)
+89,Moderna Museet,Stockholm,Sweden,Live,Wikimedia,37,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+90,Czartoryski Museum,Kraków,Poland,Live,Wikimedia,62,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+91,Frida Kahlo Museum,Mexico City,Mexico,Not live,Not available,,,,,no collection online: only Google Arts & Culture,
+92,Kumu,Tallinn,Estonia,Not live,Blocked,,,,,robots.txt says no: digikogu.ekm.ee disallows /static (every image); MuIS disallows /*/*; Wikidata has only 4 works with an image (the minimum is 20),
+93,Bildmuseet,Umeå,Sweden,Not live,Not available,,,,,no collection online: nothing found / highlights only / no permanent collection,
+94,Detroit Institute of Arts,Detroit,United States,Live,Wikimedia,2211,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+95,Hungarian National Gallery,Budapest,Hungary,Live,Wikimedia,571,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+96,Isabella Stewart Gardner Museum,Boston,United States,Live,Wikimedia,338,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+97,Turkish and Islamic Arts Museum,Fatih,Turkey,Not live,Not available,,,,,no collection online: nothing found (only manuscripts catalogue planned on yek.gov.tr),
+98,Groeningemuseum,Bruges,Belgium,Live,Wikimedia,714,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+99,Wallace Collection,London,United Kingdom,Live,Wikimedia,654,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+100,Royal Academy of Fine Arts of San Fernando,Madrid,Spain,Live,Wikimedia,165,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+101,Musée Jacquemart-André,Paris,France,Live,Wikimedia,44,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+102,Tehran Museum of Contemporary Art,Tehran,Iran,Live,Museum's own site,462,462,Yes,every work with a photo in its online collection (no display status),,tmoca.com WordPress REST API (works post type)
+103,Galleria dell'Accademia,Florence,Italy,Live,Wikimedia,50,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+104,Neue Nationalgalerie,Berlin,Germany,Live,Museum's own site,2250,1703,Yes,every work with a photo in its online collection (no display status),,search.smb.museum (SMB's collection site: its search JSON and object pages)
+105,Kunstmuseum Basel,Basel,Switzerland,Live,Wikimedia,453,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+106,Ca' Rezzonico,Venice,Italy,Live,Wikimedia,156,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+107,Museum of Islamic Art,Doha,Qatar,Live,Museum's own site,438,438,Yes,every work on view with an image,,"collections.qm.org.qa (Qatar Museums' collection site: search pages, __NUXT_DATA__)"
+108,Kiasma,Helsinki,Finland,Not live,Not available; Licensing,,,,,"nothing to download: the Finnish National Gallery's open data has no images of its works; its works are in copyright, so the open data has no images (agent 1's notes)",
+109,MAK – Museum of Applied Arts,Vienna,Austria,Not live,Blocked,,,,,bot protection (Other firewalls and checks): Sucuri firewall; Wikidata has only 6 works with an image (the minimum is 20),
+110,The Morgan Library & Museum,New York City,United States,Not live,Blocked,,,,,bot protection: Cloudflare,
+111,Mauritshuis,The Hague,Netherlands,Live,Wikimedia,855,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+112,Galleria Borghese,Rome,Italy,Live,Wikimedia,154,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+113,Brooklyn Museum,New York City,United States,Live,Wikimedia; Needs key or token,900,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",its API needs a key you'd register for; that would add works (BLOCKED.md),Wikidata + Wikimedia Commons
+114,Capitoline Museums,Rome,Italy,Live,Wikimedia,160,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+115,National Gallery Prague,Prague,Czech Republic,Live,Wikimedia,1317,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+116,Chester Beatty Library,Dublin,Ireland,Live,Museum's own site,3000,3000,Capped,"an even spread of 3,000 of its 4,597 online records",,"viewer.cbl.ie (Chester Beatty Online Collections, Goobi viewer IIIF API)"
+117,Calouste Gulbenkian Museum,Lisbon,Portugal,Live,Wikimedia,111,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+118,Stedelijk Museum Amsterdam,Amsterdam,Netherlands,Live,Wikimedia,159,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+119,Musée Picasso,Paris,France,Live,Wikimedia,26,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+120,Dalí Theatre and Museum,Figueres,Spain,Live,Museum's own site,1241,1241,Yes,every work with a photo in its online collection (no display status),,www.salvador-dali.org online collection (server-rendered list pages)
+121,Museum of Fine Arts Ghent (MSK),Ghent,Belgium,Live,Wikimedia,1289,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+122,Apsley House,London,United Kingdom,Live,Wikimedia,194,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+123,Denver Art Museum,Denver,United States,Live,Wikimedia,131,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+124,Leopold Museum,Vienna,Austria,Live,Wikimedia,97,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+125,Baku Museum of Modern Art,Baku,Azerbaijan,Not live,Not available,,,,,no collection online: nothing found,
+126,Design Museum Holon,Holon,Israel,Not live,Not available,,,,,no collection online: nothing found (exhibition-led museum),
+127,Palazzo Grassi,Venice,Italy,Not live,Not available,,,,,nothing to download: Pinault Collection publishes exhibition pages only,
+128,Art Museum of Estonia,Tallinn,Estonia,Not live,Blocked,,,,,robots.txt says no: same; Wikidata has only 6 works with an image (the minimum is 20),
+129,Tartu Art Museum,Tartu,Estonia,Not live,Blocked,,,,,robots.txt says no: MuIS only,
+130,Musée Rodin,Paris,France,Live,Wikimedia,36,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+131,Salar Jung Museum,Hyderabad,India,Live,Wikimedia,46,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+132,The Nelson-Atkins Museum of Art,Kansas City,United States,Live,Wikimedia,165,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+133,Rubenshuis,Antwerp,Belgium,Live,Wikimedia,137,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+134,Odesa Fine Arts Museum,Odesa,Ukraine,Not live,Not available,,,,,no collection online: nothing found,
+135,Gemäldegalerie Alte Meister,Dresden,Germany,Not live,Blocked,,,,,bot protection (Other firewalls and checks): Dresden SKD; Wikidata has only 9 works with an image (the minimum is 20),
+136,San Francisco Museum of Modern Art,San Francisco,United States,Live,Wikimedia,22,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+137,Gallerie dell'Accademia,Venice,Italy,Live,Wikimedia,357,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+138,Minneapolis Institute of Art,Minneapolis,United States,Live,Wikimedia,1357,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+139,"National Museum of Fine Arts, Argentina",Buenos Aires,Argentina,Live,Wikimedia,737,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+140,Dulwich Picture Gallery,Dulwich,United Kingdom,Live,Wikimedia,648,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+141,Walters Art Museum,Baltimore,United States,Live,Wikimedia,580,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+142,Gothenburg Museum of Art,Gothenburg,Sweden,Live,Wikimedia,450,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+143,Herzog Anton Ulrich Museum,Brunswick,Germany,Live,Wikimedia,221,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+144,National Gallery of Slovenia,Ljubljana,Slovenia,Live,Wikimedia,136,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+145,The Cloisters,New York City,United States,Live,Museum's own site,2297,0,Yes,every work on view with an image (35 images failed),,Met Collection API; images from the Met Open Access mirror (Google Cloud public datasets)
+146,Irish Museum of Modern Art,Dublin,Ireland,Live,Museum's own site,102,102,Yes,every work on view with an image,,"imma.ie (collection list with the site's 'On display' filter, and work pages)"
+147,Art Museum of Georgia,Tbilisi,Georgia,Not live,Not available,,,,,no collection online: nothing found,
+148,Philadelphia Museum of Art,Philadelphia,United States,Live,Wikimedia,1072,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+149,Pinacoteca di Brera,Milan,Italy,Live,Wikimedia,214,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+150,Montreal Museum of Fine Arts,Montreal,Canada,Live,Wikimedia,183,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+151,Slovak National Gallery,Bratislava,Slovakia,Live,Wikimedia,2441,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+152,Baltimore Museum of Art,Baltimore,United States,Live,Wikimedia,117,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+153,Sorolla Museum,Madrid,Spain,Live,Wikimedia,55,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+154,Niterói Contemporary Art Museum,Niterói,Brazil,Not live,Not available,,,,,no collection online: nothing found,
+155,Museo dell'Opera del Duomo,Florence,Italy,Live,Wikimedia,46,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+156,Scrovegni Chapel,Padua,Italy,Not live,Not available,,,,,"no collection online: Fresco cycle, no catalogue",
+157,MACBA Barcelona Museum of Contemporary Art,Barcelona,Spain,Not live,Held or deferred,,,,,held for your call: collection search only answers after JavaScript sets a cookie; Wikidata has only 5 works with an image (the minimum is 20),
+158,Ny Carlsberg Glyptotek,Copenhagen,Denmark,Live,Wikimedia,116,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+159,Musée d'art moderne de Paris,Paris,France,Live,Museum's own site,299,297,Capped,"nothing marked on view: a sample of 300 paintings, sculpture and drawings",,parismuseescollections.paris.fr (public website pages)
+160,Bode Museum,Berlin,Germany,Live,Museum's own site,2145,1380,Yes,every work with a photo in its online collection (no display status),,search.smb.museum (SMB's collection site: its search JSON and object pages)
+161,Alte Nationalgalerie,Berlin,Germany,Live,Museum's own site,1970,151,Yes,every work with a photo in its online collection (no display status),,search.smb.museum (SMB's collection site: its search JSON and object pages)
+162,Alte Pinakothek,Munich,Germany,Live,Museum's own site,716,716,Yes,every work on view with an image,,sammlung.pinakothek.de search API and artwork pages (the site's own JSON / pages)
+163,Yale University Art Gallery,New Haven,United States,Live,Wikimedia,1791,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+164,Berlinische Galerie,Berlin,Germany,Live,Wikimedia,246,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+165,Pennsylvania Academy of the Fine Arts,Philadelphia,United States,Live,Wikimedia,124,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+166,Norton Simon Museum,Pasadena,United States,Live,Wikimedia,248,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+167,National Museum in Wrocław,Wrocław,Poland,Live,Wikimedia,198,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+168,Kunstmuseum Bern,Bern,Switzerland,Live,Wikimedia,106,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+169,Kimbell Art Museum,Fort Worth,United States,Live,Wikimedia,112,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+170,National Museum of Art of Romania,Bucharest,Romania,Live,Wikimedia,123,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+171,Bilbao Fine Arts Museum,Bilbao,Spain,Live,Wikimedia,112,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+172,Chilean National Museum of Fine Arts,Santiago,Chile,Live,Wikimedia,38,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+173,National Art Gallery of Bulgaria,Sofia,Bulgaria,Not live,Not available,,,,,no collection online: highlights only,
+174,Museum of Bad Art,Boston,United States,Not live,Not available,,,,,nothing to download: works shown only in title-less sliders,
+175,"Museum of Contemporary Art, Los Angeles",Los Angeles,United States,Live,Museum's own site,104,104,Yes,every work on view with an image,,www.moca.org (collection list and artwork pages)
+176,Museum of Cycladic Art,Athens,Greece,Live,Museum's own site,773,773,Yes,every work with an image in that source,,https://collections.cycladic.gr (eMuseum JSON export of the object list)
+177,Kunstmuseum Liechtenstein,Vaduz,Liechtenstein,Not live,Held or deferred,,,,,held for your call: zetcom: the image server answers 403 to direct requests (hotlink protection); Wikidata has only 4 works with an image (the minimum is 20),
+178,Moomin Museum,Tampere,Finland,Not live,Not available,,,,,no collection online: nothing found,
+179,Museum of Modern Art of Republika Srpska,Banja Luka,Bosnia and Herzegovina,Not live,Not available,,,,,no collection online: nothing found,
+180,Museum of Far Eastern Antiquities,Stockholm,Sweden,Not live,Site down,,,,,site down or not answering: resets the connection. Retry,
+181,Kunsthaus Graz,Graz,Austria,Not live,Not available,,,,,no collection online: no permanent collection,
+182,Islamic Arts Museum Malaysia,Kuala Lumpur,Malaysia,Not live,Not available,,,,,no collection online: nothing found (library OPAC only),
+183,Birmingham Museum and Art Gallery,Birmingham,United Kingdom,Not live,Blocked,,,,,robots.txt says no: its image system disallows everything; Wikidata has only 18 works with an image (the minimum is 20),
+184,Cleveland Museum of Art,Cleveland,United States,Live,Museum's own site,428,0,Partial,paintings on view only,,Cleveland Museum of Art Open Access API
+185,Ateneum,Helsinki,Finland,Live,Museum's own site; Licensing,284,0,Partial,"works on view, but 388 of them have no image in the open data (in copyright)",388 works on view have no image in the open data (in copyright),Finnish National Gallery open data: full object dump (kokoelma.kansallisgalleria.fi/api/v1/objects)
+186,Fundació Joan Miró,Barcelona,Spain,Not live,Blocked,,,,,bot protection (Cloudflare challenge); Wikidata has only 5 works with an image (the minimum is 20),
+187,National Gallery of Australia,Canberra,Australia,Live,Wikimedia,97,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+188,Statens Museum for Kunst,Copenhagen,Denmark,Live,Museum's own site,911,508,Yes,every work on view with an image,,SMK Open API
+189,Manchester Art Gallery,Manchester,United Kingdom,Live,Wikimedia,1062,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+190,Buffalo AKG Art Museum,Buffalo,United States,Live,Wikimedia,210,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+191,Kunsthalle Bremen,Berlin,Germany,Live,Wikimedia,160,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+192,Lady Lever Art Gallery,Wirral,United Kingdom,Live,Wikimedia,245,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+193,Brücke Museum,Berlin,Germany,Live,Wikimedia,34,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+194,New Museum,New York City,United States,Not live,Not available,,,,,no collection online: nothing found / highlights only / no permanent collection,
+195,"Museum of Contemporary Art, Belgrade",New Belgrade,Serbia,Not live,Not available,,,,,no collection online: highlights only,
+196,Parthenon,Nashville,United States,Not live,Not available,,,,,"no collection online: nothing found (small Cowan collection, ~63 paintings)",
+197,Racławice Panorama,Wrocław,Poland,Not live,Not available,,,,,no collection online: Single panorama painting,
+198,National Art Museum of China,Beijing,China,Not live,Site down,,,,,site down or not answering: namoc.org doesn't resolve from here; Wikidata has only 1 work with an image (the minimum is 20),
+199,Millesgården,Stockholm (Lidingö),Sweden,Not live,Not available,,,,,no collection online: nothing found,
+200,Lviv National Museum,Lviv,Ukraine,Not live,Not available,,,,,"nothing to download: only 15 objects on museum-digital, none usable; Wikidata has only 4 works with an image (the minimum is 20)",
+201,Nara National Museum,Nara,Japan,Not live,Needs key or token,,,,,needs a key or token: ColBase; Wikidata has only 5 works with an image (the minimum is 20),
+202,Hirshhorn Museum and Sculpture Garden,"Washington, D.C.",United States,Live,Wikimedia,51,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+203,Guimet Museum,Paris,France,Live,Wikimedia,64,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+204,Fitzwilliam Museum,Cambridge,United Kingdom,Live,Wikimedia,1249,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+205,Cappella Sansevero,Naples,Italy,Not live,Not available,,,,,no collection online: nothing found (single chapel),
+206,Kröller-Müller Museum,Otterlo,Netherlands,Live,Wikimedia,409,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+207,Museo di Capodimonte,Naples,Italy,Live,Wikimedia,256,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+208,Bargello National Museum,Florence,Italy,Live,Wikimedia,20,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+209,Museum Folkwang,Essen,Germany,Live,Wikimedia,89,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+210,Kunstmuseum Den Haag,The Hague,Netherlands,Live,Wikimedia,354,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+211,Museum of Fine Arts of Lyon,Lyon,France,Live,Wikimedia,357,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+212,The Phillips Collection,"Washington, D.C.",United States,Live,Wikimedia,288,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+213,Barnes Foundation,Merion Station,United States,Live,Wikimedia,509,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+214,Lenbachhaus,Munich,Germany,Live,Wikimedia,428,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+215,Galleria Sabauda,Turin,Italy,Live,Wikimedia,79,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+216,National Gallery of Athens,Athens,Greece,Live,Wikimedia,113,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+217,Punta della Dogana,Venice,Italy,Not live,Not available,,,,,nothing to download: Pinault Collection publishes exhibition pages only,
+218,Neue Pinakothek,Munich,Germany,Not live,Not available,,,,,closed,
+219,Louisiana Museum of Modern Art,Humlebæk,Denmark,Not live,Not available,,,,,nothing to download: Kunstindeks Danmark has no images; Wikidata has only 1 work with an image (the minimum is 20),
+220,The Frick Collection,New York City,United States,Live,Wikimedia; Blocked,145,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded","robots.txt forbids image downloads, so it's from Wikidata (STATUS.md)",Wikidata + Wikimedia Commons
+221,Smithsonian American Art Museum,"Washington, D.C.",United States,Live,Wikimedia,2675,0,Capped,"our Wikidata query stopped at its 3,000-row limit (our setting, not Wikidata's); paintings and sculptures with a free image only",,Wikidata + Wikimedia Commons
+222,Kunsthaus Zürich,Zurich,Switzerland,Live,Wikimedia,1098,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+223,Art Gallery of Ontario,Toronto,Canada,Live,Wikimedia,96,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+224,National Gallery of Canada,Ottawa,Canada,Live,Wikimedia,319,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+225,Museum Boijmans Van Beuningen,Rotterdam,Netherlands,Live,Wikimedia,1512,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+226,Art Gallery of South Australia,Adelaide,Australia,Live,Wikimedia,215,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+227,Germanisches Nationalmuseum,Nuremberg,Germany,Live,Wikimedia,717,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+228,"Multimedia Art Museum, Moscow",Moscow,Russia,Not live,Site down,,,,,site down or not answering: goskatalog.ru and opendata.mkrf.ru time out,
+229,M. H. de Young Memorial Museum,San Francisco,United States,Live,Wikimedia,20,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+230,Kyoto National Museum,Kyoto,Japan,Not live,Needs key or token,,,,,needs a key or token: ColBase API key embedded in its code; Wikidata has only 13 works with an image (the minimum is 20),
+231,Louvre-Lens,Lens,France,Live,Museum's own site,66,66,Yes,paintings and sculpture on display (listed via Wikidata's Louvre IDs),,"collections.louvre.fr object JSON, listed via Wikidata P9394"
+232,National Gallery of Modern Art,New Delhi,India,Live,Wikimedia,27,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+233,Carnegie Museum of Art,Pittsburgh,United States,Live,Wikimedia,145,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+234,Museum der bildenden Künste,Leipzig,Germany,Live,Wikimedia,213,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+235,National Museum in Poznań,Poznań,Poland,Live,Wikimedia,200,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+236,Museo Nacional de Arte,Cuauhtémoc,Mexico,Live,Wikimedia,167,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+237,Sursock Museum,Beirut,Lebanon,Not live,Not available,,,,,no collection online: highlights only,
+238,Berggruen Museum,Berlin,Germany,Not live,Not available,,,,,nothing to download: SMB's Nationalgalerie records don't say which site a work belongs to,
+239,Neue Galerie,New York City,United States,Live,Wikimedia,16,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+240,Walker Art Center,Minneapolis,United States,Not live,Site down,,,,,site down or not answering: every page redirects to itself; Wikidata has only 5 works with an image (the minimum is 20),
+241,Singapore Art Museum,Bras Basah,Singapore,Not live,Needs key or token,,,,,needs a key or token: Roots.sg API key and CSRF token from the page script,
+242,Sakıp Sabancı Museum,Istanbul,Turkey,Live,Museum's own site,1352,1352,Yes,every work with a photo in its online collection (no display status),,digitalssm.org (CONTENTdm web services + IIIF images)
+243,Ankara Painting and Sculpture Museum,Altındağ,Turkey,Not live,Not available,,,,,no collection online: nothing found,
+244,Mumok,Vienna,Austria,Not live,Blocked,,,,,bot protection (Other firewalls and checks): Sucuri firewall; Wikidata has only 2 works with an image (the minimum is 20),
+245,Mikkel Museum,Tallinn,Estonia,Not live,Blocked,,,,,robots.txt says no: same,
+246,Carpet Museum of Iran,Tehran,Iran,Not live,Not available,,,,,no collection online: nothing found,
+247,Indianapolis Museum of Art,Indianapolis,United States,Live,Wikimedia,852,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+248,National Portrait Gallery,"Washington, D.C.",United States,Live,Wikimedia,526,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+249,Château de Montsoreau-Museum of Contemporary Art,Montsoreau,France,Not live,Not available,,,,,no collection online: nothing found,
+250,Peggy Guggenheim Collection,Venice,Italy,Live,Museum's own site,200,200,Yes,every work on view with an image,,guggenheim-venice.it collection pages (/en/art/works/ list and work pages)
+251,National Museum of African Art,"Washington, D.C.",United States,Live,Museum's own site; Licensing,18,0,Partial,"works on view in Smithsonian Open Access, which holds only CC0 records",Smithsonian Open Access holds only CC0 records,Smithsonian Open Access (EDAN metadata on S3) + ids.si.edu images
+252,National Museum Cardiff,Cardiff,United Kingdom,Live,Wikimedia,626,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+253,Musée de Cluny,Paris,France,Live,Wikimedia,23,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+254,Dallas Museum of Art,Dallas,United States,Live,Wikimedia,417,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+255,Freer Gallery of Art,"Washington, D.C.",United States,Live,Wikimedia,153,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+256,Museo Picasso Málaga,Málaga,Spain,Not live,Blocked,,,,,robots.txt turns away AI crawlers: everyone else allowed,
+257,Getty Villa,Los Angeles,United States,Live,Museum's own site,1069,0,Yes,every work on view with an image,,Getty Museum collection Linked Art API (data.getty.edu: SPARQL + object JSON-LD) + IIIF images
+258,MAXXI,Rome,Italy,Not live,Not available,,,,,no collection online: highlights only (Google Arts & Culture),
+259,Garage Center for Contemporary Culture,Moscow,Russia,Live,Museum's own site,432,432,Yes,every work with a photo in its online collection (no display status),,"garagemca.org collection catalogue (work pages /en/collection/catalogue/CT<n>, embedded JSON)"
+260,The National Museum of Modern Art,Tokyo,Japan,Live,Wikimedia,40,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+261,Musée Fabre,Montpellier,France,Live,Wikimedia,552,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+262,Harvard Art Museums,Cambridge,United States,Live,Wikimedia,1910,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+263,Auckland Art Gallery,Auckland,New Zealand,Live,Wikimedia,479,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+264,National Gallery of Kosovo,Pristina,Kosovo,Not live,Not available,,,,,no collection online: nothing found,
+265,Staatsgalerie Stuttgart,Stuttgart,Germany,Live,Wikimedia,235,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+266,Wadsworth Atheneum Museum of Art,Hartford,United States,Live,Wikimedia,148,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+267,Museum Mayer van den Bergh,Antwerp,Belgium,Live,Wikimedia,216,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+268,Foundation E.G. Bührle Collection,Zurich,Switzerland,Live,Wikimedia,157,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+269,Artizon Museum,Tokyo,Japan,Live,Wikimedia,90,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+270,Honolulu Museum of Art,Honolulu,United States,Live,Wikimedia,107,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+271,Listasavn Føroya,Tórshavn,Faroe Islands,Not live,Blocked,,,,,"robots.txt says no: /upload/, where every image is, is disallowed",
+272,National Museum of Decorative Arts,Buenos Aires,Argentina,Not live,Not available,,,,,no collection online: only Google Arts & Culture,
+273,Miho Museum,Kōka-shi,Japan,Not live,Not available,,,,,no collection online: nothing found,
+274,Mimara Museum,Zagreb,Croatia,Not live,Not available,,,,,no collection online: nothing found,
+275,21st Century Museum of Contemporary Art,Kanazawa,Japan,Live,Museum's own site,884,884,Capped,"1,500 of its 3,916 records read (cap for the slow server); 884 had a usable image",,jmapps.ne.jp/kanazawa21_2 (the museum's collection database on jmapps: list and record pages)
+276,State Art Museum of Uzbekistan,Tashkent,Uzbekistan,Not live,Not available,,,,,no collection online: nothing found,
+277,American Folk Art Museum,New York City,United States,Not live,Blocked,,,,,bot protection: 403 to our User-Agent; 30 s crawl delay,
+278,Albrecht Dürer's House,Nuremberg,Germany,Not live,Not available,,,,,no collection online: nothing found (house museum),
+279,International Center of Photography,New York City,United States,Live,Museum's own site,2969,2969,Capped,"3,000 sampled from the 54,808 objects in its sitemap",,icp.org archive object pages (Drupal; sitemap.xml)
+280,Albertinum,Dresden,Germany,Not live,Blocked,,,,,"bot protection (Other firewalls and checks): Dresden SKD: proof-of-work page, and robots.txt turns away Anthropic's crawlers; Wikidata has only 1 work with an image (the minimum is 20)",
+281,Dalí Paris,Paris,France,Not live,Not available,,,,,no collection online: highlights only,
+282,Triennale di Milano,Milan,Italy,Live,Shared catalogue,358,358,Yes,every work with a photo in its online collection (no display status),,Lombardia Beni Culturali (lombardiabeniculturali.it): institute work lists and record pages
+283,Seattle Art Museum,Seattle,United States,Live,Wikimedia,42,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+284,Musée des Arts Décoratifs,Paris,France,Live,Wikimedia,71,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+285,Milwaukee Art Museum,Milwaukee,United States,Live,Wikimedia,113,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+286,Museo Correr,Venice,Italy,Live,Wikimedia,75,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+287,Medici Chapels,Florence,Italy,Not live,Blocked,,,,,bot protection (Other firewalls and checks): catalogo.cultura.gov.it: proof-of-work page (Anubis); Wikidata has only 6 works with an image (the minimum is 20),
+288,Toledo Museum of Art,Toledo,United States,Live,Wikimedia,310,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+289,Galleria Nazionale d'Arte Moderna e Contemporanea di Roma,Rome,Italy,Live,Wikimedia,96,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+290,Walker Art Gallery,Liverpool,United Kingdom,Live,Wikimedia,1512,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+291,Latvian National Museum of Art,Riga,Latvia,Live,Wikimedia,47,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+292,Rembrandt House Museum,Amsterdam,Netherlands,Live,Wikimedia,24,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+293,Galleria Nazionale d'Arte Antica,Rome,Italy,Live,Wikimedia,143,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+294,Museo dell'Opera Metropolitana del Duomo,Siena,Italy,Not live,Not available,,,,,no collection online: nothing found,
+295,Belarusian National Arts Museum,Minsk,Belarus,Live,Wikimedia,148,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+296,Museum Ludwig,Cologne,Germany,Live,Wikimedia,135,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+297,Princeton Art Museum,Princeton,United States,Live,Wikimedia,850,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+298,Staatliche Kunsthalle Karlsruhe,Karlsruhe,Germany,Live,Wikimedia,1276,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+299,Courtauld Gallery,London,United Kingdom,Live,Wikimedia,378,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+300,High Museum of Art,Atlanta,United States,Live,Wikimedia,154,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+301,North Carolina Museum of Art,Raleigh,United States,Live,Wikimedia,115,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+302,Salvador Dalí Museum,St. Petersburg,United States,Not live,Site down,,,,,site down or not answering: collection archive times out,
+303,Ohara Museum of Art,Kurashiki,Japan,Live,Wikimedia,48,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+304,Hakone Open-Air Museum,Hakone,Japan,Not live,Not available,,,,,nothing to download: SHŪZŌ has none of its works with an image; Wikidata has only 1 work with an image (the minimum is 20),
+305,Queens Museum,New York City,United States,Not live,Not available,,,,,no collection online: nothing found (only World's Fair highlight records via MCNY project),
+306,Rodin Museum,Philadelphia,United States,Not live,Blocked,,,,,"robots.txt turns away AI crawlers: the object pages are fine, but every image is on iiif.micr.io, which turns away AI crawlers",
+307,Museum of Latin American Art of Buenos Aires,Buenos Aires,Argentina,Live,Museum's own site,195,195,Yes,every work on view with an image,,"coleccion.malba.org.ar (CollectiveAccess/Pawtucket: works browse, exhibition facet, object pages)"
+308,Museum of Islamic Art,Berlin,Germany,Not live,Not available,,,,,closed,
+309,Mudam,Luxembourg,Luxembourg,Live,Museum's own site,945,945,Yes,every work with a photo in its online collection (no display status),,mudam.com collection pages (/explore/collection and the artist pages /collection/<artist>)
+310,National Art Gallery of Albania,Tirana,Albania,Not live,Not available,,,,,no collection online: nothing found,
+311,The Museum for Islamic Art,Jerusalem,Israel,Not live,Not available,,,,,no collection online: nothing found,
+312,Museum of Contemporary Art Skopje,Skopje,North Macedonia,Not live,Not available,,,,,no collection online: nothing found,
+313,Croatian Museum of Contemporary Art,Zagreb,Croatia,Not live,Not available,,,,,no collection online: nothing found,
+314,The Aga Khan Museum,Toronto,Canada,Live,Museum's own site,717,717,Yes,every work with a photo in its online collection (no display status),,collections.agakhanmuseum.org (collection index pages and /collection/artifact/<slug> pages)
+315,Galerie Neue Meister,Dresden,Germany,Not live,Blocked,,,,,bot protection (Other firewalls and checks): Dresden SKD; Wikidata has only 7 works with an image (the minimum is 20),
+316,Poltava Art Museum,Poltava,Ukraine,Not live,Not available,,,,,no collection online: nothing found,
+317,Oscar Niemeyer Museum,Curitiba,Brazil,Not live,Held or deferred,,,,,deferred: doable but fiddly: Memória Paraná's catalogue is a JavaScript app; Wikidata has only 5 works with an image (the minimum is 20),
+318,Prince Eugens Waldemarsudde,Stockholm,Sweden,Live,Museum's own site,197,197,Yes,every work on view with an image,,https://collection-pew.zetcom.net (zetcom Collections Online: the site's Solr search backend)
+319,Bashkir State Art Museum (Nesterov Museum),Ufa,Russia,Not live,Site down,,,,,site down or not answering: Goskatalog; Wikidata has only 9 works with an image (the minimum is 20),
+320,Marrakech Museum,Marrakech,Morocco,Not live,Not available,,,,,no collection online: nothing found,
+321,Asian Civilisations Museum,Singapore,Singapore,Not live,Needs key or token,,,,,needs a key or token: Roots.sg,
+322,Tate Liverpool,Liverpool,United Kingdom,Not live,Not available,,,,,closed,
+323,Virginia Museum of Fine Arts,Richmond,United States,Live,Wikimedia,171,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+324,Pinakothek der Moderne,Munich,Germany,Live,Museum's own site,13,13,Partial,"works on display, but the museum withholds most images",,sammlung.pinakothek.de search API and artwork pages (the site's own JSON / pages)
+325,Palazzo Ducale Mantua,Mantua,Italy,Live,Wikimedia,23,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+326,Nantes Museum of Arts,Nantes,France,Live,Wikimedia,214,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+327,Condé Museum,Chantilly,France,Live,Wikimedia,691,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+328,Cincinnati Art Museum,Cincinnati,United States,Live,Wikimedia,342,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+329,Hamburger Bahnhof,Berlin,Germany,Live,Museum's own site,14,12,Yes,the SMB records tagged Hamburger Bahnhof (only 14),,search.smb.museum (SMB's collection site: its search JSON and object pages)
+330,Centre Pompidou-Metz,Metz,France,Not live,Not available,,,,,no collection online: No permanent collection (shows loans from Centre Pompidou),
+331,National Gallery of Armenia,Yerevan,Armenia,Live,Wikimedia,234,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+332,Royal Museum of Fine Arts Antwerp,Antwerp,Belgium,Live,Wikimedia,2135,0,Capped,"our Wikidata query stopped at its 3,000-row limit (our setting, not Wikidata's); paintings and sculptures with a free image only",,Wikidata + Wikimedia Commons
+333,Scottish National Gallery of Modern Art,Edinburgh,United Kingdom,Not live,Blocked,,,,,bot protection (Cloudflare challenge); Wikidata has only 9 works with an image (the minimum is 20),
+334,Museum Barberini,Potsdam,Germany,Live,Wikimedia,75,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+335,Gallery of Modern Art,Glasgow City,United Kingdom,Not live,Held or deferred,,,,,held for your call: Glasgow Museums' site needs JavaScript-set session cookies; Art UK is behind Cloudflare,
+336,Scottish National Portrait Gallery,Edinburgh,United Kingdom,Live,Wikimedia; Blocked,24,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded","its own site blocks us, so it's from Wikidata (BLOCKED.md)",Wikidata + Wikimedia Commons
+337,Centraal Museum,Utrecht,Netherlands,Live,Wikimedia,1018,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+338,John and Mable Ringling Museum of Art,Sarasota,United States,Live,Wikimedia,70,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+339,Clark Art Institute,Massachusetts,United States,Live,Wikimedia,473,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+340,Liechtenstein Museum,Vienna,Austria,Live,Wikimedia,186,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+341,Museu de Belles Arts de València,Valencia,Spain,Live,Wikimedia,165,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+342,Lázaro Galdiano Museum,Madrid,Spain,Live,Wikimedia,119,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+343,Kunsthalle Mannheim,Mannheim,Germany,Live,Wikimedia,50,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+344,Museum Ordrupgaard,Copenhagen (Gentofte),Denmark,Live,Wikimedia,78,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+345,Hammer Museum,Los Angeles,United States,Live,Wikimedia,47,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+346,Fondation Cartier pour l'art contemporain,Paris,France,Not live,Not available,,,,,no collection online: artist pages only,
+347,Sinebrychoff Art Museum,Helsinki,Finland,Live,Museum's own site; Licensing,610,0,Partial,"works on view, but 45 of them have no image in the open data (in copyright)",45 works on view have no image in the open data (in copyright),Finnish National Gallery open data: full object dump (kokoelma.kansallisgalleria.fi/api/v1/objects)
+348,Museum of Modern Art in Warsaw,Warsaw,Poland,Not live,Blocked,,,,,robots.txt says no: every image is on an API host that disallows everything; Wikidata has only 1 work with an image (the minimum is 20),
+349,PinchukArtCentre,Kyiv,Ukraine,Not live,Not available,,,,,"no collection online: nothing found (exhibition-led, no public collection catalogue)",
+350,Museum of African Art,Belgrade,Serbia,Not live,Not available,,,,,no collection online: nothing found,
+351,Tikotin Museum of Japanese Art,Haifa,Israel,Not live,Site down,,,,,site down or not answering: Keysoft portal times out,
+352,Reykjavik Art Museum,Reykjavík,Iceland,Live,Museum's own site,3000,3000,Capped,"3,000 of the 8,515 works in its collection",,"listasafnreykjavikur.is Safneign (collection list pages, embedded JSON)"
+353,Vietnam National Museum of Fine Arts,Hanoi,Vietnam,Not live,Not available,,,,,no collection online: nothing found (virtual tours / online exhibitions only),
+354,Ariana Museum,Geneva,Switzerland,Not live,Held or deferred,,,,,held for your call: JavaScript and cookie redirect wall; the old Geneva database answers 503,
+355,Asian Art Museum of San Francisco,San Francisco,United States,Not live,Blocked,,,,,"bot protection (403 to our User-Agent, even for robots.txt): eMuseum; robots.txt also asks for a 30 s crawl delay; Wikidata has only 5 works with an image (the minimum is 20)",
+356,Ivano-Frankivsk Regional Art Museum,Ivano-Frankivsk,Ukraine,Not live,Not available,,,,,no collection online: nothing found,
+357,National Gallery of Iceland,Reykjavík,Iceland,Not live,Held or deferred,,,,,deferred: doable but fiddly: the work list loads only through the site's own zetcom proxy; Wikidata has only 1 work with an image (the minimum is 20),
+358,Portland Art Museum,Portland,United States,Live,Wikimedia,58,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+359,Benaki Museum,Athens,Greece,Live,Wikimedia,49,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+360,Beyeler Foundation,Riehen,Switzerland,Live,Wikimedia,47,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+361,Accademia Carrara,Bergamo,Italy,Live,Wikimedia,101,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+362,ARoS Aarhus Kunstmuseum,Aarhus,Denmark,Live,Wikimedia,51,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+363,Wallraf–Richartz Museum,Cologne,Germany,Live,Wikimedia,709,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+364,Groninger Museum,Groningen,Netherlands,Live,Wikimedia,939,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+365,"Museum of Contemporary Art, Chicago",Chicago,United States,Live,Museum's own site,24,24,Yes,24 of 29 works on view; the other 5 have no photo,,mcachicago.org collection explorer (On View filter) and object pages
+366,Kenwood House,London,United Kingdom,Live,Wikimedia,235,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+367,Galleria Doria Pamphilj,Rome,Italy,Live,Wikimedia,45,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+368,Saint Louis Art Museum,St. Louis,United States,Live,Wikimedia,463,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+369,Renwick Gallery,"Washington, D.C.",United States,Live,Museum's own site; Licensing,66,0,Partial,Smithsonian Open Access (CC0 records only); none marked on view,Smithsonian Open Access holds only CC0 records,Smithsonian Open Access (EDAN metadata on S3) + ids.si.edu images
+370,Frans Hals Museum,Haarlem,Netherlands,Live,Wikimedia,359,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+371,Palais des Beaux-Arts de Lille,Lille,France,Live,Wikimedia,627,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+372,Worcester Art Museum,Worcester,United States,Live,Wikimedia,232,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+373,Crystal Bridges Museum of American Art,Bentonville,United States,Live,Wikimedia,201,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+374,San Diego Museum of Art,San Diego,United States,Live,Wikimedia,381,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+375,Van Abbemuseum,Eindhoven,Netherlands,Live,Wikimedia,21,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+376,Art Museum Riga Bourse,Riga,Latvia,Not live,Not available,,,,,no collection online: Only Google Arts & Culture found,
+377,Malmö Art Museum,Malmö,Sweden,Live,Wikimedia,53,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+378,Delaware Art Museum,Delaware,United States,Live,Wikimedia,35,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+379,Norman Rockwell Museum,Stockbridge,United States,Live,Wikimedia,22,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+380,Khanenko Museum,Kyiv,Ukraine,Not live,Not available,,,,,no collection online: nothing found,
+381,Kupferstichkabinett Berlin,Berlin,Germany,Not live,Not available,,,,,"nothing to download: works on paper, shown only in short rotating shows",
+382,Fine Arts Museum Kharkiv,Kharkiv,Ukraine,Not live,Not available,,,,,no collection online: nothing found,
+383,Museum of Modern Art,Ljubljana,Slovenia,Live,Museum's own site,807,807,Yes,every work with a photo in its online collection (no display status),,zbirke.mg-lj.si (MG+MSUM online collection: collection lists and work pages)
+384,"MOCAK, Museum of Contemporary Art in Kraków",Kraków,Poland,Live,Museum's own site,510,510,Yes,every work with a photo in its online collection (no display status),,"mocak.pl collection pages (artist pages followed by their 'next artist' links, and work pages)"
+385,Fondation Maeght,Saint-Paul-de-Vence,France,Not live,Not available,,,,,nothing to download: no work records online; Wikidata has only 3 works with an image (the minimum is 20),
+386,"Museum of Modern Art, Rio de Janeiro",Rio de Janeiro,Brazil,Not live,Not available,,,,,no collection online: nothing found,
+387,MOMus–Thessaloniki Museum of Photography,Thessaloniki,Greece,Not live,Held or deferred,,,,,"deferred: doable but fiddly: an archive of scanned negatives, not a display collection",
+388,Villa Stuck,Munich,Germany,Live,Museum's own site,33,1,Yes,every work on view with an image,,villastuck.de Sammlung Online (TYPO3 list and work pages)
+389,Caracas Museum of Fine Arts,Caracas,Venezuela,Not live,Not available,,,,,no collection online: nothing found,
+390,"Government Museum and Art Gallery, Chandigarh",Chandigarh,India,Not live,Not available,,,,,no collection online: nothing found,
+391,Tokugawa Art Museum,Tokugawachō,Japan,Live,Museum's own site,130,130,Yes,every work with an image in that source,,jmapps.ne.jp/tokugawa (the museum's collection database on jmapps: list and record pages)
+392,Botero Museum,Bogotá,Colombia,Not live,Blocked,,,,,bot protection (Other firewalls and checks): Radware Bot Manager; Wikidata has only 16 works with an image (the minimum is 20),
+393,Museum of Asian Art,Berlin,Germany,Live,Museum's own site,3000,2636,Capped,"SMB collection objects with images, stopped at 3,000",,search.smb.museum (SMB's collection site: its search JSON and object pages)
+394,M. K. Čiurlionis National Art Museum,Kaunas,Lithuania,Live,Shared catalogue; Licensing,3000,2998,Capped,"3,000 of 5,637 works with images",photos are CC BY-NC though the works are public domain (your call),"LIMIS public JSON API (www.limis.lt/api/valuables/search, /api/valuables/<id>)"
+395,National Gallery of Georgia,Tbilisi,Georgia,Not live,Not available,,,,,no collection online: nothing found,
+396,Bröhan Museum,Berlin,Germany,Live,Shared catalogue,28,28,Partial,28 works via Google Arts & Culture; its own catalogue on DDB needs a key,,"Google Arts & Culture partner broehan-museum: asset pages linked from its partner, collection and story pages (server-rendered only; /api/ is disallowed by robots.txt)"
+397,National Museum of Fine Arts,Chișinău,Moldova,Not live,Not available,,,,,no collection online: nothing found,
+398,State Museum of Oriental Art,Moscow,Russia,Not live,Site down,,,,,site down or not answering: Goskatalog; Wikidata has only 3 works with an image (the minimum is 20),
+399,Magritte Museum,Brussels,Belgium,Live,Museum's own site,141,141,Yes,every work with a photo in its online collection (no display status),,"fine-arts-museum.be online catalogue (RMFAB), René Magritte's artist page and work pages"
+400,"National Museum of Modern Art, Kyoto",Kyoto,Japan,Live,Shared catalogue,3000,3000,Capped,"3,000 of 8,890 works with images",,"SHŪZŌ (Art Platform Japan, artplatform.go.jp): search pages, __NUXT_DATA__"
+401,Whitechapel Gallery,London,United Kingdom,Not live,Not available,,,,,no collection online: No permanent collection,
+402,Museo del Novecento,Milan,Italy,Live,Shared catalogue,1195,1195,Yes,every work with a photo in its online collection (no display status),,Lombardia Beni Culturali (lombardiabeniculturali.it): institute work lists and record pages
+403,Musée national des beaux-arts du Québec,Quebec City,Canada,Live,Wikimedia,90,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+404,Musée Toulouse-Lautrec,Albi,France,Live,Wikimedia,117,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+405,National Museum of Ancient Art,Lisbon,Portugal,Live,Wikimedia,433,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+406,Musée des Augustins,Toulouse,France,Live,Wikimedia,510,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+407,Musée Granet,Aix-en-Provence,France,Live,Wikimedia,218,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+408,Museum of Grenoble,Grenoble,France,Live,Wikimedia,401,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+409,Museo de Bellas Artes de Sevilla,Seville,Spain,Live,Wikimedia,121,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+410,National Art Museum of Ukraine,Kyiv,Ukraine,Not live,Not available,,,,,no collection online: nothing found,
+411,Bristol City Museum & Art Gallery,Bristol,United Kingdom,Live,Wikimedia,719,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+412,Stedelijk Museum voor Actuele Kunst,Ghent,Belgium,Live,Museum's own site,2264,2264,Yes,every work with a photo in its online collection (no display status),,smak.be artwork pages (listed in the site's artworks sitemaps)
+413,Augustiner Museum,Freiburg im Breisgau,Germany,Live,Wikimedia,412,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+414,National Museum of Fine Arts of Cuba,Havana,Cuba,Live,Wikimedia,212,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+415,Columbus Museum of Art,Columbus,United States,Live,Wikimedia,102,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+416,Tokyo Fuji Art Museum,Hachiōji-shi,Japan,Live,Wikimedia,57,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+417,Lillehammer Art Museum,Lillehammer,Norway,Live,Wikimedia,125,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+418,Leighton House,London,United Kingdom,Live,Wikimedia,104,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+419,Museum Kunstpalast,Pempelfort,Germany,Live,Wikimedia,105,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+420,Museum Wiesbaden,Wiesbaden,Germany,Live,Wikimedia,37,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+421,Pinacoteca del Castello Sforzesco,Milan,Italy,Live,Wikimedia,88,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+422,Borys Voznytskyi Lviv National Art Gallery,Lviv,Ukraine,Live,Wikimedia,94,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+423,Museum of Art in Łódź,Old Polesie in Łódź,Poland,Live,Wikimedia,78,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+424,Timken Museum of Art,San Diego,United States,Live,Wikimedia,44,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+425,National Museum of Visual Arts,Montevideo,Uruguay,Live,Wikimedia,29,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+426,Amon Carter Museum of American Art,Fort Worth,United States,Live,Wikimedia,42,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+427,Feodosia National Gallery I. K. Aivazovsky,Feodosiia,Ukraine,Not live,Not available,,,,,no collection online: nothing found,
+428,Norton Museum of Art,Florida,United States,Not live,Blocked,,,,,"bot protection (403 to our User-Agent, even for robots.txt): CloudFront ""Request blocked""; Wikidata has only 16 works with an image (the minimum is 20)",
+429,Hecht Museum,Haifa,Israel,Not live,Not available,,,,,no collection online: nothing found,
+430,Bangkok Art and Culture Centre,Wang Mai,Thailand,Not live,Not available,,,,,no collection online: nothing found,
+431,Buenos Aires Museum of Modern Art,Buenos Aires,Argentina,Not live,Blocked,,,,,robots.txt says no: disallows everything,
+432,Europos Parkas,Vilnius,Lithuania,Not live,Not available,,,,,no collection online: nothing found,
+433,Weisman Art Museum,Minneapolis,United States,Not live,Blocked,,,,,bot protection (Cloudflare challenge): eMuseum; Wikidata has only 1 work with an image (the minimum is 20),
+434,Museum of Contemporary Art Tokyo,Miyoshi,Japan,Live,Shared catalogue,2995,2995,Capped,"3,000 of 7,219 works with images",,"SHŪZŌ (Art Platform Japan, artplatform.go.jp): search pages, __NUXT_DATA__"
+435,São Paulo Museum of Modern Art,São Paulo,Brazil,Not live,Not available,,,,,nothing to download: no work pages online,
+436,Museum Tinguely,Basel,Switzerland,Live,Museum's own site,165,165,Yes,every work with a photo in its online collection (no display status),,tinguely.ch online collection (sammlung.html list and its ?detail=<uuid> views)
+437,Marc Chagall Museum,Vitebsk,Belarus,Not live,Not available,,,,,no collection online: nothing found,
+438,IFAN Museum of African Arts,Dakar,Senegal,Not live,Not available,,,,,no collection online: nothing found,
+439,Rothko Chapel,Houston,United States,Not live,Not available,,,,,no collection online: no collection,
+440,Hyōgo Prefectural Museum of Art,Wakinohama Kaigandōri,Japan,Live,Museum's own site,1500,1500,Capped,"1,500 of 12,232 works with images",,jmapps.ne.jp/hpma (the museum's collection database on jmapps: list and record pages)
+441,Museo de Málaga,Málaga,Spain,Not live,Site down,,,,,site down or not answering: CER.ES answers 429 Too Many Requests to every request. Retry; Wikidata has only 9 works with an image (the minimum is 20),
+442,Museum für Moderne Kunst,Frankfurt,Germany,Live,Museum's own site,3000,3000,Capped,"3,000 of the 5,263 objects listed",,MMK online collection: the public CMS JSON behind www.mmk.art/en/mmk_collection/collection
+443,Manggha,Kraków,Poland,Not live,Not available,,,,,no collection online: nothing found,
+444,Basel Museum of Ancient Art and Ludwig Collection,Basel,Switzerland,Not live,Held or deferred,,,,,"held for your call: zetcom, same",
+445,Astrup Fearnley Museum of Modern Art,Oslo,Norway,Live,Museum's own site,475,475,Yes,every work with a photo in its online collection (no display status),,"afmuseet.no artworks (the site's WordPress REST API, wp/v2/artwork)"
+446,MOA Museum of Art,Atami,Japan,Live,Museum's own site,235,235,Yes,every work with a photo in its online collection (no display status),,"moaart.or.jp collection pages, English version (/en/collections/ list and work pages)"
+447,Moritzburg,Halle (Saale),Germany,Live,Shared catalogue,2999,1593,Capped,"3,000 of 3,270 works with images",,"museum-digital JSON (https://st.museum-digital.de/json/objects, /json/object)"
+448,Ternopil Regional Art Museum,Ternopil,Ukraine,Not live,Not available,,,,,no collection online: nothing found,
+449,A. Kasteyev State Museum of Arts,Almaty,Kazakhstan,Not live,Not available,,,,,no collection online: nothing found,
+450,Cat Cabinet,Amsterdam,Netherlands,Live,Museum's own site,142,142,Yes,every work with a photo in its online collection (no display status),,"kattenkabinet.nl collection posts (the site's WordPress REST API, Collection sub-categories)"
+451,Nikanor Onatsky Regional Art Museum in Sumy,Sumy,Ukraine,Not live,Not available,,,,,no collection online: nothing found,
+452,Museum of Art and Crafts Hamburg,Hamburg,Germany,Live,Museum's own site,2937,0,Capped,"objects from the gallery collections, up to 3,000 (2,937)",,"mkg-hamburg.de Sammlung Online (search pages filtered by collection, and object pages)"
+453,Arthur M. Sackler Gallery,"Washington, D.C.",United States,Live,Wikimedia,23,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+454,Gallery of Modern Art,Brisbane,Australia,Not live,Blocked,,,,,bot protection (Cloudflare challenge): same site as Queensland Art Gallery,
+455,Museum of Art and History Geneva,Geneva,Switzerland,Live,Wikimedia,176,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+456,Gallerie d'Italia – Milano,Milan,Italy,Live,Wikimedia,155,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+457,Musée Bourdelle,Quartier Necker,France,Live,Museum's own site,283,7,Capped,"nothing marked on view: a sample of 300 paintings, sculpture and drawings",,parismuseescollections.paris.fr (public website pages)
+458,"LaM (Lille Métropole musée d'art moderne, d'art contemporain et d'art brut)",Villeneuve-d'Ascq,France,Not live,Held or deferred,,,,,"held for your call: the first page of each list loads, every later page answers 403, and there's no sitemap. lam.py is written and tested; Wikidata has only 8 works with an image (the minimum is 20)",
+459,Teylers Museum,Haarlem,Netherlands,Live,Wikimedia,128,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+460,Scuola Grande di San Rocco,Venice,Italy,Live,Wikimedia,30,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+461,National Museum of Cambodia,Phnom Penh,Cambodia,Not live,Not available,,,,,no collection online: nothing found,
+462,Tokyo Photographic Art Museum,Tokyo,Japan,Live,Shared catalogue,3000,3000,Capped,"3,000 of 14,150 works with images",,"SHŪZŌ (Art Platform Japan, artplatform.go.jp): search pages, __NUXT_DATA__"
+463,Tate St Ives,St Ives,United Kingdom,Live,Museum's own site,28,28,Yes,every work on view with an image,,tate.org.uk artwork API (the JSON the artwork pages load; collection page data)
+464,Kunstmuseum Stuttgart,Stuttgart,Germany,Live,Wikimedia,61,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+465,Museum Rietberg,Zurich,Switzerland,Live,Museum's own site,2737,2737,Capped,"quotas per object type, 2,737 in all",,rietberg.ch Discover the Collection (object-type pages and object pages)
+466,Brancacci Chapel,Florence,Italy,Not live,Not available,,,,,nothing to download: a fresco cycle; no online collection; Wikidata has only 1 work with an image (the minimum is 20),
+467,Yale Center for British Art,New Haven,United States,Live,Wikimedia,2012,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+468,Bowes Museum,Barnard Castle,United Kingdom,Live,Wikimedia,1001,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+469,Museum de Fundatie,Zwolle,Netherlands,Live,Museum's own site,2215,2215,Yes,"2,215 of 2,221 works (6 photo links lead nowhere)",,collectie.museumdefundatie.nl 'Ontdek de Fundatie Collectie' (list and object pages)
+470,National Portrait Gallery,Canberra,Australia,Live,Museum's own site,99,99,Yes,99 of the 122 portraits on display; the rest have no photo,,"portrait.gov.au portraits list, 'on display' filter (portraits.php?l=in&show=all)"
+471,Radishchev Art Museum,Saratov,Russia,Live,Wikimedia,257,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+472,Sanssouci Picture Gallery,Potsdam,Germany,Live,Wikimedia,39,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+473,National Art Gallery,Caracas,Venezuela,Not live,Not available,,,,,no collection online: nothing found,
+474,Fukuoka Art Museum,Fukuoka,Japan,Live,Shared catalogue,3000,3000,Capped,"3,000 of 4,288 works with images",,"SHŪZŌ (Art Platform Japan, artplatform.go.jp): search pages, __NUXT_DATA__"
+475,South African National Gallery,Cape Town,South Africa,Not live,Not available,,,,,no collection online: nothing found,
+476,Lithuanian National Museum of Art,Vilnius,Lithuania,Live,Wikimedia,25,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+477,MUŻA,Valletta,Malta,Live,Wikimedia,27,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+478,"National Museum of Art, Osaka",Osaka,Japan,Live,Shared catalogue,3000,3000,Capped,"3,000 of 4,422 works with images",,"SHŪZŌ (Art Platform Japan, artplatform.go.jp): search pages, __NUXT_DATA__"
+479,Miyazaki Prefectural Art Museum,Miyazaki,Japan,Not live,Site down,,,,,"site down or not answering: its archive shows a ""service suspended"" notice",
+480,Poster Museum at Wilanów,Warsaw,Poland,Live,Museum's own site,690,569,Yes,every work with a photo in its online collection (no display status),,"MNW digital collections API (cyfrowe-api.mnw.art.pl), department MUZEUM PLAKATU W WILANOWIE"
+481,Jordan National Gallery of Fine Arts,Amman,Jordan,Not live,Blocked,,,,,"bot protection (Other firewalls and checks): Mod_Security answers 406, even for robots.txt; Wikidata has only 1 work with an image (the minimum is 20)",
+482,King's Gallery,London,United Kingdom,Not live,Blocked,,,,,bot protection (Cloudflare challenge): even robots.txt,
+483,Modern Art Museum of Fort Worth,Fort Worth,United States,Not live,Not available,,,,,"nothing to download: its eMuseum shows ""Image Not Available""",
+484,Korean Art Gallery,Pyongyang,North Korea,Not live,Not available,,,,,no collection online: nothing found,
+485,Mathaf,Doha,Qatar,Live,Museum's own site,350,350,Yes,"the 20 works marked on display, then the rest of the collection with images",,"collections.qm.org.qa (Qatar Museums' collection site: search pages, __NUXT_DATA__)"
+486,National Art Gallery,Bangkok,Thailand,Not live,Not available,,,,,no collection online: nothing found,
+487,Contemporary Art Museum of Caracas,Caracas,Venezuela,Not live,Site down,,,,,site down or not answering: fmn.gob.ve doesn't resolve; Wikidata has only 4 works with an image (the minimum is 20),
+488,Henie-Onstad Art Centre,Oslo (Bærum),Norway,Not live,Not available,,,,,no collection online: highlights only,
+489,"Museum of Art, Architecture and Technology",Lisbon,Portugal,Not live,Not available,,,,,no collection online: nothing found,
+490,Zeitz Museum of Contemporary Art Africa,Cape Town,South Africa,Not live,Not available,,,,,no collection online: nothing found,
+491,Museum of Islamic Art,Ghazni,Afghanistan,Not live,Not available,,,,,no collection online: nothing found,
+492,Kunstmuseum Bonn,Bonn,Germany,Live,Museum's own site,49,49,Yes,every work with a photo in its online collection (no display status),,kunstmuseum-bonn.de Sammlung online (artwork pages listed in the kmb_artwork sitemap)
+493,Mori Art Museum,Tokyo,Japan,Live,Shared catalogue,394,394,Yes,every work with an image in that source,,"SHŪZŌ (Art Platform Japan, artplatform.go.jp): search pages, __NUXT_DATA__"
+494,Chichu Art Museum,Naoshima,Japan,Not live,Not available,,,,,no collection online: nothing found,
+495,EMMA – Espoo Museum of Modern Art,Espoo,Finland,Not live,Blocked,,,,,bot protection (Cloudflare challenge): Finna API (api.finna.fi); Wikidata has only 2 works with an image (the minimum is 20),
+496,Baksı Museum,Bayburt,Turkey,Not live,Not available,,,,,no collection online: nothing found,
+497,Fabergé Museum,Baden-Baden,Germany,Not live,Not available,,,,,no collection online: nothing found,
+498,National Museum of Medieval Art,Korçë,Albania,Not live,Not available,,,,,no collection online: nothing found,
+499,Tokyo Metropolitan Teien Art Museum,Shirokanedai,Japan,Live,Shared catalogue,182,182,Yes,every work with an image in that source,,"SHŪZŌ (Art Platform Japan, artplatform.go.jp): search pages, __NUXT_DATA__"
+500,Fundació Miró Mallorca,Palma,Spain,Not live,Not available,,,,,no collection online: nothing found,
+501,Schwarzenberg Palace,Hradčany,Czech Republic,Not live,Site down,,,,,"site down or not answering: National Gallery Prague: collection ""temporarily out of service"". Retry; Wikidata has only 2 works with an image (the minimum is 20)",
+502,Hiroshima City Museum of Contemporary Art,Hiroshima,Japan,In progress,Still downloading,,,In progress,,"jmapps.py queue, about a day in all",
+503,Haifa Museum of Art,Haifa,Israel,Not live,Site down,,,,,site down or not answering: Keysoft portal times out,
+504,Near East Art Museum,Yerevan,Armenia,Not live,Not available,,,,,no collection online: nothing found,
+505,Museum of San Marco,Florence,Italy,Live,Wikimedia,68,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+506,Musée des Beaux-Arts de Rouen,Rouen,France,Live,Wikimedia,205,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+507,Musée des beaux-arts de Marseille,Marseille,France,Live,Wikimedia,163,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+508,National Museum of Sculpture,Valladolid,Spain,Live,Wikimedia,50,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+509,Yorkshire Sculpture Park,Wakefield,United Kingdom,Live,Museum's own site,97,97,Yes,every work with a photo in its online collection (no display status),,ysp.org.uk Art Outdoors pages (listed in the site's sitemap.xml)
+510,Villa Carlotta,Tremezzina,Italy,Not live,Not available,,,,,nothing to download: about 9 work pages; Wikidata has only 10 works with an image (the minimum is 20),
+511,Inhotim,Brumadinho,Brazil,Not live,Not available,,,,,no collection online: nothing found,
+512,Museum Brandhorst,Munich,Germany,Not live,Not available,,,,,the site withholds every image,
+513,Bonnefanten Museum,Maastricht,Netherlands,Live,Wikimedia,539,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+514,Skagens Museum,Skagen,Denmark,Live,Wikimedia,249,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+515,Museum of Contemporary Art of Rome,Rome,Italy,Not live,Not available,,,,,no collection online: no catalogue found,
+516,Legion of Honor,San Francisco,United States,Live,Wikimedia,20,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+517,Museum of Arts and Design,New York City,United States,Not live,Blocked,,,,,bot protection (Cloudflare challenge),
+518,Museu Nacional de Belas Artes,Rio de Janeiro,Brazil,Not live,Not available,,,,,no collection online: nothing found,
+519,Museo Poldi Pezzoli,Milan,Italy,Live,Wikimedia,96,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+520,Castelvecchio Museum,Verona,Italy,Live,Wikimedia,196,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+521,Musée de la Vie romantique,Paris,France,Live,Museum's own site,143,11,Yes,every work on view with an image,,parismuseescollections.paris.fr (public website pages)
+522,musée Marc-Chagall,Nice,France,Not live,Not available,,,,,nothing to download: Joconde has no images of its works,
+523,Zentrum Paul Klee,Bern,Switzerland,Live,Museum's own site,3000,3000,Capped,"the 87 works exhibited, then the rest of the catalogue, stopped at 3,000",,"Zentrum Paul Klee catalogue of works (www.zpk.org/en/katalog), read from the JSON file its page loads"
+524,Tarot Garden,Capalbio,Italy,Not live,Not available,,,,,no collection online: nothing found,
+525,Museum of Old and New Art,Hobart,Australia,Not live,Not available,,,,,no collection online: no online collection found,
+526,Sprengel Museum,Hanover,Germany,Live,Wikimedia,52,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+527,Hunterian Museum and Art Gallery,Glasgow City,United Kingdom,Live,Wikimedia,465,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+528,Biblioteca Museu Víctor Balaguer,Vilanova i la Geltrú,Spain,Not live,Not available,,,,,no collection online: nothing found,
+529,Singer Laren,Laren,Netherlands,Live,Wikimedia,32,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+530,Burrell Collection,Glasgow City,United Kingdom,Live,Wikimedia,219,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+531,Birmingham Museum of Art,Birmingham,United States,Live,Wikimedia,177,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+532,Von der Heydt Museum,Wuppertal,Germany,Live,Wikimedia,101,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+533,Museum collection Am Römerholz,Winterthur,Switzerland,Live,Wikimedia,84,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+534,Hugh Lane Gallery,Dublin,Ireland,Live,Wikimedia,54,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+535,Hiroshima Museum of Art,Motomachi,Japan,Live,Wikimedia,31,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+536,National Museum of Fine Arts of Algiers,Algiers,Algeria,Live,Wikimedia,31,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+537,Joslyn Art Museum,Nebraska,United States,Live,Wikimedia,41,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+538,Rubin Museum of Art,New York City,United States,Live,Wikimedia,64,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+539,Yokohama Museum of Art,Yokohama,Japan,Live,Museum's own site,2990,2990,Capped,"works with large images, stopped at 3,000",,"Yokohama Museum of Art collection search (inventory.yokohama.art.museum/eng/), list and work pages"
+540,Villa Vauban,Luxembourg,Luxembourg,Live,Wikimedia,25,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+541,Museum of Romanticism,Madrid,Spain,Live,Wikimedia,47,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+542,Crocker Art Museum,Sacramento,United States,Live,Wikimedia,38,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+543,New Orleans Museum of Art,New Orleans,United States,Live,Wikimedia,38,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+544,Mohamed Mahmoud Khalil Museum,Giza Governorate,Egypt,Not live,Not available,,,,,no collection online: nothing found,
+545,David Collection,Copenhagen,Denmark,Live,Wikimedia,25,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+546,Johannesburg Art Gallery,Johannesburg,South Africa,Not live,Not available,,,,,no collection online: Google Arts & Culture only,
+547,Nezu Museum,Minami-Aoyama,Japan,Not live,Not available,,,,,no collection online: highlights only,
+548,Berardo Collection Museum,Lisbon,Portugal,Not live,Not available,,,,,no collection online: nothing found,
+549,Тhe Gallery of Matica srpska,Novi Sad,Serbia,Live,Museum's own site,448,448,Yes,every work with a photo in its online collection (no display status),,galerijamaticesrpske.rs collection pages (listed in the site's artworks-sitemap.xml)
+550,MOMus–Museum of Modern Art–Costakis Collection,Thessaloniki,Greece,Not live,Site down,,,,,site down or not answering: greekstatemuseum.com refuses connections; Wikidata has only 18 works with an image (the minimum is 20),
+551,Teshima Art Museum,Tonoshō-chō,Japan,Not live,Not available,,,,,no collection online: nothing found,
+552,National Gallery for Foreign Art,Sofia,Bulgaria,Live,Museum's own site,44,44,Partial,the selected works on two collection pages,,"nationalgallery.bg collection pages for foreign art (European Art; Art from Asia, Africa and America)"
+553,MOMus–Museum of Contemporary Art–Macedonian Museum of Contemporary Art and State Museum of Contemporary Art Collections,Thessaloniki,Greece,Not live,Not available,,,,,no collection online: nothing found,
+554,Winnipeg Art Gallery,Winnipeg,Canada,Not live,Blocked,,,,,bot protection (Cloudflare challenge): robots.txt also turns away ClaudeBot; Wikidata has only 9 works with an image (the minimum is 20),
+555,Ōta Memorial Museum of Art,Jingūmae,Japan,Not live,Not available,,,,,no collection online: highlights only,
+556,Okinawa Prefectural Museum & Art Museum,Naha,Japan,Not live,Site down,,,,,"site down or not answering: collection search ""Under Maintenance"". Retry; Wikidata has only 1 work with an image (the minimum is 20)",
+557,Akron Art Museum,Ohio,United States,Live,Museum's own site,2999,2999,Capped,"4,030 works found through highlights and title searches, stopped at 3,000",,akronartmuseum.org online collection (search-result cards; images from akron.qi-cms.com)
+558,Felix Nussbaum Haus,Osnabrück,Germany,Not live,Not available,,,,,nothing to download: no online catalogue; Wikidata has only 6 works with an image (the minimum is 20),
+559,Zachęta,Warsaw,Poland,Not live,Blocked,,,,,robots.txt turns away AI crawlers,
+560,Peasants' War Panorama Museum,Bad Frankenhausen,Germany,Not live,Not available,,,,,no collection online: nothing found,
+561,Santiago Museum of Contemporary Art,Santiago,Chile,Live,Museum's own site,227,227,Yes,227 of about 294 work pages; the rest have no photo,,mac.uchile.cl work pages (listed in the site's wp-sitemap-posts-obras-1.xml)
+562,Bogotá Museum of Modern Art,Bogotá,Colombia,Live,Museum's own site,1074,1074,Partial,"1,075 of 1,831 works: 756 images are missing on the museum's image host",,coleccion.mambogota.com list and work pages; images from artkollection.mambogota.com (500 px)
+563,Pavillon Le Corbusier,Zurich,Switzerland,Not live,Not available,,,,,no collection online: nothing found,
+564,Schaulager,Münchenstein,Switzerland,Not live,Not available,,,,,no collection online: no public database (research access),
+565,Fondation Pierre Gianadda,Martigny,Switzerland,Not live,Not available,,,,,no collection online: nothing found,
+566,Art Gallery of Alberta,Edmonton,Canada,Not live,Not available,,,,,no collection online: AGA has no own catalogue (alberta.emuseum.com is the AFA collection),
+567,Osaka City Museum of Fine Arts,Osaka,Japan,Not live,Needs key or token,,,,,needs a key or token: lists load through a POST carrying the page's CSRF token; Wikidata has only 5 works with an image (the minimum is 20),
+568,Georgian Museum of Fine Arts,Tbilisi,Georgia,Not live,Not available,,,,,no collection online: nothing found,
+569,Museum of Fine Arts of Nancy,Nancy,France,Live,Wikimedia,176,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+570,Andy Warhol Museum,Pittsburgh,United States,Not live,Blocked,,,,,robots.txt says no: NetX portal allows only Googlebot and Bingbot,
+571,Galleria nazionale di Parma,Parma,Italy,Live,Wikimedia,102,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+572,Unterlinden Museum,Colmar,France,Live,Wikimedia,165,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+573,Musée des Beaux-Arts de Bordeaux,Bordeaux,France,Live,Wikimedia,325,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+574,Dayton Art Institute,Dayton,United States,Live,Wikimedia,131,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+575,Herbert Art Gallery and Museum,Coventry,United Kingdom,Live,Wikimedia,132,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+576,Designmuseum Denmark,Copenhagen,Denmark,Live,Shared catalogue,2998,2998,Capped,"3,000 of 10,000 works with images",,Kunstindeks Danmark (samlinger.slks.dk) open JSON API
+577,Strasbourg Museum of Modern and Contemporary Art,Strasbourg,France,Live,Wikimedia,209,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+578,Kunsten Museum of Modern Art Aalborg,Aalborg,Denmark,Live,Wikimedia,44,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+579,Santa Maria della Scala,Siena,Italy,Not live,Not available,,,,,no collection online: nothing found,
+580,Trade Fair Palace,Holešovice,Czech Republic,Not live,Site down,,,,,site down or not answering: National Gallery Prague. Retry; Wikidata has only 3 works with an image (the minimum is 20),
+581,Murano Glass Museum,Venice,Italy,Not live,Held or deferred,,,,,deferred: doable but fiddly: MUVE's catalogue is an ASP.NET OPAC driven by postbacks,
+582,Queensland Art Gallery,Brisbane,Australia,Not live,Blocked,,,,,bot protection (Cloudflare challenge): collection.qagoma.qld.gov.au; Wikidata has only 16 works with an image (the minimum is 20),
+583,New Taipei City Yingge Ceramics Museum,New Taipei,Taiwan,Live,Museum's own site,2990,2990,Capped,"3,000 of about 3,700 works",,digital.ceramics.ntpc.gov.tw collection search list pages (English); images from collections.culture.tw
+584,Picasso Museum,Antibes,France,Live,Shared catalogue,230,230,Yes,every work with an image in that source,,Joconde open data (ministere-culture S3 export) + POP notice pages for image paths
+585,Eugène-Delacroix National Museum,Paris,France,Live,Wikimedia,40,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+586,Botin Centre,Santander,Spain,Not live,Not available,,,,,no collection online: nothing found,
+587,Pinacoteca Nazionale di Bologna,Bologna,Italy,Live,Wikimedia,141,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+588,Musée Matisse,Cimiez,France,Not live,Not available,,,,,nothing to download: about 13 key works on one page; Wikidata has only 13 works with an image (the minimum is 20),
+589,Art Gallery of Western Australia,Perth,Australia,Not live,Blocked,,,,,robots.txt turns away AI crawlers: its collection site (Vernon Collections Online); Wikidata has only 4 works with an image (the minimum is 20),
+590,Maison européenne de la photographie,Paris,France,Not live,Not available,,,,,no collection online: nothing found,
+591,Bratislava City Gallery,Bratislava,Slovakia,Live,Wikimedia,23,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+592,York Art Gallery,York,United Kingdom,Live,Wikimedia,692,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+593,Moravian Gallery in Brno,Brno,Czech Republic,Live,Wikimedia,76,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+594,Staatliches Museum Schwerin,Schwerin,Germany,Live,Wikimedia,148,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+595,Barber Institute of Fine Arts,Birmingham,United Kingdom,Live,Wikimedia,149,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+596,Institut Valencià d'Art Modern,Valencia,Spain,Live,Wikimedia,40,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+597,Pomeranian State Museum,Greifswald,Germany,Live,Wikimedia,62,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+598,Musée d'Art et d'Histoire,Neuchâtel,Switzerland,Live,Wikimedia,21,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+599,Lima Art Museum,Lima,Peru,Live,Wikimedia,51,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+600,Blanton Museum of Art,Texas,United States,Live,Wikimedia,41,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+601,Museum of the Imperial Collections,Chiyoda,Japan,Live,Wikimedia,32,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+602,Museo Nacional de San Carlos,Cuauhtémoc,Mexico,Not live,Not available,,,,,no collection online: nothing found,
+603,Meadows Museum,Texas,United States,Live,Wikimedia,24,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+604,Lentos Art Museum,Linz,Austria,Not live,Blocked,,,,,robots.txt says no: sammlung.lentos.at disallows everything; Wikidata has only 11 works with an image (the minimum is 20),
+605,The Newark Museum of Art,Newark,United States,Not live,Site down,,,,,site not responding,
+606,Fine Arts Museum of Asturias,Uviéu,Spain,Live,Wikimedia,20,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+607,National Taiwan Museum of Fine Arts,Taichung,Taiwan,Not live,Held or deferred,,,,,deferred: doable but fiddly: collections.culture.tw: paging needs ASP.NET postbacks with antiforgery cookies; Wikidata has only 4 works with an image (the minimum is 20),
+608,Suntory Museum of Art,Akasaka,Japan,Not live,Blocked,,,,,"bot protection (Other firewalls and checks): Akamai ""Access Denied"", even for robots.txt; Wikidata has only 11 works with an image (the minimum is 20)",
+609,Fukuoka Prefectural Museum of Art,Tenjin,Japan,Live,Museum's own site,1500,1500,Capped,"1,500 of 5,719 works with images",,jmapps.ne.jp/fma (the museum's collection database on jmapps: list and record pages)
+610,Aomori Museum of Art,Aomori,Japan,Not live,Not available,,,,,no collection online: nothing found,
+611,"Danubiana, Meulensteen Art Museum",Hamuliakovo,Slovakia,Live,Museum's own site,133,133,Yes,every work with a photo in its online collection (no display status),,new.danubiana.sk collection pages (/en/collections)
+612,Strossmayer Gallery of Old Masters,Zagreb,Croatia,Live,Museum's own site,140,140,Yes,every work with a photo in its online collection (no display status),,sgallery.hazu.hr catalogue pages (listed in the site's wp-sitemap-posts-slike-katalog-1.xml)
+613,Sternberg Palace,Hradčany,Czech Republic,Not live,Site down,,,,,site down or not answering: National Gallery Prague. Retry; Wikidata has only 3 works with an image (the minimum is 20),
+614,Abgineh Museum of Tehran,Tehran,Iran,Not live,Not available,,,,,no collection online: nothing found,
+615,Onufri Iconographic Museum,Berat,Albania,Not live,Not available,,,,,no collection online: nothing found,
+616,Moderna Museet Malmö,Malmö,Sweden,Not live,Not available,,,,,nothing to download: Moderna Museet's shared collection doesn't say which works are in Malmö,
+617,Heard Museum,Phoenix,United States,Not live,Not available,,,,,no collection online: nothing found,
+618,Lucas Museum of Narrative Art,Los Angeles,United States,Live,Museum's own site,53,53,Yes,every work with a photo in its online collection (no display status),,lucasmuseum.org artwork pages (listed in the site's sitemap_artworks.xml)
+619,Ricardo Brennand Institute,Recife,Brazil,Not live,Not available,,,,,no collection online: nothing found,
+620,Tàpies Museum,Barcelona,Spain,Not live,Blocked,,,,,"bot protection (403 to our User-Agent, even for robots.txt)",
+621,MdAO - Art Museum,Avellino,Italy,Not live,Not available,,,,,no collection online: nothing found,
+622,Museum of Contemporary Art of the University of São Paulo,São Paulo,Brazil,Not live,Site down,,,,,site down or not answering: acervo.mac.usp.br times out. Retry; Wikidata has only 4 works with an image (the minimum is 20),
+623,National Museum of Contemporary Art,Athens,Greece,Not live,Blocked,,,,,"bot protection (403 to our User-Agent, even for robots.txt): collection.emst.gr",
+624,National Gallery of North Macedonia,Skopje,North Macedonia,Not live,Not available,,,,,no collection online: nothing found,
+625,Collection de l'art brut,Lausanne,Switzerland,Live,Museum's own site,1775,1775,Yes,every work with a photo in its online collection (no display status),,"artbrut.ch (the museum's site: authors index pages and current exhibitions, data embedded in each page); museris.lausanne.ch not used (its only list is a POSTed search)"
+626,Neue Staatsgalerie,Stuttgart,Germany,Live,Museum's own site,94,93,Yes,94 of 112 works on display; 18 have no image,,"Staatsgalerie Stuttgart digital collection (www.staatsgalerie.de/de/sammlung-digital), search filtered to works on display; images from expo.bsz-bw.de"
+627,Museo de Arte Moderno,Miguel Hidalgo,Mexico,Not live,Not available,,,,,no collection online: nothing found,
+628,Kunsthalle Bielefeld,Bielefeld,Germany,Not live,Blocked,,,,,robots.txt turns away AI crawlers: disallows its image folder for AI crawlers; Wikidata has only 11 works with an image (the minimum is 20),
+629,Kitakyushu Municipal Museum of Art,Tobata-ku,Japan,Live,Museum's own site,339,339,Yes,every work with an image in that source,,jmapps.ne.jp/kmma (the museum's collection database on jmapps: list and record pages)
+630,Kyoto Municipal Museum of Art,Kyoto,Japan,Not live,Not available,,,,,no collection online: nothing found,
+631,Hiroshima Prefectural Art Museum,Hiroshima,Japan,Not live,Not available,,,,,"nothing to download: collection page ""in preparation""; Wikidata has only 16 works with an image (the minimum is 20)",
+632,The Living Art Museum,Reykjavík,Iceland,Not live,Held or deferred,,,,,deferred: doable but fiddly: Sarpur is a JavaScript app with no server-rendered records,
+633,Museo d'Arte Antica,Milan,Italy,Live,Shared catalogue,1843,1843,Yes,every work with a photo in its online collection (no display status),,Lombardia Beni Culturali (lombardiabeniculturali.it): institute work lists and record pages
+634,Padiglione d'Arte Contemporanea,Milan,Italy,Not live,Not available,,,,,no collection online: nothing found,
+635,Nagoya City Art Museum,Sakae 2-chōme,Japan,Live,Museum's own site,915,915,Yes,every work with an image in that source,,jmapps.ne.jp/ncam (the museum's collection database on jmapps: list and record pages)
+636,Kumamoto Prefectural Museum of Art,Kumamoto,Japan,Live,Museum's own site,1500,1500,Capped,"1,500 of 1,683 works with images",,jmapps.ne.jp/kumabi (the museum's collection database on jmapps: list and record pages)
+637,Suan Pakkad Palace,Bangkok,Thailand,Not live,Not available,,,,,no collection online: nothing found,
+638,Bronx Museum of the Arts,New York City,United States,Live,Museum's own site,34,34,Partial,"only 34 of its ~1,800 works are online",,bronxmuseum.org permanent collection pages
+639,Museum of Photography,Berlin,Germany,Not live,Not available,,,,,"nothing to download: rotating exhibitions from ~40,000 objects, no display status",
+640,KunstHausWien,Vienna,Austria,Not live,Not available,,,,,no collection online: nothing found,
+641,Museo Nacional de Bellas Artes de Asunción,Asunción,Paraguay,Not live,Not available,,,,,no collection online: nothing found,
+642,Istanbul Painting and Sculpture Museum,Istanbul,Turkey,Not live,Not available,,,,,no collection online: nothing found,
+643,MoCA Taipei,Taipei,Taiwan,Not live,Not available,,,,,no collection online: no permanent collection,
+644,Municipal Art Gallery of Thessaloniki,Thessaloniki,Greece,Live,Museum's own site,386,386,Yes,every artwork in the city repository (~200 px thumbnails only),,"dspace.thessaloniki.gr REST API (the Municipality of Thessaloniki's repository, 'Artworks' collection)"
+645,"National Art Gallery, Pakistan",Islamabad,Pakistan,Not live,Not available,,,,,no collection online: nothing found,
+646,Sukiennice Museum,Kraków,Poland,Live,Museum's own site; Held or deferred,150,2,Yes,every work on view with an image,"live, but taken from the collection app's public API while the app shows a bot check; your call whether that counts as getting around it (BLOCKED.md)","api-zbiory.mnk.pl (the National Museum in Kraków's digital-collections API: search by display location, object cards)"
+647,Mitsui Memorial Museum,Nihonbashi-Muromachi,Japan,Live,Museum's own site,311,311,Yes,every work with an image in that source,,jmapps.ne.jp/mitsui_museum (the museum's collection database on jmapps: list and record pages)
+648,Museum of Italian Art,Lima,Peru,Not live,Not available,,,,,no collection online: nothing found,
+649,Contemporary Arts Museum Houston,Houston,United States,Not live,Not available,,,,,no collection online: no permanent collection,
+650,Schloss Rohrau,Rohrau,Austria,Not live,Not available,,,,,no collection online: nothing found,
+651,Franz Mayer Museum,Cuauhtémoc,Mexico,Not live,Not available,,,,,nothing to download: the listed site is a library of books and documents; Wikidata has only 4 works with an image (the minimum is 20),
+652,Modern Art Museum of Yerevan,Yerevan,Armenia,Not live,Not available,,,,,no collection online: nothing found,
+653,State museum of applied arts of Uzbekistan,Tashkent,Uzbekistan,Not live,Not available,,,,,no collection online: nothing found,
+654,"National Museum of Modern and Contemporary Art, Seoul",Sogyeok-dong,South Korea,Not live,Not available,,,,,"nothing to download: the same museum as MMCA, South Korea, which is live",
+655,Museum of Modern and Contemporary Art of Trento and Rovereto,Rovereto,Italy,Not live,Not available,,,,,nothing to download: the listed site is a documents archive; Wikidata has only 9 works with an image (the minimum is 20),
+656,Escher Museum,The Hague,Netherlands,Not live,Not available,,,,,no collection online: highlights only,
+657,Palazzo Altemps,Rome,Italy,Not live,Blocked,,,,,bot protection (Other firewalls and checks): catalogo.cultura.gov.it: proof-of-work page (Anubis); Wikidata has only 3 works with an image (the minimum is 20),
+658,Thiel Gallery,Stockholm,Sweden,Live,Wikimedia,106,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+659,Musée Cognacq-Jay,Paris,France,Live,Museum's own site,274,22,Yes,every work on view with an image,,parismuseescollections.paris.fr (public website pages)
+660,Hirschsprung Collection,Copenhagen,Denmark,Live,Wikimedia,133,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+661,Palazzo Colonna,Rome,Italy,Not live,Blocked,,,,,robots.txt says no: bildindex.de; Wikidata has only 16 works with an image (the minimum is 20),
+662,Galleria d'arte moderna di Milano,Milan,Italy,Live,Wikimedia,110,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+663,Museum Ingres Bourdelle,Montauban,France,Live,Wikimedia,103,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+664,Brigham Young University Museum of Art,Provo,United States,Live,Wikimedia,50,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+665,Museo de Arte de Ponce,Ponce,Puerto Rico,Live,Wikimedia,129,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+666,Musée des Beaux-Arts de Strasbourg,Strasbourg,France,Live,Wikimedia,454,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+667,Palazzo Schifanoia,Ferrara,Italy,Not live,Not available,,,,,no collection online: nothing found,
+668,Chrysler Museum of Art,Norfolk,United States,Live,Wikimedia,68,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+669,Musée Cantini,Marseille,France,Not live,Not available,,,,,nothing to download: Marseille's collection site has none of its works; Wikidata has only 19 works with an image (the minimum is 20),
+670,Museum of Oriental Art,Turin,Italy,Not live,Blocked,,,,,"robots.txt turns away AI crawlers: its own site; its works are also in the Torino Musei catalogue, which needs a token (see above); Wikidata has only 19 works with an image (the minimum is 20)",
+671,Pinacoteca Ambrosiana,Milan,Italy,Live,Wikimedia,40,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+672,Contemporary Arts Museum of Lyon,Lyon,France,Live,Museum's own site,1186,1186,Yes,every work with an image in that source,,"Navigart API (api.navigart.fr/8), the data behind www.navigart.fr/mac-lyon"
+673,East Slovak Gallery,Košice,Slovakia,Live,Wikimedia,393,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+674,National Portrait Gallery of Sweden,Strängnäs,Sweden,Live,Wikimedia,1599,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+675,Museum De Lakenhal,Leiden,Netherlands,Live,Wikimedia,172,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+676,Rijksmuseum Twenthe,Enschede,Netherlands,Live,Wikimedia,564,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+677,Leeds Art Gallery,Leeds,United Kingdom,Live,Wikimedia,373,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+678,Leicester Museum & Art Gallery,Leicester,United Kingdom,Live,Wikimedia,294,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+679,Suermondt-Ludwig-Museum,Aachen,Germany,Live,Wikimedia,71,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+680,Hepworth Wakefield,Wakefield,United Kingdom,Live,Wikimedia,99,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+681,Mildred Lane Kemper Art Museum,St. Louis,United States,Live,Wikimedia,21,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+682,Watts Gallery,Compton,United Kingdom,Live,Wikimedia,228,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+683,Pola Museum of Art,Hakone,Japan,Live,Wikimedia,98,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+684,Lindenau museum,Altenburg,Germany,Live,Wikimedia,40,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+685,Kunstsammlung Nordrhein-Westfalen,Düsseldorf,Germany,Live,Wikimedia,32,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+686,Carmen Thyssen Museum,Málaga,Spain,Live,Wikimedia,149,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+687,Museum of John Paul II Collection,Warsaw,Poland,Not live,Not available,,,,,no collection online: nothing found,
+688,Allen Memorial Art Museum,Ohio,United States,Live,Wikimedia,47,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+689,Dahesh Museum of Art,New York City,United States,Live,Museum's own site,303,303,Yes,every work with a photo in its online collection (no display status),,Dahesh Museum of Art website (WordPress listing and work pages; /wp-json has no collection route)
+690,El Paso Museum of Art,El Paso,United States,Live,Wikimedia,86,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+691,Museum of Montserrat,Monistrol de Montserrat,Spain,Live,Wikimedia,50,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+692,Museum Frieder Burda,Baden-Baden,Germany,Not live,Not available,,,,,no collection online: nothing found,
+693,Kiev National Picture Gallery,Kyiv,Ukraine,Not live,Not available,,,,,no collection online: nothing found,
+694,Morohashi Museum of Modern Art,Kitashiobara,Japan,Not live,Not available,,,,,no collection online: highlights tables only,
+695,Amos Rex,Helsinki,Finland,Live,Wikimedia,38,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+696,National Museum in Szczecin,Szczecin,Poland,Live,Wikimedia,47,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+697,Byzantine Museum of Antivouniotissa,Corfu,Greece,Not live,Not available,,,,,no collection online: nothing found,
+698,Nordnorsk Kunstmuseum,Tromsø,Norway,Live,Wikimedia,22,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+699,Henry Art Gallery,Seattle,United States,Not live,Held or deferred,,,,,"held for your call: zetcom, same; Wikidata has only 9 works with an image (the minimum is 20)",
+700,Taipei Fine Arts Museum,Taipei,Taiwan,Live,Museum's own site,2000,2000,Capped,"2,000 of about 6,100 works (slow image server)",,"TFAM collection list (the JSON endpoint its collection page calls, /ashx/Collection.ashx); images from /File/Collection/Image/"
+701,AMALITA Collection,Buenos Aires,Argentina,Not live,Blocked,,,,,"robots.txt says no: robots.txt answers HTTP 500. The robots.txt standard (RFC 9309) says to treat that as ""disallow everything""; Wikidata has only 8 works with an image (the minimum is 20)",
+702,Carré d'art,Nîmes,France,Live,Museum's own site,521,521,Yes,every work with an image in that source,,"Navigart API (api.navigart.fr/50), the data behind www.navigart.fr/carredart"
+703,Chinati Foundation,Marfa,United States,Not live,Not available,,,,,no collection online: artist pages only,
+704,Centro Atlántico de Arte Moderno,Las Palmas de Gran Canaria,Spain,Not live,Not available,,,,,no collection online: nothing found,
+705,Nagasaki Prefectural Art Museum,Nagasaki,Japan,In progress,Still downloading,,,In progress,,"jmapps.py queue, about a day in all",
+706,Odesa Museum of Western and Eastern Art,Odesa,Ukraine,Not live,Not available,,,,,no collection online: nothing found,
+707,Egon-Schiele-Museum,Tulln an der Donau,Austria,Not live,Not available,,,,,no collection online: nothing found,
+708,Museum der Moderne Salzburg,Salzburg,Austria,In progress,Still downloading,,,In progress,,"emuseum_html.py is downloading images (1,200 of 1,587 at last log)",
+709,Serralves Museum of Contemporary Art,Porto,Portugal,Not live,Blocked,,,,,robots.txt says no: the collection list comes from a host whose robots.txt disallows everything; Wikidata has only 1 work with an image (the minimum is 20),
+710,The Negev Museum of Art,Beersheba,Israel,Not live,Not available,,,,,no collection online: nothing found,
+711,Castillo de San José,Arrecife,Spain,Not live,Not available,,,,,no collection online: nothing found,
+712,Liebieghaus,Frankfurt,Germany,Live,Museum's own site,62,62,Partial,only the ~65 highlight sculptures on its collection pages,,"liebieghaus.de collection pages (Antike, Mittelalter, Renaissance bis Klassizismus)"
+713,Taganrog Museum of Art,Taganrog,Russia,Not live,Site down,,,,,site down or not answering: Goskatalog; Wikidata has only 12 works with an image (the minimum is 20),
+714,Museo de Arte Contemporáneo de Castilla y León,León,Spain,Live,Museum's own site,835,835,Yes,every work with a photo in its online collection (no display status),,"musac.es collection lists (AJAX/idioma0/listadoArtistas.asp, one initial letter at a time)"
+715,International Centre of Graphic Arts,Ljubljana,Slovenia,Not live,Not available,,,,,no collection online: nothing found,
+716,Averoff Gallery,Metsovo,Greece,Not live,Not available,,,,,no collection online: nothing found,
+717,Mobile Museum of Art,Alabama,United States,Not live,Not available,,,,,no collection online: nothing found,
+718,Museum of Applied Arts,Belgrade,Serbia,Not live,Not available,,,,,no collection online: nothing found,
+719,Ho Chi Minh City Museum of Fine Arts,Ho Chi Minh City,Vietnam,Not live,Not available,,,,,no collection online: nothing found,
+720,Nike Art Gallery,Abuja,Nigeria,Not live,Not available,,,,,no collection online: nothing found,
+721,Hunt Museum,Limerick,Ireland,Not live,Blocked,,,,,bot protection (Cloudflare challenge),
+722,Aboa Vetus Ars Nova,Turku,Finland,Not live,Not available,,,,,no collection online: nothing found,
+723,Idemitsu Museum of Arts,Marunouchi,Japan,Not live,Not available,,,,,no collection online: nothing found,
+724,Artium Museum,Vitoria-Gasteiz,Spain,Not live,Not available,,,,,no collection online: nothing found,
+725,Medellín Museum of Modern Art,Medellín,Colombia,Live,Museum's own site,2322,2322,Yes,"every work with a photo (about 3,000 work pages; 2,322 with photos)",,elmamm.org Colección Digital MAMM (work pages from the site's obra sitemaps)
+726,MAMCO,Geneva,Switzerland,Live,Museum's own site,1477,1477,Capped,"1,500 of about 3,970 works (robots.txt crawl delay)",,"mamco.ch online catalogue (the catalogue page's JSON, /fr/1017/Catalogue?data=true)"
+727,Adachi Museum of Art,Yasugi,Japan,Not live,Not available,,,,,no collection online: artist pages only,
+728,Iwate Museum of Art,Morioka,Japan,Not live,Site down,,,,,site down or not answering: times out (maybe blocked outside Japan); Wikidata has only 1 work with an image (the minimum is 20),
+729,Abegg foundation,Riggisberg,Switzerland,Not live,Blocked,,,,,robots.txt says no: only Googlebot allowed; Wikidata has only 3 works with an image (the minimum is 20),
+730,Sammlung Goetz,Munich,Germany,Live,Museum's own site,1017,1017,Yes,every work with a photo in its online collection (no display status),,online.sammlung-goetz.de work pages (from the English sitemap's works section)
+731,Museum Yamato Bunkakan,Nara,Japan,Not live,Not available,,,,,nothing to download: only a PDF list; Wikidata has only 3 works with an image (the minimum is 20),
+732,Mitsubishi Ichigokan Museum,Marunouchi,Japan,Live,Museum's own site,797,797,Yes,every work with an image in that source,,jmapps.ne.jp/mimt (the museum's collection database on jmapps: list and record pages)
+733,Toyota Municipal Museum of Art,Toyota,Japan,Live,Museum's own site,864,864,Yes,every work with a photo in its online collection (no display status),,museum.toyota.aichi.jp collection pages (artist index and artist pages)
+734,Aberdeen Art Gallery,Aberdeen City,United Kingdom,Not live,Site down,,,,,site down or not answering: eMuseum doesn't answer. Retry; Wikidata has only 5 works with an image (the minimum is 20),
+735,Kansong Art Museum,Seoul,South Korea,Not live,Not available,,,,,no collection online: nothing found,
+736,Boris Georgiev City Art Gallery,Varna,Bulgaria,Not live,Not available,,,,,no collection online: nothing found,
+737,Ho-Am Art Museum,Yongin,South Korea,Not live,Not available,,,,,no collection online: nothing found,
+738,Museum of Asian art of Corfu,Corfu,Greece,Not live,Not available,,,,,no collection online: selected objects by theme only,
+739,Art & History Museum,Brussels,Belgium,Not live,Held or deferred,,,,,"deferred: doable but fiddly: Carmentis, the old stateful eMuseumPlus app; Wikidata has only 2 works with an image (the minimum is 20)",
+740,Sara Hildén Art Museum,Tampere,Finland,Not live,Not available,,,,,no collection online: no online catalogue found,
+741,Museum of Modern and Contemporary Art in Nusantara,Jakarta,Indonesia,Not live,Not available,,,,,no collection online: no collection pages linked from site,
+742,National Museum of Decorative Arts,Madrid,Spain,Not live,Site down,,,,,site down or not answering: CER.ES. Retry; Wikidata has only 4 works with an image (the minimum is 20),
+743,Fine Art and Ceramic Museum,West Jakarta,Indonesia,Not live,Not available,,,,,no collection online: nothing found,
+744,Daejeon Museum of Art,Daejeon,South Korea,Not live,Not available,,,,,no collection online: nothing found,
+745,Ilmin Museum of Art,Sejong-daero,South Korea,Not live,Not available,,,,,no collection online: nothing found,
+746,Museo de Arte Moderno y Contemporáneo de Santander y Cantabria,Santander,Spain,Not live,Not available,,,,,nothing to download: artist pages without work images; Wikidata has only 2 works with an image (the minimum is 20),
+747,Hoki Museum,Chiba,Japan,Not live,Not available,,,,,no collection online: exhibitions only,
+748,Juan Manuel Blanes Museum,Montevideo,Uruguay,Not live,Not available,,,,,no collection online: nothing found,
+749,Power Station of Art,Shanghai,China,Not live,Not available,,,,,no collection online: nothing found / Google Arts only,
+750,"Bauhaus Museum, Weimar",Weimar,Germany,Not live,Blocked,,,,,robots.txt says no: images: robots.txt allows only Google,
+751,Noguchi Museum,New York City,United States,Live,Museum's own site; Licensing,462,462,Yes,every work with a photo in its online collection (no display status),its terms reserve copyright and ask for written permission to download (STATUS.md),"Isamu Noguchi Catalogue Raisonne (catalogue.noguchi.org -> archive.noguchi.org, CollectiveAccess)"
+752,Museum Kunst der Westküste,Alkersum,Germany,Not live,Held or deferred,,,,,"held for your call: zetcom, same; Wikidata has only 11 works with an image (the minimum is 20)",
+753,Studio Museum in Harlem,New York City,United States,Live,Museum's own site,1897,1897,Yes,every work with a photo in its online collection (no display status),,studiomuseum.org collection pages (Next.js page data)
+754,Fine Arts Zanabazar Museum,Ulaanbaatar,Mongolia,Not live,Not available,,,,,no collection online: nothing found,
+755,Musée des Beaux-Arts de Dijon,Dijon,France,Live,Wikimedia,467,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+756,West Bund Museum,Shanghai,China,Not live,Not available,,,,,no collection online: nothing found,
+757,Musée Gustave Moreau,Paris,France,Live,Shared catalogue,2991,2991,Capped,"3,000 of 7,349 works with images",,Joconde open data (ministere-culture S3 export) + POP notice pages for image paths
+758,musée d'art moderne et d'art contemporain de Nice,Nice,France,Live,Museum's own site,948,948,Yes,every work with an image in that source,,"Navigart API (api.navigart.fr/12), the data behind www.navigart.fr/mamac"
+759,Musée Nissim de Camondo,Paris,France,Not live,Blocked,,,,,robots.txt says no: collections.madparis.fr disallows everything; Wikidata has only 8 works with an image (the minimum is 20),
+760,Gallen-Kallela Museum,Espoo,Finland,Live,Wikimedia,35,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+761,Eli and Edythe Broad Art Museum,East Lansing,United States,Not live,Blocked,,,,,"bot protection: Imperva Incapsula challenge on every URL, robots.txt included (agent 6)",
+762,Turku Art Museum,Turku,Finland,Not live,Not available,,,,,no collection online: nothing found,
+763,M HKA - Museum van Hedendaagse Kunst Antwerpen,Antwerp,Belgium,Not live,Held or deferred,,,,,deferred: doable but fiddly: Axiell portal needs a POSTed search session,
+764,Pio Monte della Misericordia,Naples,Italy,Not live,Not available,,,,,no collection online: only ~9 works listed,
+765,Turin Civic Gallery of Modern and Contemporary Art,Turin,Italy,Not live,Needs key or token,,,,,needs a key or token: same; Wikidata has only 16 works with an image (the minimum is 20),
+766,National Museum of Modern Art,Zagreb,Croatia,Live,Wikimedia,24,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+767,MuMa Museum of modern art André Malraux,Le Havre,France,Live,Wikimedia,122,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+768,Museo Civico d'Arte Antica,Turin,Italy,Not live,Needs key or token,,,,,needs a key or token: Torino Musei catalogue pages through an encrypted token in the page script; Wikidata has only 15 works with an image (the minimum is 20),
+769,Memorial Art Gallery,Rochester,United States,Live,Wikimedia,40,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+770,Galleria Estense,Modena,Italy,Live,Wikimedia,74,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+771,Musée Cernuschi,Paris,France,Not live,Not available,,,,,nothing to download: Paris Musées shows only 5 of its displayed works with images,
+772,musée d'Art contemporain du Val-de-Marne,Vitry-sur-Seine,France,Live,Museum's own site,1551,1551,Yes,every work with an image in that source,,"Navigart API (api.navigart.fr/29), the data behind www.navigart.fr/macval"
+773,Pinacoteca Giovanni e Marella Agnelli,Turin,Italy,Not live,Blocked,,,,,"bot protection (403 to our User-Agent, even for robots.txt); Wikidata has only 13 works with an image (the minimum is 20)",
+774,Galleria Nazionale delle Marche,Urbino,Italy,Live,Wikimedia,52,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+775,Montgomery Museum of Fine Arts,Alabama,United States,Live,Museum's own site,26,26,Yes,every work on view with an image,,mmfa.org sculpture pages (the Caddell Sculpture Garden; from the site's sculpture sitemap)
+776,Casa Buonarroti,Florence,Italy,Live,Wikimedia,20,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+777,WAM Museum of Contemporary Art,Turku,Finland,Not live,Not available,,,,,no collection online: nothing found,
+778,HAM Helsinki Art Museum,Helsinki,Finland,Live,Wikimedia,39,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+779,Musée des Beaux-Arts de Rennes,Rennes,France,Live,Wikimedia,197,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+780,Galleria Spada,Rome,Italy,Not live,Not available,,,,,no collection online: nothing found,
+781,Museum Catharijneconvent,Utrecht,Netherlands,Live,Wikimedia,211,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+782,Museum of Decorative Arts in Prague,Prague,Czech Republic,Live,Museum's own site,3000,3000,Capped,"3,000 of about 7,600 records",,"admin.sbirky-umeni.cz/api/v1/items (the public API behind sbirky.upm.cz), filtered to UPM"
+783,M Leuven,Leuven,Belgium,Live,Wikimedia,264,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+784,New Britain Museum of American Art,New Britain,United States,Live,Wikimedia,294,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+785,Westphalian State Museum of Art and Cultural History,Münster,Germany,Live,Wikimedia,217,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+786,Gallery Oldham,Oldham,United Kingdom,Live,Wikimedia,183,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+787,Museum Bredius,The Hague,Netherlands,Live,Wikimedia,80,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+788,Phoenix Art Museum,Phoenix,United States,Live,Wikimedia,78,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+789,Trondheim  art museum,Trondheim,Norway,Live,Wikimedia,127,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+790,Museum Georg Schäfer,Schweinfurt,Germany,Live,Wikimedia,78,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+791,Menil Collection,Houston,United States,Not live,Blocked,,,,,bot protection (Cloudflare challenge); Wikidata has only 6 works with an image (the minimum is 20),
+792,Kunsthalle Kiel,Kiel,Germany,Live,Wikimedia,36,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+793,Kunstmuseum Solothurn,Solothurn,Switzerland,Live,Wikimedia,20,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+794,Museo Provincial de Bellas Artes,Granada,Spain,Live,Wikimedia,34,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+795,Philbrook Museum of Art,Tulsa,United States,Live,Wikimedia,30,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+796,Eskenazi Museum of Art,Indiana,United States,Not live,Not available,,,,,nothing to download: 907 of the 914 works on view show a placeholder instead of a photo; Wikidata has only 15 works with an image (the minimum is 20),
+797,August Kestner Museum,Hanover,Germany,Live,Shared catalogue,1477,1477,Yes,every work with an image in that source,,"museum-digital JSON (https://nds.museum-digital.de/json/objects, /json/object)"
+798,"The Museum of Art, Kōchi",Kōchi-shi,Japan,Live,Museum's own site,717,717,Yes,every work with an image in that source,,jmapps.ne.jp/moak (the museum's collection database on jmapps: list and record pages)
+799,Des Moines Art Center,Des Moines,United States,Not live,Blocked,,,,,bot protection (Cloudflare challenge): eMuseum; Wikidata has only 14 works with an image (the minimum is 20),
+800,Gallery Prince Willem V,The Hague,Netherlands,Not live,Blocked,,,,,bot protection (Cloudflare challenge): Mauritshuis site; Wikidata has only 3 works with an image (the minimum is 20),
+801,Shimane Art Museum,Matsue,Japan,Live,Museum's own site,1500,1500,Capped,"1,500 of 3,900 works with images",,jmapps.ne.jp/shimane_art_museum (the museum's collection database on jmapps: list and record pages)
+802,Lehmbruck Museum,Duisburg,Germany,Not live,Not available,,,,,no collection online: no online database found,
+803,Osthaus-Museum Hagen,Hagen,Germany,Not live,Site down,,,,,site down or not answering: times out. Retry; Wikidata has only 12 works with an image (the minimum is 20),
+804,Tampere Art Museum,Tampere,Finland,Not live,Blocked,,,,,bot protection (Cloudflare challenge): Finna API; Wikidata has only 15 works with an image (the minimum is 20),
+805,El Museo del Barrio,New York City,United States,Not live,Not available,,,,,no collection online: nothing found,
+806,Museum of Contemporary Art Helga de Alvear,Cáceres,Spain,Not live,Blocked,,,,,"bot protection (403 to our User-Agent, even for robots.txt)",
+807,Artipelag,Stockholm (Värmdö),Sweden,Not live,Not available,,,,,no collection online: no database found,
+808,Itsuō Art Museum,Ikeda,Japan,Not live,Not available,,,,,"no collection online: category pages, no database",
+809,Yamagata Museum of Art,Yamagata,Japan,Not live,Not available,,,,,no collection online: no database found,
+810,Polish Sculpture Centre,Gmina Orońsko,Poland,Not live,Not available,,,,,no collection online: nothing found,
+811,"Museum of Modern Art, Kamakura & Hayama",Hayama,Japan,Live,Museum's own site,2935,2935,Yes,"every record with an image (about 2,985)",,"www01.musetheque.jp/webmuseum (the museum's collection database: GET search list, English record pages)"
+812,Dia Beacon,New York,United States,Not live,Blocked,,,,,bot protection (Cloudflare challenge),
+813,Ara Sargsyan and Hakob Kojoyan house museum,Yerevan,Armenia,Not live,Not available,,,,,no collection online: nothing found,
+814,Tainan Art Museum,Tainan,Taiwan,Not live,Held or deferred,,,,,deferred: doable but fiddly: same portal,
+815,Sompo Museum of Art,Nishi-Shinjuku,Japan,Live,Museum's own site,409,409,Yes,every work with an image in that source,,jmapps.ne.jp/sompo (the museum's collection database on jmapps: list and record pages)
+816,Isfahan Museum of Contemporary Art,Isfahan,Iran,Not live,Not available,,,,,no collection online: nothing found,
+817,Rwesero Art Museum,Nyanza,Rwanda,Not live,Not available,,,,,no collection online: nothing found,
+818,Belvedere 21,Vienna,Austria,Not live,Blocked,,,,,bot protection: bot check,
+819,Neues Museum Weimar,Weimar,Germany,Not live,Blocked,,,,,robots.txt says no: same; Wikidata has only 4 works with an image (the minimum is 20),
+820,Elgiz Museum of Contemporary Art,Istanbul,Turkey,Not live,Not available,,,,,no collection online: nothing found,
+821,Gardiner Museum,Ontario,Canada,In progress,Still downloading,,,In progress,,emuseum.py is downloading its images,
+822,Museum of Contemporary Art Metelkova,Ljubljana,Slovenia,Live,Museum's own site,193,193,Yes,every work with a photo in its online collection (no display status),,zbirke.mg-lj.si (MG+MSUM online collection: collection lists and work pages)
+823,International Museum of the Baroque,Puebla,Mexico,Not live,Not available,,,,,no collection online: nothing found,
+824,Gotoh Museum,Kaminoge,Japan,Not live,Not available,,,,,no collection online: highlights only,
+825,Moco Museum,Amsterdam,Netherlands,Not live,Not available,,,,,no collection online: nothing found,
+826,Szolnok gallery,Szolnok,Hungary,Not live,Not available,,,,,no collection online: nothing found,
+827,"Institute of Contemporary Art, Boston",Boston,United States,Live,Museum's own site,322,322,Yes,every work with a photo in its online collection (no display status),,"icaboston.org artwork pages (/art/<artist>/<work>/, from the site's artwork sitemap)"
+828,Nordic Watercolour Museum,Tjörn,Sweden,Not live,Not available,,,,,no collection online: no permanent display,
+829,"Basil & Elise Goulandris Foundation Museum, Athens",Athens,Greece,Not live,Blocked,,,,,"bot protection (403 to our User-Agent, even for robots.txt)",
+830,mudac - Cantonal Museum of Design and Contemporary Applied Arts,Lausanne,Switzerland,Not live,Not available,,,,,no collection online: collection descriptions only,
+831,Yamatane Museum of Art,Hiroo,Japan,Not live,Not available,,,,,no collection online: highlights only (12 works),
+832,Ishikawa Prefectural Museum of Art,Kanazawa,Japan,Not live,Site down,,,,,site down or not answering: collection search under maintenance. Retry; Wikidata has only 1 work with an image (the minimum is 20),
+833,Ōtsuka Museum of Art,Naruto,Japan,Not live,Not available,,,,,no collection online: no collection search found,
+834,Paula Modersohn-Becker Museum,Berlin,Germany,Not live,Not available,,,,,no collection online: no database found,
+835,The Mondriaan House,Amersfoort,Netherlands,Not live,Not available,,,,,"no collection online: partial Axiell, unclear size",
+836,Galicia Contemporary Art Center,Santiago de Compostela,Spain,Not live,Not available,,,,,nothing to download: the works list is text only,
+837,North Miami Museum of Contemporary Art,North Miami,United States,Not live,Not available,,,,,no collection online: only ~39 works listed,
+838,Pretoria Art Museum,Pretoria,South Africa,Not live,Not available,,,,,no collection online: nothing found,
+839,Es Baluard,Palma,Spain,Live,Museum's own site,574,574,Yes,every work with a photo in its online collection (no display status),,"esbaluard.org (the site's WordPress REST API, wp/v2/artwork)"
+840,Museum of Arts and Crafts,Zagreb,Croatia,Not live,Not available,,,,,no collection online: collection-level pages only,
+841,Affandi Museum,Yogyakarta,Indonesia,Not live,Not available,,,,,no collection online: nothing found,
+842,Ludwig Forum für Internationale Kunst,Aachen,Germany,Not live,Not available,,,,,no collection online: nothing found,
+843,Art Gallery of Nova Scotia,Halifax,Canada,Not live,Held or deferred,,,,,deferred: doable but fiddly: portal works only through ASP.NET postbacks; Wikidata has only 8 works with an image (the minimum is 20),
+844,Institute of Russian Realist Art,Moscow,Russia,Not live,Not available,,,,,no collection online: nothing found,
+845,Kaliningrad Oblast Museum of Fine Arts,Kaliningrad,Russia,Not live,Site down,,,,,site down or not answering: Goskatalog; Wikidata has only 3 works with an image (the minimum is 20),
+846,Erarta,Saint Petersburg,Russia,Live,Museum's own site,349,349,Yes,every work with a photo in its online collection (no display status),,erarta.com work pages (from the English sitemap's collection works section)
+847,Okayama Prefectural Museum of Art,Okayama,Japan,In progress,Still downloading,,,In progress,,"jmapps.py queue, about a day in all",
+848,Cygnaeus Gallery,Helsinki,Finland,Not live,Not available,,,,,"no collection online: not confirmed; ~200 works, not in Finnish National Gallery",
+849,Horim Museum,Sillim-dong,South Korea,Not live,Not available,,,,,no collection online: nothing found,
+850,"Leeum, Samsung Museum of Art",Seoul,South Korea,Not live,Not available,,,,,no collection online: nothing found,
+851,Fukushima Prefectural Museum of Art,Fukushima,Japan,Not live,Blocked,,,,,"bot protection (403 to our User-Agent, even for robots.txt); Wikidata has only 2 works with an image (the minimum is 20)",
+852,Meiji Memorial Picture Gallery,Kasumigaoka,Japan,Not live,Not available,,,,,no collection online: no catalogue found,
+853,Massachusetts Museum of Contemporary Art,Massachusetts,United States,Not live,Not available,,,,,no collection online: no collection database,
+854,Royal Collections Gallery,Madrid,Spain,Live,Museum's own site,321,321,Yes,every work with a photo in its online collection (no display status),,galeriadelascoleccionesreales.es (the collection page and each work's page)
+855,Bahia Museum of Art,Salvador,Brazil,Not live,Not available,,,,,no collection online: nothing found,
+856,Latvian Museum of Decorative Arts and Design,Riga,Latvia,Not live,Not available,,,,,no collection online: collection descriptions only,
+857,Japan Ukiyo-e Museum,Matsumoto,Japan,Not live,Not available,,,,,no collection online: nothing found,
+858,Jesús Soto Museum of Modern Art,Ciudad Bolívar,Venezuela,Not live,Not available,,,,,no collection online: room descriptions only,
+859,Photo Elysée,Lausanne,Switzerland,Not live,Not available,,,,,no collection online: nothing found,
+860,Museo de Arte Contemporáneo de Monterrey,Monterrey,Mexico,Not live,Not available,,,,,no collection online: exhibitions only,
+861,Museum Küppersmühle,Duisburg,Germany,Not live,Not available,,,,,no collection online: no database found,
+862,State Art Museum of Adjara,Batumi,Georgia,Not live,Not available,,,,,no collection online: nothing found,
+863,Museum of Asian Art,Kuala Lumpur,Malaysia,Not live,Not available,,,,,no collection online: nothing found,
+864,Seattle Asian Art Museum,Seattle,United States,Not live,Blocked,,,,,bot protection (Cloudflare challenge): Seattle Art Museum's eMuseum,
+865,Nasher Sculpture Center,Dallas,United States,Not live,Blocked,,,,,robots.txt says no: the collection is a script app under a disallowed path; Wikidata has only 2 works with an image (the minimum is 20),
+866,National Museum of Ceramics and Sumptuary Arts González Martí,Valencia,Spain,Not live,Site down,,,,,site down or not answering: CER.ES. Retry; Wikidata has only 1 work with an image (the minimum is 20),
+867,Neues Museum Nürnberg,Nuremberg,Germany,Not live,Not available,,,,,no collection online: nothing found,
+868,Museum Ostwall,Dortmund,Germany,Not live,Not available,,,,,no collection online: nothing found,
+869,Theocharakis Foundation,Athens,Greece,Live,Shared catalogue; Licensing,2567,2567,Yes,every work with a photo in its online collection (no display status),"rights unclear: SearchCulture says CC BY-SA, the foundation's terms allow only private or research use, and Papaloukas is in copyright until the end of 2027 (your call)",SearchCulture.gr collection listing (Συλλογή Σπύρου Παπαλουκά) and the foundation's exhibition.thfdigital.gr work pages
+870,Contemporary Art Museum of Estonia,Tallinn,Estonia,Not live,Not available,,,,,no collection online: nothing found,
+871,Mohammed VI Museum of Modern and Contemporary Art,Rabat,Morocco,Not live,Not available,,,,,no collection online: nothing found,
+872,"Hillwood Estate, Museum & Gardens","Washington, D.C.",United States,Not live,Blocked,,,,,robots.txt turns away AI crawlers: also sets ai-train=no; Wikidata has only 8 works with an image (the minimum is 20),
+873,Museum of Antioquia,Medellín,Colombia,Not live,Not available,,,,,no collection online: nothing found,
+874,V. V. Vereshchagin Mykolaiv Art Museum,Mykolaiv,Ukraine,Not live,Not available,,,,,no collection online: nothing found,
+875,Museum of Modern Egyptian Art,Cairo,Egypt,Not live,Not available,,,,,no collection online: nothing found,
+876,Mordovian Erzia Museum of Visual Arts,Saransk,Russia,Not live,Site down,,,,,site down or not answering: Goskatalog; Wikidata has only 1 work with an image (the minimum is 20),
+877,National Museum Soares dos Reis,Porto,Portugal,Live,Wikimedia,90,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+878,Museum Kampa,Prague,Czech Republic,Not live,Not available,,,,,no collection online: no searchable database found,
+879,Musée Réattu,Arles,France,Live,Wikimedia,24,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+880,Cobra Museum,Amstelveen,Netherlands,Not live,Not available,,,,,no collection online: nothing found,
+881,Pérez Art Museum Miami,Florida,United States,Not live,Blocked,,,,,bot protection (Cloudflare challenge),
+882,Musée des Arts décoratifs de Strasbourg,Strasbourg,France,Not live,Blocked,,,,,robots.txt says no: disallows everything; Wikidata has only 2 works with an image (the minimum is 20),
+883,Civic Museums of Padua,Padua,Italy,Not live,Blocked,,,,,the image server started answering with a web page instead of images (bot protection?); padova.py stopped mid-download; Wikidata has only 15 works with an image (the minimum is 20),
+884,Sergei Parajanov Museum,Yerevan,Armenia,Not live,Not available,,,,,no collection online: nothing found,
+885,Musée des Beaux-Arts de Caen,Caen,France,Live,Wikimedia,88,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+886,National Gallery of Umbria,Perugia,Italy,Live,Wikimedia,52,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+887,Matisse Museum,Le Cateau-Cambrésis,France,Live,Shared catalogue,401,401,Yes,every work with an image in that source,,Joconde open data (ministere-culture S3 export) + POP notice pages for image paths
+888,Musée des Beaux-Arts de Tours,Tours,France,Live,Wikimedia,114,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+889,Museo d'arte contemporanea del castello di Rivoli,Rivoli,Italy,Live,Museum's own site,845,845,Yes,every work with a photo in its online collection (no display status),,"castellodirivoli.org (the site's WordPress REST API, wp/v2/opera)"
+890,CAPC musée d'art contemporain de Bordeaux,Bordeaux,France,Not live,Not available,,,,,no collection online: nothing found,
+891,Skissernas Museum – Museum of Artistic Process and Public Art,Lund,Sweden,Not live,Needs key or token,,,,,needs a key or token: works load through a per-page security code (WordPress nonce),
+892,Musée Bonnat-Helleu,Bayonne,France,Live,Wikimedia,98,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+893,Musée Fesch,Ajaccio,France,Live,Wikimedia,136,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+894,Herbert F. Johnson Museum of Art,Ithaca,United States,Live,Wikimedia,56,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+895,Pera Museum,Istanbul,Turkey,Live,Wikimedia,60,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+896,Bornholm Art Museum,Bornholm,Denmark,Live,Shared catalogue,2067,2067,Yes,every work with an image in that source,,Kunstindeks Danmark (samlinger.slks.dk) open JSON API
+897,Abteiberg Museum,Mönchengladbach,Germany,Not live,Not available,,,,,nothing to download: no collection database; Wikidata has only 2 works with an image (the minimum is 20),
+898,Duomo di Milano Museum,Milan,Italy,Not live,Not available,,,,,nothing to download: no online collection; Wikidata has only 1 work with an image (the minimum is 20),
+899,musée des années trente,Boulogne-Billancourt,France,Live,Museum's own site,2399,1611,Yes,every work with a photo in its online collection (no display status),,musees.boulognebillancourt.com (the collection site's JSON API: /api/v2/notices/search and /api/v2/notices/<id>)
+900,Grand Rapids Art Museum,Michigan,United States,Not live,Not available,,,,,no collection online: highlights only,
+901,Musée des Beaux-Arts de Quimper,Quimper,France,Live,Wikimedia,170,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+902,Croatian Museum of Naïve Art,Zagreb,Croatia,Not live,Not available,,,,,no collection online: nothing found,
+903,Musée des Beaux-Arts Jules Chéret,Nice,France,Live,Wikimedia,23,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+904,Wolverhampton Art Gallery,Wolverhampton,United Kingdom,Live,Wikimedia,452,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+905,Musée d'art contemporain de Montréal,Montreal,Canada,Not live,Blocked,,,,,bot protection (Cloudflare challenge),
+906,Palazzo Zevallos Stigliano,Naples,Italy,Not live,Not available,,,,,no collection online: nothing found,
+907,Musée d'Ennery,Paris,France,Not live,Not available,,,,,nothing to download: not in Joconde; no other online collection,
+908,Guildhall Art Gallery,London,United Kingdom,Live,Wikimedia,577,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+909,Mu.ZEE - Kunstmuseum aan Zee,Ostend,Belgium,Live,Wikimedia,142,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+910,Brandywine Museum of Art,Chadds Ford Township,United States,Not live,Blocked,,,,,bot protection (Cloudflare challenge): eMuseum; Wikidata has only 5 works with an image (the minimum is 20),
+911,Museum van Bommel van Dam,Venlo,Netherlands,Live,Museum's own site,3000,3000,Capped,"paintings and sculpture, then drawings, stopped at 3,000",,vanbommelvandam.nl collection pages (object-type facet lists and /collectie/<slug>/ pages)
+912,Kettle's Yard,Cambridge,United Kingdom,Not live,Blocked,,,,,bot protection (Cloudflare challenge): Art UK. Its own site's TLS certificate doesn't match its host name; Wikidata has only 3 works with an image (the minimum is 20),
+913,Middlesbrough Institute of Modern Art,Middlesbrough,United Kingdom,Live,Wikimedia,38,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+914,Sainsbury Centre,Norwich,United Kingdom,Live,Museum's own site,470,470,Yes,every work on view with an image,,"sainsburymuseum.com object pages (/art-and-objects/<slug>/, from the site's sitemaps)"
+915,Yekaterinburg Museum of Fine Arts,Yekaterinburg,Russia,Live,Wikimedia,142,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+916,Gemäldegalerie Alte Meister,Kassel,Germany,Live,Wikimedia,103,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+917,William Morris Gallery,Walthamstow,United Kingdom,Live,Wikimedia,61,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+918,Smith College Museum of Art,Northampton,United States,Live,Wikimedia,42,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+919,McManus Gallery,Dundee City,United Kingdom,Live,Wikimedia,27,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+920,Drammens Museum,Drammen,Norway,Not live,Needs key or token,,,,,needs a key or token: DigitaltMuseum API: free key you could register for; Wikidata has only 13 works with an image (the minimum is 20),
+921,São Paulo Museum of Sacred Art,São Paulo,Brazil,Live,Wikimedia,43,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+922,Chabot Museum,Rotterdam,Netherlands,Live,Wikimedia,42,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+923,"The Museum of Fine Arts, Gifu",Gifu,Japan,Live,Wikimedia,27,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+924,Mead Art Museum,Amherst,United States,Live,Wikimedia,25,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+925,University of Michigan Museum of Art,Michigan,United States,Live,Wikimedia,25,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+926,Hokkaido Museum of Modern Art,Sapporo,Japan,Live,Wikimedia,24,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+927,Cau Ferrat Museum,Sitges,Spain,Not live,Not available,,,,,no collection online: highlights only,
+928,Scharf-Gerstenberg Collection,Berlin,Germany,Not live,Not available,,,,,nothing to download: SMB's Nationalgalerie records don't say which site a work belongs to,
+929,Haggin Museum,Stockton,United States,Not live,Blocked,,,,,robots.txt turns away AI crawlers: also sets Content-Signal ai-train=no; Wikidata has only 19 works with an image (the minimum is 20),
+930,Schnütgen Museum,Cologne,Germany,Live,Wikimedia,30,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+931,Shizuoka Prefectural Museum of Art,Shizuoka,Japan,In progress,Still downloading,,,In progress,,"jmapps.py queue, about a day in all",
+932,Samara Art Museum,Samara,Russia,Live,Wikimedia,28,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+933,Anchers Hus,Skagen,Denmark,Live,Wikimedia,27,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+934,Portland Museum of Art,Portland,United States,Live,Wikimedia,28,0,Partial,"Wikidata only: paintings and sculptures with a free Commons image. The museum's own catalogue wasn't downloaded, and its size isn't recorded",,Wikidata + Wikimedia Commons
+935,Kagoshima City Museum of Art,Kagoshima,Japan,Live,Museum's own site,19,19,Partial,the main works the museum shows online (small photos),,city.kagoshima.lg.jp/artmuseum/collection-english.html (the museum's main collection page)
+936,Gallery of Aslamazyan sisters,Gyumri,Armenia,Not live,Not available,,,,,no collection online: nothing found,
+937,Aguascalientes Museum,Aguascalientes City,Mexico,Not live,Not available,,,,,no collection online: nothing found,
+938,Setagaya Art Museum,Tokyo,Japan,Not live,Not available,,,,,nothing to download: about 12 highlight works,
+939,Cummer Museum of Art and Gardens,Florida,United States,Not live,Not available,,,,,nothing to download: collection overview pages only; Wikidata has only 12 works with an image (the minimum is 20),
+940,Kalmar konstmuseum,Kalmar,Sweden,Not live,Needs key or token,,,,,needs a key or token: DigitaltMuseum API,
+941,Museo de la Secretaría de Hacienda y Crédito Público,Cuauhtémoc,Mexico,Not live,Not available,,,,,no collection online: nothing found,
+942,Masaki Art Museum,Tadaoka,Japan,Not live,Not available,,,,,no collection online: highlights only,
+943,Yuki Museum of Art,Osaka,Japan,Not live,Not available,,,,,no collection online: nothing found,
+944,Tanabe Art Museum,Matsue,Japan,Not live,Not available,,,,,no collection online: nothing found,
+945,Wajima Museum of Urushi Art,Wajima,Japan,Not live,Not available,,,,,no collection online: nothing found,
+946,"The Museum of Modern Art, Gunma",Takasaki,Japan,Not live,Not available,,,,,no collection online: nothing found,
+947,Nomura Art Museum,Kyoto,Japan,Not live,Not available,,,,,no collection online: nothing found,
+948,Chiba Prefectural Museum of Art,Chūōkō,Japan,Live,Museum's own site,100,100,Partial,the 100 selected works the museum shows online,,"collection100.chibi-archive.jp (the museum's 100 Selected Works site, English pages)"
+949,Miyagi Museum of Art,Sendai,Japan,In progress,Still downloading,,,In progress,,"jmapps.py queue, about a day in all",
+950,Akita Museum of Art,Akita,Japan,Not live,Not available,,,,,no collection online: nothing found,
+951,Japon Louvre Sculpture Museum,Tsu,Japan,Not live,Not available,,,,,no collection online: nothing found,
+952,Towada Art Center,Towada,Japan,Not live,Not available,,,,,no collection online: nothing found,
+953,Kunstsilo,Kristiansand,Norway,Not live,Not available,,,,,no collection online: highlights only,
+954,Vejen Art Museum,Vejen,Denmark,Live,Shared catalogue,2896,2896,Yes,every work with an image in that source,,Kunstindeks Danmark (samlinger.slks.dk) open JSON API
+955,Museum of Modern and Contemporary Art,Rijeka,Croatia,Live,Museum's own site,121,121,Partial,the works shown on its collection pages,,mmsu.hr collection pages (/zbirke/<collection>/ galleries); the online catalogue zbirka.mmsu.hr doesn't answer
+956,Macau Museum of Art,Macau,China,Live,Museum's own site,356,356,Yes,every work with a photo in its online collection (no display status),,mam.gov.mo Collection Online (/en/allCollection and /en/collectiondetail/<n>)
+957,Georgia O'Keeffe Museum,Santa Fe,United States,In progress,Still downloading,,,In progress,,"okeeffe.py is scanning the museum's Linked Art files, then images (agent 6)",
+958,Akureyri Art Museum,Akureyri,Iceland,Not live,Not available,,,,,no collection online: nothing found,
+959,Museo Torres García,Montevideo,Uruguay,Not live,Not available,,,,,no collection online: nothing found,
+960,Can Framis Museum,El Parc i la Llacuna del Poblenou,Spain,Not live,Not available,,,,,no collection online: highlights only,
+961,Museo Colonial,Santiago,Chile,Not live,Not available,,,,,no collection online: nothing found,
+962,Nagi Museum of Contemporary Art,Nagi,Japan,Not live,Not available,,,,,no collection online: nothing found,
+963,Museo Dolores Olmedo,Xochimilco,Mexico,Not live,Not available,,,,,no collection online: nothing found,
+964,Sumida Hokusai Museum,Kamezawa,Japan,Not live,Not available,,,,,no collection online: nothing found,
+965,Kunstmuseum Wolfsburg,Wolfsburg,Germany,Live,Museum's own site,214,214,Partial,214 of 276 works: 62 images answer 404,,"sammlung.kunstmuseum.de (the collection site's WordPress REST API, wp/v2/artwork)"
+966,Museum of Art Fort Lauderdale,Fort Lauderdale,United States,Live,Museum's own site,2989,2989,Capped,"stopped at 3,000",,collection.nsuartmuseum.org (the museum's MINISIS Collections Online: record pages from its sitemap)
+967,Sharjah Art Museum,Sharjah,United Arab Emirates,Not live,Not available,,,,,no collection online: nothing found,
+968,European Museum of Modern Art,Barcelona,Spain,Not live,Not available,,,,,no collection online: nothing found,
+969,Museum & Art Gallery of the Northern Territory,Darwin,Australia,Not live,Not available,,,,,no collection online: nothing found,
+970,Zambaccian Museum,Bucharest,Romania,Not live,Not available,,,,,no collection online: nothing found,
+971,Long Museum,Shanghai,China,Live,Museum's own site,53,53,Partial,the works the museum shows online,,"thelongmuseum.org collection pages (four lists, English work pages)"
+972,Kunsthalle Rostock,Rostock,Germany,Not live,Not available,,,,,nothing to download: only 9 works with images,
+973,Otto-Dix-Haus,Gera,Germany,Not live,Not available,,,,,no collection online: nothing found,
+974,National Gallery of Modern Art,Lagos,Nigeria,Not live,Not available,,,,,no collection online: nothing found,
+975,Kirpilä Art Collection,Helsinki,Finland,Not live,Not available,,,,,no collection online: nothing found,
+976,Musée Jenisch,Vevey,Switzerland,Not live,Held or deferred,,,,,"held for your call: zetcom, same; Wikidata has only 6 works with an image (the minimum is 20)",
+977,Jacques Marchais Museum of Tibetan Art,New York City,United States,Not live,Not available,,,,,no collection online: nothing found,
+978,Fundación NMAC,Vejer de la Frontera,Spain,Not live,Not available,,,,,no collection online: nothing found,
+979,Musée de la sculpture en plein air,Paris,France,Not live,Not available,,,,,no collection online: nothing found,
+980,Storm King Art Center,New York,United States,Not live,Blocked,,,,,bot protection (Other firewalls and checks): reCAPTCHA; Wikidata has only 1 work with an image (the minimum is 20),
+981,Tochigi Prefectural Museum of Fine Arts,Utsunomiya,Japan,Live,Museum's own site,93,93,Partial,the works the museum shows online,,art.pref.tochigi.lg.jp collection pages (/collection/title/)
+982,Bahruz Kangarli Museum,Nakhchivan,Azerbaijan,Not live,Not available,,,,,no collection online: nothing found,
+983,John P. Schaefer Center for Creative Photography,Tucson,United States,Live,Museum's own site; Held or deferred,3000,3000,Capped,"up to 15 prints per photographer, 3,000 in all","Held (your call, 2026-11-26): the uncapped rerun isn't started. Without the cap it's about 60,000 prints, a ~3.6 GB pack, ~38 GB of disk (full-size images) and ~2 days; paging past 1,000 prints per photographer is untested. ccp.py is already edited for it",CCP's CollectionSpace public gateway (the Online Gallery's Elasticsearch search and media)
+984,Aargau house of art,Aarau,Switzerland,Live,Museum's own site,969,927,Yes,every work with a photo in its online collection (no display status),,"aargauerkunsthaus.ch online catalogue pages (/werk/<slug>/, from the site's sitemap)"
+985,Museo de Escultura al Aire Libre de Alcalá de Henares,Alcalá de Henares,Spain,Not live,Not available,,,,,no collection online: nothing found,
+986,Museum of Colonial Art,Bogotá,Colombia,Not live,Site down,,,,,site down or not answering: national portal doesn't resolve; Wikidata has only 9 works with an image (the minimum is 20),
+987,Istanbul Contemporary Art Museum,Istanbul,Turkey,Not live,Not available,,,,,no collection online: nothing found,
+988,Museum of Contemporary Art Shanghai,Shanghai,China,Not live,Not available,,,,,no collection online: nothing found,
+989,Okura Museum of Art,Toranomon,Japan,Not live,Not available,,,,,no collection online: nothing found,
+990,National Art Gallery,Kuala Lumpur,Malaysia,Not live,Not available,,,,,no collection online: nothing found,
+991,Museo Tamayo Arte Contemporáneo,Miguel Hidalgo,Mexico,Live,Museum's own site,783,783,Yes,every work with a photo in its online collection (no display status),,museotamayo.org collection pages (/coleccion list and /coleccion/<slug>)
+992,Centro de Arte Contemporáneo de Málaga,Málaga,Spain,Not live,Not available,,,,,no collection online: nothing found,
+993,Florina Museum of Modern Art,Florina,Greece,Live,Museum's own site,531,531,Yes,every work with a photo in its online collection (no display status),,"mstf.gr collection pages (/syllogi/<slug>/, from the site's artwork sitemap)"
+994,Museo Municipal de Bellas Artes de Santa Cruz de Tenerife,Santa Cruz de Tenerife,Spain,Not live,Not available,,,,,no collection online: nothing found,
+995,Museum Geelvinck-Hinlopen,Amsterdam,Netherlands,Not live,Not available,,,,,no collection online: nothing found,
+996,Stieglitz Museum of Applied Arts,Saint Petersburg,Russia,Not live,Site down,,,,,site down or not answering: Goskatalog,
+997,Museum of Russian Art,New Jersey,United States,Not live,Blocked,,,,,"bot protection (403 to our User-Agent, even for robots.txt): eMuseum",
+998,Alicante Museum of Contemporary Art,Alicante,Spain,Not live,Held or deferred,,,,,deferred: doable but fiddly: search is behind Cloudflare; collection pages time out,
+999,Beelden aan Zee,The Hague,Netherlands,Not live,Not available,,,,,no collection online: highlights only,
+1000,Ian Potter Centre,Melbourne,Australia,Not live,Blocked,,,,,"bot protection (403 to our User-Agent, even for robots.txt)",

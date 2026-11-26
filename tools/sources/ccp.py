@@ -7,9 +7,12 @@ Elasticsearch search endpoint (es/_search, POST) for the records and cspace-serv
 derivatives/Medium/content for the images (~1,000 px). The gateway's robots.txt has no rules; we go at one
 request a second.
 
-Selection: CCP is a photography archive of ~60,000 imaged prints with no display status, so "on view"
-can't be told. We take objects with images across photographers: the photographers with the most prints
-first, at most PER_ARTIST prints each, until 3,000 (so the collection's main names are all represented).
+Selection: CCP is a photography archive with no display status, so "on view" can't be told. We take every
+imaged print credited to a named photographer (not "anonymous", "unknown" or "unidentified"), the photographers
+with the most prints first: on 2026-11-26 the gateway had 61,210 imaged prints and 745 named photographers.
+Each photographer's prints are read 1,000 a request (from/size; the largest, John Gutmann, has ~4,800, inside
+Elasticsearch's 10,000-hit window). The Medium images come ~2.8 s apart and are ~0.6 MB each, so a full run
+takes about two days and ~38 GB of disk.
 
 Rights: the records say "© Center for Creative Photography..." or the photographer's estate: every work
 goes to restricted.json with CCP's web image in images-restricted/ for internal use only (see common.py).
@@ -30,7 +33,8 @@ GATEWAY = "https://ccp.collectionspace.org/gateway/ccp"
 SEARCH = GATEWAY + "/es/_search"
 BROWSER = "https://cspace.arts.arizona.edu/"
 PERSON = "collectionobjects_common:objectProductionPersonGroupList.objectProductionPerson.displayName"
-CAP, PER_ARTIST, ARTISTS = 3000, 15, 400
+PAGE = 1000  # prints per search request
+ARTISTS = 2000  # photographers to list (746 on 2026-11-26, "Anonymous" included)
 FIELDS = ["collectionspace_denorm:title", "collectionobjects_common:objectNumber", "ecm:name",
           "collectionobjects_common:objectProductionPersonGroupList", "collectionobjects_common:objectProductionDateGroupList",
           "collectionspace_denorm:mediaCsid", "collectionspace_denorm:materialGroupList",
@@ -99,31 +103,47 @@ def record(src):
 
 def run():
     d = Downloader(MUSEUM_ID, delay=1.0, workers=1)
-    aggs = post(d, {"query": {"bool": {"filter": base_filter()}}, "size": 0,
+    aggs = post(d, {"query": {"bool": {"filter": base_filter()}}, "size": 0, "track_total_hits": True,
                     "aggs": {"p": {"terms": {"field": PERSON, "size": ARTISTS, "order": {"_count": "desc"}}}}},
-                "artists.json")
-    artists = [(b["key"], b["doc_count"]) for b in aggs["aggregations"]["p"]["buckets"]
+                "artists-all.json")
+    terms = aggs["aggregations"]["p"]
+    if terms.get("sum_other_doc_count"):
+        print(f"  {terms['sum_other_doc_count']} credits belong to photographers beyond the first {ARTISTS}: "
+              f"raise ARTISTS to include them", file=sys.stderr)
+    artists = [(b["key"], b["doc_count"]) for b in terms["buckets"]
                if not b["key"].lower().startswith(("anonymous", "unknown", "unidentified"))]
-    print(f"{MUSEUM_ID}: {len(artists)} photographers with imaged prints")
+    total = aggs["hits"]["total"]
+    print(f"{MUSEUM_ID}: {total.get('value') if isinstance(total, dict) else total} imaged prints, "
+          f"{len(artists)} photographers", flush=True)
     restricted, seen = [], set()
     for n, (name, count) in enumerate(artists, 1):
-        if len(restricted) >= CAP:
-            break
         safe = re.sub(r"[^A-Za-z0-9]+", "_", name)[:60]
-        data = post(d, {"query": {"bool": {"filter": base_filter() + [{"term": {PERSON: name}}]}},
-                        "size": PER_ARTIST, "_source": FIELDS}, f"artist/{n:04d}-{safe}.json")
-        for hit in data["hits"]["hits"]:
-            rec = record(hit["_source"])
-            if rec["imageURL"] and rec["id"] not in seen and len(restricted) < CAP:
-                seen.add(rec["id"])
-                restricted.append({**rec, "_downloadURL": rec["imageURL"]})
+        mine, start, number = set(), 0, 1
+        while start < count:
+            data = post(d, {"query": {"bool": {"filter": base_filter() + [{"term": {PERSON: name}}]}},
+                            "from": start, "size": PAGE, "_source": FIELDS}, f"prints/{n:04d}-{safe}-{number:02d}.json")
+            hits = data["hits"]["hits"]
+            ids = {h["_source"].get("ecm:name") for h in hits}
+            if not hits or ids <= mine:  # nothing more, or the same page again
+                if hits:
+                    print(f"  {name}: page {number} repeats earlier results; keeping {len(mine)} of {count}",
+                          file=sys.stderr)
+                break
+            mine |= ids
+            for hit in hits:
+                rec = record(hit["_source"])
+                if rec["imageURL"] and rec["id"] not in seen:
+                    seen.add(rec["id"])
+                    restricted.append({**rec, "_downloadURL": rec["imageURL"]})
+            start += len(hits)
+            number += 1
         if n % 50 == 0:
-            print(f"  {n} photographers, {len(restricted)} prints")
+            print(f"  {n} photographers, {len(restricted)} prints", flush=True)
     d.finish([], restricted, {
         "source": "CCP's CollectionSpace public gateway (the Online Gallery's Elasticsearch search and media)",
         "endpoint": SEARCH,
-        "selection": f"CCP publishes no display status: imaged prints across photographers, those with the most "
-                     f"prints first, at most {PER_ARTIST} each, 3,000 in all",
+        "selection": "CCP publishes no display status: every imaged print credited to a named photographer, the "
+                     "photographers with the most prints first",
         "imageLicense": "© CCP / the photographers' estates: internal use only",
         "terms": "https://ccp.arizona.edu/copyright/",
     })

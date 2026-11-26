@@ -9,8 +9,10 @@ robots.txt). Records hold title, people, date, materials and techniques, invento
 (status_en_s) and image paths; images are https://<site>.zetcom.net/<img_s> (the "large" rendition, shrunk to
 1,200 px). One request a second. kunstmuseum_liechtenstein.zetcom.net has an underscore in its host name,
 which Python's TLS check rejects although the certificate is valid (curl accepts it), so that site would be
-fetched with curl; it is held back, though: its images answer 403 unless the request carries the site's
-own page as Referer, and sending that would get around its hotlink protection.
+fetched with curl; it is held back, though: its images answer 403 to a plain request (hotlink protection), and getting
+around that isn't done. The image servers of the Antikenmuseum Basel, the Museum Kunst der Westküste and
+the Musée Jenisch do the same, so they are held back too; only Prince Eugens Waldemarsudde serves its images
+to a plain request.
 
 Selection: works the site marks "On display" when it uses the status (Prince Eugens Waldemarsudde does);
 otherwise all collection objects with an image, at most 3,000 (an even spread when there are more). onView
@@ -31,13 +33,13 @@ from common import USER_AGENT, Downloader, creator_line, details_line
 
 MUSEUMS = {  # museum id -> (site, language for texts)
     "prince-eugens-waldemarsudde": ("https://collection-pew.zetcom.net", "sv"),
-    "basel-museum-of-ancient-art-and-ludwig-collection": ("https://antikenmuseumbasel.zetcom.net", "de"),
-    "museum-kunst-der-westkuste": ("https://mkdw.zetcom.net", "de"),
-    "musee-jenisch": ("https://collection.museejenisch.ch", "fr"),
 }
-# Held back: its images answer 403 unless the request carries the site's own page as Referer (hotlink
-# protection). Sending that would get around the protection, so it waits for the user's decision.
-HELD = {"kunstmuseum-liechtenstein": ("https://kunstmuseum_liechtenstein.zetcom.net", "de")}
+# Held back: their images answer 403 to a plain request (hotlink protection); getting around that isn't
+# done, so these wait for the user's decision.
+HELD = {"kunstmuseum-liechtenstein": ("https://kunstmuseum_liechtenstein.zetcom.net", "de"),
+        "basel-museum-of-ancient-art-and-ludwig-collection": ("https://antikenmuseumbasel.zetcom.net", "de"),
+        "museum-kunst-der-westkuste": ("https://mkdw.zetcom.net", "de"),
+        "musee-jenisch": ("https://collection.museejenisch.ch", "fr")}
 CAP = 3000
 ROWS = 500
 
@@ -100,7 +102,7 @@ def spread(items, n):
 
 def run(museum_id):
     if museum_id in HELD:
-        print(f"{museum_id}: held (its image server needs the site's Referer)")
+        print(f"{museum_id}: held (its image server refuses plain requests)")
         return
     site, lang = MUSEUMS[museum_id]
     cls = CurlDownloader if "_" in urllib.parse.urlsplit(site).netloc else Downloader

@@ -33,8 +33,9 @@ CONTENT_TYPES = {"pack.aar": "application/octet-stream", "manifest.json": "appli
 PACK_CACHE = "public, max-age=31536000, immutable"
 # The catalog is the one file that's replaced: phones see a new museum within five minutes.
 CATALOG_CACHE = "public, max-age=300"
-# wrangler uploads each object in a single request, which is limited to roughly 300 MB. Packs are
-# far smaller (a ~1,000-work museum is ~50 MB); this only warns.
+# wrangler uploads each object in a single request, which is limited to roughly 300 MB. Bigger files
+# (museums of ~5,000 works or more) go up through R2's S3-compatible API instead (tools/search/r2.py,
+# single PUTs of up to 5 GB), with the key in ~/.config/museum-companion/r2-data.env.
 WRANGLER_LIMIT = 300 * 1000 * 1000
 
 
@@ -119,11 +120,34 @@ def check_catalog(root, files, hashes, uploaded):
     return cloud_catalog
 
 
-def put_command(bucket, key, path):
+def content_settings(key):
+    """(content type, cache control) for a key."""
     if key == CATALOG_KEY:
-        content_type, cache = "application/json", CATALOG_CACHE
-    else:
-        content_type, cache = CONTENT_TYPES[PACK_KEY.match(key).group(3)], PACK_CACHE
+        return "application/json", CATALOG_CACHE
+    return CONTENT_TYPES[PACK_KEY.match(key).group(3)], PACK_CACHE
+
+
+def put_s3(bucket, key, path, size):
+    """Uploads one file through R2's S3-compatible API and checks the bucket then has it at that size."""
+    sys.path.insert(0, os.path.join(ROOT, "tools", "search"))
+    import r2
+    if not os.path.exists(r2.CREDENTIALS_FILE):
+        raise PublishError(f"{key} is too big for wrangler and {r2.CREDENTIALS_FILE} is missing "
+                           f"(see tools/search/README.md for the S3 API key)")
+    client = r2.R2Client(r2.load_credentials(), bucket, timeout=3600, attempts=3)
+    content_type, cache = content_settings(key)
+    try:
+        client.put_file(key, path, content_type, cache)
+        head = client.head_object(key)
+    except r2.R2Error as error:
+        raise PublishError(f"uploading {key} failed ({error}); nothing after it was uploaded. Run this again: "
+                           f"finished files are skipped.") from error
+    if not head or int(head.get("content-length", -1)) != size:
+        raise PublishError(f"{key} uploaded, but the bucket doesn't report its full size ({size} bytes)")
+
+
+def put_command(bucket, key, path):
+    content_type, cache = content_settings(key)
     return ["npx", "--yes", "wrangler@4", "r2", "object", "put", f"{bucket}/{key}", "--file", path,
             "--content-type", content_type, "--cache-control", cache, "--remote"]
 
@@ -192,15 +216,18 @@ def publish(root, bucket, dry_run):
     for number, key in enumerate(plan, 1):
         path = files[key]
         size = os.path.getsize(path)
-        if size > WRANGLER_LIMIT:
-            print(f"warning: {key} is {catalog.human_size(size)}; wrangler may refuse objects this large "
-                  f"(use R2's S3-compatible API, e.g. rclone, instead)")
+        big = size > WRANGLER_LIMIT
         command = put_command(bucket, key, path)
         print(f"[{number}/{len(plan)}] {key} ({catalog.human_size(size)})")
-        print("  " + " ".join(_quoted(part) for part in command))
+        if big:
+            print("  too big for wrangler: uploading with R2's S3-compatible API (tools/search/r2.py)")
+        else:
+            print("  " + " ".join(_quoted(part) for part in command))
         if dry_run:
             continue
-        if subprocess.run(command).returncode != 0:
+        if big:
+            put_s3(bucket, key, path, size)
+        elif subprocess.run(command).returncode != 0:
             raise PublishError(f"uploading {key} failed; nothing after it was uploaded. Fix the problem and run "
                                f"this again: finished files are skipped.")
         uploaded[key] = hashes[key]

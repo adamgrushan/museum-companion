@@ -8,10 +8,10 @@ a page: the most it serves). Records hold title, creators, dates, object names, 
 and image licences. Images are the catalogue's web images (/upload/..., only about 300-600 px on the long
 edge: the largest the site serves).
 
-Selection: KID has an "on display" field, but it's empty for these museums, so each museum gets its
-collection objects with images, at most 3,000: paintings and sculpture first (object names like Maleri,
-Skulptur, Statuette, Relief, Buste), then an even spread across the rest. onView is never set. The search pages only through its first 10,000
-results, so for Designmuseum Danmark (15,000 with images) the choice is made from those.
+Selection: KID has an "on display" field, but it's empty for these museums, so each museum gets all its
+collection objects with images that the search lists: paintings and sculpture first (object names like Maleri,
+Skulptur, Statuette, Relief, Buste), then the rest. onView is never set. The search pages only through its
+first 10,000 results, so Designmuseum Danmark (15,033 with images) gets those 10,000.
 
 Museums: vejen-art-museum (Vejen Kunstmuseum), designmuseum-denmark (Designmuseum Danmark),
 bornholm-art-museum (Bornholms Kunstmuseum).
@@ -38,14 +38,14 @@ MUSEUMS = {
     "bornholm-art-museum": "Bornholms Kunstmuseum",
 }
 SKIPPED = {"louisiana-museum-of-modern-art": "KID has no images for Louisiana"}
-CAP = 3000
 WINDOW = 10000  # the search can't page past its first 10,000 results
 PAGE = 50  # the API returns a broken page above 50
 FIRST = ("maleri", "skulptur", "statuette", "relief", "buste", "figur", "portræt", "akvarel", "pastel")
 
 
 def listing(d, museum):
-    """Every record with images (the API's totalItems is sometimes wrong on page 1, so page until a short page)."""
+    """Every record with images the search lists (the API's totalItems is sometimes wrong on page 1, so page
+    until a short page), and the largest totalItems seen."""
     items, page, total = [], 1, 0
     while True:
         query = urllib.parse.urlencode({"museum": museum, "hasReproductions": "true", "lang": "da",
@@ -55,17 +55,8 @@ def listing(d, museum):
         items += data["hydra:member"]
         if len(data["hydra:member"]) < PAGE or (page + 1) * PAGE > WINDOW:
             print(f"  {museum}: {total} records with images, listed {len(items)}", flush=True)
-            return items
+            return items, total
         page += 1
-
-
-def spread(items, n):
-    if n <= 0:
-        return []
-    if len(items) <= n:
-        return items
-    step = len(items) / n
-    return [items[int(i * step)] for i in range(n)]
 
 
 def dimensions(r):
@@ -84,12 +75,13 @@ def run(museum_id):
         return
     museum = MUSEUMS[museum_id]
     d = Downloader(museum_id, delay=1.0, workers=1)
-    items = [r for r in listing(d, museum) if r.get("reproductions")]
+    listed, total = listing(d, museum)
+    items = [r for r in listed if r.get("reproductions")]
     first = [r for r in items if any(any(w in (o or "").lower() for w in FIRST) for o in r.get("objectNames") or [])]
     first_ids = {r["id"] for r in first}
     rest = [r for r in items if r["id"] not in first_ids]
-    chosen = first[:CAP] + spread(rest, CAP - len(first[:CAP]))
-    print(f"{museum_id}: {len(items)} with images ({len(first)} paintings/sculpture), taking {len(chosen)}", flush=True)
+    chosen = first + rest
+    print(f"{museum_id}: {len(items)} with images ({len(first)} paintings/sculpture)", flush=True)
     works, restricted = [], []
     for r in chosen:
         url = SITE + r["reproductions"][0]
@@ -118,8 +110,9 @@ def run(museum_id):
         "source": "Kunstindeks Danmark (samlinger.slks.dk) open JSON API",
         "endpoint": f"{API}?museum={urllib.parse.quote(museum)}&hasReproductions=true",
         "selection": (f"KID gives no display status for this museum: collection objects with images, not known to be "
-                      f"on view; paintings and sculpture first ({len(first)}), then an even spread of the rest, "
-                      f"at most {CAP} (of {len(items)})"),
+                      f"on view; paintings and sculpture first ({len(first)}), then the rest, all {len(items)}"
+                      + (f" (the search lists only its first {WINDOW:,} of the {total:,} with images)"
+                         if len(listed) >= WINDOW and total > len(listed) else "")),
         "imageLicense": "Public Domain / CC0 / CC BY(-SA) per record in artworks.json; everything else restricted "
                         "(internal use only)",
         "imageSize": "the catalogue's web images, about 300-600 px",

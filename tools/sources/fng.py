@@ -68,7 +68,7 @@ def artist_name(record):
     for p in record.get("people") or []:
         if ((p.get("role") or {}).get("en") or "").lower() in ("artist", "", "maker", "designer"):
             name = " ".join(x for x in (p.get("firstName"), p.get("familyName")) if x)
-            if name:
+            if name and name.lower() not in ("tekijä ei tiedossa", "okänd", "unknown", "tuntematon"):
                 names.append(name)
     return ", ".join(names[:3]) or None
 

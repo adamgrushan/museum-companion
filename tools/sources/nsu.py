@@ -2,13 +2,15 @@
 """NSU Art Museum Fort Lauderdale (Museum of Art Fort Lauderdale): its Collections Online (MINISIS M2A).
 
 Source: https://collection.nsuartmuseum.org/, the museum's own collection search. Its sitemap (Siteindex.xml
--> Site1.xml) lists every object record, ~11,600, as mwebcgi/mweb.exe?request=record&id=<n>&type=101; each
-record page gives the artist and life dates, title, date, medium, dimensions, credit line and accession number,
-exhibitions, a copyright line and the image (/MWEBimages/<accession>/<accession>webL.jpg). robots.txt has no
-rules; we go at one request a second and keep only the record's fields (the pages are ~130 KB of WordPress).
+-> Site1.xml) lists every object record (9,746 distinct ids on 2026-11-26) as
+mwebcgi/mweb.exe?request=record&id=<n>&type=101; each record page gives the artist and life dates, title, date,
+medium, dimensions, credit line and accession number, exhibitions, a copyright line and the image
+(/MWEBimages/<accession>/<accession>webL.jpg). robots.txt has no rules; we go at one request a second and keep
+only the record's fields (the pages are ~130 KB of WordPress).
 
-Selection: the site doesn't say what is on view: collection objects with an image, paintings and sculpture
-first, at most 3,000. Every record page has to be read to know its medium, so a full run reads all ~11,600.
+Selection: the site doesn't say what is on view: every collection object with an image and a title (9,499 of
+the 9,746 records on 2026-11-26), paintings and sculpture first. Every record page has to be read to know its
+medium and image, so a full run reads them all.
 
 Rights: the site says images may be protected by copyright and gives per-work copyright lines; nothing is
 marked public domain, so every work goes to restricted.json with the museum's web image in images-restricted/
@@ -28,7 +30,6 @@ from sitepages import text
 
 MUSEUM_ID = "museum-of-art-fort-lauderdale"
 SITE = "https://collection.nsuartmuseum.org"
-CAP = 3000
 PAINTING = ("oil", "acrylic", "tempera", "gouache on canvas", "on canvas", "on panel", "on board", "encaustic", "enamel on")
 SCULPTURE = ("bronze", "marble", "wood", "stone", "steel", "ceramic", "terracotta", "plaster", "resin", "glass", "aluminum",
              "fiberglass", "iron", "carved", "cast")
@@ -56,7 +57,7 @@ def fields(body):
     medium = re.search(r'<div class="mweb-detail-container">\s*<p class="mw-text">(.*?)(?:<span|</p>)', data, re.S)
     out["medium"] = text(medium.group(1)) if medium else None
     dims = re.search(r'<div id="dimensionsDiv"[^>]*>(.*?)</div>', data, re.S)
-    out["dimensions"] = "; ".join(text(p) for p in re.findall(r'<p class=.?sliceVal.?>(.*?)</p>', dims.group(1), re.S)) if dims else None
+    out["dimensions"] = "; ".join(filter(None, (text(p) for p in re.findall(r'<p class=.?sliceVal.?>(.*?)</p>', dims.group(1), re.S)))) or None if dims else None
     credit = re.search(r'<p class="mw-text">([^<]*?)<br />\s*([^<]+?)</p>', data, re.S)
     out["credit"] = html.unescape(credit.group(1)).strip() if credit else None
     out["number"] = html.unescape(credit.group(2)).strip() if credit else None
@@ -110,7 +111,7 @@ def run():
             print(f"  {n}/{len(ids)} records, {len(records)} with images", flush=True)
     records.sort(key=lambda p: rank(p[1]))
     restricted, seen = [], set()
-    for rid, rec in records[:CAP]:
+    for rid, rec in records:
         number = rec.get("number") or f"nsu-{rid}"
         if number in seen:
             number = f"{number} ({rid})"
@@ -132,8 +133,8 @@ def run():
     d.finish([], restricted, {
         "source": "collection.nsuartmuseum.org (the museum's MINISIS Collections Online: record pages from its sitemap)",
         "endpoint": SITE + "/Site1.xml",
-        "selection": "the site doesn't say what is on view: collection objects with an image, paintings and sculpture "
-                     "first, at most 3,000",
+        "selection": "the site doesn't say what is on view: every collection object with an image, paintings and "
+                     "sculpture first",
         "imageLicense": "may be in copyright (per-work copyright lines): internal use only",
         "terms": "https://nsuartmuseum.org/collection-2/rights-reproductions/",
     })

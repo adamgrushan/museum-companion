@@ -27,6 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 SOURCES = os.path.join(ROOT, "data", "sources")
 STATE = os.path.join(SOURCES, ".published.json")
+PRUNED = os.path.join(SOURCES, ".pruned.json")  # museums whose images prune_local.py deleted (they're in R2)
 
 
 def imaged(folder):
@@ -50,6 +51,14 @@ def in_progress(folder, source_path):
     return False
 
 
+def pruned_away(folder, entry):
+    """True when prune_local.py deleted the museum's images (entry: its record in .pruned.json, or None
+    when that file can't be read) and restore_r2.py hasn't put them back."""
+    if not isinstance(entry, dict):  # unknown: a museum without any image folder may have been pruned
+        return not any(os.path.isdir(os.path.join(folder, sub)) for sub in ("images", "images-restricted"))
+    return any(not os.path.isdir(os.path.join(folder, sub)) for sub in entry.get("folders") or ["images"])
+
+
 def run(command):
     print("  $ " + " ".join(command), flush=True)
     result = subprocess.run(command, cwd=ROOT)
@@ -64,6 +73,13 @@ def main():
     args = parser.parse_args()
 
     state = json.load(open(STATE)) if os.path.exists(STATE) else {}
+    try:
+        pruned = json.load(open(PRUNED)) if os.path.exists(PRUNED) else {}
+    except (OSError, ValueError) as error:
+        pruned = None
+        print(f"can't read {PRUNED} ({error}): museums without image folders are skipped", file=sys.stderr)
+    if not isinstance(pruned, dict):
+        pruned = None
     todo, skipped = [], []
     for museum_id in sorted(os.listdir(SOURCES)):
         folder = os.path.join(SOURCES, museum_id)
@@ -73,6 +89,9 @@ def main():
         source = json.load(open(source_path))
         stamp = source["downloadedAt"]
         if state.get(museum_id) == stamp:
+            continue
+        if (pruned is None or museum_id in pruned) and pruned_away(folder, (pruned or {}).get(museum_id)):
+            skipped.append((museum_id, stamp, f"images pruned to R2: run restore_r2.py {museum_id} first"))
             continue
         if in_progress(folder, source_path):
             skipped.append((museum_id, stamp, "downloading again"))

@@ -8,8 +8,8 @@ Source: museum-digital's open JSON interface, no key (robots.txt allows /json/ob
                                                          image files with their rights)
 Images: the stored original (about 800-1,000 px), https://<instance>/data/<subset>/<folder>/<file>.
 
-Selection: museum-digital has no display status, so each museum gets collection objects with images, at most
-3,000, not known to be on view:
+Selection: museum-digital has no display status, so each museum gets all its collection objects with images,
+not known to be on view:
   moritzburg             Kunstmuseum Moritzburg Halle (st.museum-digital.de, institution 17): its painting,
                          sculpture, applied art & design, photography and graphics collections, in that
                          order (the Einar Schleef estate on long-term loan, ~7,000 drawings and papers, left out)
@@ -34,7 +34,6 @@ MUSEUMS = {
     "august-kestner-museum": ("https://nds.museum-digital.de", "nds", ["institution:46"]),
 }
 SKIPPED = {"lviv-national-museum": "only 15 of its objects are on lviv.ua.museum-digital.org"}
-CAP = 3000
 PAGE = 24  # fixed by the server
 
 
@@ -77,8 +76,7 @@ def run(museum_id):
                 seen.add(item["objekt_id"])
                 chosen.append(item)
     total = len(chosen)
-    chosen = chosen[:CAP]
-    print(f"{museum_id}: {total} objects with images, taking {len(chosen)}", flush=True)
+    print(f"{museum_id}: {total} objects with images", flush=True)
     works, restricted = [], []
     for n, item in enumerate(chosen, 1):
         try:
@@ -122,7 +120,7 @@ def run(museum_id):
         "source": f"museum-digital JSON ({host}/json/objects, /json/object)",
         "endpoint": f"{host}/json/objects?s={searches[0]}",
         "selection": (f"museum-digital has no display status: collection objects with images ({', '.join(searches)}), "
-                      f"in that order, at most {CAP} (of {total}); not known to be on view"),
+                      f"in that order, all {total}; not known to be on view"),
         "imageLicense": "CC0 / PD / CC BY / CC BY-SA per image in artworks.json; everything else restricted "
                         "(internal use only)",
         "terms": host,

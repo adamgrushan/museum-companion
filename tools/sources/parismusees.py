@@ -8,13 +8,16 @@ museums one after another, never in parallel.
 
 Selection: the site's "Œuvres exposées" filter (oeuvre-expose/1) when the museum has works marked
 that way. Petit Palais, Musée d'art moderne and Musée Bourdelle have none marked, so for them we take
-works with an image of type peinture / sculpture / dessin (40/30/30 split, unfilled share passed on),
-capped at --cap works (default 3,000).
+every work with an image of type peinture, then sculpture, then dessin. With --cap N (for a quick
+sample) they take at most N works instead, split about 40/30/30 between the three types.
+
+At 10 s a request and two requests a new work (its page and its image), a museum of a few thousand
+works takes a day or more.
 
 Rights: a work page showing the CC0 licence link goes to artworks.json; every other work goes to
 restricted.json with the site's web image (1,080 px long edge) for internal use only (see common.py).
 
-Usage: python3 tools/sources/parismusees.py <museum-id> [--cap N]
+Usage: python3 tools/sources/parismusees.py <museum-id> [--cap N]   (no cap by default)
 """
 
 import html
@@ -44,23 +47,24 @@ def text(fragment):
     return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", fragment or ""))).strip()
 
 
-def listing(d, path, name, want):
-    """Work URLs (site paths) from a result list, up to want."""
+def listing(d, path, name, want=None):
+    """Work URLs (site paths) from a result list, up to want (all of them when want is None)."""
     urls, page = [], 1
-    while len(urls) < want:
+    while want is None or len(urls) < want:
         url = f"{BASE}/fr/recherche/type/oeuvre/ET/musee/{path}?limit={LIMIT}&page={page}"
         body = d.get(url).decode("utf-8", "replace")
         found = re.findall(r'<article[^>]*node-oeuvre-search-result-mosaique-v2[^>]*about="([^"]+)"', body)
         if page == 1:
             count = re.findall(r"<span>([^<]+)</span>\s*résultats", body)
             print(f"  {name}: {count} results", flush=True)
+        before = len(urls)
         for about in found:
             if about not in urls:
                 urls.append(about)
-        if len(found) < LIMIT:
+        if len(found) < LIMIT or len(urls) == before:  # last page, or the site repeated a page
             break
         page += 1
-    return urls[:want]
+    return urls if want is None else urls[:want]
 
 
 def work(d, about):
@@ -99,14 +103,23 @@ def work(d, about):
     return rec
 
 
-def run(museum_id, cap):
+def run(museum_id, cap=None):
     label, marked = MUSEUMS[museum_id]
     d = Downloader(museum_id, delay=10.0, workers=1)  # robots.txt: Crawl-delay 10
     path = urllib.parse.quote(label)
     if marked:
-        selected = [(u, True) for u in listing(d, path + "/oeuvre-expose/1", "on view", 10**6)]
+        selected = [(u, True) for u in listing(d, path + "/oeuvre-expose/1", "on view")]
         selection = ("works the site marks 'Œuvres exposées' (filter oeuvre-expose/1) for this museum; "
                      "works without an image skipped; CC0 per work page licence link")
+    elif cap is None:
+        selected, seen = [], set()
+        for t, _ in FALLBACK_TYPES:
+            for u in listing(d, f"{path}/ET/types-objet/{t}/avec-image/1", t):
+                if u not in seen:
+                    seen.add(u)
+                    selected.append((u, False))
+        selection = ("no works marked on view for this museum; every work with an image of type peinture, then "
+                     "sculpture, then dessin; CC0 per work page licence link")
     else:
         selected, seen = [], set()
         for t, share in FALLBACK_TYPES:
@@ -160,7 +173,7 @@ def run(museum_id, cap):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    cap = 3000
+    cap = None
     if "--cap" in args:
         i = args.index("--cap")
         cap = int(args[i + 1])

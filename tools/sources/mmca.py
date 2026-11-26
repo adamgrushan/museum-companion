@@ -4,8 +4,8 @@
 Source: mmca.go.kr's collection search (https://www.mmca.go.kr/eng/collections/collectionsList.do).
 Its page loads results from /collections/AjaxCollectionsList.do, a JSON endpoint the page itself calls
 (allowed by robots.txt). We take, in order: (1) every work with an image under the "Artworks on display"
-filter (searchWrkStatGb=WST200); (2) up to 300 further works with an image from each of the Painting, Korean painting and Sculpture
-categories (the first 300 the site lists). Each work's English detail page gives medium, dimensions,
+filter (searchWrkStatGb=WST200); (2) every further work with an image in the Painting, Korean painting and
+Sculpture categories. Each work's English detail page gives medium, dimensions,
 accession number and description. The museum marks no open licence ("protected by copyright"), so every
 work goes to restricted.json; the image is the site's 1,920 px "detA" rendition shrunk to 1,200 px, kept
 in images-restricted/ for internal use only (see common.py).
@@ -28,20 +28,18 @@ from common import Downloader, clean, creator_line, details_line, file_name
 MUSEUM_ID = "national-museum-of-modern-and-contemporary-art-south-korea"
 LIST_URL = "https://www.mmca.go.kr/collections/AjaxCollectionsList.do"
 DETAIL_URL = "https://www.mmca.go.kr/eng/collections/collectionsDetailPage.do"
-CAP = 3000
-QUOTA = 300  # new works taken from each category after the on-display ones
 MAX_EDGE = 1200
 FIELDS = [("WFDPA", "Painting"), ("WFDKO", "Korean painting"), ("WFDSC", "Sculpture")]
 
 
-def list_pages(d, label, params, limit=CAP):
+def list_pages(d, label, params):
     """All list rows for a search, page by page (10 per page), cached."""
     rows, page = [], 1
     while True:
         query = {"pageIndex": page, "language": "English", "searchWrkSvcimgYn": "Y", **params}
         data = d.json(LIST_URL + "?" + urllib.parse.urlencode(query), cache_name=f"list-{label}-{page:04d}.json")
         rows += data["collectionsList"]
-        if page >= data["paginationInfo"]["totalPageCount"] or not data["collectionsList"] or len(rows) >= limit:
+        if page >= data["paginationInfo"]["totalPageCount"] or not data["collectionsList"]:
             return rows
         page += 1
 
@@ -109,13 +107,11 @@ def run():
     print(f"{MUSEUM_ID}: {on_view} on-display works with images", flush=True)
     for code, name in FIELDS:
         added = 0
-        for row in list_pages(d, code, {"searchWrkFieldGb": code}, limit=QUOTA + 100):
-            if len(picked) >= CAP or added >= QUOTA:
-                break
+        for row in list_pages(d, code, {"searchWrkFieldGb": code}):
             if row.get("wrkSvcimgYn") == "Y" and row.get("imageQuaDetA") and row["wrkMngNo"] not in picked:
                 picked[row["wrkMngNo"]] = (row, False)
                 added += 1
-        print(f"  after {name}: {len(picked)} works", flush=True)
+        print(f"  after {name}: {added} more, {len(picked)} works", flush=True)
 
     restricted = []
     for count, (acc, (row, view)) in enumerate(picked.items(), 1):
@@ -142,7 +138,7 @@ def run():
     d.finish([], restricted, {
         "source": "mmca.go.kr collection search (AjaxCollectionsList.do and English detail pages)", "endpoint": LIST_URL,
         "selection": "all works with images under the site's 'Artworks on display' filter (searchWrkStatGb=WST200); "
-                     "then up to 300 more works with images from each of Painting, Korean painting and Sculpture (download time limits the total to about 1,400). "
+                     "then every further work with an image in the Painting, Korean painting and Sculpture categories. "
                      f"Images: the site's detA rendition, resized to {MAX_EDGE} px",
         "imageLicense": "in copyright / unknown: internal use only",
         "terms": "https://www.mmca.go.kr/eng/pr/copyright.do",

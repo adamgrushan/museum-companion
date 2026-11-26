@@ -36,22 +36,69 @@ def image_url(featured):
     for name in ("large", "1536x1536", "post-thumbnail", "medium_large"):
         if sizes.get(name, {}).get("source_url"):
             return sizes[name]["source_url"]
-    return None
+    return (featured or {}).get("source_url")
+
+
+def media_by_work(d):
+    """{artwork post ID: its first image}, from the WordPress media library. The artwork records'
+    featured_image is empty; each image says which artwork it belongs to ("post")."""
+    images, page = {}, 1
+    while True:
+        batch = d.json(query_url(f"{SITE}/cms/wp-json/wp/v2/media", {
+            "per_page": 50, "page": page, "orderby": "id", "order": "asc",
+            "_fields": "id,post,mime_type,source_url,media_details"}), f"media50-{page:03d}.json")
+        for item in batch:
+            if item.get("post") and (item.get("mime_type") or "").startswith("image/"):
+                images.setdefault(item["post"], item)  # lowest ID first: the main image
+        if len(batch) < 50:
+            return images
+        page += 1
+
+
+def fetch(d, per_page, page):
+    """One page of the API; None when the server errors on it (HTTP 500), [] past the last page (HTTP 400)."""
+    cache = f"artwork20-{page:03d}.json" if per_page == 20 else f"artwork{per_page}-{page:04d}.json"
+    try:
+        return d.json(query_url(API, {"per_page": per_page, "page": page, "_fields": FIELDS}), cache)
+    except RuntimeError as error:
+        if "HTTP Error 500" in str(error):
+            return None
+        if "HTTP Error 400" in str(error):
+            return []
+        raise
 
 
 def run():
     d = Downloader(MUSEUM_ID, delay=1.0, workers=1)
     items, page = [], 1
     while True:
-        batch = d.json(query_url(API, {"per_page": 100, "page": page, "_fields": FIELDS}), f"artwork-{page:03d}.json")
+        # 20 a page: the server answers 500 to larger pages (each item embeds its artists' records)
+        batch = fetch(d, 20, page)
+        if batch is None:
+            # Some works make the server fail (probably a broken artist record): take this page's works one
+            # at a time and leave out the ones it can't return.
+            batch, skipped = [], 0
+            for number in range((page - 1) * 20 + 1, page * 20 + 1):
+                one = fetch(d, 1, number)
+                if one is None:
+                    skipped += 1
+                elif not one:
+                    break  # past the last work
+                else:
+                    batch += one
+            print(f"  page {page}: left out {skipped} works the server errors on")
+            size = len(batch) + skipped
+        else:
+            size = len(batch)
         items += batch
-        if len(batch) < 100:
+        if size < 20:
             break
         page += 1
-    print(f"{MUSEUM_ID}: {len(items)} works")
+    media = media_by_work(d)
+    print(f"{MUSEUM_ID}: {len(items)} works, {sum(1 for i in items if i['id'] in media)} with an image")
     records = []
     for item in items:
-        url = image_url(item.get("featured_image"))
+        url = image_url(item.get("featured_image") or media.get(item["id"]))
         if not url:
             continue
         lines = [l.strip() for l in (text(item.get("content", {}).get("rendered")) or "").split("\n") if l.strip()]

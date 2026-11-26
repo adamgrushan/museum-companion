@@ -11,8 +11,8 @@ robots.txt is empty, while api.pop.culture.gouv.fr's disallows everything, so th
 server-rendered data lists the image paths ("IMG") and the photo credit ("COPY"). Images come from POP's
 asset store on OVH object storage (about 1,000 px).
 
-Selection: Joconde has no display status, so each museum gets its works with an image, paintings and
-sculpture first, then an even spread across the rest, at most 3,000. onView is never set.
+Selection: Joconde has no display status, so each museum gets all its works with an image, paintings and
+sculpture first, then the rest. onView is never set.
 
 Museums: picasso-museum (Antibes, M0867), musee-gustave-moreau (Paris, M5041), matisse-museum (Le
 Cateau-Cambrésis, M0627). Skipped: musee-marc-chagall (Nice, M5029) and the Musée Matisse in Nice (M0884):
@@ -47,7 +47,6 @@ SKIPPED = {
     "musee-marc-chagall": "Joconde has no images of its works",
     "musee-d-ennery": "not in Joconde",
 }
-CAP = 3000
 FIRST = ("peinture", "sculpture")
 OPEN = ("licence ouverte", "etalab", "cc0", "cc by", "domaine public")
 
@@ -97,15 +96,6 @@ def notice(d, ref):
     return out
 
 
-def spread(items, n):
-    if n <= 0:
-        return []
-    if len(items) <= n:
-        return items
-    step = len(items) / n
-    return [items[int(i * step)] for i in range(n)]
-
-
 def artist(text):
     names = [re.sub(r"\s*\(.*?\)\s*", " ", a).strip() for a in (text or "").split(";") if a.strip()]
     return "; ".join(n for n in names if n)[:200] or None
@@ -122,9 +112,8 @@ def run(museum_id):
     first = [r for r in rows if r["Domaine"].split(";")[0].strip() in FIRST]
     refs = {r["Reference"] for r in first}
     rest = [r for r in rows if r["Reference"] not in refs]
-    chosen = first[:CAP] + spread(rest, CAP - len(first[:CAP]))
-    print(f"{museum_id}: {len(rows)} works with an image ({len(first)} paintings/sculpture), taking {len(chosen)}",
-          flush=True)
+    chosen = first + rest
+    print(f"{museum_id}: {len(rows)} works with an image ({len(first)} paintings/sculpture)", flush=True)
     works, restricted = [], []
     for n, r in enumerate(chosen, 1):
         try:
@@ -146,10 +135,10 @@ def run(museum_id):
             "artist": who,
             "creatorInfo": creator_line(who, date),
             "details": details_line(r.get("Denomination", "").replace(";", ", "),
-                                    r.get("Materiaux_techniques", "").replace(";", ", "), r.get("Mesures")),
+                                    r.get("Materiaux_techniques", "").replace(";", ", ") or r.get("Description"),
+                                    r.get("Mesures")),
             "url": NOTICE.format(r["Reference"]),
             "imageURL": url,
-            "writeupDutch": r.get("Description") or None,
             "provenance": r.get("Historique") or None,
         }
         credit = (info.get("copy") or "").lower()
@@ -162,8 +151,8 @@ def run(museum_id):
         "source": "Joconde open data (ministere-culture S3 export) + POP notice pages for image paths",
         "endpoint": CSV_URL,
         "selection": (f"Joconde has no display status: works with an image in the museum's Joconde records "
-                      f"(Museofile {code}), paintings and sculpture first ({len(first)}), then an even spread of the "
-                      f"rest, at most {CAP} (of {len(rows)}); not known to be on view"),
+                      f"(Museofile {code}), paintings and sculpture first ({len(first)}), then the rest, all "
+                      f"{len(rows)}; not known to be on view"),
         "imageLicense": "photo credit per POP notice: © museum / RMN etc. restricted (internal use only); "
                         "Licence Ouverte / CC0 / CC BY in artworks.json",
         "terms": "https://pop.culture.gouv.fr/",

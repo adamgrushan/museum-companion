@@ -8,8 +8,8 @@ in its __NUXT_DATA__ block) for inventory number, text, dimensions and the image
 redirects to search.smb.museum.)
 
 SMB publishes no display status (no on-view / location field; the site's status and exhibitions filters match
-nothing), so "on view" can't be told: each museum gets its collection's objects with images, preferring paintings
-and sculpture, at most 3,000, and onView is left out. Destroyed works (war losses with an image) are dropped.
+nothing), so "on view" can't be told: each museum gets all of its collection's objects with images, paintings
+and sculpture first, and onView is left out. Destroyed works (war losses with an image) are dropped.
 
 Museums (museum ID -> SMB org_unit and, for the Nationalgalerie, the record's `collection` text):
   gemaldegalerie-berlin   Gemäldegalerie (all)
@@ -38,10 +38,9 @@ from common import Downloader, clean, creator_line, details_line
 
 SITE = "https://search.smb.museum"
 API = SITE + "/api/objects/search-expert"
-CAP = 3000
 PAGE = 300  # the API's maximum
 SELECTION = ("SMB publishes no display status: collection objects with images, not known to be on view "
-             "({detail}; at most 3,000, preferring paintings and sculpture; destroyed works left out)")
+             "({detail}; all of them, paintings and sculpture first; destroyed works left out)")
 MUSEUMS = {
     "gemaldegalerie-berlin": ("Gemäldegalerie", None, "all Gemäldegalerie objects with images"),
     "alte-nationalgalerie": ("Nationalgalerie", "Alte Nationalgalerie", "Nationalgalerie objects whose collection is the Alte Nationalgalerie"),
@@ -195,7 +194,7 @@ def run(ids):
         if collection:
             items = [i for i in items if (i.get("collection") or "").startswith(collection)]
         ranked = sorted(enumerate(items), key=lambda p: (rank(p[1].get("objekttyp")), p[0]))
-        chosen = [i for _, i in ranked][:CAP]
+        chosen = [i for _, i in ranked]
         print(f"{museum_id}: {len(items)} with images, taking {len(chosen)}")
         works, restricted, gone = [], [], 0
         for n, item in enumerate(chosen, 1):

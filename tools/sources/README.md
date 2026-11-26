@@ -61,6 +61,20 @@ python3 tools/sources/sync_r2.py --all             # every museum whose download
 - **Wrangler by default.** With `npx wrangler@4 login` it takes about 2 s per file, 8 at a time: fine for a few thousand images, too slow for hundreds of thousands.
 - **The S3 API when an R2 key is set.** It runs 16 uploads at a time in one process. Create the key in the Cloudflare dashboard (R2 → Manage API tokens → Create API token, Object Read & Write, this bucket only). Then put `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` in `~/.config/museum-companion/r2.env` (`KEY=value` lines) or the environment. The script never prints them.
 
+## Freeing disk space
+
+Once a museum is published and uploaded, its images on this Mac are only needed to rebuild its pack. They can be deleted and pulled back from the private bucket later.
+
+```bash
+python3 tools/sources/prune_local.py            # dry run: which museums pass the checks, and the space it would free
+python3 tools/sources/prune_local.py --delete   # delete their images/ and images-restricted/
+python3 tools/sources/restore_r2.py <museum-id> # pull a museum's images back from R2 (or --all)
+```
+
+- **What it checks first:** every file's SHA-256 against `.uploaded.json`, plus a spot check of the bucket. It also skips museums with a running or queued download, or a download not published yet. Pruned museums are listed in `data/sources/.pruned.json`, and `publish_complete.py` skips them until they're restored.
+- **Delete `build/pack-sources/<museum-id>/` as well,** or almost no space comes back. `make_pack_source.py` hard-links every image there, so each image is one file with two names. That folder is staging for the pack builder and is rebuilt on every publish, so deleting it loses nothing.
+- **Not done yet.** On 2026-11-26 the dry run found 466 museums that pass the checks, about 41 GB. The user chose to keep the files for now and delete them later if disk space runs short.
+
 `common.py` holds the shared parts: a cached, paced HTTP client, image downloads with validation, and the output files. A new source is one script that builds the records and calls `Downloader.finish`.
 
 ## The other ~725 museums

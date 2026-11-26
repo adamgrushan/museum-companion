@@ -18,6 +18,7 @@ Usage: python3 tools/sources/wikidata.py <museum-id> [--sculpture] [--limit 3000
 
 import argparse
 import json
+import os
 import sys
 import urllib.parse
 
@@ -62,7 +63,7 @@ def as_number(text):
         return None
 
 
-def thumbnail_urls(d, file_names):
+def thumbnail_urls(d, file_names, prefix="commons"):
     """{file name: URL of its 960 px thumbnail (or the original, if smaller)}, asked of the Commons
     API 50 files at a time, as Wikimedia recommends instead of building image URLs. Cached.
     Fewer than 50 when long file names would make the URL too long: Commons answers 414 (URI Too
@@ -79,7 +80,7 @@ def thumbnail_urls(d, file_names):
             if len(url) <= 8150 or count == 1:
                 break
             count -= 1
-        data = d.json(url, cache_name=f"commons/{start:05d}-{len(chunk)}.json")
+        data = d.json(url, cache_name=f"{prefix}/{start:05d}-{len(chunk)}.json")
         start += count
         query = data.get("query", {})
         original = {n["to"]: n["from"] for n in query.get("normalized", [])}
@@ -91,16 +92,52 @@ def thumbnail_urls(d, file_names):
     return urls
 
 
+def ids_query(qid, types):
+    """Just the IDs of the works the full query selects: light enough to run with no limit."""
+    return f"""
+SELECT DISTINCT ?work WHERE {{
+  ?work p:P195 ?coll . ?coll ps:P195 wd:{qid} . FILTER NOT EXISTS {{ ?coll pq:P582 ?ended }}
+  ?work wdt:P31 ?type . VALUES ?type {{ {types} }}
+  ?work wdt:P18 ?image .
+}}"""
+
+
+def sparql(d, text, cache_name):
+    url = SPARQL + "?" + urllib.parse.urlencode({"query": text, "format": "json"})
+    return d.json(url, cache_name=cache_name, headers={"Accept": "application/sparql-results+json"})["results"]["bindings"]
+
+
+def all_rows(d, qid, types):
+    """Every work, without a row limit, fetching details only for works the earlier capped query
+    (cached as wikidata.json) didn't return: list every work's ID, then ask for the new ones'
+    details 150 at a time (one query for thousands of works can pass the query service's 60 s limit)."""
+    path = os.path.join(d.cache, "wikidata.json")
+    old = json.load(open(path, encoding="utf-8"))["results"]["bindings"] if os.path.exists(path) else []
+    ids = [r["work"]["value"].rsplit("/", 1)[1] for r in sparql(d, ids_query(qid, types), "wikidata-ids.json")]
+    # keep the earlier rows as they are, in order: their Commons lookups are cached by position
+    have = {r["work"]["value"].rsplit("/", 1)[1] for r in old}
+    new = [i for i in ids if i not in have]
+    print(f"  {len(ids)} works on Wikidata; {len(have)} already downloaded, {len(new)} new", flush=True)
+    rows = []
+    for start in range(0, len(new), 150):
+        batch = " ".join("wd:" + i for i in new[start:start + 150])
+        text = query(qid, types, 100000).replace("WHERE {\n", "WHERE {\n  VALUES ?work { " + batch + " }\n", 1)
+        rows += sparql(d, text, f"wikidata-more/{start:05d}.json")
+    return old, rows
+
+
 def run(museum_id, sculpture, limit, delay=1.0, workers=1, minimum=1):
-    """Returns the number of works found; writes nothing when it's below minimum."""
+    """Returns the number of works found; writes nothing when it's below minimum. limit=None takes
+    every work, downloading only what the earlier capped run didn't get."""
     d = Downloader(museum_id, delay=delay, workers=workers)
     qid = museum_qid(museum_id)
     types = PAINTING + (" " + SCULPTURE if sculpture else "")
-    url = SPARQL + "?" + urllib.parse.urlencode({"query": query(qid, types, limit), "format": "json"})
-    rows = d.json(url, cache_name="wikidata.json", headers={"Accept": "application/sparql-results+json"})
-    rows = rows["results"]["bindings"]
+    if limit is None:
+        rows, more = all_rows(d, qid, types)
+    else:
+        rows, more = sparql(d, query(qid, types, limit), "wikidata.json"), []
     works, seen = [], set()
-    for row in rows:
+    for row in rows + more:
         value = lambda k: row[k]["value"] if k in row else None  # noqa: E731
         work_qid = value("work").rsplit("/", 1)[1]
         if work_qid in seen:
@@ -127,11 +164,15 @@ def run(museum_id, sculpture, limit, delay=1.0, workers=1, minimum=1):
     print(f"{museum_id}: {len(works)} works with an image on Wikidata")
     if len(works) < minimum:
         return len(works)
-    thumbs = thumbnail_urls(d, [name for name, _ in works])
+    # the works from the earlier run first, as then, so their Commons lookups come from the cache
+    old_count = len({r["work"]["value"] for r in rows})
+    thumbs = thumbnail_urls(d, [name for name, _ in works[:old_count]])
+    thumbs.update(thumbnail_urls(d, [name for name, _ in works[old_count:]], prefix="commons-more"))
     works = [(thumbs[name], record) for name, record in works if thumbs.get(name)]
     d.finish(works, [], {
         "source": "Wikidata + Wikimedia Commons", "endpoint": SPARQL, "museumWikidata": qid,
-        "selection": f"in the collection (P195, no end date), {'paintings and sculptures' if sculpture else 'paintings'} with an image (P18); not known to be on view",
+        "selection": f"in the collection (P195, no end date), {'paintings and sculptures' if sculpture else 'paintings'} with an image (P18)"
+                     f"{', every one (no limit)' if limit is None else ''}; not known to be on view",
         "imageLicense": "Wikimedia Commons free licences (mostly public domain; check each file page for attribution)",
         "dataLicense": "CC0 (Wikidata)",
     })
@@ -143,5 +184,7 @@ if __name__ == "__main__":
     parser.add_argument("museum")
     parser.add_argument("--sculpture", action="store_true", help="include sculptures")
     parser.add_argument("--limit", type=int, default=3000)
+    parser.add_argument("--all", action="store_true",
+                        help="no limit: every work, downloading only what an earlier capped run didn't get")
     args = parser.parse_args()
-    run(args.museum, args.sculpture, args.limit)
+    run(args.museum, args.sculpture, None if args.all else args.limit)

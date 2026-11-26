@@ -8,9 +8,9 @@ sitemap): each page's embedded data has the English title, artist, medium, dimen
 on-view flag and the image on M+'s Cloudinary host. (The site's GraphQL API is behind Cloudflare, so we
 don't use it.)
 
-Selection: Visual Art objects that have an image, in priority order Painting, Ink Art, Sculpture,
-Installation, Drawing, Print, Photography, everything else, first 1,500 (pages are fetched at one a second
-or slower, so the cap is lower than 3,000). A work goes to artworks.json only
+Selection: every Visual Art object that has an image (and a page in the sitemap), in priority order
+Painting, Ink Art, Sculpture, Installation, Drawing, Print, Photography, everything else (pages are fetched
+at one a second or slower). A work goes to artworks.json only
 when its page's copyright line says public domain; all others go to restricted.json with the web image
 (M+'s largest rendition, about 820 px wide) in images-restricted/ for internal use only (see common.py).
 
@@ -32,7 +32,6 @@ MUSEUM_ID = "m"
 CSV_URL = "https://raw.githubusercontent.com/mplusmuseum/collection-data/master/objects.csv"
 SITEMAP = "https://www.mplus.org.hk/en/sitemap.xml"
 PAGE = "https://www.mplus.org.hk/en/collection/objects/{slug}/"
-CAP = 1500
 PRIORITY = ["Painting", "Ink Art", "Sculpture", "Installation", "Drawing", "Print", "Photography"]
 
 # Evaluates the page's window.__NUXT__ (an obfuscated function expression) and prints the object data.
@@ -79,7 +78,6 @@ def run():
     rows = [r for r in csv.DictReader(open(csv_path, encoding="utf-8-sig", newline=""))
             if "Visual Art" in (r["area"] or "") and r["images"] not in ("", "[]") and norm(r["objectNumber"]) in slugs]
     rows.sort(key=lambda r: (rank(r), r["sortNumber"]))
-    rows = rows[:CAP]
     print(f"{MUSEUM_ID}: {len(rows)} visual-art objects with images and pages", flush=True)
 
     works, restricted = [], []
@@ -133,8 +131,8 @@ def run():
             restricted.append({**record, "_downloadURL": image})
     d.finish(works, restricted, {
         "source": "M+ open collection data (GitHub, CC0) plus mplus.org.hk object pages", "endpoint": CSV_URL,
-        "selection": "Visual Art objects with an image, in order Painting, Ink Art, Sculpture, Installation, "
-                     "Drawing, Print, Photography, others; first 1,500 (cap lowered from 3,000 for download time). The on-view flag comes from each page "
+        "selection": "every Visual Art object with an image and a page in the site's sitemap, in order Painting, Ink Art, "
+                     "Sculpture, Installation, Drawing, Print, Photography, others. The on-view flag comes from each page "
                      "(no on-view-only filter is reachable: the site's search API is behind Cloudflare)",
         "dataLicense": "CC0", "imageLicense": "in copyright unless the page says public domain: internal use only",
         "terms": "https://www.mplus.org.hk/en/terms-of-use/",

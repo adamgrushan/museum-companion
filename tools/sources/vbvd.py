@@ -8,8 +8,8 @@ year, dimensions, sub-collection, object number and acquisition, and the photo o
 rendition the page links and shrink it to 1,200 px). robots.txt only disallows /cpresources/; one request a
 second.
 
-Selection: the site doesn't say what is on view: paintings (~1,550) and sculpture (~170) first, then
-drawings, to at most 3,000 works with a photo.
+Selection: the site doesn't say what is on view: every work with a photo among the paintings (~1,550),
+sculpture (~170) and drawings (~3,030; the site's facet counts on 2026-11-26), in that order.
 
 Rights: the site says images of collection items may not be used without permission ("Beelden van collectie
 items mogen niet zonder toestemming gebruikt worden"), so every work goes to restricted.json with the
@@ -23,6 +23,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 
 from common import Downloader, creator_line, details_line
 from sitepages import page, text
@@ -31,18 +32,25 @@ MUSEUM_ID = "museum-van-bommel-van-dam"
 SITE = "https://www.vanbommelvandam.nl"
 FACETS = ["object-schilderij", "object-schilderij (drieluik)", "object-schilderij (tweeluik)", "object-sculptuur",
           "object-tekening"]
-CAP = 3000
 
 
 def facet_links(d, facet):
     links, url, n = [], f"{SITE}/collectie/zoeken/{facet}", 1
-    while url and len(links) < CAP:
-        body = page(d, url, f"list-{facet}-{n:03d}")
+    while url:
+        try:
+            body = page(d, url, f"list-{facet}-{n:03d}")
+        except urllib.error.HTTPError as error:
+            if error.code != 404:
+                raise
+            print(f"  {facet}: page {n} answers 404; keeping the {len(links)} works listed before it")
+            break
+        before = len(links)
         for link in re.findall(r'href="https://www\.vanbommelvandam\.nl/collectie/([^"?/]+)/?"', body):
             if link != "zoeken" and not re.fullmatch(r"p\d+", link) and link not in links:
                 links.append(link)
         nxt = re.search(r'href="([^"]+)" class="bottom-0 sr-only" id="nextPageLink"', body)
-        url, n = (html.unescape(nxt.group(1)) if nxt else None), n + 1
+        # a page with nothing new is past the end of the list, whatever its "next page" link says
+        url, n = (html.unescape(nxt.group(1)) if nxt and len(links) > before else None), n + 1
     return links
 
 
@@ -72,13 +80,9 @@ def run():
     d.max_side = 1200
     restricted, seen = [], set()
     for facet in FACETS:
-        if len(restricted) >= CAP:
-            break
         links = facet_links(d, facet)
         print(f"  {facet}: {len(links)} works", flush=True)
         for slug in links:
-            if len(restricted) >= CAP:
-                break
             if slug in seen:
                 continue
             seen.add(slug)
@@ -107,7 +111,8 @@ def run():
     d.finish([], restricted, {
         "source": "vanbommelvandam.nl collection pages (object-type facet lists and /collectie/<slug>/ pages)",
         "endpoint": SITE + "/collectie/",
-        "selection": "the site doesn't say what is on view: paintings and sculpture first, then drawings, at most 3,000",
+        "selection": "the site doesn't say what is on view: every painting, sculpture and drawing with a photo, in "
+                     "that order",
         "imageLicense": "images may not be used without permission (site notice): internal use only",
         "terms": SITE + "/",
     })

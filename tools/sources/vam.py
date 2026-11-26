@@ -6,9 +6,11 @@ display location at the South Kensington site), images_exist=1, data_profile=ful
 records, including gallery labels). Images come through the V&A's IIIF server (framemark.vam.ac.uk), requested at
 !1100,1100 (long edge up to 1,100 px).
 
-Selection: priority to paintings, miniatures, drawings and prints, then sculpture (statues, busts, reliefs,
-figures), then a round-robin across the other object types on display (the 100 most common), so the rest is a
-varied, visually distinctive mix rather than 3,000 vases; at most 3,000 works in all.
+Selection: every work on display at South Kensington with an image whose object type is one of: paintings,
+miniatures, drawings, prints, posters, photographs and tapestries (taken first), then sculpture (statues, busts,
+reliefs, figures), then the other object types among the 100 most common on display (most common first; not
+"Fragment"). Rarer object types outside that top 100 are left out. Each type is its own query, paged to the end
+(the largest, Vase, is about 3,100 records on display).
 
 Rights: the API gives no per-work image licence; the V&A's images are (c) V&A / the lenders and the artists, so
 every work goes to restricted.json with the IIIF image in images-restricted/ for internal use only (see common.py).
@@ -22,7 +24,6 @@ from common import Downloader, clean, creator_line, details_line, query_url
 
 MUSEUM_ID = "victoria-and-albert-museum"
 API = "https://api.vam.ac.uk/v2/objects/search"
-CAP = 3000
 PAGE = 100
 TIER_ONE = ["Oil painting", "Painting", "Watercolour", "Miniature", "Pastel", "Drawing", "Print", "Panel painting",
             "Icon", "Tapestry", "Poster", "Photograph"]
@@ -31,16 +32,16 @@ TIER_TWO = ["Sculpture", "Statue", "Statuette", "Bust", "Relief", "Head", "Figur
 BASE = {"on_display_at": "southken", "images_exist": 1, "data_profile": "full", "page_size": PAGE}
 
 
-def pull(d, tag, want, extra):
-    """Records (on display at South Kensington) matching extra, up to want."""
+def pull(d, tag, extra):
+    """All records (on display at South Kensington) matching extra."""
     rows, page = [], 1
-    while len(rows) < want:
+    while True:
         data = d.json(query_url(API, {**BASE, **extra, "page": page}), cache_name=f"{tag}-{page:03d}.json")
         rows += data["records"]
         if page >= data["info"]["pages"] or not data["records"]:
             break
         page += 1
-    return rows[:want]
+    return rows
 
 
 def run():
@@ -50,7 +51,7 @@ def run():
     def add(rows):
         for r in rows:
             loc = r.get("_currentLocation") or {}
-            if r["systemNumber"] in seen or len(chosen) >= CAP or not (loc.get("onDisplay") and loc.get("site") == "VA"):
+            if r["systemNumber"] in seen or not (loc.get("onDisplay") and loc.get("site") == "VA"):
                 continue
             if not r.get("_primaryImageId"):
                 continue
@@ -58,28 +59,17 @@ def run():
             chosen.append(r)
 
     for t in TIER_ONE + TIER_TWO:
-        add(pull(d, "t-" + t.replace(" ", "_"), CAP, {"kw_object_type": t}))
+        add(pull(d, "t-" + t.replace(" ", "_"), {"kw_object_type": t}))
         print(f"  {t}: {len(chosen)} so far")
-    # the other object types, most common first, taken round-robin
+    # the other object types among the 100 most common on display, most common first
     first = d.json(query_url(API, {"on_display_at": "southken", "images_exist": 1, "page_size": 1, "cluster_size": 100}),
                    cache_name="clusters.json")
     skip = set(TIER_ONE + TIER_TWO) | {"Fragment"}
     types = [t["value"] for t in first["clusters"]["object_type"]["terms"] if t["value"] not in skip and t["count"] >= 20]
     print(f"{len(types)} other object types")
-    quota = 1
-    columns = {}
-    while len(chosen) < CAP and quota <= 40:
-        before = len(chosen)
-        for t in types:
-            if len(chosen) >= CAP:
-                break
-            columns.setdefault(t, [])
-            if len(columns[t]) < quota * 2:  # fetch lazily, 2 pages' worth at most per type kept in cache
-                columns[t] = pull(d, "o-" + t.replace(" ", "_").replace("/", "_"), PAGE * 3, {"kw_object_type": t})
-            add(columns[t][(quota - 1) * 3:quota * 3])
-        quota += 1
-        if len(chosen) == before and quota > 35:
-            break
+    for t in types:
+        add(pull(d, "o-" + t.replace(" ", "_").replace("/", "_"), {"kw_object_type": t}))
+        print(f"  {t}: {len(chosen)} so far", flush=True)
     print(f"{MUSEUM_ID}: {len(chosen)} works chosen")
 
     restricted = []
@@ -116,9 +106,10 @@ def run():
             rec["id"] = f'{rec["id"]} ({r["systemNumber"]})'
     d.finish([], restricted, {
         "source": "V&A Collections API v2", "endpoint": API,
-        "selection": ("works on display at V&A South Kensington (on_display_at=southken, with an image), at most 3,000: "
-                      "paintings, miniatures, drawings, prints, posters, photographs and tapestries first, then sculpture "
-                      "(statues, busts, reliefs, figures), then a round-robin across the other most common object types"),
+        "selection": ("every work on display at V&A South Kensington (on_display_at=southken, with an image) whose object "
+                      "type is one of: paintings, miniatures, drawings, prints, posters, photographs and tapestries (first), "
+                      "sculpture (statues, busts, reliefs, figures), or another of the 100 most common object types on "
+                      "display (most common first; not Fragment); rarer object types are left out"),
         "imageLicense": "(c) V&A / lenders / artists; the API gives no open licence per work: internal use only",
         "terms": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
     })

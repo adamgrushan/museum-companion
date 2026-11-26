@@ -6,9 +6,9 @@ with P9394 (Louvre Museum ARK ID) that is a painting (Q3305213) or sculpture (Q8
 JSON (https://collections.louvre.fr/ark:/53355/cl<id>.json, allowed by robots.txt) is fetched, cached
 under cache/, and sorted by its location:
   louvre-museum: "room" is set and currentLocation starts with a Paris wing (Denon, Richelieu, Sully,
-                 Pyramide, ...), i.e. the work is on display in Paris; paintings first, then
-                 sculpture, capped at 3,000.
-  louvre-lens:   currentLocation starts with "Louvre-Lens", capped at 3,000.
+                 Pyramide, ...), i.e. the work is on display in Paris; every such work, paintings
+                 first, then sculpture.
+  louvre-lens:   currentLocation starts with "Louvre-Lens"; every such work.
 Works on loan elsewhere, in storage ("non exposé") or without an image are left out. The Louvre's
 photographs are credited RMN-GP / Musée du Louvre, so every work goes to restricted.json with its
 web image (the site's "large" rendition) in images-restricted/ for internal use only (see common.py).
@@ -29,7 +29,6 @@ import urllib.request
 from common import Downloader, USER_AGENT, clean, creator_line, details_line
 
 IDS = {"louvre-museum": "louvre-museum", "louvre-lens": "louvre-lens"}
-CAP = 3000
 SPARQL = "https://query.wikidata.org/sparql"
 QUERY = """SELECT ?ark ?label ?type WHERE {
   VALUES ?type { wd:Q3305213 wd:Q860861 }
@@ -158,13 +157,13 @@ def run():
         if only and mid not in only:
             continue
         recs = got[mid]
-        recs.sort(key=lambda r: (r["sculpture"], r["id"]))  # paintings first when capping
-        recs = [{k: v for k, v in r.items() if k != "sculpture"} for r in recs[:CAP]]
+        recs.sort(key=lambda r: (r["sculpture"], r["id"]))  # paintings first
+        recs = [{k: v for k, v in r.items() if k != "sculpture"} for r in recs]
         d.finish([], recs, {
             "source": "collections.louvre.fr object JSON, listed via Wikidata P9394",
             "endpoint": "https://collections.louvre.fr/ark:/53355/cl<ARK>.json",
             "selection": f"Wikidata items with P9394 that are paintings (Q3305213) or sculpture (Q860861); {rule}; "
-                         f"paintings first, then sculpture, capped at {CAP}; must have an image",
+                         "every such work, paintings first, then sculpture; must have an image",
             "dataLicense": "Louvre collections terms", "imageLicense": "RMN-GP / Musée du Louvre: in copyright, internal use only",
             "terms": "https://collections.louvre.fr/en/page/cgu",
         })

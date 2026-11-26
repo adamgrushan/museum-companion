@@ -10,20 +10,23 @@ about 1,600 px) only to the browser session that has just opened that record's p
 fetched right after its page, one at a time, with the session cookie the site sets (what a browser
 does); images are shrunk to 1,200 px.
 
-Selection: jmapps publishes no display status, so each museum gets its collection records with an
-image, at most 1,500 (the server takes about 3.5 seconds per record, page plus image, so a larger cap
-would keep these 15 museums downloading for days). Where a museum has more, an even spread across its
-whole list is taken (the list is in database order, which often groups works by type). Library records (books with an ISBN) are left
-out. onView is never set.
+Selection: jmapps publishes no display status, so each museum gets every collection record with an image,
+in list order (database order, which often groups works by type). Library records (books with an ISBN)
+and records without a title are left out. onView is never set. The server takes about 3.5 seconds per
+record, page plus image, so a large museum takes hours (Hyōgo's 12,000 records about half a day).
 
-Rights: a record whose image is marked CC0 / public domain / CC BY(-SA) goes in artworks.json; no site
-seen so far marks any, so everything else goes in restricted.json with the site's image for internal
-use only (see common.py). Some sites overlay a "copy guard" on images: they're in copyright.
+Rights: a record whose image the site marks CC0 / public domain / CC BY / CC BY-SA (its cc_license code,
+e.g. "ccbysa", which the 21st Century Museum uses for many photographs) goes in artworks.json; everything
+else (no licence, or NC / ND) goes in restricted.json with the site's image for internal use only (see
+common.py). Some sites overlay a "copy guard" on images. A rerun reuses images already downloaded under the
+other classification.
 
 Text: Japanese descriptions go in writeupDutch (the museum's language); English ones (some sites have
 bilingual fields) in writeup. Titles: the English title when the site gives one, else the Japanese.
 
-Usage: python3 tools/sources/jmapps.py [museum-id ...] [--cap N]   (default: all, in rank order)
+Usage: python3 tools/sources/jmapps.py [museum-id ...] [--cap N]
+  default: every museum, in rank order, with all its records; --cap N takes an even spread of N records
+  per museum instead (a quick sample)
 """
 
 import argparse
@@ -55,9 +58,8 @@ MUSEUMS = {
     "okayama-prefectural-museum-of-art": "okayamakenbi",
     "shizuoka-prefectural-museum-of-art": "spmoa",
     "miyagi-museum-of-art": "mygkb",
+    "hiroshima-city-museum-of-contemporary-art": "hmoca_jp",
 }
-CAP = 1500  # the jmapps server takes ~3.5 s per record (page + image), so 1,500 a museum keeps the 15 to about a day
-OPEN = ("cc0", "public domain", "パブリックドメイン", "pdm", "cc by", "cc-by")
 
 # Field labels (normalised: spaces, slashes and brackets dropped, lower case) -> what they hold.
 LABELS = {
@@ -134,8 +136,19 @@ def parse(page):
     return rec
 
 
+def open_licence(cc_license, rights):
+    """The site's cc_license codes look like 'ccbysa', 'ccbyncnd', 'cc0', 'pdm'."""
+    code = re.sub(r"[^a-z0-9]", "", (cc_license or "").lower())
+    if code.startswith("ccby"):
+        return "nc" not in code[4:] and "nd" not in code[4:]
+    if code in ("cc0", "pdm", "publicdomain") or any(w in (rights or "").lower() for w in ("public domain", "cc0")):
+        return True
+    return False
+
+
 def spread(ids, cap):
-    if len(ids) <= cap:
+    """Every id, or with --cap an even spread of cap of them across the list."""
+    if cap is None or len(ids) <= cap:
         return ids
     step = len(ids) / cap
     return [ids[int(i * step)] for i in range(cap)]
@@ -148,7 +161,7 @@ def run(museum_id, cap):
     ids = listing(d, site)
     chosen = spread(ids, cap)
     print(f"{museum_id}: {len(ids)} records with images, taking {len(chosen)}", flush=True)
-    works, restricted, books = [], [], 0
+    works, restricted, books, untitled = [], [], 0, 0
     for n, data_id in enumerate(chosen, 1):
         cache = os.path.join(d.cache, "det", f"{data_id}.json")
         fresh = False
@@ -171,7 +184,10 @@ def run(museum_id, cap):
         if "book" in f:
             books += 1
             continue
-        if not rec["images"] or not (rec["title"] or f.get("title_en")):
+        if not rec["images"]:
+            continue
+        if not (rec["title"] or f.get("title_en")):
+            untitled += 1
             continue
         image = rec["images"][0]
         image_url = f"{BASE}/{site}/" + image["file_url"].lstrip("./")
@@ -191,9 +207,13 @@ def run(museum_id, cap):
             "writeup": f.get("text_en"),
             "writeupDutch": f.get("text_ja"),
         }
-        rights = " ".join(image.get(k) or "" for k in ("cc_license", "rights_statements")).lower()
-        is_open = any(w in rights for w in OPEN) and not re.search(r"\bnc\b|\bnd\b|-nc|-nd", rights)
+        is_open = open_licence(image.get("cc_license"), image.get("rights_statements"))
         folder = "images" if is_open else "images-restricted"
+        other = os.path.join(d.dir, "images-restricted" if is_open else "images", file_name(number) + ".jpg")
+        target = os.path.join(d.dir, folder, file_name(number) + ".jpg")
+        if os.path.exists(other) and not os.path.exists(target):  # classified differently on an earlier run
+            os.makedirs(os.path.dirname(target), exist_ok=True)
+            os.link(other, target)
         # The image is served only right after its record's page: open the page again if it came from the cache.
         if not os.path.exists(os.path.join(d.dir, folder, file_name(number) + ".jpg")):
             if not fresh:
@@ -212,7 +232,8 @@ def run(museum_id, cap):
         "endpoint": f"{BASE}/{site}/list.html?attach_img=1",
         "selection": ("jmapps publishes no display status: collection records with an image, not known to be on view"
                       + (f" (an even spread of {len(chosen)} across the museum's {len(ids)})" if len(ids) > len(chosen)
-                         else f" (all {len(ids)})") + (f"; {books} library records left out" if books else "")),
+                         else f" (all {len(ids)})") + (f"; {books} library records left out" if books else "")
+                      + (f"; {untitled} records without a title left out" if untitled else "")),
         "imageLicense": "CC0 / public domain / CC BY(-SA) marked on the record in artworks.json; everything else "
                         "restricted (internal use only)",
         "terms": f"{BASE}/{site}/",
@@ -222,7 +243,7 @@ def run(museum_id, cap):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("museums", nargs="*")
-    parser.add_argument("--cap", type=int, default=CAP)
+    parser.add_argument("--cap", type=int, default=None, help="an even spread of N records per museum (default: all)")
     args = parser.parse_args()
     # A cookie jar, as a browser has: the site authorises each image for the session that opened its page.
     urllib.request.install_opener(urllib.request.build_opener(
