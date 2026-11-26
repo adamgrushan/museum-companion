@@ -21,6 +21,8 @@ struct ArtworkImageSource: Hashable, Sendable {
     /// (`CloudSearch.details(for:)`): an artwork favorited from Search, whose museum isn't
     /// downloaded, was saved with Search's small image only.
     let searchID: String?
+    /// "Rembrandt van Rijn, 1642": the viewer's one-line label under the title.
+    var byline: String?
 }
 
 extension ArtworkImageSource {
@@ -29,7 +31,8 @@ extension ArtworkImageSource {
     init(_ artwork: Artwork) {
         let preview = artwork.localImageURL ?? artwork.imageURL.flatMap { MuseumImageURL.image(from: $0, pixels: Self.screenPixels) }
         self.init(title: artwork.title, preview: preview,
-                  fullSize: Self.sharper(artwork.imageURL, than: preview), searchID: nil)
+                  fullSize: Self.sharper(artwork.imageURL, than: preview), searchID: nil,
+                  byline: TombstoneLabel(artwork).artistAndDate)
     }
 
     /// A saved artwork: from its pack while its museum is downloaded, else from the image saved
@@ -42,14 +45,15 @@ extension ArtworkImageSource {
         let preview = item.imageURL.flatMap { MuseumImageURL.image(from: $0, pixels: Self.screenPixels) }
         let fullSize = Self.sharper(item.imageURL, than: preview)
         self.init(title: item.title, preview: preview, fullSize: fullSize,
-                  searchID: fullSize == nil ? item.artworkID : nil)
+                  searchID: fullSize == nil ? item.artworkID : nil, byline: TombstoneLabel(item).artistAndDate)
     }
 
     /// An artwork in Search: its small image, and the museum's own once its details have loaded,
     /// or at once from its pack's record (`artwork`) while its museum is downloaded.
     init(_ summary: CloudArtworkSummary, details: CloudArtworkDetails?, artwork: Artwork?) {
         self.init(title: summary.title, preview: summary.imageURL,
-                  fullSize: Self.sharper(details?.imageURL ?? artwork?.imageURL, than: summary.imageURL), searchID: nil)
+                  fullSize: Self.sharper(details?.imageURL ?? artwork?.imageURL, than: summary.imageURL), searchID: nil,
+                  byline: summary.byline)
     }
 
     /// The museum's image at the viewer's size, unless it is the preview itself.

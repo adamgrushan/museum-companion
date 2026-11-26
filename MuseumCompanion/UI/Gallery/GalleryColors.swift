@@ -119,6 +119,10 @@ extension EnvironmentValues {
 
     /// The colors here: the room's wall, in the light or dark it's seen in.
     var galleryPalette: GalleryPalette { roomWall.palette(for: colorScheme) }
+
+    /// The device's own light or dark, kept from the app's root (`keepsSystemColorScheme()`), so a
+    /// Gallery White page follows the device even when it's pushed from a room that fixes its own.
+    @Entry var systemColorScheme: ColorScheme?
 }
 
 /// A gallery color, resolved where it's drawn: from the room's wall and the light or dark there.
@@ -177,9 +181,17 @@ extension View {
     }
 }
 
+extension View {
+    /// At the app's root: remembers the device's light or dark for Gallery White (`roomWall(_:)`).
+    func keepsSystemColorScheme() -> some View {
+        modifier(SystemColorSchemeKeeper())
+    }
+}
+
 private struct RoomWallModifier: ViewModifier {
     let wall: RoomWall
-    @Environment(\.colorScheme) private var deviceColorScheme
+    @Environment(\.systemColorScheme) private var systemColorScheme
+    @Environment(\.colorScheme) private var colorScheme
 
     func body(content: Content) -> some View {
         // The environment goes on last, so the wall painted behind the content takes it too.
@@ -187,7 +199,15 @@ private struct RoomWallModifier: ViewModifier {
             .foregroundStyle(.ink)
             .wallBackground()
             .environment(\.roomWall, wall)
-            .environment(\.colorScheme, wall.fixedColorScheme ?? deviceColorScheme)
+            .environment(\.colorScheme, wall.fixedColorScheme ?? systemColorScheme ?? colorScheme)
+    }
+}
+
+private struct SystemColorSchemeKeeper: ViewModifier {
+    @Environment(\.colorScheme) private var colorScheme
+
+    func body(content: Content) -> some View {
+        content.environment(\.systemColorScheme, colorScheme)
     }
 }
 

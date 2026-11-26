@@ -1,9 +1,11 @@
 import SwiftUI
 import UIKit
 
-/// The full-screen viewer's image on black, zoomable as in Photos (`ZoomingImageView`).
+/// The full-screen viewer's image on the wall, zoomable as in Photos (`ZoomingImageView`).
 struct ZoomableImageView: UIViewRepresentable {
     let image: UIImage?
+    /// What the image is seen against: the wall color, not black (the gallery's "step closer").
+    let backdropColor: UIColor
     /// VoiceOver's name for the image: the artwork's title.
     let label: String
     /// Where the tapped image is now, in window coordinates, to open from and close onto. Nil
@@ -36,6 +38,7 @@ struct ZoomableImageView: UIViewRepresentable {
         view.sourceCornerRadius = sourceCornerRadius
         view.reduceMotion = reduceMotion
         view.label = label
+        view.backdropColor = backdropColor
         view.display(image)
     }
 }
@@ -73,6 +76,11 @@ final class ZoomingImageView: UIView, UIScrollViewDelegate, UIGestureRecognizerD
     }
 
     private let backdrop = UIView()
+    /// The color that fades in behind the image.
+    var backdropColor: UIColor {
+        get { backdrop.backgroundColor ?? .black }
+        set { backdrop.backgroundColor = newValue }
+    }
     private let scrollView = UIScrollView()
     private let imageView = UIImageView()
     private lazy var dismissPan = UIPanGestureRecognizer(target: self, action: #selector(dismissPanned(_:)))

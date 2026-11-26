@@ -19,6 +19,8 @@ struct SearchView: View {
     let account: Account
     let following: Following
     let catalog: ArtworkCatalog
+    /// When you saw a work, and your note on it, for its page.
+    let history: IdentificationHistory
 
     @State private var text = ""
 
@@ -37,7 +39,8 @@ struct SearchView: View {
             .navigationDestination(for: SearchRoute.self) { route in
                 switch route {
                 case .artwork(let summary):
-                    CloudArtworkView(summary: summary, search: search, myMuseum: myMuseum, catalog: catalog)
+                    CloudArtworkView(summary: summary, search: search, library: library, myMuseum: myMuseum,
+                                     history: history, catalog: catalog)
                 case .artist(let id, let preview):
                     ArtistView(artistID: id, preview: preview, search: search)
                 case .museums(let query):

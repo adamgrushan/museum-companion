@@ -38,7 +38,7 @@ struct GalleryKitView: View {
 
 // MARK: - Samples
 
-private enum KitSample {
+enum KitSample {
     static let milkmaid = TombstoneLabel(
         artist: "Johannes Vermeer", aboutArtist: "Dutch, 1632–1675", title: "The Milkmaid", date: "c. 1660",
         medium: "Oil on canvas", size: .init(heightCM: 45.5, widthCM: 41),

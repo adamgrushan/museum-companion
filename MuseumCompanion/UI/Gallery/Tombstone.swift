@@ -123,13 +123,25 @@ struct CollectedLine: View {
 
 /// The one-line label: "*The Night Watch*  Rembrandt van Rijn, 1642", wrapping like one line of text.
 struct TombstoneLine: View {
-    let label: TombstoneLabel
+    let title: String
+    /// The artist and the year.
+    let byline: String?
+
+    init(label: TombstoneLabel) {
+        self.init(title: label.title, byline: label.artistAndDate)
+    }
+
+    init(title: String, byline: String?) {
+        self.title = title
+        self.byline = byline
+    }
 
     var body: some View {
-        if let byline = label.artistAndDate {
-            Text("\(Text(label.title).italic().font(.labelTitle).foregroundStyle(.ink))\u{2002}\(Text(byline).font(.detail).foregroundStyle(.graphite))")
+        let title = Text(title).italic().font(.labelTitle).foregroundStyle(.ink)
+        if let byline {
+            Text("\(title)\u{2002}\(Text(byline).font(.detail).foregroundStyle(.graphite))")
         } else {
-            Text(label.title).italic().font(.labelTitle).foregroundStyle(.ink)
+            title
         }
     }
 }

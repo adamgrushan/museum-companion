@@ -134,17 +134,23 @@ struct TombstoneLabel: Hashable, Sendable {
     /// The medium and the size out of a details line.
     static func readDetails(_ details: String?) -> (medium: String?, size: Size?) {
         guard let details = details?.trimmingCharacters(in: .whitespaces), !details.isEmpty else { return (nil, nil) }
-        // The first two measurements in centimeters are the height and the width.
-        let measurement = /(\d+(?:[.,]\d+)?)\s*cm/
-        let numbers = details.matches(of: measurement).prefix(2).compactMap {
-            Double($0.output.1.replacingOccurrences(of: ",", with: "."))
+        // The first two measurements are the height and the width, in centimeters, millimeters or
+        // meters ("0,794 m; 0,534 m" at the Louvre).
+        let measurement = /(\d+(?:[.,]\d+)?)\s*(cm|mm|m)\b/
+        let numbers = details.matches(of: measurement).prefix(2).compactMap { match -> Double? in
+            guard let value = Double(match.output.1.replacingOccurrences(of: ",", with: ".")) else { return nil }
+            switch match.output.2 {
+            case "mm": return value / 10
+            case "m": return value * 100
+            default: return value
+            }
         }
         let size = numbers.count == 2 && numbers.allSatisfy({ $0 > 0 })
             ? Size(heightCM: numbers[0], widthCM: numbers[1]) : nil
 
         // The medium is what comes before the measurements ("oil on canvas, height 190 cm x …").
         var medium = details
-        if let firstMeasurement = details.firstMatch(of: /(?:\b(?:support|frame|image|sheet|height|h)\b\s*:?\s*)*\d+(?:[.,]\d+)?\s*cm/) {
+        if let firstMeasurement = details.firstMatch(of: /(?:\b(?:support|frame|image|sheet|height|h)\b\s*:?\s*)*\d+(?:[.,]\d+)?\s*(?:cm|mm|m)\b/) {
             medium = String(details[..<firstMeasurement.range.lowerBound])
         }
         medium = medium.trimmingCharacters(in: CharacterSet(charactersIn: " ,;:"))

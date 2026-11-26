@@ -29,7 +29,7 @@ struct HistoryView: View {
                 let entry = history.entries.first { $0.id == pushed.id } ?? pushed
                 let artwork = catalog?.artwork(withID: entry.artworkID)
                 SavedArtworkView(item: SavedArtwork(entry, artwork: artwork), visit: entry, narration: entry.narration,
-                                 artwork: artwork, myMuseum: myMuseum, notes: history)
+                                 artwork: artwork, myMuseum: myMuseum, notes: history, city: catalog?.city(of: artwork))
             }
             .toolbar {
                 if !history.entries.isEmpty {

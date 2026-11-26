@@ -92,12 +92,12 @@ private struct SourceImageAnchor: UIViewRepresentable {
     }
 }
 
-/// An artwork's image full screen, on black, over everything: pinch, double-tap and pan to look
+/// An artwork's image full screen, on the wall color, over everything ("step closer"): pinch, double-tap and pan to look
 /// closer (`ZoomableImageView`). It shows the image its page showed at once, then the museum's
 /// sharper one (`ArtworkImageSource.fullSize`) once downloaded, keeping the zoom; if that fails or
 /// there's none, the first image stays. With neither, it says the image is unavailable. The ✕, a
 /// drag down at fit or VoiceOver's escape gesture closes it; a tap hides or shows the ✕ and the
-/// title. Unlike the rest of the app, it turns to landscape with the phone.
+/// label. Unlike the rest of the app, it turns to landscape with the phone.
 struct ArtworkViewer: View {
     let source: ArtworkImageSource
     /// The tapped image, to open from and close onto.
@@ -126,6 +126,7 @@ struct ArtworkViewer: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOverEnabled
     @Environment(CloudSearch.self) private var search: CloudSearch?
+    @Environment(\.galleryPalette) private var palette
 
     init(source: ArtworkImageSource, sourceLocation: SourceImageLocation, sourceCornerRadius: CGFloat,
          onSourceHidden: @escaping (Bool) -> Void, onClose: @escaping () -> Void) {
@@ -144,7 +145,8 @@ struct ArtworkViewer: View {
     }
 
     var body: some View {
-        ZoomableImageView(image: image, label: source.title, sourceFrame: { sourceLocation.frameInWindow },
+        ZoomableImageView(image: image, backdropColor: UIColor(palette.wall), label: source.title,
+                          sourceFrame: { sourceLocation.frameInWindow },
                           sourceCornerRadius: sourceCornerRadius, reduceMotion: reduceMotion, closer: closer,
                           onTap: toggleChrome,
                           onDismissProgress: setDismissProgress,
@@ -162,7 +164,7 @@ struct ArtworkViewer: View {
             .task(id: source.fullSize) { await loadFullSize() }
     }
 
-    /// The ✕, the title, and a small spinner while the sharper image downloads.
+    /// The ✕, the work's one-line label, and a small spinner while the sharper image downloads.
     private var chrome: some View {
         HStack(spacing: 12) {
             Button("Close", systemImage: "xmark") { closer.close() }
@@ -171,16 +173,12 @@ struct ArtworkViewer: View {
                 .buttonStyle(.glass)
                 .buttonBorderShape(.circle)
                 .controlSize(.large)
-            Text(source.title)
-                .font(.headline)
-                .foregroundStyle(.white)
+            TombstoneLine(title: source.title, byline: source.byline)
                 .lineLimit(2)
-                .shadow(color: .black.opacity(0.7), radius: 6)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityHidden(true)
             if image != nil, isLoadingFullSize {
-                ProgressView()
-                    .tint(.white)
+                GallerySpinner()
                     .accessibilityLabel("Loading a sharper image")
             }
         }
@@ -198,18 +196,11 @@ struct ArtworkViewer: View {
         if image == nil {
             Group {
                 if isLoadingPreview || isLoadingFullSize {
-                    ProgressView()
-                        .controlSize(.large)
-                        .tint(.white)
+                    GallerySpinner(size: 28)
                 } else {
-                    VStack(spacing: 8) {
-                        Image(systemName: "photo")
-                            .font(.largeTitle)
-                        Text("Image Unavailable")
-                            .font(.headline)
-                    }
-                    .foregroundStyle(.white.opacity(0.6))
-                    .accessibilityElement(children: .combine)
+                    Text("Image unavailable")
+                        .font(.galleryBody)
+                        .foregroundStyle(.graphite)
                 }
             }
             .opacity(1 - dismissProgress)

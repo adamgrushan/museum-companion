@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The pill-shaped text field for typing a follow-up question about the artwork.
+/// Asking about the work: a line on the wall to type on, with the send button at its end.
 struct FollowUpBar: View {
     let isAnswering: Bool
     let onSend: (String) -> Void
@@ -12,31 +12,34 @@ struct FollowUpBar: View {
     private var canSend: Bool { !question.isEmpty && !isAnswering }
 
     var body: some View {
-        HStack(spacing: 6) {
-            TextField("Ask about this artwork", text: $text)
+        HStack(spacing: 12) {
+            TextField("Ask about this work", text: $text)
+                .font(.galleryBody)
+                .foregroundStyle(.ink)
                 .focused($isFocused)
                 .submitLabel(.send)
                 .onSubmit(send)
-                .padding(.leading, 18)
-                .padding(.vertical, 12)
             Button(action: send) {
                 Group {
                     if isAnswering {
-                        ProgressView().controlSize(.small)
+                        GallerySpinner(size: 16)
                     } else {
-                        Image(systemName: "arrow.up.circle.fill")
-                            .font(.title)
-                            .symbolRenderingMode(.hierarchical)
+                        Image(systemName: "arrow.up")
+                            .font(.system(size: 15, weight: .medium))
                     }
                 }
-                .frame(width: 36, height: 36)
+                .frame(width: 32, height: 32)
+                .foregroundStyle(canSend ? AnyShapeStyle(.ink) : AnyShapeStyle(.graphite))
+                .overlay(Circle().strokeBorder(.hairline, lineWidth: 1.2))
+                .contentShape(Circle())
             }
+            .buttonStyle(.plain)
             .disabled(!canSend)
-            .padding(.trailing, 6)
             .accessibilityLabel("Ask")
         }
-        .background(Color(white: 0.16), in: Capsule())
-        .overlay(Capsule().strokeBorder(.white.opacity(0.08)))
+        .padding(.top, 6)
+        .padding(.bottom, 9)
+        .overlay(alignment: .bottom) { Rectangle().fill(.hairline).frame(height: 1) }
     }
 
     private func send() {
@@ -47,28 +50,22 @@ struct FollowUpBar: View {
     }
 }
 
-/// A question the visitor asked, and the answer as it arrives.
+/// A question the visitor asked, as an italic line, and the answer as more wall text.
 struct ChatTurnView: View {
     let turn: ChatTurn
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 8) {
             Text(turn.question)
-                .font(.callout.weight(.medium))
-                .padding(.horizontal, 14)
-                .padding(.vertical, 9)
-                .background(Color.accentColor.opacity(0.28), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-                .frame(maxWidth: .infinity, alignment: .trailing)
-                .padding(.leading, 48)
+                .font(.newsreader(17, italic: true, relativeTo: .body))
+                .foregroundStyle(.graphite)
+                .frame(maxWidth: .infinity, alignment: .leading)
             if turn.answer.isEmpty {
                 Text("Thinking…")
-                    .font(.body)
-                    .foregroundStyle(.secondary)
+                    .font(.wallText)
+                    .foregroundStyle(.graphite)
             } else {
-                Text(turn.answer)
-                    .font(.body)
-                    .lineSpacing(3)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                WallText(text: turn.answer)
             }
         }
     }

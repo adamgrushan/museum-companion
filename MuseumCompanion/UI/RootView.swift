@@ -33,7 +33,11 @@ struct RootView: View {
                 // A moment at launch, while the saved session is read.
                 Color(uiColor: .systemBackground).ignoresSafeArea()
             case .signedOut:
+                #if DEBUG
+                if GalleryDebug.skipsSignIn { tabs } else { WelcomeView(account: model.account) }
+                #else
                 WelcomeView(account: model.account)
+                #endif
             case .signedIn:
                 tabs
             }
@@ -62,7 +66,8 @@ struct RootView: View {
             }
             Tab("Search", systemImage: "magnifyingglass", value: AppTab.search) {
                 SearchView(search: model.search, library: model.library, myMuseum: model.myMuseum,
-                           account: model.account, following: model.following, catalog: model.catalog)
+                           account: model.account, following: model.following, catalog: model.catalog,
+                           history: model.history)
             }
             Tab("My Artroom", systemImage: "person.crop.circle", value: AppTab.myMuseum) {
                 MyMuseumView(model: model)

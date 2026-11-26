@@ -24,8 +24,9 @@ extension View {
             case .people(let query):
                 PeopleResultsView(query: query, account: account)
             case .artwork(let item):
-                SavedArtworkView(item: item, visit: nil, narration: nil,
-                                 artwork: catalog.artwork(withID: item.artworkID), myMuseum: myMuseum)
+                let artwork = catalog.artwork(withID: item.artworkID)
+                SavedArtworkView(item: item, visit: nil, narration: nil, artwork: artwork, myMuseum: myMuseum,
+                                 city: catalog.city(of: artwork))
             case .favorites(let profile):
                 PersonFavoritesView(profile: profile, catalog: catalog)
             case .following:

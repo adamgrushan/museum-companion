@@ -57,9 +57,10 @@ struct MyMuseumView: View {
             .navigationDestination(for: MyMuseumRoute.self) { route in
                 switch route {
                 case .artwork(let item):
+                    let artwork = catalog.artwork(withID: item.artworkID)
                     SavedArtworkView(item: item, visit: history.latestVisit(to: item.artworkID, in: catalog),
                                      narration: history.latestNarration(for: item.artworkID, in: catalog),
-                                     artwork: catalog.artwork(withID: item.artworkID), myMuseum: myMuseum)
+                                     artwork: artwork, myMuseum: myMuseum, city: catalog.city(of: artwork))
                 case .favorites:
                     FavoritesView(myMuseum: myMuseum, catalog: catalog)
                 }

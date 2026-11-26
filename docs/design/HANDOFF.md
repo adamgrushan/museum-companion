@@ -19,6 +19,7 @@ Build the app to match the screen prototypes. Work on a branch, `gallery-redesig
 
 ## Step 1: what's built
 Everything is in `MuseumCompanion/UI/Gallery/`. To see it all, launch a debug build with `-GalleryKit YES` (add `-GalleryKitTab 0…3` to pick a tab).
+- **Checking screens without an account:** debug builds launched with `-GallerySkipSignIn YES` show the tabs while signed out. `-GalleryScreen identify-result` (or `saved`, `search`) opens one screen with sample data.
 - **Colors:** `.foregroundStyle(.ink)`, `.background(.wall)`, `.graphite`, `.hairline`, `.floor`, `.figure`, `.redDot`. They follow the device and the room's wall. `.roomWall(.salonRed)` hangs a screen in a room; `.wallBackground()` paints the wall behind lists and bars.
 - **Type:** `.wallTitle`, `.workTitle`, `.wallText`, `.galleryBody` (the app's default), `.galleryHeadline`, `.labelTitle`, `.labelArtist`, `.detail`, `.textButton`; `.eyebrow()` for section headings; `.newsreader(size, weight:, italic:)` for anything else.
 - **Pieces:**
@@ -30,7 +31,10 @@ Everything is in `MuseumCompanion/UI/Gallery/`. To see it all, launch a debug bu
 - **Not yet:** the View at scale screen moved to step 3, with the work sizes it needs. `TombstoneLabel` already reads sizes from `details` where packs have them.
 - **App-wide:** the app follows the device (light by day), its tint is ink and its default font is Newsreader. Identify stays dark until it's rebuilt. Existing `.font(.headline)`-style calls stay SF until each screen is rebuilt.
 
+## Step 2: progress
+- **Artwork page:** done. `ArtworkPage` (`UI/ArtworkPage.swift`) is shared by Identify's result, the saved page and Search's page. The viewer opens on the wall color; the note editor and follow-up questions are on the wall. Search's page shows your visit and note when you've seen the work. Not yet: the artist and museum links on Identify's result (it has no navigation stack).
+
 ## Open
 - How Top 5 View at scale shows there are more works to the right.
 - ~~Whether iOS 26 keeps Newsreader in the glass tab bar.~~ It does, set through `UITabBarAppearance` (`UITabBarItem`'s own text attributes are ignored).
-- SwiftUI ignores the AccentColor asset on iOS 27, so the app sets `.tint(.galleryInk)` on its root.
+- After the AccentColor asset changed to ink (with a dark variant), SwiftUI kept drawing system blue in testing while UIKit read the new color. The app sets `.tint(.galleryInk)` on its root, so it doesn't depend on the asset.

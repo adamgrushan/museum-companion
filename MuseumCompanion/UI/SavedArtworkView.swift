@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// An artwork from your history or My Museum: the image, what it is, when you saw it and the
-/// narration from that visit, with the heart to favorite it.
+/// An artwork from your Visits or an Artroom, on the shared `ArtworkPage`: the work, its label,
+/// Like, when you saw it and your note, then the narration from that visit (else the museum's text).
 struct SavedArtworkView: View {
     let item: SavedArtwork
     /// The visit whose date is shown. Nil when it's no longer in the history.
@@ -11,109 +11,54 @@ struct SavedArtworkView: View {
     /// Nil when its museum isn't installed (any more).
     let artwork: Artwork?
     let myMuseum: MyMuseum
-    /// Set on History's pages: the visitor's note on the artwork shows, to add or edit. My Museum leaves notes out.
+    /// Set on Visits' pages: the visitor's note on the artwork shows, to add or edit. Artrooms leave notes out.
     var notes: IdentificationHistory? = nil
+    /// The museum's city, for the label.
+    var city: String? = nil
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                // Tapped, the image opens full screen. One opener for both kinds of image, so an open
-                // viewer stays open when the museum finishes downloading and the pack's image takes over.
-                if artwork != nil || imageSource.preview != nil {
-                    ZStack {
-                        if let artwork {
-                            ArtworkImageView(artwork: artwork)
-                        } else if let url = imageSource.preview {
-                            // Not downloaded (favorited from Search, or its museum removed): the image saved with it.
-                            RemoteImage(url: url, contentMode: .fit) {
-                                Color.secondary.opacity(0.15).aspectRatio(3 / 4, contentMode: .fit)
-                            }
-                        }
-                    }
-                    .frame(maxWidth: .infinity)
-                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                    .opensArtworkViewer(imageSource, cornerRadius: 12)
-                }
-
-                HStack(alignment: .top, spacing: 8) {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text(item.title)
-                            .font(.title.weight(.bold))
-                        if let creator = item.creatorInfo {
-                            Text(creator).font(.headline).foregroundStyle(.secondary)
-                        }
-                        if let details {
-                            Text(details).font(.subheadline).foregroundStyle(.secondary)
-                        }
-                        if let visit {
-                            Label(visit.date.formatted(date: .complete, time: .shortened), systemImage: "clock")
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-                                .padding(.top, 2)
-                        }
-                    }
-                    Spacer(minLength: 0)
-                    FavoriteButton(item: item, myMuseum: myMuseum)
-                }
-
-                if let notes, visit != nil {
-                    // The resolved artwork ID, as on the result page, so every visit shows the same note.
-                    ArtworkNoteSection(history: notes, artworkID: item.artworkID, artworkTitle: item.title)
-                }
-
+            ArtworkPage(work: work, viewer: ArtworkImageSource(item, artwork: artwork),
+                        label: TombstoneLabel(item, artwork: artwork, city: city),
+                        likeItem: item, myMuseum: myMuseum, visit: visit,
+                        notes: visit == nil ? nil : notes) {
                 if let text = narration ?? artwork?.narration ?? artwork?.writeup {
-                    Text(text)
-                        .font(.body)
-                        .lineSpacing(3)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                    WallText(text: text, title: item.title)
                 }
-
+            } footer: {
                 if let artwork, let url = artwork.url {
-                    Link(destination: url) {
-                        Label("View on the \(artwork.museumName) website", systemImage: "arrow.up.right.square")
-                            .font(.footnote)
-                    }
+                    MuseumWebsiteLink(museum: artwork.museumName, url: url)
+                        .padding(.top, 26)
                 }
             }
-            .padding(.horizontal, 20)
-            .padding(.bottom, 24)
+            .padding(.bottom, 32)
         }
         .navigationBarTitleDisplayMode(.inline)
+        .roomWall(.galleryWhite)
     }
 
-    private var imageSource: ArtworkImageSource {
-        ArtworkImageSource(item, artwork: artwork)
-    }
-
-    /// Medium and size, and the museum (saved with the artwork, so it's known even once removed).
-    private var details: String? {
-        let parts = [artwork?.details, artwork?.museumName ?? item.museumName].compactMap { $0 }.filter { !$0.isEmpty }
-        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    /// Its pack's image while the museum is downloaded, else the image saved with it (the museum's
+    /// own, or Search's for a work liked from Search).
+    private var work: HungWork.Source {
+        if let artwork { return .artwork(artwork) }
+        return .remote(item.imageURL.flatMap { MuseumImageURL.image(from: $0, pixels: ArtworkImageSource.screenPixels) })
     }
 }
 
-/// The heart that adds an artwork to Favorites, or takes it out.
-struct FavoriteButton: View {
-    let item: SavedArtwork
-    let myMuseum: MyMuseum
+/// "Rijksmuseum website ↗": the work's page on its museum's website.
+struct MuseumWebsiteLink: View {
+    let museum: String
+    let url: URL
 
     var body: some View {
-        let isFavorite = myMuseum.isFavorite(item.artworkID)
-        Button {
-            myMuseum.toggleFavorite(item)
-        } label: {
-            Image(systemName: isFavorite ? "heart.fill" : "heart")
-                .font(.title2)
-                .foregroundStyle(isFavorite ? AnyShapeStyle(.favorite) : AnyShapeStyle(.secondary))
-                .contentTransition(.symbolEffect(.replace))
-                .symbolEffect(.bounce, value: isFavorite)
-                .frame(width: 44, height: 44)
-                .contentShape(Rectangle())
+        Link(destination: url) {
+            HStack(spacing: 8) {
+                Text("\(museum) website")
+                Image(systemName: "arrow.up.right")
+                    .font(.system(size: 13, weight: .medium))
+            }
         }
-        .buttonStyle(.plain)
-        .sensoryFeedback(.impact(weight: .light), trigger: isFavorite)
-        .accessibilityLabel("Favorite")
-        .accessibilityAddTraits(isFavorite ? .isSelected : [])
+        .buttonStyle(.inkText)
     }
 }
 

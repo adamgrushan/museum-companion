@@ -1,58 +1,10 @@
 import SwiftUI
 
-/// The visitor's own note on an artwork: the note, tapped to edit, or a button to add one. One
-/// note per artwork, shown on every visit to it, and read from the history each time, so an edit
-/// shows at once wherever the artwork is on screen.
-struct ArtworkNoteSection: View {
-    let history: IdentificationHistory
-    let artworkID: String
-    let artworkTitle: String
-
-    @State private var isEditing = false
-
-    var body: some View {
-        let note = history.note(for: artworkID)
-        Group {
-            if let note {
-                Button { isEditing = true } label: {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Label("Your Note", systemImage: "note.text")
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(.secondary)
-                        Text(note)
-                            .font(.body)
-                            .foregroundStyle(.primary)
-                            .multilineTextAlignment(.leading)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                    .padding(14)
-                    .background(Color(uiColor: .secondarySystemBackground),
-                                in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                    .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                }
-                .buttonStyle(.plain)
-                .accessibilityElement(children: .combine)
-                .accessibilityHint("Edit your note")
-            } else {
-                Button { isEditing = true } label: {
-                    Label("Add a Note", systemImage: "square.and.pencil")
-                }
-                .buttonStyle(.bordered)
-            }
-        }
-        .sheet(isPresented: $isEditing) {
-            NoteEditor(original: note ?? "", artworkTitle: artworkTitle) { text in
-                history.setNote(text, forArtwork: artworkID)
-            }
-            .onAppear { history.noteEditorOpened() }
-            .onDisappear { history.noteEditorClosed() }
-        }
-    }
-}
-
-/// Writing a note: Save keeps it, Cancel (or swiping down with nothing changed) leaves it.
-/// Saving it empty, or Delete Note, removes it.
-private struct NoteEditor: View {
+/// Writing a note on an artwork, onto the wall, in the wall-text voice, under the work's italic
+/// title. Save keeps it (graphite until something changes); Cancel, or swiping down with nothing
+/// changed, leaves it. Saving it empty, or Delete Note, removes it. One note per artwork, shown on
+/// every visit to it (`ArtworkPage`).
+struct NoteEditor: View {
     let original: String
     let artworkTitle: String
     let onSave: (String) -> Void
@@ -74,21 +26,27 @@ private struct NoteEditor: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                TextField("What did you notice? How did it make you feel?", text: $text, axis: .vertical)
-                    .font(.body)
-                    .lineLimit(6...)
-                    .focused($isFocused)
-                    .padding(.horizontal, 20)
-                    .padding(.vertical, 12)
-                if !original.isEmpty {
-                    Button("Delete Note", role: .destructive) { confirmsDelete = true }
-                        .padding(.top, 8)
+                VStack(alignment: .leading, spacing: 20) {
+                    TextField("What did you notice?", text: $text, axis: .vertical)
+                        .font(.wallText)
+                        .foregroundStyle(.ink)
+                        .lineLimit(6...)
+                        .focused($isFocused)
+                    if !original.isEmpty {
+                        Button("Delete Note") { confirmsDelete = true }
+                            .buttonStyle(.inkText)
+                    }
                 }
+                .padding(.horizontal, 24)
+                .padding(.top, 22)
             }
             .scrollDismissesKeyboard(.interactively)
-            .navigationTitle(artworkTitle)
-            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text(artworkTitle)
+                        .font(.newsreader(17, italic: true, relativeTo: .headline))
+                        .lineLimit(1)
+                }
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
                 }
@@ -97,14 +55,16 @@ private struct NoteEditor: View {
                         onSave(text)
                         dismiss()
                     }
+                    .tint(hasChanges ? .galleryInk : Color(uiColor: .secondaryLabel))
                     .disabled(!hasChanges)
                 }
             }
-            .confirmationDialog("Delete this note?", isPresented: $confirmsDelete, titleVisibility: .visible) {
-                Button("Delete Note", role: .destructive) {
-                    onSave("")
-                    dismiss()
-                }
+            .navigationBarTitleDisplayMode(.inline)
+            .roomWall(.galleryWhite)
+            .confirmSheet(isPresented: $confirmsDelete, title: "Delete this note?",
+                          message: "It's removed from every visit to this work.", actionTitle: "Delete Note") {
+                onSave("")
+                dismiss()
             }
         }
         // Don't lose a half-written note to a stray swipe.

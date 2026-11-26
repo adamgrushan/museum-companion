@@ -20,6 +20,7 @@ struct MuseumCompanionApp: App {
                 // (white walls by day, After Hours in dark mode); the accent color is ink.
                 .font(.galleryBody)
                 .tint(.galleryInk)
+                .keepsSystemColorScheme()
         }
     }
 
@@ -27,6 +28,9 @@ struct MuseumCompanionApp: App {
         #if DEBUG
         if UserDefaults.standard.bool(forKey: "GalleryKit") {
             GalleryKitView()
+        } else if let screen = GalleryDebug.screen {
+            GallerySampleScreen(model: model, name: screen)
+                .environment(model.search)
         } else {
             root
         }
