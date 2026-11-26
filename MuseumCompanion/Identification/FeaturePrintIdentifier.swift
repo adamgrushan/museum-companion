@@ -69,12 +69,23 @@ actor FeaturePrintIdentifier: ArtworkIdentifier {
         // The Simulator has no Neural Engine/GPU context for Vision models ("Failed to create espresso context").
         // Even on its CPU, feature prints come out near-identical for every image, so this identifier
         // can't be evaluated in the Simulator: use a device, or a Core ML identifier.
-        if let cpu = request.supportedComputeStageDevices[.main]?.first(where: { if case .cpu = $0 { true } else { false } }) {
-            request.setComputeDevice(cpu, for: .main)
-        }
+        useCPU(for: &request)
         #endif
         return request
     }
+
+    #if targetEnvironment(simulator)
+    /// Generic on purpose: keep it that way. The iOS 27 SDK declares `supportedComputeStageDevices`
+    /// and `setComputeDevice(_:for:)` on `GenerateImageFeaturePrintRequest` itself, marked iOS 18,
+    /// but Vision only has them from iOS 27. Called on the struct, they're linked as required
+    /// symbols and the app won't launch on iOS 26 (`if #available` can't help: dyld fails first).
+    /// Through `VisionRequest` they go via the protocol, which every version has.
+    private static func useCPU<Request: VisionRequest>(for request: inout Request) {
+        if let cpu = request.supportedComputeStageDevices[.main]?.first(where: { if case .cpu = $0 { true } else { false } }) {
+            request.setComputeDevice(cpu, for: .main)
+        }
+    }
+    #endif
 
     private static func vector(from observation: FeaturePrintObservation) -> [Float] {
         observation.data.withUnsafeBytes { raw in
