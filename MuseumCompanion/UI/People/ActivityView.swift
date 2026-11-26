@@ -1,9 +1,10 @@
 import SwiftUI
 
-/// The Activity tab: the works the people you follow have liked, newest first, by day. Likes in a
-/// row by the same person on the same day are one sentence ("@maya liked *The Milkmaid* ★") with
-/// the works hung small under it. Each work opens with your own Like; each person, their Artroom.
-/// Following and Find People are in the menu on the title.
+/// The Activity tab: what the people you follow liked and collected, newest first, by day. Entries
+/// in a row by the same person on the same day are one sentence ("@maya liked *The Milkmaid* ★",
+/// "@jonas collected *The Night Watch* at the Rijksmuseum ●") with the works hung small under it.
+/// Each work opens with your own Like; each person, their Artroom. Following and Find People are in
+/// the menu on the title.
 struct ActivityView: View {
     let following: Following
     let account: Account
@@ -118,6 +119,12 @@ struct ActivityView: View {
     // MARK: Loading
 
     private func load() async {
+        #if DEBUG
+        if GalleryDebug.screen == "activity" {
+            likes = GalleryDebug.sampleActivity(from: catalog)
+            return
+        }
+        #endif
         do {
             let page = try await following.activity()
             likes = page
@@ -146,7 +153,7 @@ struct ActivityView: View {
     }
 }
 
-/// Likes in a row by one person on one day, newest first.
+/// Entries in a row by one person on one day, of one kind (and, for collects, at one museum), newest first.
 private struct ActivityGroup: Identifiable {
     let person: PersonSummary
     var likes: [LikedArtwork]
@@ -156,7 +163,8 @@ private struct ActivityGroup: Identifiable {
     static func groups(_ likes: [LikedArtwork]) -> [ActivityGroup] {
         var groups: [ActivityGroup] = []
         for like in likes {
-            if let last = groups.last, last.person.id == like.person.id,
+            if let last = groups.last, last.person.id == like.person.id, last.likes[0].kind == like.kind,
+               like.kind == .like || last.likes[0].favorite.artwork.museumName == like.favorite.artwork.museumName,
                Calendar.current.isDate(last.likes[0].favorite.date, inSameDayAs: like.favorite.date) {
                 groups[groups.count - 1].likes.append(like)
             } else {
@@ -198,7 +206,7 @@ private struct ActivityDay: Identifiable {
     }
 }
 
-/// "@maya liked *The Milkmaid* and *The Little Street* ★", then the works hung small on a center
+/// "@maya liked *The Milkmaid* and *The Little Street* ★" (or collected, with the red dot), then the works hung small on a center
 /// line, and their artist. The sentence opens their Artroom; each work, its page.
 private struct ActivityGroupView: View {
     let group: ActivityGroup
@@ -215,15 +223,14 @@ private struct ActivityGroupView: View {
 
             VStack(alignment: .leading, spacing: 10) {
                 NavigationLink(value: PeopleRoute.person(group.person)) {
-                    HStack(alignment: .firstTextBaseline, spacing: 7) {
-                        sentence
-                            .font(.galleryBody)
-                            .foregroundStyle(.ink)
-                            .multilineTextAlignment(.leading)
-                        LikedMark()
-                            .alignmentGuide(.firstTextBaseline) { $0[.bottom] - 1.5 }
-                    }
-                    .contentShape(Rectangle())
+                    // The mark right after the last word, as on a label.
+                    Text("\(sentence)\u{00A0}\u{2009}\(mark)")
+                        .font(.galleryBody)
+                        .foregroundStyle(.ink)
+                        .multilineTextAlignment(.leading)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
+                        .accessibilityLabel(Text("\(sentence), \(isCollect ? "collected" : "liked")"))
                 }
                 .buttonStyle(.plain)
 
@@ -252,17 +259,34 @@ private struct ActivityGroupView: View {
         .padding(.horizontal, 24)
     }
 
-    /// "@maya liked *The Milkmaid*, *The Little Street* and *Woman Reading a Letter*", or the count
-    /// when there are more than three.
+    private var isCollect: Bool { group.likes[0].kind == .collect }
+
+    /// The red dot for a collect, the ink star for a like.
+    private var mark: Text {
+        isCollect
+            ? Text(Image(systemName: "circle.fill")).font(.system(size: 9)).foregroundStyle(.redDot).baselineOffset(1)
+            : Text(Image(systemName: "star.fill")).font(.system(size: 12)).foregroundStyle(.ink)
+    }
+
+    /// "@maya liked *The Milkmaid*, *The Little Street* and *Woman Reading a Letter*", "@jonas
+    /// collected *The Night Watch* at the Rijksmuseum", or the count when there are more than three.
     private var sentence: Text {
         let name = Text(verbatim: "@\(group.person.username)").fontWeight(.medium)
+        let verb = isCollect ? "collected" : "liked"
         let titles = group.likes.map { Text($0.favorite.artwork.title).italic() }
-        guard titles.count <= 3 else { return Text("\(name) liked \(titles.count) works") }
-        var list = titles[0]
-        for (index, title) in titles.enumerated().dropFirst() {
-            list = Text("\(list)\(index == titles.count - 1 ? " and " : ", ")\(title)")
+        var works: Text
+        if titles.count > 3 {
+            works = Text(verbatim: "\(titles.count) works")
+        } else {
+            works = titles[0]
+            for (index, title) in titles.enumerated().dropFirst() {
+                works = Text("\(works)\(index == titles.count - 1 ? " and " : ", ")\(title)")
+            }
         }
-        return Text("\(name) liked \(list)")
+        if isCollect, let museum = group.likes[0].favorite.artwork.museumName {
+            return Text("\(name) \(verb) \(works) at \(CollectResult.withArticle(museum))")
+        }
+        return Text("\(name) \(verb) \(works)")
     }
 
     /// The artist (and the year, for one work), when every work is by the same artist.

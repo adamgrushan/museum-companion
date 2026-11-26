@@ -83,50 +83,74 @@ final class Following {
 
     // MARK: Activity
 
-    /// How many likes `activity(olderThan:)` returns at most (`friend_activity`'s limit).
+    /// How many entries `activity(olderThan:)` returns at most (the activity functions' limit).
     nonisolated static let activityPageSize = 60
 
-    /// The artworks the people you follow have favorited, newest first: the first page, or the
-    /// ones before `cursor` (the last `LikedArtwork.cursor` shown).
+    /// What the people you follow liked and collected, newest first: the first page, or the entries
+    /// before `cursor` (the last `LikedArtwork.cursor` shown). Likes only until the project has
+    /// `friend_activity_with_collects` (supabase/updates/2026-11-26-activity-collects.sql).
     func activity(olderThan cursor: String? = nil) async throws -> [LikedArtwork] {
         let params = cursor.map { ["older_than": $0] } ?? [:]
-        let rows: [LikedArtwork.Row] = try await client.rpc("friend_activity", params: params).execute().value
-        return rows.compactMap(LikedArtwork.init)
+        do {
+            let rows: [LikedArtwork.Row] = try await client.rpc("friend_activity_with_collects", params: params).execute().value
+            return rows.compactMap(LikedArtwork.init)
+        } catch {
+            guard !Task.isCancelled, (error as? URLError) == nil else { throw error }
+            let rows: [LikedArtwork.Row] = try await client.rpc("friend_activity", params: params).execute().value
+            return rows.compactMap(LikedArtwork.init)
+        }
     }
 }
 
-/// An artwork someone you follow favorited, and when.
+/// A work someone you follow liked or collected, and when.
 struct LikedArtwork: Identifiable, Hashable, Sendable {
+    enum Kind: String, Hashable, Sendable {
+        case like
+        /// Identified at the museum where it hangs: the red dot.
+        case collect
+    }
+
     let person: PersonSummary
+    let kind: Kind
+    /// The work and when (a collected work's artwork names the museum where it was collected).
     let favorite: Favorite
-    /// The favorite's date as the server sorts it, to fetch the likes before this one.
+    /// The entry's date as the server sorts it, to fetch the entries before this one.
     let cursor: String
 
-    var id: String { "\(person.id)/\(favorite.artwork.artworkID)" }
+    var id: String { "\(person.id)/\(kind.rawValue)/\(favorite.artwork.artworkID)" }
 
-    /// A row of `friend_activity`. A favorite the app can't read (written by a newer version,
-    /// say) is skipped rather than failing the whole page.
+    /// A row of `friend_activity_with_collects` (or of `friend_activity`, likes only). An entry the
+    /// app can't read (written by a newer version, say) is skipped rather than failing the page.
     struct Row: Decodable {
         let person: PersonSummary
+        /// Nil for a kind this version doesn't know (skipped). Likes only from `friend_activity`.
+        let kind: Kind?
         let favorite: Favorite?
-        let likedAt: String?
+        let cursor: String?
 
         enum CodingKeys: String, CodingKey {
-            case favorite
+            case kind, entry, favorite
+            case happenedAt = "happened_at"
             case likedAt = "liked_at"
         }
 
         init(from decoder: any Decoder) throws {
             person = try PersonSummary(from: decoder)
             let container = try decoder.container(keyedBy: CodingKeys.self)
-            favorite = try? container.decode(Favorite.self, forKey: .favorite)
-            likedAt = try? container.decode(String.self, forKey: .likedAt)
+            if let name = try? container.decode(String.self, forKey: .kind) {
+                kind = Kind(rawValue: name)
+            } else {
+                kind = .like
+            }
+            favorite = (try? container.decode(Favorite.self, forKey: .entry)) ?? (try? container.decode(Favorite.self, forKey: .favorite))
+            cursor = (try? container.decode(String.self, forKey: .happenedAt)) ?? (try? container.decode(String.self, forKey: .likedAt))
         }
     }
 
     init?(_ row: Row) {
-        guard let favorite = row.favorite, let cursor = row.likedAt else { return nil }
+        guard let kind = row.kind, let favorite = row.favorite, let cursor = row.cursor else { return nil }
         person = row.person
+        self.kind = kind
         self.favorite = favorite
         self.cursor = cursor
     }

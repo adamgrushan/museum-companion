@@ -6,9 +6,33 @@ import UIKit
 ///
 /// - `-GallerySkipSignIn YES`: the app's tabs while signed out (Search, My Artroom on this iPhone).
 /// - `-GalleryScreen <name>`: one screen with sample data, in the app's tab bar. Names:
-///   `identify-result`, `saved`, `search`, `museum` (the Orangerie's page; download it first).
+///   `identify-result`, `saved`, `search`, `museum` (the Orangerie's page; download it first),
+///   `activity` (likes and collects of the downloaded museums' works).
 enum GalleryDebug {
     static var skipsSignIn: Bool { UserDefaults.standard.bool(forKey: "GallerySkipSignIn") }
+    /// Sample Activity: collects and likes by three people, from the downloaded museums' works.
+    @MainActor static func sampleActivity(from catalog: ArtworkCatalog) -> [LikedArtwork] {
+        let works = catalog.artworks.prefix(6).map(SavedArtwork.init)
+        guard works.count >= 6 else { return [] }
+        let people = ["jonas", "maya", "priya"].map { PersonSummary(id: UUID(), username: $0, photoPath: nil) }
+        let now = Date.now
+        let encoder = JSONEncoder(), decoder = JSONDecoder()
+        encoder.dateEncodingStrategy = .iso8601
+        decoder.dateDecodingStrategy = .iso8601
+        func entry(_ person: Int, _ kind: LikedArtwork.Kind, _ work: Int, hoursAgo: Double) -> LikedArtwork? {
+            let date = now.addingTimeInterval(-hoursAgo * 3600)
+            let json = """
+            {"id": "\(people[person].id)", "username": "\(people[person].username)", "kind": "\(kind.rawValue)",
+             "entry": \(String(decoding: try! encoder.encode(Favorite(artwork: works[work], date: date)), as: UTF8.self)),
+             "happened_at": "\(date.ISO8601Format())"}
+            """
+            return (try? decoder.decode(LikedArtwork.Row.self, from: Data(json.utf8))).flatMap(LikedArtwork.init)
+        }
+        return [entry(0, .collect, 0, hoursAgo: 1), entry(1, .like, 1, hoursAgo: 2), entry(1, .like, 2, hoursAgo: 2.5),
+                entry(1, .like, 3, hoursAgo: 3), entry(2, .collect, 4, hoursAgo: 26), entry(2, .collect, 5, hoursAgo: 27)]
+            .compactMap { $0 }
+    }
+
     static var screen: String? {
         UserDefaults.standard.string(forKey: "GalleryScreen").flatMap { $0.isEmpty ? nil : $0 }
     }
@@ -24,11 +48,22 @@ struct GallerySampleScreen: View {
     }
 
     private var sampleTabs: some View {
-        TabView(selection: .constant(name == "saved" ? 3 : name == "search" || name == "museum" ? 2 : 0)) {
+        TabView(selection: .constant(name == "saved" ? 3 : name == "search" || name == "museum" ? 2 : name == "activity" ? 1 : 0)) {
             Tab("Identify", systemImage: "viewfinder", value: 0) {
                 if name == "identify-result" { identifyResult }
             }
-            Tab("Activity", systemImage: "person.2", value: 1) { Color.clear }
+            Tab("Activity", systemImage: "person.2", value: 1) {
+                if name == "activity" {
+                    // Once the downloaded museums' works are in, for the sample's images.
+                    if model.catalog.artworks.isEmpty {
+                        LoadingMessage()
+                            .task { await model.start() }
+                    } else {
+                        ActivityView(following: model.following, account: model.account, catalog: model.catalog,
+                                     myMuseum: model.myMuseum, onFindPeople: {})
+                    }
+                }
+            }
             Tab("Search", systemImage: "magnifyingglass", value: 2) {
                 if name == "museum" {
                     NavigationStack {
