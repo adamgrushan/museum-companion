@@ -33,6 +33,7 @@ struct SearchView: View {
                     SearchResultsView(query: text, search: search, library: library, account: account)
                 }
             }
+            .roomWall(.galleryWhite)
             .navigationTitle("Search")
             .searchable(text: $text, placement: .navigationBarDrawer(displayMode: .always),
                         prompt: "Artworks, artists, museums or people")
@@ -66,32 +67,30 @@ struct SearchView: View {
 
 // MARK: - Browse
 
-/// Rows of notable art, Netflix-style: the most popular works, famous artists, movements and
-/// museums' highlights, each scrolling sideways.
+/// Rows of notable art: the most popular works, famous artists, movements and museums'
+/// highlights, each a short wall of works on a center line that scrolls sideways.
 private struct BrowseView: View {
     let search: CloudSearch
 
     var body: some View {
         switch search.browse {
         case .idle, .loading:
-            ProgressView("Loading art…")
+            LoadingMessage()
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .failed(let message):
-            ContentUnavailableView {
-                Label("Couldn't load art", systemImage: "wifi.exclamationmark")
-            } description: {
-                Text(message)
-            } actions: {
-                Button("Try Again") { Task { await search.reload() } }
+            ErrorMessage(title: "Couldn't load art", message: message) {
+                Task { await search.reload() }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .loaded(let rows):
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: 28) {
+                LazyVStack(alignment: .leading, spacing: 32) {
                     ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
                         BrowseRowView(row: row, isFeatured: index == 0)
                     }
                 }
-                .padding(.vertical, 12)
+                .padding(.top, 16)
+                .padding(.bottom, 32)
             }
             .refreshable { await search.reload() }
         }
@@ -100,26 +99,19 @@ private struct BrowseView: View {
 
 private struct BrowseRowView: View {
     let row: BrowseRow
-    /// The first row: bigger posters.
+    /// The first row: larger works.
     let isFeatured: Bool
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text(row.title)
-                .font(.title3.weight(.bold))
-                .padding(.horizontal, 20)
-                .accessibilityAddTraits(.isHeader)
-            ScrollView(.horizontal) {
-                LazyHStack(alignment: .top, spacing: 12) {
-                    switch row.items {
-                    case .artworks(let artworks):
-                        ForEach(artworks) { artwork in
-                            NavigationLink(value: SearchRoute.artwork(artwork)) {
-                                PosterTile(artwork: artwork, width: isFeatured ? 168 : 124)
-                            }
-                            .buttonStyle(.plain)
-                        }
-                    case .artists(let artists):
+        VStack(alignment: .leading, spacing: 16) {
+            Text(row.title).eyebrow()
+                .padding(.horizontal, 24)
+            switch row.items {
+            case .artworks(let artworks):
+                WorkStrip(works: artworks, size: isFeatured ? .featured : .regular, caption: \.artist)
+            case .artists(let artists):
+                ScrollView(.horizontal) {
+                    LazyHStack(alignment: .top, spacing: 20) {
                         ForEach(artists) { artist in
                             NavigationLink(value: SearchRoute.artist(id: artist.id, preview: artist)) {
                                 ArtistBubble(artist: artist)
@@ -127,13 +119,77 @@ private struct BrowseRowView: View {
                             .buttonStyle(.plain)
                         }
                     }
+                    .padding(.horizontal, 24)
                 }
-                .scrollTargetLayout()
-                .padding(.horizontal, 20)
+                .scrollIndicators(.hidden)
             }
-            .scrollIndicators(.hidden)
-            .scrollTargetBehavior(.viewAligned)
         }
+    }
+}
+
+/// Works from Search hung on one center line, each at its true proportions with the same weight,
+/// its title (italic) and a caption under it, scrolling sideways.
+struct WorkStrip: View {
+    enum Size {
+        case featured, regular
+
+        var area: CGFloat { self == .featured ? 30_000 : 18_000 }
+        var band: CGFloat { self == .featured ? 200 : 150 }
+        var labelWidth: CGFloat { self == .featured ? 170 : 132 }
+    }
+
+    let works: [CloudArtworkSummary]
+    var size: Size = .regular
+    /// The line under the title: the artist, or (on an artist's page) the year.
+    let caption: (CloudArtworkSummary) -> String?
+
+    init(works: [CloudArtworkSummary], size: Size = .regular, caption: KeyPath<CloudArtworkSummary, String?>) {
+        self.works = works
+        self.size = size
+        self.caption = { $0[keyPath: caption] }
+    }
+
+    init(works: [CloudArtworkSummary], size: Size = .regular, caption: @escaping (CloudArtworkSummary) -> String?) {
+        self.works = works
+        self.size = size
+        self.caption = caption
+    }
+
+    var body: some View {
+        ScrollView(.horizontal) {
+            LazyHStack(alignment: .top, spacing: 28) {
+                ForEach(works) { work in
+                    NavigationLink(value: SearchRoute.artwork(work)) {
+                        VStack(alignment: .leading, spacing: 12) {
+                            HungWork(source: .remote(work.imageURL), shadow: .small,
+                                     size: .area(size.area, maxHeight: size.band))
+                                .frame(height: size.band)
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text(work.title)
+                                    .font(.newsreader(15, italic: true, relativeTo: .subheadline))
+                                    .foregroundStyle(.ink)
+                                    .lineLimit(2)
+                                if let caption = caption(work) {
+                                    Text(caption)
+                                        .font(.detail)
+                                        .foregroundStyle(.graphite)
+                                        .lineLimit(1)
+                                }
+                            }
+                            .frame(width: size.labelWidth, alignment: .leading)
+                        }
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(work.byline.map { "\(work.title), \($0)" } ?? work.title)
+                    .accessibilityAddTraits(.isLink)
+                }
+            }
+            .padding(.horizontal, 24)
+        }
+        .scrollIndicators(.hidden)
+        .scrollClipDisabled()
     }
 }
 
@@ -161,67 +217,66 @@ private struct SearchResultsView: View {
 
     var body: some View {
         let museums = cache.results(for: library.catalog, search: MuseumListSearch(query)).1.byName
-        List {
-            if !museums.isEmpty {
-                Section("Museums") {
-                    ForEach(museums.prefix(Self.museumsShown)) { museum in
-                        MuseumListLink(library: library, item: .listed(museum))
+        let peopleFirst = query.hasPrefix("@")
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 0) {
+                if peopleFirst { peopleSection }
+                if search.indexState != .ready {
+                    List { SearchIndexStatus(search: search) }
+                        .frame(height: 140)
+                        .scrollDisabled(true)
+                } else if let results {
+                    if !results.artworks.isEmpty {
+                        heading("Artworks")
+                        ArtworkResultGrid(artworks: results.artworks)
+                            .padding(.horizontal, 24)
+                            .padding(.top, 16)
                     }
-                    if museums.count > Self.museumsShown {
-                        NavigationLink("All \(museums.count) Museums", value: SearchRoute.museums(query: query))
-                    }
-                }
-            }
-            if let people, !people.isEmpty {
-                Section("People") {
-                    ForEach(people.prefix(Self.peopleShown)) { person in
-                        NavigationLink(value: PeopleRoute.person(person)) {
-                            PersonRow(person: person, account: account)
-                        }
-                    }
-                    if people.count > Self.peopleShown {
-                        NavigationLink("All People", value: PeopleRoute.people(query: query))
-                    }
-                }
-            }
-            if search.indexState != .ready {
-                SearchIndexStatus(search: search)
-            } else if let results {
-                if !results.artists.isEmpty {
-                    Section("Artists") {
-                        ForEach(results.artists) { artist in
+                    if !results.artists.isEmpty {
+                        heading("Artists")
+                        rows(results.artists) { artist in
                             NavigationLink(value: SearchRoute.artist(id: artist.id, preview: artist)) {
                                 ArtistRow(artist: artist)
                             }
                         }
                     }
-                }
-                if !results.artworks.isEmpty {
-                    Section("Artworks") {
-                        ForEach(results.artworks) { artwork in
-                            NavigationLink(value: SearchRoute.artwork(artwork)) {
-                                ArtworkResultRow(artwork: artwork)
-                            }
-                        }
-                    }
-                }
-            } else if let failure {
-                Section {
-                    Label(failure, systemImage: "wifi.exclamationmark")
-                        .foregroundStyle(.secondary)
-                }
-            } else {
-                Section {
+                } else if let failure {
+                    ErrorMessage(title: "Couldn't search", message: failure)
+                        .padding(.top, 40)
+                } else {
                     HStack(spacing: 10) {
-                        ProgressView()
-                        Text("Searching…").foregroundStyle(.secondary)
+                        GallerySpinner()
+                        Text("Searching…").foregroundStyle(.graphite)
+                    }
+                    .padding(.horizontal, 24)
+                    .padding(.top, 24)
+                }
+                if !museums.isEmpty {
+                    heading("Museums")
+                    rows(Array(museums.prefix(Self.museumsShown))) { museum in
+                        MuseumListLink(library: library, item: .listed(museum))
+                    }
+                    if museums.count > Self.museumsShown {
+                        RoomMoreLink(title: "All \(museums.count) museums", route: SearchRoute.museums(query: query))
+                            .padding(.horizontal, 24)
+                            .padding(.top, 12)
                     }
                 }
+                if !peopleFirst { peopleSection }
             }
+            .padding(.bottom, 32)
         }
+        .scrollDismissesKeyboard(.immediately)
         .overlay {
             if museums.isEmpty, people?.isEmpty != false, let results, results.artists.isEmpty, results.artworks.isEmpty {
-                ContentUnavailableView.search(text: query)
+                VStack(spacing: 4) {
+                    Text("No results for \u{201C}\(query)\u{201D}").font(.galleryHeadline)
+                    Text("Check the spelling or try another title, artist or museum.")
+                        .font(.newsreader(15, relativeTo: .subheadline))
+                        .foregroundStyle(.graphite)
+                }
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 32)
             }
         }
         .task(id: query) {
@@ -253,6 +308,44 @@ private struct SearchResultsView: View {
                 failure = CloudSearch.message(for: error)
             }
         }
+    }
+}
+
+extension SearchResultsView {
+    @ViewBuilder var peopleSection: some View {
+        if let people, !people.isEmpty {
+            heading("People")
+            rows(Array(people.prefix(Self.peopleShown))) { person in
+                NavigationLink(value: PeopleRoute.person(person)) {
+                    PersonRow(person: person, account: account)
+                }
+            }
+            if people.count > Self.peopleShown {
+                RoomMoreLink(title: "All people", route: PeopleRoute.people(query: query))
+                    .padding(.horizontal, 24)
+                    .padding(.top, 12)
+            }
+        }
+    }
+
+    func heading(_ title: String) -> some View {
+        Text(title).eyebrow()
+            .padding(.horizontal, 24)
+            .padding(.top, 32)
+    }
+
+    /// Plain rows separated by hairlines, where the art meets the list.
+    func rows<Item: Identifiable, Row: View>(_ items: [Item], @ViewBuilder row: @escaping (Item) -> Row) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ForEach(items) { item in
+                row(item)
+                    .buttonStyle(.plain)
+                    .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
+                    .overlay(alignment: .bottom) { Rectangle().fill(.hairline).frame(height: 1) }
+            }
+        }
+        .padding(.horizontal, 24)
+        .padding(.top, 8)
     }
 }
 
@@ -314,93 +407,58 @@ private struct ArtistRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            ArtistPortrait(url: artist.portraitURL, name: artist.name, size: 48)
+            ArtistPortrait(url: artist.portraitURL, name: artist.name, size: 40)
             VStack(alignment: .leading, spacing: 2) {
                 Text(artist.name)
-                    .font(.headline)
+                    .font(.galleryHeadline)
                 Text([artist.lifespan, artist.workCount == 1 ? "1 work" : "\(artist.workCount.formatted()) works"]
                         .compactMap { $0 }.joined(separator: " · "))
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .font(.detail)
+                    .foregroundStyle(.graphite)
             }
         }
-        .padding(.vertical, 2)
+        .padding(.vertical, 4)
     }
 }
 
-private struct ArtworkResultRow: View {
-    let artwork: CloudArtworkSummary
+/// Works found, in rows of three at true proportions, each row on one center line, with title and year.
+private struct ArtworkResultGrid: View {
+    let artworks: [CloudArtworkSummary]
+
+    private let columns = Array(repeating: GridItem(.flexible(), spacing: 18, alignment: .top), count: 3)
 
     var body: some View {
-        HStack(spacing: 12) {
-            RemoteImage(url: artwork.imageURL)
-                .frame(width: 48, height: 64)
-                .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
-            VStack(alignment: .leading, spacing: 2) {
-                Text(artwork.title)
-                    .font(.headline)
-                    .lineLimit(2)
-                if let byline = artwork.byline {
-                    Text(byline)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
+        LazyVGrid(columns: columns, alignment: .leading, spacing: 24) {
+            ForEach(artworks) { work in
+                NavigationLink(value: SearchRoute.artwork(work)) {
+                    VStack(alignment: .leading, spacing: 10) {
+                        HungWork(source: .remote(work.imageURL), shadow: .small)
+                            .frame(maxWidth: .infinity, maxHeight: 110, alignment: .leading)
+                            .frame(height: 110)
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(work.title)
+                                .font(.newsreader(14, italic: true, relativeTo: .footnote))
+                                .foregroundStyle(.ink)
+                                .lineLimit(2)
+                            Text(work.year.map(String.init) ?? work.artist ?? "")
+                                .font(.newsreader(12, relativeTo: .caption))
+                                .monospacedDigit()
+                                .foregroundStyle(.graphite)
+                                .lineLimit(1)
+                        }
+                    }
+                    .contentShape(Rectangle())
                 }
-                Text(artwork.museumName)
-                    .font(.caption)
-                    .foregroundStyle(.tertiary)
-                    .lineLimit(1)
+                .buttonStyle(.plain)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(work.byline.map { "\(work.title), \($0)" } ?? work.title)
+                .accessibilityAddTraits(.isLink)
             }
         }
-        .padding(.vertical, 2)
     }
 }
 
 // MARK: - Shared pieces
-
-/// An artwork's image as a 3:4 poster of a fixed width, with its title and artist under it.
-struct PosterTile: View {
-    let artwork: CloudArtworkSummary
-    var width: CGFloat = 124
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            RemoteImage(url: artwork.imageURL)
-                .frame(width: width, height: width * 4 / 3)
-                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-            VStack(alignment: .leading, spacing: 1) {
-                Text(artwork.title)
-                    .font(.footnote.weight(.semibold))
-                    .lineLimit(1)
-                if let artist = artwork.artist {
-                    Text(artist)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                }
-            }
-            .frame(width: width, alignment: .leading)
-        }
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(artwork.byline.map { "\(artwork.title), \($0)" } ?? artwork.title)
-    }
-}
-
-/// An artwork's image filling a 3:4 tile as wide as it's offered, for rows of five.
-struct CloudArtworkTile: View {
-    let artwork: CloudArtworkSummary
-    var cornerRadius: CGFloat = 8
-
-    var body: some View {
-        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-        Color.secondary.opacity(0.15)
-            .aspectRatio(3 / 4, contentMode: .fit)
-            .overlay { RemoteImage(url: artwork.imageURL) }
-            .clipShape(shape)
-            .contentShape(shape)
-    }
-}
 
 /// An artist's portrait in a circle, or their initials.
 struct ArtistPortrait: View {
@@ -411,10 +469,10 @@ struct ArtistPortrait: View {
     var body: some View {
         RemoteImage(url: url) {
             Text(initials)
-                .font(.system(size: size * 0.36, weight: .semibold, design: .rounded))
-                .foregroundStyle(.secondary)
+                .font(.newsreader(size * 0.36, weight: .medium))
+                .foregroundStyle(.ink)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(Color.secondary.opacity(0.2))
+                .background(.floor)
         }
         // Portraits are mostly upright: keep the head when cropping to a circle.
         .frame(width: size, height: size, alignment: .top)
@@ -439,7 +497,7 @@ private struct ArtistBubble: View {
         VStack(spacing: 8) {
             ArtistPortrait(url: artist.portraitURL, name: artist.name, size: size)
             Text(artist.name)
-                .font(.footnote.weight(.semibold))
+                .font(.newsreader(15, weight: .medium, relativeTo: .subheadline))
                 .multilineTextAlignment(.center)
                 .lineLimit(2)
                 .frame(width: size + 8)

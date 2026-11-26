@@ -13,91 +13,93 @@ struct ArtistView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 28) {
+            VStack(alignment: .leading, spacing: 0) {
                 header
+                    .padding(.horizontal, 24)
                 if let artist {
                     if let bio = artist.bio, !bio.isEmpty {
-                        bioSection(bio, url: artist.bioURL)
+                        bioSection(bio, url: artist.bioURL, credit: artist.portraitCredit, page: artist.portraitPage)
+                            .padding(.horizontal, 24)
+                            .padding(.top, 20)
                     }
                     if !artist.popular.isEmpty {
-                        WorksRow(title: "Most Popular", works: artist.popular, showsYear: false)
+                        Text("Most Popular").eyebrow()
+                            .padding(.horizontal, 24)
+                            .padding(.top, 32)
+                        WorkStrip(works: artist.popular, caption: { $0.museumName })
+                            .padding(.top, 16)
                     }
                     if !artist.recent.isEmpty {
-                        WorksRow(title: "Recent Works", works: artist.recent, showsYear: true)
-                    }
-                    if let credit = artist.portraitCredit {
-                        portraitCredit(credit, page: artist.portraitPage)
+                        Text("Recent Works").eyebrow()
+                            .padding(.horizontal, 24)
+                            .padding(.top, 32)
+                        WorkStrip(works: artist.recent, caption: { $0.year.map(String.init) })
+                            .padding(.top, 16)
                     }
                 } else if let failure {
-                    VStack(spacing: 8) {
-                        Label(failure, systemImage: "wifi.exclamationmark")
-                            .foregroundStyle(.secondary)
-                        Button("Try Again") { Task { await load() } }
-                    }
+                    ErrorMessage(title: "Couldn't load the artist", message: failure) { Task { await load() } }
+                        .padding(.top, 40)
                 } else {
-                    ProgressView()
+                    LoadingMessage(text: "Loading…")
+                        .padding(.top, 40)
                 }
             }
-            .padding(.horizontal, 20)
-            .padding(.top, 8)
-            .padding(.bottom, 24)
+            .padding(.bottom, 32)
         }
-        .navigationTitle(name ?? "")
         .navigationBarTitleDisplayMode(.inline)
+        .roomWall(.galleryWhite)
         .task { await load() }
     }
 
     private var name: String? { artist?.name ?? preview?.name }
 
+    /// The portrait (a 176 pt circle, on the left like every profile photo), the name as the wall
+    /// title, and their life dates and works.
     private var header: some View {
-        VStack(spacing: 10) {
-            ArtistPortrait(url: artist?.portraitURL ?? preview?.portraitURL, name: name ?? "", size: 112)
-            VStack(spacing: 4) {
-                Text(name ?? " ")
-                    .font(.title2.weight(.bold))
-                    .multilineTextAlignment(.center)
-                let lifespan = artist?.summary.lifespan ?? preview?.lifespan
-                let workCount = artist?.workCount ?? preview?.workCount
-                let facts = [lifespan, workCount.map { $0 == 1 ? "1 work" : "\($0.formatted()) works" }].compactMap { $0 }
-                if !facts.isEmpty {
-                    Text(facts.joined(separator: " · "))
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
+        VStack(alignment: .leading, spacing: 0) {
+            ArtistPortrait(url: artist?.portraitURL ?? preview?.portraitURL, name: name ?? "", size: 176)
+                .padding(.top, 8)
+            Text(name ?? " ")
+                .font(.wallTitle)
+                .padding(.top, 20)
+            let lifespan = artist?.summary.lifespan ?? preview?.lifespan
+            let workCount = artist?.workCount ?? preview?.workCount
+            let facts = [lifespan, workCount.map { $0 == 1 ? "1 work" : "\($0.formatted()) works" }].compactMap { $0 }
+            if !facts.isEmpty {
+                Text(facts.joined(separator: " · "))
+                    .font(.newsreader(15, relativeTo: .subheadline))
+                    .foregroundStyle(.graphite)
+                    .padding(.top, 4)
             }
         }
-        .frame(maxWidth: .infinity)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private func bioSection(_ bio: String, url: URL?) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(bio)
-                .font(.body)
-                .lineSpacing(3)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            // Wikipedia's text is CC BY-SA: say where it's from, with a link.
+    /// The bio as wall text, where it's from (Wikipedia's text is CC BY-SA), and the portrait's credit.
+    private func bioSection(_ bio: String, url: URL?, credit: String?, page: URL?) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            WallText(text: bio)
             if let url {
                 Link(destination: url) {
-                    Label("From Wikipedia", systemImage: "arrow.up.right.square")
-                        .font(.footnote)
+                    HStack(spacing: 6) {
+                        Text("From Wikipedia")
+                        Image(systemName: "arrow.up.right").font(.system(size: 12, weight: .medium))
+                    }
                 }
+                .buttonStyle(.inkText)
+                .font(.newsreader(15, weight: .medium, relativeTo: .subheadline))
             } else {
-                Text("From Wikipedia").font(.footnote).foregroundStyle(.secondary)
+                Text("From Wikipedia").font(.detail).foregroundStyle(.graphite)
+            }
+            if let credit {
+                Group {
+                    if let page { Link(destination: page) { Text(credit) } } else { Text(credit) }
+                }
+                .font(.detail)
+                .foregroundStyle(.graphite)
+                .tint(GalleryColor(token: .graphite))
             }
         }
-    }
-
-    private func portraitCredit(_ credit: String, page: URL?) -> some View {
-        Group {
-            if let page {
-                Link(destination: page) { Text(credit) }
-            } else {
-                Text(credit)
-            }
-        }
-        .font(.caption2)
-        .foregroundStyle(.secondary)
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func load() async {
@@ -111,41 +113,3 @@ struct ArtistView: View {
     }
 }
 
-/// A heading and a row of up to five works, each opening its page.
-private struct WorksRow: View {
-    let title: LocalizedStringKey
-    let works: [CloudArtworkSummary]
-    /// Under each work, the year it was made.
-    let showsYear: Bool
-
-    private let count = 5
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            ProfileSectionHeader(title: title) { EmptyView() }
-            HStack(alignment: .top, spacing: 8) {
-                ForEach(works.prefix(count)) { work in
-                    NavigationLink(value: SearchRoute.artwork(work)) {
-                        VStack(spacing: 4) {
-                            CloudArtworkTile(artwork: work)
-                            if showsYear, let year = work.year {
-                                Text(String(year))
-                                    .font(.caption2.monospacedDigit())
-                                    .foregroundStyle(.secondary)
-                            }
-                        }
-                    }
-                    .buttonStyle(.plain)
-                    .frame(maxWidth: .infinity)
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel(work.byline.map { "\(work.title), \($0)" } ?? work.title)
-                    .accessibilityAddTraits(.isLink)
-                }
-                // Keep the tiles a fifth of the width when there are fewer than five.
-                ForEach(works.count..<max(works.count, count), id: \.self) { _ in
-                    Color.clear.frame(maxWidth: .infinity)
-                }
-            }
-        }
-    }
-}

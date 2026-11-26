@@ -191,11 +191,7 @@ struct PersonAvatar: View {
 
     var body: some View {
         RemoteImage(url: url) {
-            Image(systemName: "person.fill")
-                .font(.system(size: size * 0.46))
-                .foregroundStyle(.secondary)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(Color.secondary.opacity(0.2))
+            VisitorAvatar(size: size)
         }
         .frame(width: size, height: size)
         .clipShape(Circle())
@@ -210,11 +206,11 @@ struct PersonRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            PersonAvatar(url: account.photoURL(person.photoPath), size: 48)
+            PersonAvatar(url: account.photoURL(person.photoPath), size: 40)
             Text(verbatim: "@\(person.username)")
-                .font(.headline)
+                .font(.galleryBody)
         }
-        .padding(.vertical, 2)
+        .padding(.vertical, 4)
     }
 }
 
@@ -267,22 +263,27 @@ struct FollowingListView: View {
                     PersonRow(person: person, account: account)
                 }
                 .swipeActions {
-                    Button("Unfollow", role: .destructive) { unfollow(person) }
+                    // Ink, not red: unfollowing is easy to undo.
+                    Button("Unfollow") { unfollow(person) }
+                        .tint(.galleryInk)
                 }
+                .listRowBackground(Color.clear)
             }
             if let failure {
-                Label(failure, systemImage: "wifi.exclamationmark")
-                    .foregroundStyle(.secondary)
+                Text(failure)
+                    .foregroundStyle(.graphite)
+                    .listRowBackground(Color.clear)
             }
         }
+        .listStyle(.plain)
         .overlay {
             if following.people == nil {
-                ProgressView()
+                LoadingMessage(text: "Loading…")
             } else if following.people?.isEmpty == true {
-                ContentUnavailableView("Not following anyone", systemImage: "person.2",
-                                       description: Text("Find people on Search, then tap Follow on their Artroom."))
+                EmptyRoom(title: "Not following anyone", message: "Find people on Search, then tap Follow on their Artroom.")
             }
         }
+        .roomWall(.galleryWhite)
         .navigationTitle("Following")
         .navigationBarTitleDisplayMode(.inline)
         .task { await following.refresh() }

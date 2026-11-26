@@ -1,8 +1,9 @@
 import SwiftUI
 
-/// The Activity tab: the artworks the people you follow have favorited, newest first. Likes in a
-/// row by the same person on the same day show together. Each artwork opens with your own heart;
-/// each person opens their museum.
+/// The Activity tab: the works the people you follow have liked, newest first, by day. Likes in a
+/// row by the same person on the same day are one sentence ("@maya liked *The Milkmaid* ★") with
+/// the works hung small under it. Each work opens with your own Like; each person, their Artroom.
+/// Following and Find People are in the menu on the title.
 struct ActivityView: View {
     let following: Following
     let account: Account
@@ -16,17 +17,20 @@ struct ActivityView: View {
     @State private var hasMore = false
     @State private var failure: String?
     @State private var loadedAt: Date?
+    @State private var showsFollowing = false
 
     var body: some View {
         NavigationStack {
-            content
+            VStack(spacing: 0) {
+                titleMenu
+                content
+                    .frame(maxHeight: .infinity)
+            }
+                .roomWall(.galleryWhite)
                 .navigationTitle("Activity")
-                .toolbar {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        NavigationLink(value: PeopleRoute.following) {
-                            Label("Following", systemImage: "person.2")
-                        }
-                    }
+                .toolbar(.hidden, for: .navigationBar)
+                .navigationDestination(isPresented: $showsFollowing) {
+                    FollowingListView(following: following, account: account)
                 }
                 .peopleDestinations(account: account, following: following, catalog: catalog, myMuseum: myMuseum)
         }
@@ -40,46 +44,70 @@ struct ActivityView: View {
         }
     }
 
+    /// "Activity ⌄": the title, with Following and Find People in its menu.
+    private var titleMenu: some View {
+        Menu {
+            Button("Following", systemImage: "person.2") { showsFollowing = true }
+            Button("Find People", systemImage: "magnifyingglass", action: onFindPeople)
+        } label: {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text("Activity")
+                    .font(.wallTitle)
+                    .foregroundStyle(.ink)
+                Image(systemName: "chevron.down")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(.graphite)
+            }
+        }
+        .accessibilityLabel("Activity")
+        .accessibilityHint("Shows Following and Find People")
+        .padding(.horizontal, 24)
+        .padding(.top, 52)
+        .padding(.bottom, 4)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
     @ViewBuilder
     private var content: some View {
         if let likes, !likes.isEmpty {
             feed(likes)
         } else if let failure {
-            ContentUnavailableView {
-                Label(failure, systemImage: "wifi.exclamationmark")
-            } actions: {
-                Button("Try Again") { Task { await load() } }
-            }
+            ErrorMessage(title: failure, message: "Check your connection and try again.") { Task { await load() } }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else if likes == nil {
-            ProgressView()
+            LoadingMessage(text: "Loading activity…")
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else if following.ids.isEmpty {
-            ContentUnavailableView {
-                Label("Follow people", systemImage: "person.2")
-            } description: {
-                Text("Find people on Search and follow them, to see the art they like here.")
-            } actions: {
+            EmptyRoom(title: "Follow people", message: "See the works they collect and like here.") {
                 Button("Find People", action: onFindPeople)
-                    .buttonStyle(.borderedProminent)
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
-            ContentUnavailableView("No likes yet", systemImage: "heart",
-                                   description: Text("When people you follow favorite an artwork, it shows up here."))
+            EmptyRoom(title: "Nothing new yet", message: "Works they collect or like show up here.")
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
     }
 
     private func feed(_ likes: [LikedArtwork]) -> some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 32) {
-                ForEach(ActivityGroup.groups(likes)) { group in
-                    ActivityGroupView(group: group, account: account, catalog: catalog)
+            LazyVStack(alignment: .leading, spacing: 0) {
+                ForEach(ActivityDay.days(ActivityGroup.groups(likes))) { day in
+                    Text(day.title).eyebrow()
+                        .padding(.horizontal, 24)
+                        .padding(.top, 32)
+                    ForEach(day.groups) { group in
+                        ActivityGroupView(group: group, account: account, catalog: catalog)
+                            .padding(.top, 20)
+                    }
                 }
                 if hasMore {
-                    ProgressView()
+                    GallerySpinner()
                         .frame(maxWidth: .infinity)
+                        .padding(.top, 24)
                         .task(id: likes.count) { await loadMore() }
                 }
             }
-            .padding(.vertical, 12)
+            .padding(.bottom, 32)
         }
         .refreshable {
             await following.refresh()
@@ -139,74 +167,108 @@ private struct ActivityGroup: Identifiable {
     }
 }
 
-/// "@cleo liked 3 artworks · 2 hours ago", then the artworks side by side.
+/// Activity on one day, for its room marker: "Today", "Yesterday", "Saturday", "22 November".
+private struct ActivityDay: Identifiable {
+    let day: Date
+    var groups: [ActivityGroup]
+
+    var id: Date { day }
+
+    var title: String {
+        let calendar = Calendar.current
+        if calendar.isDateInToday(day) { return "Today" }
+        if calendar.isDateInYesterday(day) { return "Yesterday" }
+        if let days = calendar.dateComponents([.day], from: day, to: .now).day, days < 7 {
+            return day.formatted(.dateTime.weekday(.wide))
+        }
+        return day.formatted(.dateTime.day().month(.wide).locale(Locale(identifier: "en_GB")))
+    }
+
+    static func days(_ groups: [ActivityGroup]) -> [ActivityDay] {
+        var days: [ActivityDay] = []
+        for group in groups {
+            let day = Calendar.current.startOfDay(for: group.likes[0].favorite.date)
+            if days.last?.day == day {
+                days[days.count - 1].groups.append(group)
+            } else {
+                days.append(ActivityDay(day: day, groups: [group]))
+            }
+        }
+        return days
+    }
+}
+
+/// "@maya liked *The Milkmaid* and *The Little Street* ★", then the works hung small on a center
+/// line, and their artist. The sentence opens their Artroom; each work, its page.
 private struct ActivityGroupView: View {
     let group: ActivityGroup
     let account: Account
     let catalog: ArtworkCatalog
 
-    private static let tileWidth: CGFloat = 132
-
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        HStack(alignment: .top, spacing: 12) {
             NavigationLink(value: PeopleRoute.person(group.person)) {
-                HStack(spacing: 10) {
-                    PersonAvatar(url: account.photoURL(group.person.photoPath), size: 36)
-                    VStack(alignment: .leading, spacing: 1) {
-                        headline
-                            .font(.subheadline)
-                            .lineLimit(2)
-                        Text(group.likes[0].favorite.date, format: .relative(presentation: .named))
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                    Spacer(minLength: 0)
-                }
-                .contentShape(Rectangle())
+                PersonAvatar(url: account.photoURL(group.person.photoPath), size: 40)
             }
             .buttonStyle(.plain)
-            .padding(.horizontal, 20)
+            .accessibilityHidden(true)
 
-            ScrollView(.horizontal) {
-                HStack(alignment: .top, spacing: 12) {
-                    ForEach(group.likes) { like in
-                        tile(like.favorite.artwork)
+            VStack(alignment: .leading, spacing: 10) {
+                NavigationLink(value: PeopleRoute.person(group.person)) {
+                    HStack(alignment: .firstTextBaseline, spacing: 7) {
+                        sentence
+                            .font(.galleryBody)
+                            .foregroundStyle(.ink)
+                            .multilineTextAlignment(.leading)
+                        LikedMark()
+                            .alignmentGuide(.firstTextBaseline) { $0[.bottom] - 1.5 }
                     }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+
+                ScrollView(.horizontal) {
+                    HStack(alignment: .center, spacing: 10) {
+                        ForEach(group.likes) { like in
+                            NavigationLink(value: PeopleRoute.artwork(like.favorite.artwork)) {
+                                RoomWork(item: like.favorite.artwork, catalog: catalog, size: .height(84))
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(like.favorite.artwork.title)
+                        }
+                    }
+                    .padding(.vertical, 6)
+                }
+                .scrollIndicators(.hidden)
+                .scrollClipDisabled()
+
+                if let byline {
+                    Text(byline)
+                        .font(.detail)
+                        .foregroundStyle(.graphite)
                 }
             }
-            .scrollIndicators(.hidden)
-            .contentMargins(.horizontal, 20, for: .scrollContent)
         }
+        .padding(.horizontal, 24)
     }
 
-    private var headline: Text {
-        let name = Text(verbatim: "@\(group.person.username)").bold()
-        if group.likes.count == 1 {
-            return Text("\(name) liked \(Text(group.likes[0].favorite.artwork.title).italic())")
+    /// "@maya liked *The Milkmaid*, *The Little Street* and *Woman Reading a Letter*", or the count
+    /// when there are more than three.
+    private var sentence: Text {
+        let name = Text(verbatim: "@\(group.person.username)").fontWeight(.medium)
+        let titles = group.likes.map { Text($0.favorite.artwork.title).italic() }
+        guard titles.count <= 3 else { return Text("\(name) liked \(titles.count) works") }
+        var list = titles[0]
+        for (index, title) in titles.enumerated().dropFirst() {
+            list = Text("\(list)\(index == titles.count - 1 ? " and " : ", ")\(title)")
         }
-        return Text("\(name) liked \(group.likes.count) artworks")
+        return Text("\(name) liked \(list)")
     }
 
-    private func tile(_ item: SavedArtwork) -> some View {
-        let artwork = catalog.artwork(withID: item.artworkID)
-        return NavigationLink(value: PeopleRoute.artwork(item)) {
-            VStack(alignment: .leading, spacing: 6) {
-                ArtworkTile(item: item, artwork: artwork)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(item.title)
-                        .font(.footnote.weight(.semibold))
-                        .lineLimit(2)
-                    if let artist = artwork?.artist ?? item.creatorInfo {
-                        Text(artist)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(1)
-                    }
-                }
-                .multilineTextAlignment(.leading)
-            }
-            .frame(width: Self.tileWidth, alignment: .leading)
-        }
-        .buttonStyle(.plain)
+    /// The artist (and the year, for one work), when every work is by the same artist.
+    private var byline: String? {
+        let labels = group.likes.map { TombstoneLabel($0.favorite.artwork, artwork: catalog.artwork(withID: $0.favorite.artwork.artworkID)) }
+        guard let artist = labels.first?.artist, labels.allSatisfy({ $0.artist == artist }) else { return nil }
+        return labels.count == 1 ? labels[0].artistAndDate : artist
     }
 }

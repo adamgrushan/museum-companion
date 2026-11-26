@@ -271,25 +271,3 @@ private struct TopFiveSlot: Identifiable {
     let index: Int
     var id: Int { index }
 }
-
-/// A small uppercase heading over a rule, as on a Letterboxd profile, with an optional control.
-/// Also on artists' pages.
-struct ProfileSectionHeader<Trailing: View>: View {
-    let title: LocalizedStringKey
-    @ViewBuilder let trailing: Trailing
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(title)
-                .font(.footnote.weight(.semibold))
-                .tracking(0.8)
-                .textCase(.uppercase)
-                .foregroundStyle(.secondary)
-                .accessibilityAddTraits(.isHeader)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                // An overlay, so the heading's height stays the same when the control comes and goes.
-                .overlay(alignment: .trailing) { trailing }
-            Divider()
-        }
-    }
-}
