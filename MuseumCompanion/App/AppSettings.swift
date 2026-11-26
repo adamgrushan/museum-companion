@@ -7,6 +7,9 @@ enum AppSettings {
     /// visitor going from artwork to artwork. Off by default.
     static let opensCameraAutomaticallyKey = "opensCameraAutomatically"
 
+    /// Developer setting: the timings of each step of identifying, over Identify. Off by default.
+    static let showsTimingsKey = "showsTimings"
+
     static var opensCameraAutomatically: Bool {
         UserDefaults.standard.bool(forKey: opensCameraAutomaticallyKey)
     }

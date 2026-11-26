@@ -60,7 +60,6 @@ final class AppModel {
     private(set) var cameraState: CameraState = .off
     /// From tapping Scan to the camera running (permission, configuration, start-up).
     private(set) var cameraStartTime: Duration?
-    var showsDebugOverlay = true
 
     /// Which step-3 method the app runs. See docs/identification-evaluation.md.
     enum IdentifierChoice {

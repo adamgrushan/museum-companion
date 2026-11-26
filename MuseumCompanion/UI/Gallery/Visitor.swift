@@ -94,7 +94,7 @@ struct EmptyRoom<Action: View>: View {
                 .font(.galleryHeadline)
                 .foregroundStyle(.ink)
             Text(message)
-                .font(.galleryBody)
+                .font(.newsreader(15, relativeTo: .subheadline))
                 .foregroundStyle(.graphite)
                 .padding(.top, 4)
             action()

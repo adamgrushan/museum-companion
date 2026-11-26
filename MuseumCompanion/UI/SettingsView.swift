@@ -5,6 +5,7 @@ struct SettingsView: View {
     let model: AppModel
 
     @AppStorage(AppSettings.opensCameraAutomaticallyKey) private var opensCameraAutomatically = false
+    @AppStorage(AppSettings.showsTimingsKey) private var showsTimings = false
     @Environment(\.dismiss) private var dismiss
     @State private var confirmsSignOut = false
     @State private var confirmsDeletion = false
@@ -36,6 +37,9 @@ struct SettingsView: View {
                 }
                 if account.user != nil {
                     deleteSection
+                }
+                Section("Developer") {
+                    Toggle("Show Timings", isOn: $showsTimings)
                 }
             }
             .navigationTitle("Settings")

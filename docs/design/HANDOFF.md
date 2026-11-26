@@ -33,6 +33,8 @@ Everything is in `MuseumCompanion/UI/Gallery/`. To see it all, launch a debug bu
 
 ## Step 2: progress
 - **Artwork page:** done. `ArtworkPage` (`UI/ArtworkPage.swift`) is shared by Identify's result, the saved page and Search's page. The viewer opens on the wall color; the note editor and follow-up questions are on the wall. Search's page shows your visit and note when you've seen the work. Not yet: the artist and museum links on Identify's result (it has no navigation stack).
+- **Identify:** done. The wall with the camera off: a small-caps sign (Ready, Preparing the Rijksmuseum · 64%, Point at a work, Identified with your photo), faint aim corners, one line on what Identify covers, the ink Identify button. First run is the empty room. The timing overlay is a developer setting in Settings (Show Timings), off by default. Not checked: scanning over a live camera (the simulator has none).
+- **Data note for View at scale:** some packs have sizes off by ten (the Orangerie's *Water Lilies* read 2000 × 12750 cm; they're 200 × 1275).
 
 ## Open
 - How Top 5 View at scale shows there are more works to the right.
