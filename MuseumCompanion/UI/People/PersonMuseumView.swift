@@ -6,7 +6,7 @@ enum PeopleRoute: Hashable {
     case person(PersonSummary)
     /// Everyone matching a search.
     case people(query: String)
-    /// An artwork from someone's museum: its page, with your own heart.
+    /// A work from someone's Artroom: its page, with your own Like.
     case artwork(SavedArtwork)
     case favorites(PublicProfile)
     /// Everyone you follow.
@@ -36,9 +36,8 @@ extension View {
     }
 }
 
-/// Someone else's My Museum, as they'd see theirs: their photo, Top 5, recent activity and
-/// favorites, with a button to follow them. Read-only; the artworks open with your own heart, to
-/// add them to your museum.
+/// Someone else's Artroom, as they see theirs (the shared room pieces): their photo, Top 5,
+/// Collection and Liked, with Follow. Read-only; the works open with your own Like.
 struct PersonMuseumView: View {
     let person: PersonSummary
     let account: Account
@@ -51,35 +50,34 @@ struct PersonMuseumView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 32) {
-                VStack(spacing: 12) {
-                    PersonAvatar(url: account.photoURL(profile?.photoPath ?? person.photoPath), size: 112)
-                    Text(verbatim: "@\(person.username)")
-                        .font(.title2.weight(.bold))
+            VStack(alignment: .leading, spacing: 0) {
+                RoomHeader(username: person.username, context: followFailure) {
+                    PersonAvatar(url: account.photoURL(profile?.photoPath ?? person.photoPath), size: 56)
+                } trailing: {
                     followButton
                 }
-                .frame(maxWidth: .infinity)
+                .padding(.horizontal, 24)
+                .padding(.top, 16)
 
                 if let profile {
                     topFive(profile)
-                    recentActivity(profile)
-                    favoritesLink(profile)
+                    collection(profile)
+                    liked(profile)
                 } else if let failure {
-                    VStack(spacing: 12) {
-                        Label(failure, systemImage: "wifi.exclamationmark")
-                            .foregroundStyle(.secondary)
-                        Button("Try Again") { Task { await load() } }
+                    ErrorMessage(title: failure, message: "Check your connection and try again.") {
+                        Task { await load() }
                     }
+                    .padding(.top, 64)
                 } else {
-                    ProgressView()
+                    LoadingMessage(text: "Opening the room…")
+                        .padding(.top, 64)
                 }
             }
-            .padding(.horizontal, 20)
-            .padding(.top, 8)
-            .padding(.bottom, 24)
+            .padding(.bottom, 32)
         }
         .navigationTitle(Text(verbatim: "@\(person.username)"))
         .navigationBarTitleDisplayMode(.inline)
+        .roomWall(.galleryWhite)
         .task { await load() }
         .refreshable { await load() }
     }
@@ -96,36 +94,13 @@ struct PersonMuseumView: View {
 
     // MARK: Follow
 
-    @ViewBuilder
+    /// "Follow" / "Following": a plain text button.
     private var followButton: some View {
         let isFollowing = following.isFollowing(person.id)
-        VStack(spacing: 6) {
-            Group {
-                if isFollowing {
-                    Button { toggleFollow() } label: { followLabel("Following", systemImage: "checkmark") }
-                        .buttonStyle(.bordered)
-                        .accessibilityHint("Unfollow @\(person.username)")
-                } else {
-                    Button { toggleFollow() } label: { followLabel("Follow", systemImage: "plus") }
-                        .buttonStyle(.borderedProminent)
-                        .accessibilityHint("See the artworks @\(person.username) likes in Activity")
-                }
-            }
-            .buttonBorderShape(.capsule)
+        return Button(isFollowing ? "Following" : "Follow") { toggleFollow() }
+            .buttonStyle(.inkText)
             .disabled(following.pending.contains(person.id))
-            if let followFailure {
-                Text(followFailure)
-                    .font(.footnote)
-                    .foregroundStyle(.red)
-            }
-        }
-        .padding(.top, 4)
-    }
-
-    private func followLabel(_ title: LocalizedStringKey, systemImage: String) -> some View {
-        Label(title, systemImage: systemImage)
-            .font(.subheadline.weight(.semibold))
-            .frame(minWidth: 112)
+            .accessibilityHint(isFollowing ? "Unfollow @\(person.username)" : "See the works @\(person.username) likes in Activity")
     }
 
     private func toggleFollow() {
@@ -147,100 +122,64 @@ struct PersonMuseumView: View {
     // MARK: Sections
 
     private func topFive(_ profile: PublicProfile) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            ProfileSectionHeader(title: "Top 5") { EmptyView() }
+        VStack(alignment: .leading, spacing: 0) {
+            RoomHeading(title: "Top 5") { EmptyView() }
+                .padding(.horizontal, 24)
+                .padding(.top, 32)
             if profile.topFive.allSatisfy({ $0 == nil }) {
-                Text(verbatim: "@\(profile.username) hasn't picked a Top 5 yet.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                RoomEmptyLine(text: "@\(profile.username) hasn't picked a Top 5 yet.")
+                    .padding(.horizontal, 24)
+                    .padding(.top, 12)
             } else {
-                HStack(spacing: 8) {
-                    ForEach(0..<MyMuseum.topFiveCount, id: \.self) { slot in
-                        Group {
-                            if let item = profile.topFive[slot] {
-                                link(item)
-                                    .accessibilityLabel("Number \(slot + 1): \(item.title)")
-                            } else {
-                                RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                    .fill(.secondary.opacity(0.1))
-                                    .aspectRatio(3 / 4, contentMode: .fit)
-                                    .accessibilityHidden(true)
-                            }
-                        }
-                        .frame(maxWidth: .infinity)
-                    }
+                TopFiveWall(slots: profile.topFive, catalog: catalog, route: { PeopleRoute.artwork($0) }) { _ in
+                    EmptyView()
                 }
+                .padding(.top, 18)
             }
         }
     }
 
-    private func recentActivity(_ profile: PublicProfile) -> some View {
-        let recent = Array(profile.recent.prefix(MyMuseum.recentCount))
-        return VStack(alignment: .leading, spacing: 12) {
-            ProfileSectionHeader(title: "Recent Additions to Artroom") { EmptyView() }
-            if recent.isEmpty {
-                Text(verbatim: "@\(profile.username) hasn't identified any artworks yet.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+    /// The works they identified at the museum where each hangs. Collecting arrives with the location check.
+    private func collection(_ profile: PublicProfile) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            RoomHeading(title: "Collection") { RedDot() }
+            RoomEmptyLine(text: "@\(profile.username) hasn't collected any works yet.")
+        }
+        .padding(.horizontal, 24)
+        .padding(.top, 32)
+    }
+
+    private func liked(_ profile: PublicProfile) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            RoomHeading(title: "Liked") { LikedMark() }
+                .padding(.horizontal, 24)
+            if profile.favorites.isEmpty {
+                RoomEmptyLine(text: "@\(profile.username) hasn't liked any works yet.")
+                    .padding(.horizontal, 24)
+                    .padding(.top, 12)
             } else {
-                HStack(alignment: .top, spacing: 8) {
-                    ForEach(recent, id: \.artwork.artworkID) { seen in
-                        link(seen.artwork)
-                            .frame(maxWidth: .infinity)
-                            .accessibilityLabel(seen.artwork.title)
-                            .accessibilityHint(Text("Seen \(seen.date.formatted(.relative(presentation: .named)))"))
-                    }
-                    // Keep the tiles the Top 5's size when fewer than five have been seen.
-                    ForEach(recent.count..<MyMuseum.recentCount, id: \.self) { _ in
-                        Color.clear.frame(maxWidth: .infinity)
-                    }
-                }
+                CenterLineRow(items: profile.favorites.prefix(8).map(\.artwork), catalog: catalog) { PeopleRoute.artwork($0) }
+                    .padding(.top, 16)
+                RoomMoreLink(title: profile.favorites.count == 1 ? "1 liked work" : "All \(profile.favorites.count) liked works",
+                             route: PeopleRoute.favorites(profile))
+                    .padding(.horizontal, 24)
+                    .padding(.top, 20)
             }
         }
-    }
-
-    private func favoritesLink(_ profile: PublicProfile) -> some View {
-        NavigationLink(value: PeopleRoute.favorites(profile)) {
-            HStack(spacing: 12) {
-                Image(systemName: "heart.fill")
-                    .foregroundStyle(.favorite)
-                Text("Favorites")
-                    .font(.headline)
-                Spacer()
-                Text(profile.favorites.count, format: .number)
-                    .foregroundStyle(.secondary)
-                Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.tertiary)
-            }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 14)
-            .background(Color(uiColor: .secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-            .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-        }
-        .buttonStyle(.plain)
-    }
-
-    private func link(_ item: SavedArtwork) -> some View {
-        NavigationLink(value: PeopleRoute.artwork(item)) {
-            ArtworkTile(item: item, artwork: catalog.artwork(withID: item.artworkID), showsTitle: true)
-        }
-        .buttonStyle(.plain)
+        .padding(.top, 32)
     }
 }
 
-/// Someone's favorites, pushed from their museum.
+/// Someone's liked works, pushed from their Artroom.
 struct PersonFavoritesView: View {
     let profile: PublicProfile
     let catalog: ArtworkCatalog
 
     var body: some View {
-        FavoritesGrid(favorites: profile.favorites, catalog: catalog,
-                      emptyMessage: "@\(profile.username) hasn't favorited any artworks yet.",
-                      route: { PeopleRoute.artwork($0) })
-            .navigationTitle("Favorites")
+        LikedWall(favorites: profile.favorites, catalog: catalog, emptyTitle: "No liked works yet.",
+                  emptyMessage: "@\(profile.username) hasn't liked any works yet.",
+                  route: { PeopleRoute.artwork($0) })
+            .navigationTitle("Liked")
             .navigationBarTitleDisplayMode(.inline)
     }
 }

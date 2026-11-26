@@ -377,7 +377,3 @@ extension IdentificationHistory {
     }
 }
 
-extension ShapeStyle where Self == Color {
-    /// Hearts and other favorite marks.
-    static var favorite: Color { .pink }
-}

@@ -31,25 +31,26 @@ struct TopFivePicker: View {
         NavigationStack {
             List {
                 if !shownFavorites.isEmpty {
-                    Section("Favorites") { ForEach(shownFavorites, content: row) }
+                    Section { ForEach(shownFavorites, content: row) } header: { heading("Liked") }
                 }
                 if !shownSeen.isEmpty {
-                    Section("Seen") { ForEach(shownSeen, content: row) }
+                    Section { ForEach(shownSeen, content: row) } header: { heading("Visits") }
                 }
                 if !query.isEmpty {
                     allArtworks(everything)
                 }
             }
+            .listStyle(.plain)
             .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always),
-                        prompt: "Search all artworks")
+                        prompt: "Search all works")
             .overlay {
                 if query.isEmpty, favorites.isEmpty, seen.isEmpty {
-                    ContentUnavailableView("Choose Any Artwork", systemImage: "magnifyingglass",
-                                           description: Text("Search every artwork in Artroom by title or artist."))
+                    message("Choose any work", "Search every work in Artroom by title or artist.")
                 } else if !query.isEmpty, shownFavorites.isEmpty, shownSeen.isEmpty, everything?.isEmpty == true {
-                    ContentUnavailableView.search(text: query)
+                    message("No results for \u{201C}\(query)\u{201D}", "Check the spelling or try another title or artist.")
                 }
             }
+            .roomWall(.galleryWhite)
             .navigationTitle("Top 5 · No. \(slot + 1)")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -85,33 +86,50 @@ struct TopFivePicker: View {
             SearchIndexStatus(search: search)
         } else if let artworks {
             if !artworks.isEmpty {
-                Section("All Artworks") { ForEach(artworks, content: row) }
+                Section { ForEach(artworks, content: row) } header: { heading("All works") }
             }
         } else if let failure {
             Section {
-                Label(failure, systemImage: "wifi.exclamationmark")
-                    .foregroundStyle(.secondary)
+                Text(failure)
+                    .foregroundStyle(.graphite)
+                    .listRowBackground(Color.clear)
             }
         } else {
             Section {
                 HStack(spacing: 10) {
-                    ProgressView()
-                    Text("Searching…").foregroundStyle(.secondary)
+                    GallerySpinner()
+                    Text("Searching…").foregroundStyle(.graphite)
                 }
+                .listRowBackground(Color.clear)
             }
         }
     }
 
     private func row(_ item: SavedArtwork) -> some View {
         choice(item) {
-            ArtworkTile(item: item, artwork: catalog.artwork(withID: item.artworkID), cornerRadius: 6)
+            RoomWork(item: item, catalog: catalog)
         }
     }
 
     private func row(_ artwork: CloudArtworkSummary) -> some View {
         choice(SavedArtwork(artwork, creatorInfo: nil)) {
-            CloudArtworkTile(artwork: artwork, cornerRadius: 6)
+            HungWork(source: .remote(artwork.imageURL), shadow: .small)
         }
+    }
+
+    private func heading(_ title: String) -> some View {
+        Text(title).eyebrow()
+            .padding(.top, 12)
+    }
+
+    /// An empty list's two lines: what happened, what to do.
+    private func message(_ title: String, _ detail: String) -> some View {
+        VStack(spacing: 4) {
+            Text(title).font(.galleryHeadline)
+            Text(detail).font(.newsreader(15, relativeTo: .subheadline)).foregroundStyle(.graphite)
+        }
+        .multilineTextAlignment(.center)
+        .padding(.horizontal, 32)
     }
 
     private func choice(_ item: SavedArtwork, @ViewBuilder tile: () -> some View) -> some View {
@@ -120,37 +138,35 @@ struct TopFivePicker: View {
             myMuseum.place(item, inTopFiveAt: slot)
             dismiss()
         } label: {
-            HStack(spacing: 12) {
+            HStack(spacing: 14) {
                 tile()
-                    .frame(width: 42)
-                VStack(alignment: .leading, spacing: 2) {
+                    .frame(width: 44, height: 44)
+                VStack(alignment: .leading, spacing: 1) {
                     Text(item.title)
-                        .font(.headline)
+                        .font(.newsreader(17, italic: true, relativeTo: .body))
+                        .foregroundStyle(.ink)
                         .lineLimit(2)
-                    if let creator = item.creatorInfo {
-                        Text(creator)
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(1)
-                    }
-                    if let museum = item.museumName {
-                        Text(museum)
-                            .font(.caption)
-                            .foregroundStyle(.tertiary)
+                    if let byline = TombstoneLabel(item, artwork: catalog.artwork(withID: item.artworkID)).artistAndDate {
+                        Text(byline)
+                            .font(.detail)
+                            .foregroundStyle(.graphite)
                             .lineLimit(1)
                     }
                 }
                 Spacer(minLength: 8)
                 if let rank {
                     Text("No. \(rank)")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(rank == slot + 1 ? Color.accentColor : .secondary)
+                        .font(.newsreader(13, weight: .medium, relativeTo: .footnote))
+                        .monospacedDigit()
+                        .foregroundStyle(.ink)
                         .accessibilityLabel("Number \(rank) in your Top 5")
                 }
             }
+            .padding(.vertical, 4)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .listRowBackground(Color.clear)
     }
 
     private func matches(_ item: SavedArtwork, _ query: String) -> Bool {

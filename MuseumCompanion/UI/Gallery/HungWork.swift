@@ -26,15 +26,28 @@ struct HungWork: View {
         case none
     }
 
+    /// How big the work hangs.
+    enum Size {
+        /// As wide as it's offered (a column, a share of a row); the height follows.
+        case fill
+        /// This tall, on a center line; the width follows.
+        case height(CGFloat)
+        /// About this much wall (in square points), no taller than `maxHeight`: works of different
+        /// shapes hang with the same weight, as the Top 5 does.
+        case area(CGFloat, maxHeight: CGFloat)
+    }
+
     let source: Source
     var aspectRatio: CGFloat?
     var shadow: Shadow = .regular
+    var size: Size = .fill
 
     @State private var loaded: UIImage?
     @Environment(\.galleryPalette) private var palette
 
     var body: some View {
         let image = immediateImage ?? loaded
+        let ratio = image.map { $0.size.width / max($0.size.height, 1) } ?? aspectRatio ?? 4 / 5
         ZStack {
             if let image {
                 Image(uiImage: image)
@@ -45,9 +58,27 @@ struct HungWork: View {
                     .fill(.floor.opacity(0.45))
             }
         }
-        .aspectRatio(image.map { $0.size.width / max($0.size.height, 1) } ?? aspectRatio ?? 4 / 5, contentMode: .fit)
+        .modifier(WorkFrame(ratio: ratio, size: size))
         .shadow(color: image == nil ? .clear : palette.artShadow, radius: shadowRadius, x: shadowOffset.width, y: shadowOffset.height)
         .task(id: remoteURL) { await loadRemote() }
+    }
+
+    /// The frame for `size`, from the work's width over height.
+    private struct WorkFrame: ViewModifier {
+        let ratio: CGFloat
+        let size: Size
+
+        func body(content: Content) -> some View {
+            switch size {
+            case .fill:
+                content.aspectRatio(ratio, contentMode: .fit)
+            case .height(let height):
+                content.frame(width: height * ratio, height: height)
+            case .area(let area, let maxHeight):
+                let height = min((area / ratio).squareRoot(), maxHeight)
+                content.frame(width: height * ratio, height: height)
+            }
+        }
     }
 
     /// An image there's no need to wait for.

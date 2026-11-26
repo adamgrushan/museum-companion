@@ -31,26 +31,28 @@ struct MyMuseumView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 32) {
-                    VStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 0) {
+                    RoomHeader(username: model.account.user?.username ?? "", context: context) {
                         profilePhoto
-                        if let username = model.account.user?.username, !username.isEmpty {
-                            Text(verbatim: "@\(username)")
-                                .font(.title2.weight(.bold))
-                        }
+                    } trailing: {
+                        EmptyView()
                     }
+                    .padding(.horizontal, 24)
+                    .padding(.top, 16)
+
                     topFive
-                    recentActivity
-                    favoritesLink
+                    collection
+                    liked
+                    visitsRow
+                        .padding(.horizontal, 24)
+                        .padding(.top, 36)
                 }
-                .padding(.horizontal, 20)
-                .padding(.top, 8)
-                .padding(.bottom, 24)
+                .padding(.bottom, 32)
             }
             .navigationTitle("My Artroom")
             .toolbar {
                 ToolbarItemGroup(placement: .topBarTrailing) {
-                    Button("History", systemImage: "clock.arrow.circlepath") { showsHistory = true }
+                    Button("Visits", systemImage: "clock") { showsHistory = true }
                     Button("Settings", systemImage: "gearshape") { showsSettings = true }
                 }
             }
@@ -65,6 +67,7 @@ struct MyMuseumView: View {
                     FavoritesView(myMuseum: myMuseum, catalog: catalog)
                 }
             }
+            .roomWall(.galleryWhite)
         }
         .sheet(isPresented: $showsSettings) {
             SettingsView(model: model)
@@ -85,6 +88,14 @@ struct MyMuseumView: View {
                 pickedPhoto = nil
             }
         }
+    }
+
+    /// "12 works identified since March": the room's line of context.
+    private var context: String? {
+        let seen = history.seenArtworks(in: catalog).count
+        guard seen > 0, let first = history.entries.last?.date else { return nil }
+        let since = first.formatted(.dateTime.month(.wide))
+        return "\(seen) \(seen == 1 ? "work" : "works") identified since \(since)"
     }
 
     // MARK: Profile photo
@@ -110,178 +121,148 @@ struct MyMuseumView: View {
             }
         }
         .buttonStyle(.plain)
-        .frame(maxWidth: .infinity)
     }
 
+    /// Your photo, or the visitor's head and shoulders until you choose one.
+    @ViewBuilder
     private var avatar: some View {
-        Group {
-            if let photo = myMuseum.profilePhoto {
-                Image(uiImage: photo).resizable().scaledToFill()
-            } else {
-                Image(systemName: "person.fill")
-                    .font(.system(size: 52))
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(Color.secondary.opacity(0.2))
-            }
+        if let photo = myMuseum.profilePhoto {
+            Image(uiImage: photo).resizable().scaledToFill()
+                .frame(width: 56, height: 56)
+                .clipShape(Circle())
+        } else {
+            VisitorAvatar(size: 56)
         }
-        .frame(width: 112, height: 112)
-        .clipShape(Circle())
-        .overlay(alignment: .bottomTrailing) {
-            Image(systemName: myMuseum.profilePhoto == nil ? "plus" : "pencil")
-                .font(.footnote.weight(.bold))
-                .foregroundStyle(.white)
-                .frame(width: 30, height: 30)
-                .background(Color.accentColor, in: Circle())
-                .overlay(Circle().stroke(Color(uiColor: .systemBackground), lineWidth: 3))
-        }
-        .contentShape(Circle())
     }
 
     // MARK: Top 5
 
     private var topFive: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            ProfileSectionHeader(title: "Top 5") {
-                if myMuseum.topFive.contains(where: { $0 != nil }) {
+        let hasAny = myMuseum.topFive.contains { $0 != nil }
+        return VStack(alignment: .leading, spacing: 0) {
+            RoomHeading(title: "Top 5") {
+                EmptyView()
+            } trailing: {
+                if hasAny {
                     Button(isEditingTopFive ? "Done" : "Edit") {
                         withAnimation(.snappy) { isEditingTopFive.toggle() }
                     }
-                    .font(.subheadline.weight(.semibold))
                 }
             }
-            HStack(spacing: 8) {
-                ForEach(0..<MyMuseum.topFiveCount, id: \.self) { slot in
-                    topFiveTile(slot)
-                        .frame(maxWidth: .infinity)
+            .padding(.horizontal, 24)
+            .padding(.top, 32)
+
+            if hasAny {
+                TopFiveWall(slots: myMuseum.topFive, catalog: catalog, route: { MyMuseumRoute.artwork($0) },
+                            choose: { choosingSlot = TopFiveSlot(index: $0) }, isEditing: isEditingTopFive,
+                            remove: { slot in withAnimation(.snappy) { myMuseum.removeFromTopFive(at: slot) } }) { slot in
+                    Button("Replace", systemImage: "arrow.triangle.2.circlepath") {
+                        choosingSlot = TopFiveSlot(index: slot)
+                    }
+                    Button("Remove from Top 5", systemImage: "minus.circle", role: .destructive) {
+                        myMuseum.removeFromTopFive(at: slot)
+                    }
                 }
+                .padding(.top, 18)
+            } else {
+                EmptyTopFive { choosingSlot = TopFiveSlot(index: $0) }
+                    .padding(.horizontal, 24)
+                    .padding(.top, 30)
+                RoomEmptyLine(text: "Tap an outline to hang a work there.")
+                    .padding(.horizontal, 24)
+                    .padding(.top, 12)
             }
         }
-        .onChange(of: myMuseum.topFive.contains { $0 != nil }) { _, hasAny in
+        .onChange(of: hasAny) { _, hasAny in
             if !hasAny { isEditingTopFive = false }
         }
     }
 
-    @ViewBuilder
-    private func topFiveTile(_ slot: Int) -> some View {
-        if let item = myMuseum.topFive[slot] {
-            let tile = ArtworkTile(item: item, artwork: catalog.artwork(withID: item.artworkID), showsTitle: true)
-                .accessibilityLabel("Number \(slot + 1): \(item.title)")
-            Group {
-                if isEditingTopFive {
-                    // Editing: tap to replace, the badge to remove.
-                    Button { choosingSlot = TopFiveSlot(index: slot) } label: { tile }
-                        .accessibilityHint("Choose another artwork")
-                        .overlay(alignment: .topTrailing) {
-                            Button {
-                                withAnimation(.snappy) { myMuseum.removeFromTopFive(at: slot) }
-                            } label: {
-                                Image(systemName: "minus.circle.fill")
-                                    .symbolRenderingMode(.palette)
-                                    .foregroundStyle(.white, .red)
-                                    .font(.title3)
-                                    // A full-size target, centred where the badge was drawn.
-                                    .frame(width: 44, height: 44)
-                                    .contentShape(Rectangle())
-                            }
-                            .offset(x: 17, y: -17)
-                            .accessibilityLabel("Remove \(item.title) from your Top 5")
-                        }
-                } else {
-                    NavigationLink(value: MyMuseumRoute.artwork(item)) { tile }
-                }
-            }
-            .buttonStyle(.plain)
-            .contextMenu {
-                Button("Replace", systemImage: "arrow.triangle.2.circlepath") {
-                    choosingSlot = TopFiveSlot(index: slot)
-                }
-                Button("Remove from Top 5", systemImage: "minus.circle", role: .destructive) {
-                    myMuseum.removeFromTopFive(at: slot)
-                }
-            }
-        } else {
-            Button { choosingSlot = TopFiveSlot(index: slot) } label: {
-                RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .strokeBorder(.secondary.opacity(0.5), style: StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
-                    .aspectRatio(3 / 4, contentMode: .fit)
-                    .overlay {
-                        Image(systemName: "plus")
-                            .font(.title3.weight(.medium))
-                            .foregroundStyle(.secondary)
-                    }
-                    .contentShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Add number \(slot + 1) to your Top 5")
+    // MARK: Collection and Liked
+
+    /// Works identified at the museum where they hang. Collecting arrives with the location check.
+    private var collection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            RoomHeading(title: "Collection") { RedDot() }
+            RoomEmptyLine(text: "Identify a work at the museum where it hangs, and it joins your Collection.")
         }
+        .padding(.horizontal, 24)
+        .padding(.top, 32)
     }
 
-    // MARK: Recent activity
-
-    private var recentActivity: some View {
-        let recent = history.seenArtworks(in: catalog, limit: MyMuseum.recentCount)
-        let showsHearts = recent.contains { myMuseum.isFavorite($0.artwork.artworkID) }
-        return VStack(alignment: .leading, spacing: 12) {
-            ProfileSectionHeader(title: "Recent Additions to Artroom") { EmptyView() }
-            if recent.isEmpty {
-                Text("The artworks you identify will show up here.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+    private var liked: some View {
+        let favorites = myMuseum.favorites
+        return VStack(alignment: .leading, spacing: 0) {
+            RoomHeading(title: "Liked") { LikedMark() }
+                .padding(.horizontal, 24)
+            if favorites.isEmpty {
+                RoomEmptyLine(text: "Tap Like on a work to hang it here.")
+                    .padding(.horizontal, 24)
+                    .padding(.top, 12)
             } else {
-                HStack(alignment: .top, spacing: 8) {
-                    ForEach(recent, id: \.artwork.artworkID) { seen in
-                        let item = seen.artwork
-                        NavigationLink(value: MyMuseumRoute.artwork(item)) {
-                            VStack(spacing: 6) {
-                                ArtworkTile(item: item, artwork: catalog.artwork(withID: item.artworkID), showsTitle: true)
-                                if showsHearts {
-                                    Image(systemName: "heart.fill")
-                                        .font(.caption2)
-                                        .foregroundStyle(.favorite)
-                                        .opacity(myMuseum.isFavorite(item.artworkID) ? 1 : 0)
-                                }
-                            }
-                        }
-                        .buttonStyle(.plain)
-                        .frame(maxWidth: .infinity)
-                        .accessibilityElement(children: .ignore)
-                        .accessibilityLabel(item.title)
-                        .accessibilityValue(myMuseum.isFavorite(item.artworkID) ? "Favorite" : "")
-                        .accessibilityHint(Text("Seen \(seen.visit.date.formatted(.relative(presentation: .named)))"))
-                        .accessibilityAddTraits(.isLink)
-                    }
-                    // Keep the tiles the Top 5's size when fewer than five have been seen.
-                    ForEach(recent.count..<MyMuseum.recentCount, id: \.self) { _ in
-                        Color.clear.frame(maxWidth: .infinity)
-                    }
-                }
+                CenterLineRow(items: favorites.prefix(8).map(\.artwork), catalog: catalog) { MyMuseumRoute.artwork($0) }
+                    .padding(.top, 16)
+                RoomMoreLink(title: favorites.count == 1 ? "1 liked work" : "All \(favorites.count) liked works",
+                             route: MyMuseumRoute.favorites)
+                    .padding(.horizontal, 24)
+                    .padding(.top, 20)
             }
         }
+        .padding(.top, 32)
     }
 
-    // MARK: Favorites
+    // MARK: Visits
 
-    private var favoritesLink: some View {
-        NavigationLink(value: MyMuseumRoute.favorites) {
+    /// Every work you've identified, newest first: "Last at the Rijksmuseum, Saturday".
+    private var visitsRow: some View {
+        Button { showsHistory = true } label: {
             HStack(spacing: 12) {
-                Image(systemName: "heart.fill")
-                    .foregroundStyle(.favorite)
-                Text("Favorites")
-                    .font(.headline)
+                Image(systemName: "clock")
+                    .font(.system(size: 17))
+                    .frame(width: 22)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Visits")
+                        .font(.galleryBody)
+                    if let last = history.entries.first {
+                        Text(Self.lastVisit(last))
+                            .font(.detail)
+                            .foregroundStyle(.graphite)
+                    }
+                }
                 Spacer()
-                Text(myMuseum.favorites.count, format: .number)
-                    .foregroundStyle(.secondary)
+                if history.entries.isEmpty {
+                    Text("None yet")
+                        .font(.newsreader(15, relativeTo: .subheadline))
+                        .foregroundStyle(.graphite)
+                }
                 Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.tertiary)
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(.graphite)
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 14)
-            .background(Color(uiColor: .secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-            .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .padding(.vertical, 10)
+            .frame(minHeight: 56)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .overlay(alignment: .top) { Rectangle().fill(.hairline).frame(height: 1) }
+        .overlay(alignment: .bottom) { Rectangle().fill(.hairline).frame(height: 1) }
+    }
+
+    /// "Last at the Rijksmuseum, Saturday" (the day, never the time).
+    private static func lastVisit(_ entry: HistoryEntry) -> String {
+        let calendar = Calendar.current
+        let day: String
+        if calendar.isDateInToday(entry.date) {
+            day = "today"
+        } else if calendar.isDateInYesterday(entry.date) {
+            day = "yesterday"
+        } else if let days = calendar.dateComponents([.day], from: entry.date, to: .now).day, days < 7 {
+            day = entry.date.formatted(.dateTime.weekday(.wide))
+        } else {
+            day = entry.date.formatted(Date.FormatStyle(date: .long, time: .omitted, locale: Locale(identifier: "en_GB")))
+        }
+        guard let museum = entry.museumName else { return "Last \(day)" }
+        return "Last at the \(museum), \(day)"
     }
 }
 

@@ -1,29 +1,29 @@
 import SwiftUI
 
-/// Every artwork identified, newest first, grouped by day and timestamped. Opened as a sheet from
-/// the History button on My Artroom.
+/// Visits: every work identified, newest first, grouped by day and timestamped. Opened as a sheet
+/// from My Artroom (the clock, or the Visits row).
 struct HistoryView: View {
     let history: IdentificationHistory
     /// The installed museums' artworks, for each entry's image and details. An entry whose museum
     /// was removed still shows the title, artist and narration saved with it.
     let catalog: ArtworkCatalog?
-    /// For the hearts on favorited artworks, and favoriting from an entry's page.
+    /// For the stars on liked works, and liking from an entry's page.
     let myMuseum: MyMuseum
 
-    @State private var confirmsClear = false
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
             Group {
                 if history.entries.isEmpty {
-                    ContentUnavailableView("No artworks yet", systemImage: "clock",
-                                           description: Text("Artworks you identify appear here, with the time you saw them."))
+                    EmptyRoom(title: "No visits yet", message: "Works you identify show up here, with the time you saw them.")
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
                     list
                 }
             }
-            .navigationTitle("History")
+            .navigationTitle("Visits")
+            .roomWall(.galleryWhite)
             .navigationDestination(for: HistoryEntry.self) { pushed in
                 // The entry as it is now (its ID may have been resolved, its narration saved since).
                 let entry = history.entries.first { $0.id == pushed.id } ?? pushed
@@ -32,19 +32,9 @@ struct HistoryView: View {
                                  artwork: artwork, myMuseum: myMuseum, notes: history, city: catalog?.city(of: artwork))
             }
             .toolbar {
-                if !history.entries.isEmpty {
-                    ToolbarItem(placement: .topBarLeading) {
-                        Button("Clear") { confirmsClear = true }
-                    }
-                }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }
                 }
-            }
-            .confirmationDialog("Clear your history?", isPresented: $confirmsClear, titleVisibility: .visible) {
-                Button("Clear All", role: .destructive) { history.removeAll() }
-            } message: {
-                Text("This removes every artwork from your history. It can't be undone.")
             }
         }
     }
@@ -52,7 +42,7 @@ struct HistoryView: View {
     private var list: some View {
         List {
             ForEach(days, id: \.day) { group in
-                Section(Self.title(for: group.day)) {
+                Section {
                     ForEach(group.entries) { entry in
                         let artwork = catalog?.artwork(withID: entry.artworkID)
                         NavigationLink(value: entry) {
@@ -64,9 +54,15 @@ struct HistoryView: View {
                     .onDelete { offsets in
                         history.remove(Set(offsets.map { group.entries[$0].id }))
                     }
+                    .listRowBackground(Color.clear)
+                    .listRowSeparatorTint(Color(uiColor: .separator).opacity(0.5))
+                } header: {
+                    Text(Self.title(for: group.day)).eyebrow()
+                        .padding(.top, 16)
                 }
             }
         }
+        .listStyle(.plain)
     }
 
     /// Entries grouped by calendar day, newest day first (entries are already newest first).
@@ -102,55 +98,40 @@ private struct HistoryRow: View {
     let note: String?
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(alignment: .top, spacing: 14) {
             Group {
                 if let artwork {
-                    ArtworkImageView(artwork: artwork, remoteWidth: 200, contentMode: .fill)
+                    HungWork(source: .artwork(artwork, remoteWidth: 200), shadow: .small)
                 } else {
-                    Color.secondary.opacity(0.15)
+                    Rectangle().fill(.floor.opacity(0.45)).aspectRatio(0.8, contentMode: .fit)
                 }
             }
-            .frame(width: 56, height: 56)
-            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .frame(width: 48, height: 48)
 
-            VStack(alignment: .leading, spacing: 2) {
-                Text(entry.title)
-                    .font(.headline)
-                    .lineLimit(2)
-                if let creator = entry.creatorInfo {
-                    Text(creator)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                }
-                if let museum = artwork?.museumName ?? entry.museumName {
-                    Text(museum)
-                        .font(.caption)
-                        .foregroundStyle(.tertiary)
-                }
+            VStack(alignment: .leading, spacing: 0) {
+                Tombstone(label: TombstoneLabel(title: entry.title, artist: artwork?.artist, creatorInfo: entry.creatorInfo,
+                                                details: nil, museum: entry.museumName),
+                          form: .short, isLiked: isFavorite)
                 if let note {
-                    // The icon inline, so the note wraps under it rather than beside it.
-                    Text("\(Image(systemName: "note.text")) \(Text(note).italic())")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(2)
-                        .padding(.top, 3)
-                        .accessibilityLabel("Your note: \(note)")
+                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                        Image(systemName: "pencil")
+                            .font(.system(size: 12))
+                        Text(note)
+                            .font(.newsreader(14, italic: true, relativeTo: .footnote))
+                            .lineLimit(2)
+                    }
+                    .foregroundStyle(.graphite)
+                    .padding(.top, 4)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel("Your note: \(note)")
                 }
             }
             Spacer(minLength: 8)
-            VStack(alignment: .trailing, spacing: 6) {
-                Text(entry.date, format: .dateTime.hour().minute())
-                    .font(.caption.monospacedDigit())
-                    .foregroundStyle(.secondary)
-                if isFavorite {
-                    Image(systemName: "heart.fill")
-                        .font(.caption)
-                        .foregroundStyle(.favorite)
-                        .accessibilityLabel("Favorite")
-                }
-            }
+            Text(entry.date, format: .dateTime.hour().minute())
+                .font(.detail)
+                .foregroundStyle(.graphite)
+                .padding(.top, 3)
         }
-        .padding(.vertical, 2)
+        .padding(.vertical, 4)
     }
 }
