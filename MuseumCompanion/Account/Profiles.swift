@@ -30,11 +30,14 @@ struct PublicProfile: Decodable, Hashable, Sendable {
     let favorites: [Favorite]
     /// The last artworks identified, newest first.
     let recent: [SeenArtwork]
+    /// Works collected (identified at the museum where each hangs), newest first, with the day each
+    /// was collected. Empty until the account's profile has the column (supabase/updates).
+    let collection: [SeenArtwork]
 
     var summary: PersonSummary { PersonSummary(id: id, username: username, photoPath: photoPath) }
 
     enum CodingKeys: String, CodingKey {
-        case id, username, favorites, recent
+        case id, username, favorites, recent, collection
         case photoPath = "photo_path"
         case topFive = "top_five"
     }
@@ -47,6 +50,7 @@ struct PublicProfile: Decodable, Hashable, Sendable {
         topFive = MyMuseum.slots(try container.decodeIfPresent([SavedArtwork?].self, forKey: .topFive) ?? [])
         favorites = try container.decodeIfPresent([Favorite].self, forKey: .favorites) ?? []
         recent = try container.decodeIfPresent([SeenArtwork].self, forKey: .recent) ?? []
+        collection = (try? container.decodeIfPresent([SeenArtwork].self, forKey: .collection)) ?? []
     }
 }
 
@@ -59,7 +63,8 @@ extension Account {
     /// Someone's museum.
     func profile(_ id: UUID) async throws -> PublicProfile {
         try await client.from("profiles")
-            .select("id,username,photo_path,top_five,favorites,recent")
+            // Every column: the Collection comes along once the profile has it.
+            .select("*")
             .eq("id", value: id)
             .single()
             .execute()

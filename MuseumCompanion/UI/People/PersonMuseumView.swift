@@ -9,6 +9,7 @@ enum PeopleRoute: Hashable {
     /// A work from someone's Artroom: its page, with your own Like.
     case artwork(SavedArtwork)
     case favorites(PublicProfile)
+    case collection(PublicProfile)
     /// Everyone you follow.
     case following
 }
@@ -29,6 +30,15 @@ extension View {
                                  city: catalog.city(of: artwork))
             case .favorites(let profile):
                 PersonFavoritesView(profile: profile, catalog: catalog)
+            case .collection(let profile):
+                LikedWall(items: profile.collection.map(\.artwork), catalog: catalog,
+                          collected: Dictionary(profile.collection.map { ($0.artwork.artworkID, $0.date) },
+                                                uniquingKeysWith: { first, _ in first }),
+                          emptyTitle: "Nothing collected yet",
+                          emptyMessage: "@\(profile.username) hasn't collected any works yet.",
+                          route: { PeopleRoute.artwork($0) })
+                    .navigationTitle("Collection")
+                    .navigationBarTitleDisplayMode(.inline)
             case .following:
                 FollowingListView(following: following, account: account)
             }
@@ -51,7 +61,7 @@ struct PersonMuseumView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                RoomHeader(username: person.username, context: followFailure) {
+                RoomHeader(username: person.username, context: followFailure ?? collectedLine) {
                     PersonAvatar(url: account.photoURL(profile?.photoPath ?? person.photoPath), size: 56)
                 } trailing: {
                     followButton
@@ -80,6 +90,13 @@ struct PersonMuseumView: View {
         .roomWall(.galleryWhite)
         .task { await load() }
         .refreshable { await load() }
+    }
+
+    /// "34 works collected since March".
+    private var collectedLine: String? {
+        guard let profile, let first = profile.collection.last?.date else { return nil }
+        let count = profile.collection.count
+        return "\(count) \(count == 1 ? "work" : "works") collected since \(first.formatted(.dateTime.month(.wide)))"
     }
 
     private func load() async {
@@ -139,14 +156,11 @@ struct PersonMuseumView: View {
         }
     }
 
-    /// The works they identified at the museum where each hangs. Collecting arrives with the location check.
+    /// The works they identified at the museum where each hangs, salon style.
     private func collection(_ profile: PublicProfile) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            RoomHeading(title: "Collection") { RedDot() }
-            RoomEmptyLine(text: "@\(profile.username) hasn't collected any works yet.")
-        }
-        .padding(.horizontal, 24)
-        .padding(.top, 32)
+        CollectionSection(works: profile.collection.map(\.artwork), catalog: catalog, route: { PeopleRoute.artwork($0) },
+                          allRoute: PeopleRoute.collection(profile),
+                          emptyLine: "@\(profile.username) hasn't collected any works yet.")
     }
 
     private func liked(_ profile: PublicProfile) -> some View {
@@ -176,7 +190,10 @@ struct PersonFavoritesView: View {
     let catalog: ArtworkCatalog
 
     var body: some View {
-        LikedWall(favorites: profile.favorites, catalog: catalog, emptyTitle: "No liked works yet.",
+        LikedWall(items: profile.favorites.map(\.artwork), catalog: catalog,
+                  collected: Dictionary(profile.collection.map { ($0.artwork.artworkID, $0.date) },
+                                        uniquingKeysWith: { first, _ in first }),
+                  emptyTitle: "No liked works yet.",
                   emptyMessage: "@\(profile.username) hasn't liked any works yet.",
                   route: { PeopleRoute.artwork($0) })
             .navigationTitle("Liked")

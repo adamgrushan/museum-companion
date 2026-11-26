@@ -198,6 +198,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Artroom;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Artroom uses the camera to recognize the artwork you point it at.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "When you identify a work, Artroom checks if you're at the museum where it hangs. If you are, you collect it.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -227,6 +228,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Artroom;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Artroom uses the camera to recognize the artwork you point it at.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "When you identify a work, Artroom checks if you're at the museum where it hangs. If you are, you collect it.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

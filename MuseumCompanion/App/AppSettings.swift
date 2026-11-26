@@ -7,6 +7,17 @@ enum AppSettings {
     /// visitor going from artwork to artwork. Off by default.
     static let opensCameraAutomaticallyKey = "opensCameraAutomatically"
 
+    /// Collect at Museums: identifying a work at the museum where it hangs collects it. Takes effect
+    /// only while Location is allowed with Precise on; on by default, so allowing Location turns it on.
+    static let collectsAtMuseumsKey = "collectsAtMuseums"
+
+    static var collectsAtMuseums: Bool {
+        UserDefaults.standard.object(forKey: collectsAtMuseumsKey) as? Bool ?? true
+    }
+
+    /// The location step ("Collect what you see in person") has been shown on this iPhone.
+    static let locationStepShownKey = "locationStepShown"
+
     /// Developer setting: the timings of each step of identifying, over Identify. Off by default.
     static let showsTimingsKey = "showsTimings"
 

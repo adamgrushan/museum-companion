@@ -23,13 +23,19 @@ struct ArtworkDetailView: View {
     let onReplay: () -> Void
     let onStop: () -> Void
     let onIdentify: () -> Void
+    /// Whether this identification collected the work, and if not, the line saying why.
+    var collectResult: CollectResult?
+
+    @Environment(\.openURL) private var openURL
 
     var body: some View {
         ScrollViewReader { scroller in
             ScrollView {
                 ArtworkPage(work: .artwork(artwork), viewer: ArtworkImageSource(artwork),
                             label: TombstoneLabel(artwork, city: catalog.city(ofMuseum: artwork.museumID)),
-                            likeItem: SavedArtwork(artwork), myMuseum: myMuseum, notes: history) {
+                            collectedOn: collectResult == .collected ? history.collectedDate(for: artwork.id) ?? .now : nil,
+                            likeItem: SavedArtwork(artwork), myMuseum: myMuseum, notes: history,
+                            labelLine: labelLine) {
                     narration
                 } footer: {
                     conversation
@@ -52,6 +58,18 @@ struct ArtworkDetailView: View {
     }
 
     private static let askBarID = "ask-bar"
+
+    /// Why this identification wasn't collected, under the label: not for a work already in your
+    /// Collection from an earlier visit (its label says when it was collected).
+    private var labelLine: LabelLine? {
+        guard let line = collectResult?.labelLine, history.collectedDate(for: artwork.id) == nil else { return nil }
+        let settings: (() -> Void)? = line.opensSettings ? { openSettings() } : nil
+        return LabelLine(text: line.text, settings: settings)
+    }
+
+    private func openSettings() {
+        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+    }
 
     /// The narration: whole when it was written ahead of time, else what's been written so far.
     @ViewBuilder private var narration: some View {

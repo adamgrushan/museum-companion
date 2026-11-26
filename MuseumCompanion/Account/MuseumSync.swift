@@ -57,9 +57,13 @@ final class MuseumSync {
     /// The latest artworks identified, or nil while they can't be told yet (before the installed
     /// museums have loaded, entries can't be matched to their images).
     private let recent: () -> [SeenArtwork]?
+    /// The works collected, or nil while they can't be told yet.
+    private let collection: () -> [SeenArtwork]?
 
     /// Recent Activity as the account has it, once fetched.
     private var accountRecent: [SeenArtwork]?
+    /// The Collection as last sent to the account (not fetched: this iPhone's Visits hold it).
+    private var accountCollection: [SeenArtwork]?
     private var hasFetched = false
     private var fetchTask: Task<Void, Never>?
     private var uploadTask: Task<Void, Never>?
@@ -67,10 +71,12 @@ final class MuseumSync {
     private var uploadsAgain = false
     private var isStopped = false
 
-    init(client: SupabaseClient, user: Account.User, myMuseum: MyMuseum, recent: @escaping () -> [SeenArtwork]?) {
+    init(client: SupabaseClient, user: Account.User, myMuseum: MyMuseum,
+         collection: @escaping () -> [SeenArtwork]?, recent: @escaping () -> [SeenArtwork]?) {
         self.client = client
         self.user = user
         self.myMuseum = myMuseum
+        self.collection = collection
         self.recent = recent
     }
 
@@ -197,6 +203,7 @@ final class MuseumSync {
             if myMuseum.photoNeedsUpload {
                 try await uploadPhoto()
             }
+            await uploadCollection()
             var update = Update()
             let revision = myMuseum.revision
             if myMuseum.needsUpload {
@@ -216,6 +223,20 @@ final class MuseumSync {
             }
         } catch {
             if !Task.isCancelled { print("Couldn't send My Museum to the account: \(error)") }
+        }
+    }
+
+    /// Sends the Collection on its own: a profile without the column (until
+    /// supabase/updates/2026-11-26-collection.sql runs) mustn't stop the rest from syncing.
+    private func uploadCollection() async {
+        guard let collection = collection(), !Self.isSame(collection, accountCollection) else { return }
+        struct CollectionUpdate: Encodable { let collection: [SeenArtwork] }
+        do {
+            try await client.from("profiles").update(CollectionUpdate(collection: collection))
+                .eq("id", value: user.id).execute()
+            accountCollection = collection
+        } catch {
+            if !Task.isCancelled { print("Couldn't send the Collection to the account: \(error)") }
         }
     }
 

@@ -1,3 +1,5 @@
+import CoreLocation
+import UIKit
 import Foundation
 import Observation
 
@@ -41,6 +43,12 @@ final class AppModel {
     let library = MuseumLibrary()
     /// Search and browse over everything in the cloud (the Search tab).
     let search = CloudSearch()
+    /// Where the visitor is, read only while identifying, for collecting.
+    let locator = MuseumLocator()
+    /// What the location check found for the work on screen: collected, or why not. Nil while checking.
+    private(set) var collectResult: CollectResult?
+    /// The current identification is from a photo, which never collects.
+    @ObservationIgnored private var identifiesFromPhoto = false
     /// The history entry for the artwork on screen, so its narration can be saved once written.
     @ObservationIgnored private var currentEntry: (id: HistoryEntry.ID, artworkID: String)?
     /// Every installed museum's artworks. Empty until the installed packs have loaded, and
@@ -146,7 +154,8 @@ final class AppModel {
         history.resolveLegacyIDs(in: catalog)
         myMuseum.refreshSavedArtworks(in: catalog)
 
-        let sync = MuseumSync(client: account.client, user: user, myMuseum: myMuseum) { [weak self] in
+        let sync = MuseumSync(client: account.client, user: user, myMuseum: myMuseum,
+                              collection: { [weak self] in self?.collectionForProfile() }) { [weak self] in
             self?.recentActivity()
         }
         myMuseum.onChange = { [weak sync] in sync?.scheduleUpload() }
@@ -155,6 +164,13 @@ final class AppModel {
         sync.refresh()
         let following = following
         Task { await following.refresh() }
+    }
+
+    /// The works collected, newest first, for the profile (the newest 500, well within its size
+    /// limit): nil until the installed museums have loaded.
+    private func collectionForProfile() -> [SeenArtwork]? {
+        guard hasStarted else { return nil }
+        return Array(history.collection(in: catalog).prefix(500))
     }
 
     /// The last artworks identified, for the profile: nil until the installed museums have loaded
@@ -271,6 +287,8 @@ final class AppModel {
         narrator.reset()
         chat.reset(for: nil)
         cameraStartTime = nil
+        identifiesFromPhoto = false
+        if AppSettings.collectsAtMuseums { locator.startReading() }
         pipeline.startScanning()
         let tapped = ContinuousClock.now
         if await startCamera(feeding: pipeline) {
@@ -284,13 +302,51 @@ final class AppModel {
     func cancelScan() {
         pipeline?.stopScanning()
         stopCamera()
+        locator.stopReading()
+    }
+
+    /// Identify a photo chosen from the library. It's never collected (it could have been taken
+    /// anywhere), but the location still says whether you were at the museum.
+    func identifyPhoto(_ image: UIImage) async {
+        guard let pipeline else { return }
+        identifiesFromPhoto = true
+        #if DEBUG
+        // Testing collecting in the Simulator, which has no camera.
+        if UserDefaults.standard.bool(forKey: "GalleryPhotoCollects") { identifiesFromPhoto = false }
+        #endif
+        if AppSettings.collectsAtMuseums { locator.startReading() }
+        await pipeline.identify(still: image)
+        if case .locked = pipeline.phase {} else { locator.stopReading() }
     }
 
     private func didLock(on artwork: Artwork) {
         stopCamera()
-        currentEntry = (history.record(artwork), artwork.id)
+        let entryID = history.record(artwork)
+        currentEntry = (entryID, artwork.id)
+        checkCollecting(artwork, entry: entryID)
         chat.reset(for: artwork)
         narrator.narrate(storyteller.sentences(for: artwork))
+    }
+
+    /// Whether the visitor is at the work's museum: collects it with the camera there, and says why
+    /// not on the label otherwise. Location is read only for this, and stops once checked.
+    private func checkCollecting(_ artwork: Artwork, entry: HistoryEntry.ID) {
+        collectResult = nil
+        let fromPhoto = identifiesFromPhoto
+        let museum = library.cloudMuseum(withID: artwork.museumID)
+        let position = museum.flatMap { museum -> CLLocationCoordinate2D? in
+            guard let latitude = museum.latitude, let longitude = museum.longitude else { return nil }
+            return CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
+        }
+        Task {
+            let location = AppSettings.collectsAtMuseums ? await locator.reading(timeout: .seconds(6)) : nil
+            locator.stopReading()
+            let result = CollectResult.check(location: location, access: locator.access,
+                                             isOn: AppSettings.collectsAtMuseums, museum: position,
+                                             museumName: artwork.museumName, fromPhoto: fromPhoto)
+            history.setCollect(result, for: entry)
+            if currentEntry?.id == entry { collectResult = result }
+        }
     }
 
     /// The follow-up bar appears once the narration has been written.

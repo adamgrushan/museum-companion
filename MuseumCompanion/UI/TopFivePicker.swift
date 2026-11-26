@@ -19,22 +19,34 @@ struct TopFivePicker: View {
 
     var body: some View {
         let query = searchText.trimmingCharacters(in: .whitespaces)
-        let favorites = myMuseum.favorites.map(\.artwork)
+        // Collection, Liked and everything else in Visits, each work once.
+        let collection = history.collection(in: catalog).map(\.artwork)
+        let collectedIDs = Set(collection.map(\.artworkID))
+        let favorites = myMuseum.favorites.map(\.artwork).filter { !collectedIDs.contains($0.artworkID) }
         let favoriteIDs = Set(favorites.map(\.artworkID))
-        let seen = history.seenArtworks(in: catalog).map(\.artwork).filter { !favoriteIDs.contains($0.artworkID) }
+        let seen = history.seenArtworks(in: catalog).map(\.artwork)
+            .filter { !favoriteIDs.contains($0.artworkID) && !collectedIDs.contains($0.artworkID) }
+        let shownCollection = collection.filter { matches($0, query) }
         let shownFavorites = favorites.filter { matches($0, query) }
         let shownSeen = seen.filter { matches($0, query) }
-        let shownIDs = Set((shownFavorites + shownSeen).map(\.artworkID))
+        let shownIDs = Set((shownCollection + shownFavorites + shownSeen).map(\.artworkID))
         // The last search's matches stay up while a new one runs (it takes milliseconds).
         let everything = query.isEmpty ? nil : results?.filter { !shownIDs.contains($0.id) }
 
         NavigationStack {
             List {
+                if !shownCollection.isEmpty {
+                    Section { ForEach(shownCollection, content: row) } header: {
+                        HStack(spacing: 8) { heading("Collection"); RedDot().padding(.top, 12) }
+                    }
+                }
                 if !shownFavorites.isEmpty {
-                    Section { ForEach(shownFavorites, content: row) } header: { heading("Liked") }
+                    Section { ForEach(shownFavorites, content: row) } header: {
+                        HStack(spacing: 8) { heading("Liked"); LikedMark().padding(.top, 12) }
+                    }
                 }
                 if !shownSeen.isEmpty {
-                    Section { ForEach(shownSeen, content: row) } header: { heading("Visits") }
+                    Section { ForEach(shownSeen, content: row) } header: { heading("Everything else in Visits") }
                 }
                 if !query.isEmpty {
                     allArtworks(everything)
@@ -44,9 +56,10 @@ struct TopFivePicker: View {
             .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always),
                         prompt: "Search all works")
             .overlay {
-                if query.isEmpty, favorites.isEmpty, seen.isEmpty {
+                if query.isEmpty, collection.isEmpty, favorites.isEmpty, seen.isEmpty {
                     message("Choose any work", "Search every work in Artroom by title or artist.")
-                } else if !query.isEmpty, shownFavorites.isEmpty, shownSeen.isEmpty, everything?.isEmpty == true {
+                } else if !query.isEmpty, shownCollection.isEmpty, shownFavorites.isEmpty, shownSeen.isEmpty,
+                          everything?.isEmpty == true {
                     message("No results for \u{201C}\(query)\u{201D}", "Check the spelling or try another title or artist.")
                 }
             }

@@ -20,6 +20,11 @@ struct HistoryEntry: Identifiable, Codable, Hashable, Sendable {
     /// Only in history saved by builds that kept a note per visit: moved to the artwork's note
     /// (`IdentificationHistory.notes`) at launch.
     var note: String?
+    /// Identified with the camera at the museum where it hangs: the red dot.
+    var collected: Bool?
+    /// Whether the visitor was at the museum (true), away from it (false), or it isn't known
+    /// (nil: location off, or a visit from before collecting). Visits groups by it.
+    var atMuseum: Bool?
 }
 
 /// The visitor's own note on an artwork: one per artwork, shown on every visit to it.
@@ -68,6 +73,43 @@ final class IdentificationHistory {
         entries.insert(entry, at: 0)
         save()
         return entry.id
+    }
+
+    // MARK: Collecting
+
+    /// What the location check found for a visit just recorded.
+    func setCollect(_ result: CollectResult, for id: HistoryEntry.ID) {
+        guard let index = entries.firstIndex(where: { $0.id == id }) else { return }
+        switch result {
+        case .collected:
+            entries[index].collected = true
+            entries[index].atMuseum = true
+        case .fromPhoto:
+            entries[index].atMuseum = true
+        case .away:
+            entries[index].atMuseum = false
+        case .needsPrecise, .unknown:
+            return
+        }
+        save()
+    }
+
+    /// When the work was first collected, if it was.
+    func collectedDate(for artworkID: String) -> Date? {
+        entries.last { $0.collected == true && $0.artworkID == artworkID }?.date
+    }
+
+    /// Every work collected, newest first, each once, with the day it was first collected.
+    func collection(in catalog: ArtworkCatalog) -> [SeenArtwork] {
+        var seen = Set<String>()
+        var works: [SeenArtwork] = []
+        for entry in entries.reversed() where entry.collected == true {
+            let item = SavedArtwork(entry, artwork: catalog.artwork(withID: entry.artworkID))
+            if seen.insert(item.artworkID).inserted {
+                works.append(SeenArtwork(artwork: item, date: entry.date))
+            }
+        }
+        return works.reversed()
     }
 
     // MARK: Notes

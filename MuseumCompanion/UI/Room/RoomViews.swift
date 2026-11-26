@@ -271,3 +271,116 @@ struct RoomMoreLink<Route: Hashable>: View {
         .buttonStyle(.inkText)
     }
 }
+
+/// A salon hang: works in rows that fill the width, every work at its true proportions, the
+/// rows' heights following from that. Newest first. Tap a work for its page.
+struct SalonHang<Route: Hashable>: View {
+    let items: [SavedArtwork]
+    let catalog: ArtworkCatalog
+    let route: (SavedArtwork) -> Route
+
+    var body: some View {
+        SalonLayout(spacing: 8, rowHeight: 112) {
+            ForEach(items, id: \.artworkID) { item in
+                NavigationLink(value: route(item)) {
+                    RoomWork(item: item, catalog: catalog)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(item.title)
+                .layoutValue(key: WorkAspectRatio.self,
+                             value: TombstoneLabel(item, artwork: catalog.artwork(withID: item.artworkID)).size?.aspectRatio ?? 0.8)
+            }
+        }
+    }
+}
+
+/// A work's width over height, for `SalonLayout`.
+private struct WorkAspectRatio: LayoutValueKey {
+    static let defaultValue: CGFloat = 0.8
+}
+
+/// Rows of works, each row scaled so it exactly fills the width (the last row keeps `rowHeight`).
+private struct SalonLayout: Layout {
+    var spacing: CGFloat
+    var rowHeight: CGFloat
+
+    private struct Row {
+        var indices: [Int] = []
+        var height: CGFloat = 0
+    }
+
+    private func rows(width: CGFloat, subviews: Subviews) -> [Row] {
+        var rows: [Row] = []
+        var row = Row()
+        var aspects: CGFloat = 0
+        for index in subviews.indices {
+            let aspect = max(subviews[index][WorkAspectRatio.self], 0.1)
+            row.indices.append(index)
+            aspects += aspect
+            let gaps = spacing * CGFloat(row.indices.count - 1)
+            if aspects * rowHeight + gaps >= width {
+                row.height = (width - gaps) / aspects
+                rows.append(row)
+                row = Row()
+                aspects = 0
+            }
+        }
+        if !row.indices.isEmpty {
+            let gaps = spacing * CGFloat(row.indices.count - 1)
+            row.height = min(rowHeight, (width - gaps) / aspects)
+            rows.append(row)
+        }
+        return rows
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? 342
+        let rows = rows(width: width, subviews: subviews)
+        let height = rows.reduce(0) { $0 + $1.height } + spacing * CGFloat(max(rows.count - 1, 0))
+        return CGSize(width: width, height: height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var y = bounds.minY
+        for row in rows(width: bounds.width, subviews: subviews) {
+            var x = bounds.minX
+            for index in row.indices {
+                let width = row.height * max(subviews[index][WorkAspectRatio.self], 0.1)
+                subviews[index].place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(width: width, height: row.height))
+                x += width + spacing
+            }
+            y += row.height + spacing
+        }
+    }
+}
+
+/// A room's Collection: the heading with its red dot (once: every work here is collected), a line on
+/// what it holds, the works hung salon style (the newest dozen) and a link to all of them.
+struct CollectionSection<Route: Hashable>: View {
+    let works: [SavedArtwork]
+    let catalog: ArtworkCatalog
+    let route: (SavedArtwork) -> Route
+    let allRoute: Route
+    let emptyLine: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            RoomHeading(title: "Collection") { RedDot() }
+            if works.isEmpty {
+                RoomEmptyLine(text: emptyLine)
+                    .padding(.top, 12)
+            } else {
+                Text("Identified at the museum where each hangs")
+                    .font(.detail)
+                    .foregroundStyle(.graphite)
+                    .padding(.top, 3)
+                SalonHang(items: Array(works.prefix(12)), catalog: catalog, route: route)
+                    .padding(.top, 16)
+                RoomMoreLink(title: works.count == 1 ? "1 work" : "All \(works.count) works", route: allRoute)
+                    .padding(.top, 22)
+            }
+        }
+        .padding(.horizontal, 24)
+        .padding(.top, 32)
+    }
+}

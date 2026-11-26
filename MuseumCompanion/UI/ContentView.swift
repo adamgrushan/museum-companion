@@ -48,7 +48,7 @@ struct ContentView: View {
             guard let item else { return }
             Task {
                 if let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data) {
-                    await model.pipeline?.identify(still: image)
+                    await model.identifyPhoto(image)
                 }
                 pickedPhoto = nil
             }
@@ -118,7 +118,8 @@ struct ContentView: View {
                 onAsk: { model.askFollowUp($0) },
                 onReplay: { model.narrator.replay() },
                 onStop: { model.narrator.stop() },
-                onIdentify: { Task { await model.scan() } }
+                onIdentify: { Task { await model.scan() } },
+                collectResult: model.collectResult
             )
         }
         .roomWall(.galleryWhite)

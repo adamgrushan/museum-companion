@@ -130,3 +130,26 @@ struct HungWork: View {
         }
     }
 }
+
+/// A color field standing in for a work (as in the prototypes and the icon): bands of four colors,
+/// the edge color glowing in, with the art's shadow. For examples, never for a real work.
+struct ColorField: View {
+    /// Edge, light band, dark band, lower band (the kit's `--c0` to `--c3`).
+    let colors: [UInt32]
+
+    @Environment(\.galleryPalette) private var palette
+
+    var body: some View {
+        let c = colors.map { Color.hex($0) }
+        LinearGradient(stops: [
+            .init(color: c[0], location: 0), .init(color: c[0], location: 0.05),
+            .init(color: c[1], location: 0.11), .init(color: c[1], location: 0.49),
+            .init(color: c[2], location: 0.56), .init(color: c[2], location: 0.65),
+            .init(color: c[3], location: 0.72), .init(color: c[3], location: 0.92),
+            .init(color: c[0], location: 0.97), .init(color: c[0], location: 1),
+        ], startPoint: .top, endPoint: .bottom)
+        .overlay(Rectangle().strokeBorder(c[0].opacity(0.6), lineWidth: 5).blur(radius: 4))
+        .clipped()
+        .shadow(color: palette.artShadow, radius: 5, x: 3, y: 5)
+    }
+}

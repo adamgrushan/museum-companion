@@ -41,7 +41,12 @@ struct HistoryView: View {
 
     private var list: some View {
         List {
-            ForEach(days, id: \.day) { group in
+            Text("Every work you've identified, newest first.")
+                .font(.wallText)
+                .foregroundStyle(.graphite)
+                .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden)
+            ForEach(groups, id: \.id) { group in
                 Section {
                     ForEach(group.entries) { entry in
                         let artwork = catalog?.artwork(withID: entry.artworkID)
@@ -57,35 +62,51 @@ struct HistoryView: View {
                     .listRowBackground(Color.clear)
                     .listRowSeparatorTint(Color(uiColor: .separator).opacity(0.5))
                 } header: {
-                    Text(Self.title(for: group.day)).eyebrow()
-                        .padding(.top, 16)
+                    VStack(alignment: .leading, spacing: 2) {
+                        if let place = group.place {
+                            Text(place)
+                                .font(.galleryHeadline)
+                                .foregroundStyle(.ink)
+                        }
+                        Text("\(Self.title(for: group.day)) · \(group.entries.count == 1 ? "1 work" : "\(group.entries.count) works")")
+                            .font(.detail)
+                            .foregroundStyle(.graphite)
+                    }
+                    .textCase(nil)
+                    .padding(.top, 16)
                 }
             }
         }
         .listStyle(.plain)
     }
 
-    /// Entries grouped by calendar day, newest day first (entries are already newest first).
-    private var days: [(day: Date, entries: [HistoryEntry])] {
-        var groups: [(day: Date, entries: [HistoryEntry])] = []
+    /// Visits grouped like a guestbook, by place and day, newest first (entries are already newest
+    /// first): the museum where you were, "Away from a museum", or no place for visits from before
+    /// collecting.
+    private var groups: [(id: String, place: String?, day: Date, entries: [HistoryEntry])] {
+        var groups: [(id: String, place: String?, day: Date, entries: [HistoryEntry])] = []
         for entry in history.entries {
             let day = Calendar.current.startOfDay(for: entry.date)
-            if groups.last?.day == day {
+            let place: String? = switch entry.atMuseum {
+            case true?: entry.museumName ?? "At a museum"
+            case false?: "Away from a museum"
+            case nil: nil
+            }
+            if let last = groups.last, last.day == day, last.place == place {
                 groups[groups.count - 1].entries.append(entry)
             } else {
-                groups.append((day, [entry]))
+                groups.append(("\(entry.id)", place, day, [entry]))
             }
         }
         return groups
     }
 
+    /// "Saturday 22 November", with the year when it isn't this one.
     private static func title(for day: Date) -> String {
-        let calendar = Calendar.current
-        if calendar.isDateInToday(day) { return "Today" }
-        if calendar.isDateInYesterday(day) { return "Yesterday" }
-        let sameYear = calendar.isDate(day, equalTo: .now, toGranularity: .year)
-        return day.formatted(sameYear ? .dateTime.weekday(.wide).day().month(.wide)
-                                      : .dateTime.weekday(.wide).day().month(.wide).year())
+        let sameYear = Calendar.current.isDate(day, equalTo: .now, toGranularity: .year)
+        let style = sameYear ? Date.FormatStyle.dateTime.weekday(.wide).day().month(.wide)
+                             : Date.FormatStyle.dateTime.weekday(.wide).day().month(.wide).year()
+        return day.formatted(style.locale(Locale(identifier: "en_GB")))
     }
 }
 
@@ -111,7 +132,7 @@ private struct HistoryRow: View {
             VStack(alignment: .leading, spacing: 0) {
                 Tombstone(label: TombstoneLabel(title: entry.title, artist: artwork?.artist, creatorInfo: entry.creatorInfo,
                                                 details: nil, museum: entry.museumName),
-                          form: .short, isLiked: isFavorite)
+                          form: .short, collectedOn: entry.collected == true ? entry.date : nil, isLiked: isFavorite)
                 if let note {
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
                         Image(systemName: "pencil")

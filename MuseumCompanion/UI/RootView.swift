@@ -14,6 +14,8 @@ struct RootView: View {
     }
 
     @State private var tab: AppTab = .identify
+    /// "Collect what you see in person" has been shown on this iPhone (after signing up or in).
+    @AppStorage(AppSettings.locationStepShownKey) private var locationStepShown = false
     @Environment(\.scenePhase) private var scenePhase
     /// The app went to the background since it was last active: becoming active again is
     /// "opening the app" (pulling down Notification Center isn't).
@@ -34,12 +36,12 @@ struct RootView: View {
                 Color(uiColor: .systemBackground).ignoresSafeArea()
             case .signedOut:
                 #if DEBUG
-                if GalleryDebug.skipsSignIn { tabs } else { WelcomeView(account: model.account) }
+                if GalleryDebug.skipsSignIn { signedIn } else { WelcomeView(account: model.account) }
                 #else
                 WelcomeView(account: model.account)
                 #endif
             case .signedIn:
-                tabs
+                signedIn
             }
         }
         .onChange(of: scenePhase) { _, phase in
@@ -48,6 +50,15 @@ struct RootView: View {
         .onChange(of: model.account.user?.id) { _, _ in
             // Someone else's app now: start them on Identify.
             tab = .identify
+        }
+    }
+
+    /// The location step once, on an iPhone where iOS hasn't asked yet; then the tabs.
+    @ViewBuilder private var signedIn: some View {
+        if !locationStepShown, model.locator.access == .notAsked {
+            LocationStepView(locator: model.locator) { locationStepShown = true }
+        } else {
+            tabs
         }
     }
 

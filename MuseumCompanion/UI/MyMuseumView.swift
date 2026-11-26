@@ -6,6 +6,7 @@ enum MyMuseumRoute: Hashable {
     /// An artwork's page, at its latest visit.
     case artwork(SavedArtwork)
     case favorites
+    case collection
 }
 
 /// The My Artroom tab, a profile in the spirit of Letterboxd's: your photo and username, your Top 5
@@ -64,7 +65,17 @@ struct MyMuseumView: View {
                                      narration: history.latestNarration(for: item.artworkID, in: catalog),
                                      artwork: artwork, myMuseum: myMuseum, city: catalog.city(of: artwork))
                 case .favorites:
-                    FavoritesView(myMuseum: myMuseum, catalog: catalog)
+                    FavoritesView(myMuseum: myMuseum, catalog: catalog, history: history)
+                case .collection:
+                    let collection = history.collection(in: catalog)
+                    LikedWall(items: collection.map(\.artwork), catalog: catalog,
+                              collected: Dictionary(collection.map { ($0.artwork.artworkID, $0.date) },
+                                                    uniquingKeysWith: { first, _ in first }),
+                              emptyTitle: "Nothing collected yet",
+                              emptyMessage: "Identify a work at the museum where it hangs, and it joins your Collection.",
+                              route: { MyMuseumRoute.artwork($0) })
+                        .navigationTitle("Collection")
+                        .navigationBarTitleDisplayMode(.inline)
                 }
             }
             .roomWall(.galleryWhite)
@@ -90,8 +101,14 @@ struct MyMuseumView: View {
         }
     }
 
-    /// "12 works identified since March": the room's line of context.
+    /// "34 works collected since March": the room's line of context (before anything's collected,
+    /// what's been identified).
     private var context: String? {
+        let collection = history.collection(in: catalog)
+        if let first = collection.last?.date {
+            let count = collection.count
+            return "\(count) \(count == 1 ? "work" : "works") collected since \(first.formatted(.dateTime.month(.wide)))"
+        }
         let seen = history.seenArtworks(in: catalog).count
         guard seen > 0, let first = history.entries.last?.date else { return nil }
         let since = first.formatted(.dateTime.month(.wide))
@@ -180,14 +197,12 @@ struct MyMuseumView: View {
 
     // MARK: Collection and Liked
 
-    /// Works identified at the museum where they hang. Collecting arrives with the location check.
+    /// Works identified at the museum where they hang, salon style, newest first.
     private var collection: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            RoomHeading(title: "Collection") { RedDot() }
-            RoomEmptyLine(text: "Identify a work at the museum where it hangs, and it joins your Collection.")
-        }
-        .padding(.horizontal, 24)
-        .padding(.top, 32)
+        let works = history.collection(in: catalog).map(\.artwork)
+        return CollectionSection(works: works, catalog: catalog, route: { MyMuseumRoute.artwork($0) },
+                                 allRoute: MyMuseumRoute.collection,
+                                 emptyLine: "Identify a work at the museum where it hangs, and it joins your Collection.")
     }
 
     private var liked: some View {

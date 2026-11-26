@@ -43,6 +43,8 @@ struct MuseumCompanionApp: App {
         RootView(model: model)
             // The full-screen viewer looks up an artwork's sharper image in Search's details.
             .environment(model.search)
+            // Artwork pages show when you collected a work, wherever they're opened.
+            .environment(model.history)
             .task { await model.start() }
     }
 }

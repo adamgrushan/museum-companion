@@ -26,10 +26,14 @@ struct ArtworkPage<Description: View, Footer: View>: View {
     var visit: HistoryEntry?
     /// Where the visitor's notes are kept. Nil leaves notes off the page.
     var notes: IdentificationHistory?
+    /// A graphite line under the label: why a work identified just now wasn't collected.
+    var labelLine: LabelLine?
     @ViewBuilder var description: () -> Description
     @ViewBuilder var footer: () -> Footer
 
     @State private var isEditingNote = false
+    /// Your Visits, for when you collected the work (on every artwork page, wherever it's opened).
+    @Environment(IdentificationHistory.self) private var visits: IdentificationHistory?
 
     var body: some View {
         let note = notes?.note(for: likeItem.artworkID)
@@ -39,8 +43,13 @@ struct ArtworkPage<Description: View, Footer: View>: View {
                 .opensArtworkViewer(viewer, cornerRadius: 0)
                 .padding(.top, 16)
 
-            Tombstone(label: label, collectedOn: collectedOn, openArtist: openArtist, openMuseum: openMuseum)
+            Tombstone(label: label, collectedOn: collectedOn ?? visits?.collectedDate(for: likeItem.artworkID),
+                      isLiked: myMuseum.isFavorite(likeItem.artworkID), openArtist: openArtist, openMuseum: openMuseum)
                 .padding(.top, 16)
+            if let labelLine {
+                labelLine
+                    .padding(.top, 10)
+            }
 
             HStack(spacing: 26) {
                 LikeButton(isLiked: myMuseum.isFavorite(likeItem.artworkID)) { myMuseum.toggleFavorite(likeItem) }
@@ -88,11 +97,31 @@ struct ArtworkPage<Description: View, Footer: View>: View {
 extension ArtworkPage where Footer == EmptyView {
     init(work: HungWork.Source, viewer: ArtworkImageSource, label: TombstoneLabel, collectedOn: Date? = nil,
          likeItem: SavedArtwork, myMuseum: MyMuseum, openArtist: (() -> Void)? = nil, openMuseum: (() -> Void)? = nil,
-         visit: HistoryEntry? = nil, notes: IdentificationHistory? = nil,
+         visit: HistoryEntry? = nil, notes: IdentificationHistory? = nil, labelLine: LabelLine? = nil,
          @ViewBuilder description: @escaping () -> Description) {
         self.init(work: work, viewer: viewer, label: label, collectedOn: collectedOn, likeItem: likeItem,
                   myMuseum: myMuseum, openArtist: openArtist, openMuseum: openMuseum, visit: visit, notes: notes,
-                  description: description, footer: { EmptyView() })
+                  labelLine: labelLine, description: description, footer: { EmptyView() })
+    }
+}
+
+/// One quiet graphite line under a label ("Not collected: you weren't at the Van Gogh Museum.
+/// It's in your Visits."), ending with a Settings button when there's something to turn on.
+struct LabelLine: View {
+    let text: String
+    var settings: (() -> Void)?
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 6) {
+            Text(text)
+                .font(.detail)
+                .foregroundStyle(.graphite)
+            if let settings {
+                Button("Settings", action: settings)
+                    .font(.newsreader(15, weight: .medium, relativeTo: .subheadline))
+                    .buttonStyle(.inkText)
+            }
+        }
     }
 }
 

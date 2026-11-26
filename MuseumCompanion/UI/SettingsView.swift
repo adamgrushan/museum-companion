@@ -6,6 +6,9 @@ struct SettingsView: View {
 
     @AppStorage(AppSettings.opensCameraAutomaticallyKey) private var opensCameraAutomatically = false
     @AppStorage(AppSettings.showsTimingsKey) private var showsTimings = false
+    @AppStorage(AppSettings.collectsAtMuseumsKey) private var collectsAtMuseums = true
+    @State private var asksToTurnOnLocation = false
+    @Environment(\.openURL) private var openURL
     @Environment(\.dismiss) private var dismiss
     @State private var confirmsSignOut = false
     @State private var confirmsDeletion = false
@@ -27,6 +30,14 @@ struct SettingsView: View {
                     heading("Identify")
                 } footer: {
                     footnote("Opens to the camera, except while narration plays.")
+                }
+                .listRowBackground(Color.clear)
+                Section {
+                    Toggle("Collect at Museums", isOn: collecting)
+                } footer: {
+                    Text("Identify a work where it hangs to collect it.\u{2009}\(Text(Image(systemName: "circle.fill")).font(.system(size: 7)).foregroundStyle(.redDot)) Location is checked only when you identify.")
+                        .font(.detail)
+                        .foregroundStyle(.graphite)
                 }
                 .listRowBackground(Color.clear)
                 Section {
@@ -59,6 +70,11 @@ struct SettingsView: View {
                     Button("Done") { dismiss() }
                 }
             }
+            .confirmSheet(isPresented: $asksToTurnOnLocation, title: "Turn on Location",
+                          message: "Collecting needs your location, with Precise Location on. Turn it on in Settings.",
+                          actionTitle: "Open Settings") {
+                if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+            }
             // Artroom's own sheet, not a system alert, for what can't be taken back.
             .confirmSheet(isPresented: $confirmsSignOut, title: "Sign out?",
                           message: "Your Artroom stays on your account. Your Visits stay on this iPhone for when you sign back in.",
@@ -69,6 +85,22 @@ struct SettingsView: View {
                           message: "This deletes your account, username, profile photo, Artroom and the people you follow, and your Visits on this iPhone. It can't be undone.",
                           actionTitle: "Delete Account") {
                 Task { await deleteAccount() }
+            }
+        }
+    }
+
+    /// On while Location is allowed with Precise on. Turning it on asks iOS when it hasn't asked;
+    /// when Location was denied, or Precise is off, Artroom's own sheet points to Settings.
+    private var collecting: Binding<Bool> {
+        Binding {
+            collectsAtMuseums && model.locator.access == .precise
+        } set: { isOn in
+            collectsAtMuseums = isOn
+            guard isOn else { return }
+            switch model.locator.access {
+            case .notAsked: Task { await model.locator.requestAccess() }
+            case .denied, .approximate: asksToTurnOnLocation = true
+            case .precise: break
             }
         }
     }

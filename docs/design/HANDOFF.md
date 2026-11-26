@@ -40,6 +40,11 @@ Everything is in `MuseumCompanion/UI/Gallery/`. To see it all, launch a debug bu
 - **Found while testing:** opening a museum from Settings › Downloaded Museums does nothing (SwiftUI: "A navigationDestination for MuseumListRoute was declared earlier on the stack"). The same push exists in the old app, so it's likely not from the redesign. Opening museums from Search works.
 - **Data note for View at scale:** some packs have sizes off by ten (the Orangerie's *Water Lilies* read 2000 × 12750 cm; they're 200 × 1275).
 
+## Step 3: progress
+- **Collecting:** built. Location is read only while identifying (`App/MuseumLocator.swift`): within 150 m of the museum's position (plus the reading's margin, up to 100 m), the camera collects the work ("Collected today" and the red dot). Away, the label says "Not collected: you weren't at the …. It's in your Visits."; with Precise off near a museum, "Turn on Precise Location to collect works here." and Settings. Photos never collect ("Not collected from a photo. It's in your Visits." at the museum). The location step follows sign-up, and shows once at sign-in on an iPhone where iOS hasn't asked. Settings has Collect at Museums. Collection hangs salon style in both rooms, with "All N works"; Visits groups by place and day; the Top 5 picker has Collection, Liked and Everything else in Visits.
+  - **Needs running:** `supabase/updates/2026-11-26-collection.sql` adds the profile's `collection` column. Until it runs, the app keeps working; other people just don't see your Collection.
+  - **Not checked:** the camera at a real museum, the Precise-off line and the "Turn on Location" sheet (the simulator gives precise location), and the Collection reaching another account (needs the SQL and two accounts). Debug builds take `-GalleryPhotoCollects YES` to let a photo stand in for the camera.
+
 ## Open
 - How Top 5 View at scale shows there are more works to the right.
 - ~~Whether iOS 26 keeps Newsreader in the glass tab bar.~~ It does, set through `UITabBarAppearance` (`UITabBarItem`'s own text attributes are ignored).
