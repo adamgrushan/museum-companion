@@ -1,0 +1,175 @@
+import SwiftUI
+
+extension View {
+    /// Press and hold the work for View at scale (docs/design/prototypes, group 1, "Long-press the
+    /// art"): a ring fills under the finger, then the work settles from here to its true size beside
+    /// the visitor. Nothing happens for a work whose size isn't known.
+    func opensViewAtScale(_ work: ScaleWork?) -> some View {
+        modifier(ViewAtScaleOnPress(work: work))
+    }
+}
+
+private struct ViewAtScaleOnPress: ViewModifier {
+    let work: ScaleWork?
+
+    @State private var isPressing = false
+    @State private var location: CGPoint = .zero
+    @State private var frame: CGRect = .zero
+    @State private var isPresented = false
+
+    func body(content: Content) -> some View {
+        if let work {
+            content
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame = $0 }
+                .overlay(alignment: .topLeading) {
+                    if isPressing {
+                        PressRing()
+                            .position(location)
+                            .allowsHitTesting(false)
+                    }
+                }
+                .onLongPressGesture(minimumDuration: 0.6, maximumDistance: 12) {
+                    isPressing = false
+                    setPresented(true)
+                } onPressingChanged: { pressing in
+                    isPressing = pressing
+                }
+                // Where the finger is, for the ring: alongside the press, never instead of it.
+                .simultaneousGesture(DragGesture(minimumDistance: 0).onChanged { location = $0.location })
+                .accessibilityAction(named: "View at scale") { setPresented(true) }
+                .fullScreenCover(isPresented: $isPresented) {
+                    ScaleView(works: [work], from: frame) { setPresented(false) }
+                        .presentationBackground(.clear)
+                }
+        } else {
+            content
+        }
+    }
+
+    /// Without the system's slide: the view animates itself.
+    private func setPresented(_ presented: Bool) {
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        withTransaction(transaction) { isPresented = presented }
+    }
+}
+
+/// The ring that fills under the finger while it presses.
+private struct PressRing: View {
+    @State private var progress: CGFloat = 0
+
+    var body: some View {
+        ZStack {
+            Circle().fill(.wall.opacity(0.55))
+            Circle().stroke(.hairline, lineWidth: 3)
+            Circle()
+                .trim(from: 0, to: progress)
+                .stroke(.ink, style: StrokeStyle(lineWidth: 3, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+        }
+        .frame(width: 52, height: 52)
+        .onAppear {
+            withAnimation(.linear(duration: 0.6)) { progress = 1 }
+        }
+    }
+}
+
+/// "View at scale" across from a room's section heading (or, `iconOnly`, at the top right of the
+/// full Collection and Liked pages): that section's works on one wall at true scale.
+struct ViewAtScaleLink: View {
+    /// The section's name, at the top of the view.
+    let title: String
+    let items: [SavedArtwork]
+    let catalog: ArtworkCatalog
+    /// When each collected work was collected, for the labels' red dots.
+    var collected: [String: Date] = [:]
+    var iconOnly = false
+
+    @State private var isPresented = false
+
+    var body: some View {
+        Group {
+            if iconOnly {
+                Button { setPresented(true) } label: {
+                    ScaleIcon().frame(width: 22, height: 22)
+                }
+                .accessibilityLabel("View at scale")
+            } else {
+                ViewAtScaleButton { setPresented(true) }
+            }
+        }
+        .fullScreenCover(isPresented: $isPresented) {
+            ViewAtScaleWall(title: title, items: items, catalog: catalog, collected: collected) { setPresented(false) }
+                .presentationBackground(.clear)
+        }
+    }
+
+    private func setPresented(_ presented: Bool) {
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        withTransaction(transaction) { isPresented = presented }
+    }
+}
+
+/// A room section's works at true scale: each one's size from its museum's download, from what was
+/// saved with it, or else from Search's details. Works whose size isn't known stay off the wall.
+private struct ViewAtScaleWall: View {
+    let title: String
+    let items: [SavedArtwork]
+    let catalog: ArtworkCatalog
+    let collected: [String: Date]
+    let onClose: () -> Void
+
+    @Environment(CloudSearch.self) private var search: CloudSearch?
+    @State private var works: [ScaleWork]?
+
+    var body: some View {
+        if let works, !works.isEmpty {
+            ScaleView(title: title, works: works, onClose: onClose)
+        } else {
+            VStack(spacing: 16) {
+                if works == nil {
+                    LoadingMessage(text: "Measuring the wall…")
+                } else {
+                    ErrorMessage(title: "No sizes yet", message: "None of these works has a known size.")
+                }
+                Button("Close", action: onClose)
+                    .buttonStyle(.inkText)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background { Rectangle().fill(.wall).ignoresSafeArea() }
+            .task { await measure() }
+        }
+    }
+
+    private func measure() async {
+        guard works == nil else { return }
+        var sizes: [String: TombstoneLabel.Size] = [:]
+        var missing: [String] = []
+        for item in items {
+            if let size = TombstoneLabel(item, artwork: catalog.artwork(withID: item.artworkID)).size ?? item.size {
+                sizes[item.artworkID] = size
+            } else {
+                missing.append(item.artworkID)
+            }
+        }
+        if let search {
+            for id in missing {
+                if let details = try? await search.details(for: id),
+                   let size = TombstoneLabel.readDetails(details.details).size {
+                    sizes[id] = size
+                }
+            }
+        }
+        works = items.compactMap { item in
+            guard let size = sizes[item.artworkID] else { return nil }
+            let artwork = catalog.artwork(withID: item.artworkID)
+            var label = TombstoneLabel(item, artwork: artwork, city: catalog.city(of: artwork))
+            label.size = size
+            let source: HungWork.Source = artwork.map { .artwork($0) }
+                ?? .remote(item.imageURL.flatMap { MuseumImageURL.image(from: $0, pixels: ArtworkImageSource.screenPixels) })
+            return ScaleWork(id: item.artworkID, label: label, size: size, source: source,
+                             collectedOn: collected[item.artworkID])
+        }
+    }
+}

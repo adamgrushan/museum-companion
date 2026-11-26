@@ -73,7 +73,7 @@ struct MyMuseumView: View {
                                                     uniquingKeysWith: { first, _ in first }),
                               emptyTitle: "Nothing collected yet",
                               emptyMessage: "Identify a work at the museum where it hangs, and it joins your Collection.",
-                              route: { MyMuseumRoute.artwork($0) })
+                              route: { MyMuseumRoute.artwork($0) }, scaleTitle: "Collection")
                         .navigationTitle("Collection")
                         .navigationBarTitleDisplayMode(.inline)
                 }
@@ -161,8 +161,12 @@ struct MyMuseumView: View {
                 EmptyView()
             } trailing: {
                 if hasAny {
-                    Button(isEditingTopFive ? "Done" : "Edit") {
-                        withAnimation(.snappy) { isEditingTopFive.toggle() }
+                    HStack(alignment: .firstTextBaseline, spacing: 20) {
+                        Button(isEditingTopFive ? "Done" : "Edit") {
+                            withAnimation(.snappy) { isEditingTopFive.toggle() }
+                        }
+                        ViewAtScaleLink(title: "Top 5", items: myMuseum.topFive.compactMap { $0 }, catalog: catalog,
+                                        collected: collectedDates)
                     }
                 }
             }
@@ -202,14 +206,24 @@ struct MyMuseumView: View {
         let works = history.collection(in: catalog).map(\.artwork)
         return CollectionSection(works: works, catalog: catalog, route: { MyMuseumRoute.artwork($0) },
                                  allRoute: MyMuseumRoute.collection,
-                                 emptyLine: "Identify a work at the museum where it hangs, and it joins your Collection.")
+                                 emptyLine: "Identify a work at the museum where it hangs, and it joins your Collection.",
+                                 collected: collectedDates)
+    }
+
+    /// When each collected work was collected, by artwork ID.
+    private var collectedDates: [String: Date] {
+        Dictionary(history.collection(in: catalog).map { ($0.artwork.artworkID, $0.date) }, uniquingKeysWith: { first, _ in first })
     }
 
     private var liked: some View {
         let favorites = myMuseum.favorites
         return VStack(alignment: .leading, spacing: 0) {
-            RoomHeading(title: "Liked") { LikedMark() }
-                .padding(.horizontal, 24)
+            RoomHeading(title: "Liked") { LikedMark() } trailing: {
+                if !favorites.isEmpty {
+                    ViewAtScaleLink(title: "Liked", items: favorites.map(\.artwork), catalog: catalog, collected: collectedDates)
+                }
+            }
+            .padding(.horizontal, 24)
             if favorites.isEmpty {
                 RoomEmptyLine(text: "Tap Like on a work to hang it here.")
                     .padding(.horizontal, 24)

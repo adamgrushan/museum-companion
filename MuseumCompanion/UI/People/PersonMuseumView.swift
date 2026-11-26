@@ -36,7 +36,7 @@ extension View {
                                                 uniquingKeysWith: { first, _ in first }),
                           emptyTitle: "Nothing collected yet",
                           emptyMessage: "@\(profile.username) hasn't collected any works yet.",
-                          route: { PeopleRoute.artwork($0) })
+                          route: { PeopleRoute.artwork($0) }, scaleTitle: "Collection")
                     .navigationTitle("Collection")
                     .navigationBarTitleDisplayMode(.inline)
             case .following:
@@ -140,9 +140,14 @@ struct PersonMuseumView: View {
 
     private func topFive(_ profile: PublicProfile) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            RoomHeading(title: "Top 5") { EmptyView() }
-                .padding(.horizontal, 24)
-                .padding(.top, 32)
+            RoomHeading(title: "Top 5") { EmptyView() } trailing: {
+                if profile.topFive.contains(where: { $0 != nil }) {
+                    ViewAtScaleLink(title: "Top 5", items: profile.topFive.compactMap { $0 }, catalog: catalog,
+                                    collected: collectedDates(profile))
+                }
+            }
+            .padding(.horizontal, 24)
+            .padding(.top, 32)
             if profile.topFive.allSatisfy({ $0 == nil }) {
                 RoomEmptyLine(text: "@\(profile.username) hasn't picked a Top 5 yet.")
                     .padding(.horizontal, 24)
@@ -160,13 +165,24 @@ struct PersonMuseumView: View {
     private func collection(_ profile: PublicProfile) -> some View {
         CollectionSection(works: profile.collection.map(\.artwork), catalog: catalog, route: { PeopleRoute.artwork($0) },
                           allRoute: PeopleRoute.collection(profile),
-                          emptyLine: "@\(profile.username) hasn't collected any works yet.")
+                          emptyLine: "@\(profile.username) hasn't collected any works yet.",
+                          collected: collectedDates(profile))
+    }
+
+    /// When each of their collected works was collected, by artwork ID.
+    private func collectedDates(_ profile: PublicProfile) -> [String: Date] {
+        Dictionary(profile.collection.map { ($0.artwork.artworkID, $0.date) }, uniquingKeysWith: { first, _ in first })
     }
 
     private func liked(_ profile: PublicProfile) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            RoomHeading(title: "Liked") { LikedMark() }
-                .padding(.horizontal, 24)
+            RoomHeading(title: "Liked") { LikedMark() } trailing: {
+                if !profile.favorites.isEmpty {
+                    ViewAtScaleLink(title: "Liked", items: profile.favorites.map(\.artwork), catalog: catalog,
+                                    collected: collectedDates(profile))
+                }
+            }
+            .padding(.horizontal, 24)
             if profile.favorites.isEmpty {
                 RoomEmptyLine(text: "@\(profile.username) hasn't liked any works yet.")
                     .padding(.horizontal, 24)

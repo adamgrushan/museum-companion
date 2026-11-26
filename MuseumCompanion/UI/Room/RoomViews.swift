@@ -362,10 +362,16 @@ struct CollectionSection<Route: Hashable>: View {
     let route: (SavedArtwork) -> Route
     let allRoute: Route
     let emptyLine: String
+    /// When each work was collected, for the labels at scale.
+    var collected: [String: Date] = [:]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            RoomHeading(title: "Collection") { RedDot() }
+            RoomHeading(title: "Collection") { RedDot() } trailing: {
+                if !works.isEmpty {
+                    ViewAtScaleLink(title: "Collection", items: works, catalog: catalog, collected: collected)
+                }
+            }
             if works.isEmpty {
                 RoomEmptyLine(text: emptyLine)
                     .padding(.top, 12)

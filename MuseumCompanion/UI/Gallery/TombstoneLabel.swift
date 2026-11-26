@@ -145,8 +145,13 @@ struct TombstoneLabel: Hashable, Sendable {
             default: return value
             }
         }
-        let size = numbers.count == 2 && numbers.allSatisfy({ $0 > 0 })
+        var size = numbers.count == 2 && numbers.allSatisfy({ $0 > 0 })
             ? Size(heightCM: numbers[0], widthCM: numbers[1]) : nil
+        // Some downloads give millimeters labeled as centimeters ("2345 cm × 3505 cm"): a side over
+        // 20 m is read as millimeters. A stopgap until the downloads are fixed at the source.
+        if let found = size, max(found.heightCM, found.widthCM) > 2_000 {
+            size = Size(heightCM: found.heightCM / 10, widthCM: found.widthCM / 10)
+        }
 
         // The medium is what comes before the measurements ("oil on canvas, height 190 cm x …").
         var medium = details

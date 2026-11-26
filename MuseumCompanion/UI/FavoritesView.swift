@@ -32,6 +32,8 @@ struct LikedWall<Route: Hashable>: View {
     let emptyMessage: String
     let route: (SavedArtwork) -> Route
     var onRemove: ((SavedArtwork) -> Void)? = nil
+    /// The page's name, for View at scale at the top right ("Liked", "Collection").
+    var scaleTitle = "Liked"
 
     private let columns = [GridItem(.flexible(), spacing: 24, alignment: .top),
                            GridItem(.flexible(), spacing: 24, alignment: .top)]
@@ -54,6 +56,13 @@ struct LikedWall<Route: Hashable>: View {
             }
         }
         .roomWall(.galleryWhite)
+        .toolbar {
+            if !items.isEmpty {
+                ToolbarItem(placement: .topBarTrailing) {
+                    ViewAtScaleLink(title: scaleTitle, items: items, catalog: catalog, collected: collected, iconOnly: true)
+                }
+            }
+        }
     }
 
     private func cell(_ item: SavedArtwork) -> some View {

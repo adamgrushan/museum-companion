@@ -16,8 +16,18 @@ struct SavedArtwork: Identifiable, Codable, Hashable, Sendable {
     /// The museum's remote image (e.g. IIIF), to show once the museum is removed from this device.
     /// Nil for artworks saved from history while their museum wasn't installed.
     var imageURL: URL?
+    /// The work's size in centimeters, when known: for View at scale, in this Artroom and in
+    /// everyone else's view of it. Nil in works saved before sizes were kept.
+    var heightCM: Double?
+    var widthCM: Double?
 
     var id: String { artworkID }
+
+    /// The size as a label has it.
+    var size: TombstoneLabel.Size? {
+        guard let heightCM, let widthCM, heightCM > 0, widthCM > 0 else { return nil }
+        return TombstoneLabel.Size(heightCM: heightCM, widthCM: widthCM)
+    }
 
     init(_ artwork: Artwork) {
         artworkID = artwork.id
@@ -25,6 +35,12 @@ struct SavedArtwork: Identifiable, Codable, Hashable, Sendable {
         creatorInfo = artwork.creatorInfo
         museumName = artwork.museumName
         imageURL = artwork.imageURL
+        setSize(TombstoneLabel(artwork).size)
+    }
+
+    mutating func setSize(_ size: TombstoneLabel.Size?) {
+        heightCM = size?.heightCM
+        widthCM = size?.widthCM
     }
 
     /// - Parameter artwork: The entry's artwork, if its museum is installed. Its ID replaces the
@@ -35,6 +51,7 @@ struct SavedArtwork: Identifiable, Codable, Hashable, Sendable {
         creatorInfo = entry.creatorInfo
         museumName = artwork?.museumName ?? entry.museumName
         imageURL = artwork?.imageURL
+        setSize(artwork.flatMap { TombstoneLabel($0).size })
     }
 }
 
@@ -219,6 +236,7 @@ final class MyMuseum {
             var updated = item
             updated.artworkID = artwork.id
             updated.imageURL = item.imageURL ?? artwork.imageURL
+            if item.size == nil { updated.setSize(TombstoneLabel(artwork).size) }
             if updated != item { changed = true }
             return updated
         }

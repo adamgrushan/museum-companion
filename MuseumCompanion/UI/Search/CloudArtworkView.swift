@@ -27,7 +27,7 @@ struct CloudArtworkView: View {
             ArtworkPage(work: .remote(summary.imageURL),
                         viewer: ArtworkImageSource(summary, details: details, artwork: catalog.artwork(withID: summary.id)),
                         label: TombstoneLabel(summary, details: details, city: city),
-                        likeItem: SavedArtwork(summary, creatorInfo: details?.creatorInfo), myMuseum: myMuseum,
+                        likeItem: SavedArtwork(summary, creatorInfo: details?.creatorInfo, details: details?.details), myMuseum: myMuseum,
                         openArtist: summary.artistID == nil ? nil : { showsArtist = true },
                         openMuseum: { showsMuseum = true },
                         visit: visit, notes: visit == nil ? nil : history) {
@@ -101,12 +101,13 @@ struct CloudArtworkView: View {
 
 extension SavedArtwork {
     /// An artwork from the cloud, to like or put in the Top 5 without seeing it in person.
-    init(_ artwork: CloudArtworkSummary, creatorInfo: String?) {
+    init(_ artwork: CloudArtworkSummary, creatorInfo: String?, details: String? = nil) {
         self.artworkID = artwork.id
         self.title = artwork.title
         self.creatorInfo = creatorInfo ?? artwork.byline
         self.museumName = artwork.museumName
         self.imageURL = artwork.imageURL
+        setSize(TombstoneLabel.readDetails(details).size)
     }
 }
 

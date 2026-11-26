@@ -35,11 +35,21 @@ struct ArtworkPage<Description: View, Footer: View>: View {
     /// Your Visits, for when you collected the work (on every artwork page, wherever it's opened).
     @Environment(IdentificationHistory.self) private var visits: IdentificationHistory?
 
+    /// The work for View at scale, when its size is known.
+    private var scaleWork: ScaleWork? {
+        label.size.map { size in
+            ScaleWork(id: likeItem.artworkID, label: label, size: size, source: work,
+                      collectedOn: collectedOn ?? visits?.collectedDate(for: likeItem.artworkID),
+                      isLiked: myMuseum.isFavorite(likeItem.artworkID))
+        }
+    }
+
     var body: some View {
         let note = notes?.note(for: likeItem.artworkID)
         VStack(alignment: .leading, spacing: 0) {
             HungWork(source: work, aspectRatio: label.size?.aspectRatio)
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .opensViewAtScale(scaleWork)
                 .opensArtworkViewer(viewer, cornerRadius: 0)
                 .padding(.top, 16)
 
@@ -211,6 +221,7 @@ extension TombstoneLabel {
         } else {
             self.init(title: item.title, creatorInfo: item.creatorInfo, details: nil, museum: item.museumName,
                       city: city, objectNumber: Self.objectNumber(inID: item.artworkID))
+            size = item.size
         }
     }
 

@@ -7,7 +7,8 @@ import UIKit
 /// - `-GallerySkipSignIn YES`: the app's tabs while signed out (Search, My Artroom on this iPhone).
 /// - `-GalleryScreen <name>`: one screen with sample data, in the app's tab bar. Names:
 ///   `identify-result`, `saved`, `search`, `museum` (the Orangerie's page; download it first),
-///   `activity` (likes and collects of the downloaded museums' works).
+///   `activity` (likes and collects of the downloaded museums' works), `scale` (a View at scale wall
+///   of the downloaded museums' first five works with sizes).
 enum GalleryDebug {
     static var skipsSignIn: Bool { UserDefaults.standard.bool(forKey: "GallerySkipSignIn") }
     /// Sample Activity: collects and likes by three people, from the downloaded museums' works.
@@ -51,6 +52,16 @@ struct GallerySampleScreen: View {
         TabView(selection: .constant(name == "saved" ? 3 : name == "search" || name == "museum" ? 2 : name == "activity" ? 1 : 0)) {
             Tab("Identify", systemImage: "viewfinder", value: 0) {
                 if name == "identify-result" { identifyResult }
+                if name == "scale" {
+                    if model.catalog.artworks.isEmpty {
+                        LoadingMessage().task { await model.start() }
+                    } else {
+                        ScaleView(title: "Top 5", works: model.catalog.artworks.compactMap { artwork in
+                            let label = TombstoneLabel(artwork)
+                            return label.size.map { ScaleWork(id: artwork.id, label: label, size: $0, source: .artwork(artwork)) }
+                        }.prefix(5).map { $0 }) {}
+                    }
+                }
             }
             Tab("Activity", systemImage: "person.2", value: 1) {
                 if name == "activity" {
