@@ -68,6 +68,24 @@ def fields(body):
     return out
 
 
+def metric_after(dims):
+    """'Object: 25 in x 25 in x 2.25 cm (63.5 cm x 63.5 cm x .886 in)' -> 'Object: 25 in x 25 in x 0.886 in (63.5 cm x
+    63.5 cm x 2.25 cm)'. The app reads the first two measurements in cm, mm or m as height and width, so a side entered
+    in cm (with its inches in the brackets) mustn't come before the others, and ".953 cm" must be "0.953 cm"."""
+    if not dims:
+        return dims
+    dims = re.sub(r"(?<![\d.])\.(\d)", r"0.\1", dims)
+
+    def swap(m):
+        left, right = re.split(r"\s+x\s+", m.group(1)), re.split(r"\s+x\s+", m.group(2))
+        if len(left) != len(right):
+            return m.group(0)
+        pairs = [(b, a) if re.search(r"\b(cm|mm|m)$", a) else (a, b) for a, b in zip(left, right)]
+        return " x ".join(a for a, _ in pairs) + " (" + " x ".join(b for _, b in pairs) + ")"
+
+    return re.sub(r"(\d[^;()]*?)\s*\(([^()]*)\)", swap, dims)
+
+
 def record(d, rid):
     path = os.path.join(d.cache, "rec", f"{rid}.json")
     if os.path.exists(path):
@@ -124,7 +142,7 @@ def run():
             "artist": artist,
             "creatorInfo": creator_line(f"{artist} ({rec['life']})" if artist and rec.get("life") else artist,
                                         None if rec.get("date") == "n.d." else rec.get("date")),
-            "details": details_line(rec.get("medium"), rec.get("dimensions"), rec.get("credit")),
+            "details": details_line(rec.get("medium"), metric_after(rec.get("dimensions")), rec.get("credit")),
             "url": f"{SITE}/mwebcgi/mweb.exe?request=record&id={rid}&type=101",
             "imageURL": url,
             "writeup": rec.get("description"),

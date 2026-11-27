@@ -201,6 +201,9 @@ final class AppModel {
     /// after a download is quick. The camera stays off.
     func start() async {
         account.start()
+        // Corrected sizes from the last launch, before the museums' labels are built; then newer ones.
+        await Task.detached(priority: .userInitiated) { SizeCorrections.loadSaved() }.value
+        Task.detached(priority: .utility) { await SizeCorrections.refresh() }
         async let voice: Void = narrator.prepare()
         async let writer: Void = storyteller.prewarm()
         async let museums: Void = library.start()

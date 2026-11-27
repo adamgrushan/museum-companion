@@ -39,7 +39,7 @@ def museum_qid(museum_id):
 def query(qid, types, limit):
     return f"""
 SELECT ?work ?title ?image ?inv ?creator ?creatorItem ?date (GROUP_CONCAT(DISTINCT ?mat; separator=", ") AS ?materials)
-       ?height ?width WHERE {{
+       ?height ?heightUnit ?width ?widthUnit WHERE {{
   ?work p:P195 ?coll . ?coll ps:P195 wd:{qid} . FILTER NOT EXISTS {{ ?coll pq:P582 ?ended }}
   ?work wdt:P31 ?type . VALUES ?type {{ {types} }}
   ?work wdt:P18 ?image .
@@ -47,12 +47,30 @@ SELECT ?work ?title ?image ?inv ?creator ?creatorItem ?date (GROUP_CONCAT(DISTIN
   OPTIONAL {{ ?work wdt:P170 ?creatorItem . ?creatorItem rdfs:label ?creator FILTER(LANG(?creator) = "en") }}
   OPTIONAL {{ ?work wdt:P571 ?date }}
   OPTIONAL {{ ?work wdt:P186/rdfs:label ?mat FILTER(LANG(?mat) = "en") }}
-  OPTIONAL {{ ?work wdt:P2048 ?height }} OPTIONAL {{ ?work wdt:P2049 ?width }}
+  OPTIONAL {{ ?work p:P2048 ?hs . ?hs a wikibase:BestRank ; psv:P2048 [ wikibase:quantityAmount ?height ; wikibase:quantityUnit ?heightUnit ] }}
+  OPTIONAL {{ ?work p:P2049 ?ws . ?ws a wikibase:BestRank ; psv:P2049 [ wikibase:quantityAmount ?width ; wikibase:quantityUnit ?widthUnit ] }}
   OPTIONAL {{ ?work rdfs:label ?title FILTER(LANG(?title) = "en") }}
-}} GROUP BY ?work ?title ?image ?inv ?creator ?creatorItem ?date ?height ?width LIMIT {limit}"""
+}} GROUP BY ?work ?title ?image ?inv ?creator ?creatorItem ?date ?height ?heightUnit ?width ?widthUnit LIMIT {limit}"""
 
 
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
+
+
+# Centimeters per unit, by the unit's Wikidata item: sizes are given in millimeters, meters and
+# inches as well as centimeters, and were once all taken as centimeters.
+CM_PER_UNIT = {"Q174728": 1, "Q174789": 0.1, "Q11573": 100, "Q218593": 2.54, "Q3710": 30.48}
+
+
+def in_cm(amount, unit):
+    """A dimension in centimeters, or None for an unknown unit. Rows cached before units were asked
+    for have none, and keep the old reading (centimeters); tools/sizes corrects those."""
+    number = as_number(amount)
+    if number is None:
+        return None
+    if unit is None:
+        return number
+    factor = CM_PER_UNIT.get(unit.rsplit("/", 1)[-1])
+    return round(number * factor, 2) if factor else None
 
 
 def as_number(text):
@@ -146,7 +164,7 @@ def run(museum_id, sculpture, limit, delay=1.0, workers=1, minimum=1):
         object_number = value("inv") or work_qid  # the museum's inventory number when Wikidata has it
         file_name = urllib.parse.unquote(value("image").rsplit("/", 1)[1])
         year = (value("date") or "")[:4].lstrip("+") or None
-        size = " × ".join(f"{number:g} cm" for number in (as_number(value(k)) for k in ("height", "width"))
+        size = " × ".join(f"{number:g} cm" for number in (in_cm(value(k), value(k + "Unit")) for k in ("height", "width"))
                           if number is not None)
         artist = value("creator")
         works.append((

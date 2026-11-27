@@ -106,6 +106,18 @@ def where(j):
     return None
 
 
+def dimensions(j):
+    """The work's dimensions (not its frame's or base's), height first and width or length second, as the app reads
+    the first two as height and width. The JSON doesn't keep that order ("Epaisseur" first, two "Hauteur"s, ...)."""
+    dims = [x for x in j.get("dimension") or [] if x.get("displayDimension") and "accessoire" not in x.get("type", "")]
+    order, seen = [], set()
+    for x in dims:
+        kind = x.get("type")
+        order.append({"Hauteur": 0, "Largeur": 1, "Longueur": 1}.get(kind, 2) if kind not in seen else 3)
+        seen.add(kind)
+    return [x for _, x in sorted(zip(order, dims), key=lambda p: p[0])]
+
+
 def record(j, w):
     numbers = j.get("objectNumber") or []
     main = next((n["value"] for n in numbers if n.get("type") == "Numéro principal"), None) or (numbers[0]["value"] if numbers else None)
@@ -118,7 +130,7 @@ def record(j, w):
     person = next((c for c in creators if c.get("dates") or c.get("wikidata")), creators[0] if creators else None)
     artist = re.sub(r"\s*\(.*$", "", person["label"]).strip() if person else None
     dates = (j.get("dateCreated") or [{}])[0].get("text")
-    dims = "; ".join(x["displayDimension"] for x in (j.get("dimension") or []) if x.get("displayDimension") and "accessoire" not in x.get("type", ""))
+    dims = "; ".join(x["displayDimension"] for x in dimensions(j))
     desc = clean(j.get("description"))
     return {
         "id": main, "title": w.get("label") or j.get("title") or None, "artist": artist or None,

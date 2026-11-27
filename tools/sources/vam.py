@@ -44,6 +44,22 @@ def pull(d, tag, extra):
     return rows
 
 
+def dimensions(r):
+    """'height 424 cm; width 1118 cm; ...': height first, then width, length or diameter, as the app reads the first
+    two measurements in cm, mm or m as height and width. The API's order varies ("width 1118 cm; height 424 cm")."""
+    dims = [x for x in r.get("dimensions") or [] if x.get("value") and x.get("unit")]
+    order, seen = [], set()
+    for x in dims:
+        kind = x["dimension"].lower()
+        if x["unit"] not in ("cm", "mm", "m"):
+            order.append(4)  # inches, weights: the app skips them
+            continue
+        order.append({"height": 0, "width": 1, "length": 1, "diameter": 1}.get(kind, 2) if kind not in seen else 3)
+        seen.add(kind)
+    dims = [x for _, x in sorted(zip(order, dims), key=lambda p: p[0])]
+    return "; ".join(f'{x["dimension"].lower()} {x["value"]} {x["unit"]}' for x in dims) or None
+
+
 def run():
     d = Downloader(MUSEUM_ID, delay=1.0, workers=1)
     chosen, seen = [], set()
@@ -78,8 +94,7 @@ def run():
         maker = (r.get("_primaryMaker") or {}).get("name") or None
         titles = r.get("titles") or []
         title = r.get("_primaryTitle") or (titles[0]["title"] if titles else None) or r.get("objectType")
-        dims = "; ".join(f'{x["dimension"].lower()} {x["value"]} {x["unit"]}' for x in r.get("dimensions") or []
-                         if x.get("value") and x.get("unit")) or None
+        dims = dimensions(r)
         labels = [clean(x.get("text")) for x in r.get("galleryLabels") or []]
         label = "\n\n".join(x for x in labels if x) or None
         url = f"https://collections.vam.ac.uk/item/{sid}/"

@@ -26,6 +26,8 @@ import catalog
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CATALOG_KEY = "v1/catalog.json"
+# Corrected sizes the app applies over the downloads' own (tools/sizes/build_corrections.py).
+SIZES_KEY = "v1/sizes.json"
 PACK_KEY = re.compile(r"^v1/museums/([a-z0-9-]+)/(\d{8}-\d{6})/(pack\.aar|manifest\.json|fingerprints\.f16)$")
 CONTENT_TYPES = {"pack.aar": "application/octet-stream", "manifest.json": "application/json",
                  "fingerprints.f16": "application/octet-stream"}
@@ -62,7 +64,7 @@ def scan(root):
                 continue
             path = os.path.join(folder, name)
             key = os.path.relpath(path, root).replace(os.sep, "/")
-            if key == CATALOG_KEY or PACK_KEY.match(key):
+            if key in (CATALOG_KEY, SIZES_KEY) or PACK_KEY.match(key):
                 files[key] = path
             else:
                 skipped.append(key)
@@ -122,7 +124,7 @@ def check_catalog(root, files, hashes, uploaded):
 
 def content_settings(key):
     """(content type, cache control) for a key."""
-    if key == CATALOG_KEY:
+    if key in (CATALOG_KEY, SIZES_KEY):
         return "application/json", CATALOG_CACHE
     return CONTENT_TYPES[PACK_KEY.match(key).group(3)], PACK_CACHE
 
@@ -189,7 +191,7 @@ def publish(root, bucket, dry_run):
     current = current_versions(cloud_catalog)
 
     plan = []
-    for key in sorted(k for k in files if k != CATALOG_KEY):
+    for key in sorted(k for k in files if k not in (CATALOG_KEY, SIZES_KEY)):
         if uploaded.get(key) == hashes[key]:
             continue
         if key in uploaded:
@@ -200,6 +202,8 @@ def publish(root, bucket, dry_run):
         if (museum_id, version) not in current:
             continue  # replaced before it was ever published: no phone will ask for it
         plan.append(key)
+    if SIZES_KEY in files and uploaded.get(SIZES_KEY) != hashes[SIZES_KEY]:
+        plan.append(SIZES_KEY)  # replaced like the catalog: phones fetch it again when it changes
     if uploaded.get(CATALOG_KEY) != hashes[CATALOG_KEY]:
         plan.append(CATALOG_KEY)  # last: everything it lists is up by then
 

@@ -45,6 +45,16 @@ def text(fragment):
     return html.unescape(re.sub(r"[ \t]+", " ", re.sub(r"<[^>]+>", "", fragment))).strip() or None
 
 
+def height_first(size):
+    """The catalogue's Misure as height × width (× depth), the order the app reads: the site gives width × height,
+    or width × depth × height ("47 cm x 63 cm" is a work 63 cm high, as its image shows)."""
+    m = re.match(r"([\d.,]+ (?:cm|mm)) x ([\d.,]+ (?:cm|mm))(?: x ([\d.,]+ (?:cm|mm)))?(?![\d.,]| x)", size or "")
+    if not m:
+        return size
+    width, second, height = m.groups()
+    return (f"{height} x {width} x {second}" if height else f"{second} x {width}") + size[m.end():]
+
+
 def listing(d, institute):
     works, page = [], 1
     while True:
@@ -114,7 +124,7 @@ def run(museum_id):
             "title": title,
             "artist": artist,
             "creatorInfo": creator_line(r.get("Autore"), r.get("Cronologia")),
-            "details": details_line(r.get("Tipologia"), r.get("Materia e tecnica"), r.get("Misure")),
+            "details": details_line(r.get("Tipologia"), r.get("Materia e tecnica"), height_first(r.get("Misure"))),
             "url": f"{SITE}/opere-arte/schede/{code}/",
             "imageURL": url,
             "writeupDutch": "\n\n".join(x for x in (r.get("Descrizione"), r.get("Notizie storico-critiche")) if x) or None,

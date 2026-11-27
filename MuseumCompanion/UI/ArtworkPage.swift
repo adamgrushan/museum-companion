@@ -212,6 +212,7 @@ extension TombstoneLabel {
         self.init(title: artwork.title, artist: artwork.artist, creatorInfo: artwork.creatorInfo,
                   details: artwork.details, museum: artwork.museumName, city: city,
                   objectNumber: artwork.objectNumber)
+        if let corrected = SizeCorrections.size(for: artwork.id) { size = corrected }
     }
 
     /// A saved artwork: from its museum's download while it's installed, else from what was saved with it.
@@ -221,7 +222,7 @@ extension TombstoneLabel {
         } else {
             self.init(title: item.title, creatorInfo: item.creatorInfo, details: nil, museum: item.museumName,
                       city: city, objectNumber: Self.objectNumber(inID: item.artworkID))
-            size = item.size
+            size = SizeCorrections.size(for: item.artworkID) ?? item.size
         }
     }
 
@@ -231,6 +232,7 @@ extension TombstoneLabel {
                   details: details?.details, museum: summary.museumName, city: city,
                   objectNumber: Self.objectNumber(inID: summary.id))
         if date == nil { date = summary.year.map(String.init) }
+        if let corrected = SizeCorrections.size(for: summary.id) { size = corrected }
     }
 
     /// "SK-C-5" out of "rijksmuseum/SK-C-5".

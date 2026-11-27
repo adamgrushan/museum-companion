@@ -138,6 +138,13 @@ def lines(items):
     return [i.get("nameLine") for i in items or [] if isinstance(i, dict) and i.get("nameLine")]
 
 
+def with_units(line):
+    """'Höhe x Breite: 240 x 950 cm' -> 'Höhe x Breite: 240 cm x 950 cm'. The app reads only numbers followed by a
+    unit, the first two as height and width, so without this it took the last number of two different lines."""
+    return re.sub(r"\d+(?:[.,]\d+)?(?:\s*x\s*\d+(?:[.,]\d+)?)+\s*(cm|mm|m)\b",
+                  lambda m: " x ".join(f"{n} {m.group(1)}" for n in re.findall(r"\d+(?:[.,]\d+)?", m.group(0))), line)
+
+
 def texts(raw):
     """(English text, German text) from the description, which often holds German, a rule of underscores, then English."""
     text = clean(html.unescape(html.unescape(raw or "")).replace("<div>", "\n").replace("</div>", "\n"))
@@ -165,7 +172,7 @@ def record(item, rec):
         "title": html.unescape(title or "").strip(),
         "artist": artist,
         "creatorInfo": creator_line(artist, date),
-        "details": details_line(rec.get("material_desc"), "; ".join(lines(rec.get("dimensions")))),
+        "details": details_line(rec.get("material_desc"), "; ".join(with_units(l) for l in lines(rec.get("dimensions")))),
         "url": f"{SITE}/en/object/{rec['id']}",
         "imageURL": url,
         "writeup": english_text,

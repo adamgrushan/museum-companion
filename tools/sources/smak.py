@@ -45,6 +45,13 @@ def urls(d):
     return found
 
 
+def with_units(line):
+    """'h. 84 x b. 59 cm' -> 'h. 84 cm x b. 59 cm'. The app reads only numbers followed by a unit, the first two
+    as height and width."""
+    return re.sub(r"(?<![\d.,])(\d+(?:[.,]\d+)?)(?=\s*x\s*(?:[a-zø]+\.?\s*)?\d[^;]*?\b(cm|mm|m)\b)", r"\1 \2", line,
+                  flags=re.I)
+
+
 def parse(url, body):
     head = re.search(r'<h1 class="t-alpha[^"]*">(.*?)</h1>\s*<span class="h1[^"]*">(.*?)</span>', body, re.S)
     title = text(head.group(1)) if head else None
@@ -60,7 +67,7 @@ def parse(url, body):
         "title": title or "Zonder titel",
         "artist": artist,
         "creatorInfo": creator_line(artist, date),
-        "details": details_line(*(lines[1:] if date else lines)),
+        "details": details_line(*(with_units(l) for l in (lines[1:] if date else lines))),
         "url": url,
         "imageURL": html.unescape(image.group(1)) if image else None,
     }

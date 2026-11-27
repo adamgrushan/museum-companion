@@ -131,19 +131,37 @@ struct TombstoneLabel: Hashable, Sendable {
         return (name.map { $0.trimmingCharacters(in: .whitespaces) }, lifeDates, date)
     }
 
-    /// The medium and the size out of a details line.
+    /// The medium and the size out of a details line: the first group of measurements ("197 × 80 cm",
+    /// "60.7 x 45.2 x 3 cm", "190 cm x 200 cm", "H144×W561cm"), its unit applying to every number
+    /// without one of its own, else the first two measurements with units ("0,794 m; 0,534 m").
     static func readDetails(_ details: String?) -> (medium: String?, size: Size?) {
         guard let details = details?.trimmingCharacters(in: .whitespaces), !details.isEmpty else { return (nil, nil) }
-        // The first two measurements are the height and the width, in centimeters, millimeters or
-        // meters ("0,794 m; 0,534 m" at the Louvre).
-        let measurement = /(\d+(?:[.,]\d+)?)\s*(cm|mm|m)\b/
-        let numbers = details.matches(of: measurement).prefix(2).compactMap { match -> Double? in
-            guard let value = Double(match.output.1.replacingOccurrences(of: ",", with: ".")) else { return nil }
-            switch match.output.2 {
+        // Labels before a number ("height 190 cm", "H144", "b. 59", "largeur 47.7") say nothing the order doesn't.
+        // "1'150 cm" (a Swiss thousands separator) is 1150 cm.
+        let grouped = details.replacing(/(\d)['’](\d{3})\b/) { "\($0.output.1)\($0.output.2)" }
+        let text = grouped.replacing(/(?i)\b(?:height|width|depth|length|thickness|diameter|hoogte|breedte|diepte|hauteur|largeur|profondeur|höhe|breite|tiefe|højde|bredde|dybde|altezza|larghezza|profondità|h|w|d|b|t|l|p|ø|φ)\s*[:.]?\s*(?=\d)/, with: "")
+        func centimeters(_ number: Substring, _ unit: Substring) -> Double? {
+            guard let value = Double(number.replacingOccurrences(of: ",", with: ".")) else { return nil }
+            switch unit {
             case "mm": return value / 10
             case "m": return value * 100
             default: return value
             }
+        }
+
+        var numbers: [Double] = []
+        var start: String.Index?
+        let group = /(\d+(?:[.,]\d+)?)\s*(cm|mm|m)?\s*[x×X]\s*(\d+(?:[.,]\d+)?)\s*(cm|mm|m)?(?:\s*[x×X]\s*(\d+(?:[.,]\d+)?)\s*(cm|mm|m)?)?\b/
+        // The first group with a unit: "22 1/2 x 15 3/4 in. (57.2 x 40 cm)" is read as 57.2 × 40.
+        if let match = text.matches(of: group).first(where: { $0.output.6 ?? $0.output.4 ?? $0.output.2 != nil }),
+           let unit = match.output.6 ?? match.output.4 ?? match.output.2 {
+            let first = match.output.2 ?? match.output.4 ?? unit, second = match.output.4 ?? match.output.6 ?? unit
+            numbers = [centimeters(match.output.1, first), centimeters(match.output.3, second)].compactMap { $0 }
+            start = match.range.lowerBound
+        } else {
+            let measurements = text.matches(of: /(\d+(?:[.,]\d+)?)\s*(cm|mm|m)\b/).prefix(2)
+            numbers = measurements.compactMap { centimeters($0.output.1, $0.output.2) }
+            start = measurements.first?.range.lowerBound
         }
         var size = numbers.count == 2 && numbers.allSatisfy({ $0 > 0 })
             ? Size(heightCM: numbers[0], widthCM: numbers[1]) : nil
@@ -153,12 +171,10 @@ struct TombstoneLabel: Hashable, Sendable {
             size = Size(heightCM: found.heightCM / 10, widthCM: found.widthCM / 10)
         }
 
-        // The medium is what comes before the measurements ("oil on canvas, height 190 cm x …").
-        var medium = details
-        if let firstMeasurement = details.firstMatch(of: /(?:\b(?:support|frame|image|sheet|height|h)\b\s*:?\s*)*\d+(?:[.,]\d+)?\s*(?:cm|mm|m)\b/) {
-            medium = String(details[..<firstMeasurement.range.lowerBound])
-        }
-        medium = medium.trimmingCharacters(in: CharacterSet(charactersIn: " ,;:"))
+        // The medium is what comes before the measurements, without a qualifier like "overall:".
+        var medium = start.map { String(text[..<$0]) } ?? text
+        medium = medium.replacing(/(?i)(?:\b(?:overall|support|frame|framed|unframed|image|sheet|plate|mount|dimensions|size)\b\s*[:.]?\s*)+$/, with: "")
+        medium = medium.trimmingCharacters(in: CharacterSet(charactersIn: " ,;:("))
         let capitalized = medium.isEmpty ? nil : medium.prefix(1).uppercased() + medium.dropFirst()
         return (capitalized, size)
     }
