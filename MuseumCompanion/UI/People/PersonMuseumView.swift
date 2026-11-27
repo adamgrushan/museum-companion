@@ -36,9 +36,7 @@ extension View {
                                                 uniquingKeysWith: { first, _ in first }),
                           emptyTitle: "Nothing collected yet",
                           emptyMessage: "@\(profile.username) hasn't collected any works yet.",
-                          route: { PeopleRoute.artwork($0) }, scaleTitle: "Collection")
-                    .navigationTitle("Collection")
-                    .navigationBarTitleDisplayMode(.inline)
+                          route: { PeopleRoute.artwork($0) }, wall: profile.wallColor, scaleTitle: "Collection")
             case .following:
                 FollowingListView(following: following, account: account)
             }
@@ -87,9 +85,11 @@ struct PersonMuseumView: View {
         }
         .navigationTitle(Text(verbatim: "@\(person.username)"))
         .navigationBarTitleDisplayMode(.inline)
-        .roomWall(.galleryWhite)
         .task { await load() }
         .refreshable { await load() }
+        // Their wall color, once their room has loaded.
+        .roomWall(profile?.wallColor ?? .galleryWhite)
+        .animation(.easeInOut(duration: 0.3), value: profile?.wallColor)
     }
 
     /// "34 works collected since March".
@@ -211,9 +211,7 @@ struct PersonFavoritesView: View {
                                         uniquingKeysWith: { first, _ in first }),
                   emptyTitle: "No liked works yet.",
                   emptyMessage: "@\(profile.username) hasn't liked any works yet.",
-                  route: { PeopleRoute.artwork($0) })
-            .navigationTitle("Liked")
-            .navigationBarTitleDisplayMode(.inline)
+                  route: { PeopleRoute.artwork($0) }, wall: profile.wallColor)
     }
 }
 

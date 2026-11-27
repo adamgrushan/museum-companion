@@ -13,10 +13,8 @@ struct FavoritesView: View {
                   collected: Dictionary(history.collection(in: catalog).map { ($0.artwork.artworkID, $0.date) },
                                         uniquingKeysWith: { first, _ in first }),
                   emptyTitle: "No liked works yet.", emptyMessage: "Tap Like on a work to hang it here.",
-                  route: { MyMuseumRoute.artwork($0) },
+                  route: { MyMuseumRoute.artwork($0) }, wall: myMuseum.wallColor,
                   onRemove: { item in withAnimation(.snappy) { myMuseum.setFavorite(false, item) } })
-            .navigationTitle("Liked")
-            .navigationBarTitleDisplayMode(.inline)
     }
 }
 
@@ -31,8 +29,10 @@ struct LikedWall<Route: Hashable>: View {
     let emptyTitle: String
     let emptyMessage: String
     let route: (SavedArtwork) -> Route
+    /// The room's wall color: its owner's.
+    var wall: RoomWall = .galleryWhite
     var onRemove: ((SavedArtwork) -> Void)? = nil
-    /// The page's name, for View at scale at the top right ("Liked", "Collection").
+    /// The page's name, its title and View at scale's ("Liked", "Collection").
     var scaleTitle = "Liked"
 
     private let columns = [GridItem(.flexible(), spacing: 24, alignment: .top),
@@ -55,7 +55,6 @@ struct LikedWall<Route: Hashable>: View {
                 }
             }
         }
-        .roomWall(.galleryWhite)
         .toolbar {
             if !items.isEmpty {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -63,6 +62,9 @@ struct LikedWall<Route: Hashable>: View {
                 }
             }
         }
+        .navigationTitle(scaleTitle)
+        .navigationBarTitleDisplayMode(.inline)
+        .roomWall(wall)
     }
 
     private func cell(_ item: SavedArtwork) -> some View {

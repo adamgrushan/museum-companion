@@ -59,6 +59,10 @@ Everything is in `MuseumCompanion/UI/Gallery/`. To see it all, launch a debug bu
   - **First build (2026-11-26):** 7,262 corrections, 0.35 MB: 3,670 Wikidata unit fixes, 2,939 fixes from museums' own data, 541 sizes by inventory number, 112 by Wikidata ID. Still 35% of the 413,000 works have no size the app can read: 85,000 give none at all, and 36,500 give numbers without a unit (mostly Japanese museums, where it's likely cm).
   - **Left as they are:** about 430 works over 8 m, nearly all genuine (history paintings, scrolls, installations; the photo of a scroll shows only a section). Small paintings in The Phillips Collection and the Art Gallery of South Australia whose Wikidata sizes are wrong.
   - **To publish:** `python3 tools/sizes/build_corrections.py`, then `tools/packs/publish_r2.py` uploads `v1/sizes.json` with the museum list.
+- **Wall colors:** built. My Artroom has a Wall color row under Visits; its sheet (`UI/Room/WallColorSheet.swift`) hangs your No. 1 on each of the six walls, repaints the room behind it as you pick, and keeps the pick on Done (Close puts the old one back). The wall covers My Artroom, its Collection and Liked pages and the Top 5 picker, yours and other people's; everything else stays Gallery White. Saved on the iPhone and sent to the profile on its own, like the Collection. The navigation bar follows the wall through a small UIKit bridge (`BarStyle` in `GalleryColors.swift`), because SwiftUI's `toolbarColorScheme` replaces the bars' appearance and drops Newsreader.
+  - **Needs running:** `supabase/updates/2026-11-26-wall-color.sql` adds the profile's `wall_color` column. Until it runs, your color shows on your iPhone only and visitors see Gallery White.
+  - **Not checked:** another person's room in color (needs the SQL and two accounts).
+  - **Open:** on a dark wall, the full Collection and Liked pages keep a light glass tab bar and a dark status bar when their works don't reach under the bars; iOS takes both from the scrolled content there. The room itself is right.
 
 ## Open
 - How Top 5 View at scale shows there are more works to the right.

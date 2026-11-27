@@ -63,8 +63,8 @@ struct Favorite: Identifiable, Codable, Hashable, Sendable {
     var id: String { artwork.artworkID }
 }
 
-/// The visitor's own museum: the profile photo, their Top 5 artworks and every artwork they've
-/// favorited. Saved on this device in the account's folder (`AccountData`: my-museum.json and
+/// The visitor's own museum: the profile photo, their Top 5 artworks, every artwork they've
+/// favorited and the wall color. Saved on this device in the account's folder (`AccountData`: my-museum.json and
 /// profile-photo.jpg) and on the account's profile, which `MuseumSync` keeps up to date.
 @MainActor @Observable
 final class MyMuseum {
@@ -77,6 +77,8 @@ final class MyMuseum {
     /// Always `topFiveCount` slots, in order; nil is an empty slot.
     private(set) var topFive: [SavedArtwork?] = Array(repeating: nil, count: MyMuseum.topFiveCount)
     private(set) var profilePhoto: UIImage?
+    /// The color the whole Artroom hangs on, for you and everyone who visits.
+    private(set) var wallColor: RoomWall = .galleryWhite
 
     @ObservationIgnored private let fileURL: URL
     @ObservationIgnored private let photoURL: URL
@@ -97,6 +99,8 @@ final class MyMuseum {
     @ObservationIgnored private(set) var photoPath: String?
     /// The photo changed since it was last sent to the account.
     @ObservationIgnored private(set) var photoNeedsUpload = false
+    /// The wall color changed since it was last sent to the account.
+    @ObservationIgnored private(set) var wallColorNeedsUpload = false
     /// Called after every change the visitor makes.
     @ObservationIgnored var onChange: (() -> Void)?
 
@@ -108,6 +112,9 @@ final class MyMuseum {
         var needsUpload: Bool?
         var photoPath: String?
         var photoNeedsUpload: Bool?
+        // Absent in files saved before wall colors; a name this version doesn't know reads as Gallery White.
+        var wallColor: String?
+        var wallColorNeedsUpload: Bool?
     }
 
     init(directory: URL) {
@@ -119,6 +126,8 @@ final class MyMuseum {
             topFive = Self.slots(saved.topFive)
         }
         profilePhoto = UIImage(contentsOfFile: photoURL.path(percentEncoded: false))
+        wallColor = saved?.wallColor.flatMap(RoomWall.init(rawValue:)) ?? .galleryWhite
+        wallColorNeedsUpload = saved?.wallColorNeedsUpload ?? false
         hasSynced = saved?.hasSynced ?? false
         if hasSynced {
             needsUpload = saved?.needsUpload ?? false
@@ -174,6 +183,16 @@ final class MyMuseum {
         guard topFive.indices.contains(slot) else { return }
         topFive[slot] = nil
         changed()
+    }
+
+    // MARK: Wall color
+
+    func setWallColor(_ wall: RoomWall) {
+        guard wall != wallColor else { return }
+        wallColor = wall
+        wallColorNeedsUpload = true
+        save()
+        onChange?()
     }
 
     // MARK: Profile photo
@@ -327,6 +346,20 @@ final class MyMuseum {
         save()
     }
 
+    /// The account's wall color (nil: the profile has none yet). Ignored while one picked here is
+    /// still to be sent.
+    func adoptAccountWallColor(_ name: String?) {
+        guard !wallColorNeedsUpload, let name else { return }
+        wallColor = RoomWall(rawValue: name) ?? .galleryWhite
+        save()
+    }
+
+    /// The wall color picked here is on the account.
+    func didUploadWallColor(_ wall: RoomWall) {
+        if wall == wallColor { wallColorNeedsUpload = false }
+        save()
+    }
+
     /// A photo from before accounts gives way to the one already on the account.
     func discardPhotoUpload() {
         photoNeedsUpload = false
@@ -360,7 +393,8 @@ final class MyMuseum {
         do {
             try FileManager.default.createDirectory(at: fileURL.deletingLastPathComponent(), withIntermediateDirectories: true)
             let saved = Saved(favorites: favorites, topFive: topFive, hasSynced: hasSynced, needsUpload: needsUpload,
-                              photoPath: photoPath, photoNeedsUpload: photoNeedsUpload)
+                              photoPath: photoPath, photoNeedsUpload: photoNeedsUpload,
+                              wallColor: wallColor.rawValue, wallColorNeedsUpload: wallColorNeedsUpload)
             try JSONEncoder().encode(saved).write(to: fileURL, options: .atomic)
         } catch {
             print("Couldn't save My Museum: \(error)")

@@ -63,7 +63,7 @@ struct TopFivePicker: View {
                     message("No results for \u{201C}\(query)\u{201D}", "Check the spelling or try another title or artist.")
                 }
             }
-            .roomWall(.galleryWhite)
+            .roomWall(myMuseum.wallColor)
             .navigationTitle("Top 5 · No. \(slot + 1)")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

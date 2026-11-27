@@ -22,6 +22,10 @@ create table public.profiles (
     recent jsonb not null default '[]'::jsonb,
     -- Works collected (identified at the museum where each hangs): [{artwork, date}], newest first.
     collection jsonb not null default '[]'::jsonb,
+    -- The Artroom's wall color, as the app names it (RoomWall); everyone who visits sees it.
+    wall_color text not null default 'galleryWhite'
+        constraint wall_color_name check (wall_color in
+            ('galleryWhite', 'plaster', 'afterHours', 'salonRed', 'cabinetGreen', 'prussian')),
     created_at timestamptz not null default now(),
     updated_at timestamptz not null default now(),
     -- The app writes these as it likes, so keep them arrays of a sane size (1 MB holds
@@ -50,7 +54,7 @@ create policy "People change only their own profile"
 -- Supabase projects don't grant table access to `authenticated` by default.
 revoke all on public.profiles from anon, authenticated;
 grant select on public.profiles to authenticated;
-grant update (photo_path, top_five, favorites, recent, collection) on public.profiles to authenticated;
+grant update (photo_path, top_five, favorites, recent, collection, wall_color) on public.profiles to authenticated;
 
 create function public.touch_updated_at() returns trigger
 language plpgsql set search_path = '' as $$

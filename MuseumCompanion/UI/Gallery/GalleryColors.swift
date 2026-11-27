@@ -91,6 +91,18 @@ enum RoomWall: String, CaseIterable, Codable, Identifiable, Sendable {
         }
     }
 
+    /// The line under its name in the Wall Color sheet.
+    var note: String {
+        switch self {
+        case .galleryWhite: "Charcoal in dark mode"
+        case .plaster: "Kind to older works"
+        case .afterHours: "Stays dark all day"
+        case .salonRed: "The picture-gallery red"
+        case .cabinetGreen: "Quiet behind small works"
+        case .prussian: "Cool behind warm color"
+        }
+    }
+
     /// Gallery White follows the device; every other wall looks the same day and night, so the
     /// system's own controls on it (glass buttons, switches, the keyboard) take its light or dark.
     var fixedColorScheme: ColorScheme? {
@@ -195,11 +207,66 @@ private struct RoomWallModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         // The environment goes on last, so the wall painted behind the content takes it too.
+        let scheme = wall.fixedColorScheme ?? systemColorScheme ?? colorScheme
         content
             .foregroundStyle(.ink)
             .wallBackground()
+            // The navigation bar's glass buttons follow a wall that's always light or dark.
+            .background { BarStyle(scheme: wall.fixedColorScheme) }
             .environment(\.roomWall, wall)
-            .environment(\.colorScheme, wall.fixedColorScheme ?? systemColorScheme ?? colorScheme)
+            .environment(\.colorScheme, scheme)
+    }
+}
+
+/// Sets the navigation bar light or dark for the screen showing (unspecified: the device's), so its
+/// title and glass buttons match the wall. SwiftUI's `toolbarColorScheme` would do it by replacing the
+/// bars' appearance, and with it their Newsreader titles and labels. The status bar and the glass tab
+/// bar are iOS's own: they follow a room's wall where its works reach under them, and can stay light
+/// on a short page (an open issue in docs/design/HANDOFF.md).
+private struct BarStyle: UIViewControllerRepresentable {
+    let scheme: ColorScheme?
+
+    func makeUIViewController(context: Context) -> Controller { Controller() }
+
+    func updateUIViewController(_ controller: Controller, context: Context) {
+        controller.style = switch scheme {
+        case .light: .light
+        case .dark: .dark
+        default: .unspecified
+        }
+        // Only the screen showing: other tabs and screens under a push update too, and the bars are shared.
+        if controller.isShowing { controller.apply() }
+    }
+
+    final class Controller: UIViewController {
+        var style: UIUserInterfaceStyle = .unspecified
+
+        override func viewWillAppear(_ animated: Bool) {
+            super.viewWillAppear(animated)
+            apply()
+        }
+
+        // Again once it's in: a push settles the bar as it lands.
+        override func viewDidAppear(_ animated: Bool) {
+            super.viewDidAppear(animated)
+            apply()
+        }
+
+        func apply() {
+            navigationController?.navigationBar.overrideUserInterfaceStyle = style
+        }
+
+        /// On screen: in the selected tab, at the top of its navigation stack.
+        var isShowing: Bool {
+            guard viewIfLoaded?.window != nil else { return false }
+            if let top = navigationController?.topViewController, !isInside(top) { return false }
+            if let selected = tabBarController?.selectedViewController, !isInside(selected) { return false }
+            return true
+        }
+
+        private func isInside(_ ancestor: UIViewController) -> Bool {
+            sequence(first: self as UIViewController, next: \.parent).contains { $0 === ancestor }
+        }
     }
 }
 

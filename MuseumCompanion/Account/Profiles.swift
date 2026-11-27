@@ -33,6 +33,8 @@ struct PublicProfile: Decodable, Hashable, Sendable {
     /// Works collected (identified at the museum where each hangs), newest first, with the day each
     /// was collected. Empty until the account's profile has the column (supabase/updates).
     let collection: [SeenArtwork]
+    /// The color their Artroom hangs on. Gallery White until the profile has the column.
+    let wallColor: RoomWall
 
     var summary: PersonSummary { PersonSummary(id: id, username: username, photoPath: photoPath) }
 
@@ -40,6 +42,7 @@ struct PublicProfile: Decodable, Hashable, Sendable {
         case id, username, favorites, recent, collection
         case photoPath = "photo_path"
         case topFive = "top_five"
+        case wallColor = "wall_color"
     }
 
     init(from decoder: any Decoder) throws {
@@ -51,6 +54,8 @@ struct PublicProfile: Decodable, Hashable, Sendable {
         favorites = try container.decodeIfPresent([Favorite].self, forKey: .favorites) ?? []
         recent = try container.decodeIfPresent([SeenArtwork].self, forKey: .recent) ?? []
         collection = (try? container.decodeIfPresent([SeenArtwork].self, forKey: .collection)) ?? []
+        wallColor = (try? container.decodeIfPresent(String.self, forKey: .wallColor)).flatMap { $0 }
+            .flatMap(RoomWall.init(rawValue:)) ?? .galleryWhite
     }
 }
 

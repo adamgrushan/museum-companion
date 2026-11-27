@@ -121,6 +121,10 @@ enum GalleryAppearance {
         for layout in [tabBar.stackedLayoutAppearance, tabBar.inlineLayoutAppearance, tabBar.compactInlineLayoutAppearance] {
             layout.normal.titleTextAttributes[.font] = tabFont
             layout.selected.titleTextAttributes[.font] = tabFont
+            // Ink resolved against the bar itself, which a dark room's wall sets dark; SwiftUI's
+            // own tint is resolved once, for the device.
+            layout.selected.titleTextAttributes[.foregroundColor] = UIColor.galleryInk
+            layout.selected.iconColor = .galleryInk
         }
         UITabBar.appearance().standardAppearance = tabBar
         UITabBar.appearance().scrollEdgeAppearance = tabBar

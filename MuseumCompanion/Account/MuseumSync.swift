@@ -143,6 +143,8 @@ final class MuseumSync {
             .execute()
             .value
         guard !Task.isCancelled else { return }
+        await fetchWallColor()
+        guard !Task.isCancelled else { return }
         let wasSynced = myMuseum.hasSynced
         myMuseum.adoptAccountCopy(topFive: row.topFive ?? [], favorites: row.favorites ?? [])
         accountRecent = row.recent ?? []
@@ -159,6 +161,22 @@ final class MuseumSync {
             }
             guard !Task.isCancelled else { return }
             myMuseum.adoptAccountPhoto(jpeg, path: row.photoPath)
+        }
+    }
+
+    /// Fetches the wall color on its own: a profile without the column (until
+    /// supabase/updates/2026-11-26-wall-color.sql runs) keeps the color picked here.
+    private func fetchWallColor() async {
+        struct WallRow: Decodable {
+            let wallColor: String?
+            enum CodingKeys: String, CodingKey { case wallColor = "wall_color" }
+        }
+        do {
+            let row: WallRow = try await client.from("profiles").select("wall_color")
+                .eq("id", value: user.id).single().execute().value
+            myMuseum.adoptAccountWallColor(row.wallColor)
+        } catch {
+            if !Task.isCancelled { print("Couldn't fetch the wall color from the account: \(error)") }
         }
     }
 
@@ -204,6 +222,7 @@ final class MuseumSync {
                 try await uploadPhoto()
             }
             await uploadCollection()
+            await uploadWallColor()
             var update = Update()
             let revision = myMuseum.revision
             if myMuseum.needsUpload {
@@ -237,6 +256,23 @@ final class MuseumSync {
             accountCollection = collection
         } catch {
             if !Task.isCancelled { print("Couldn't send the Collection to the account: \(error)") }
+        }
+    }
+
+    /// Sends the wall color on its own, like the Collection.
+    private func uploadWallColor() async {
+        guard myMuseum.wallColorNeedsUpload else { return }
+        let wall = myMuseum.wallColor
+        struct WallUpdate: Encodable {
+            let wallColor: String
+            enum CodingKeys: String, CodingKey { case wallColor = "wall_color" }
+        }
+        do {
+            try await client.from("profiles").update(WallUpdate(wallColor: wall.rawValue))
+                .eq("id", value: user.id).execute()
+            myMuseum.didUploadWallColor(wall)
+        } catch {
+            if !Task.isCancelled { print("Couldn't send the wall color to the account: \(error)") }
         }
     }
 

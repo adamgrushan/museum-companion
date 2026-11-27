@@ -28,6 +28,12 @@ struct MyMuseumView: View {
     @State private var pickedPhoto: PhotosPickerItem?
     @State private var showsSettings = false
     @State private var showsHistory = false
+    @State private var showsWallColor = false
+    /// The wall being tried in the Wall Color sheet, painted behind it until Done or Close.
+    @State private var wallChoice: RoomWall?
+
+    /// The room's wall: yours, or the one being tried.
+    private var wall: RoomWall { wallChoice ?? myMuseum.wallColor }
 
     var body: some View {
         NavigationStack {
@@ -44,9 +50,13 @@ struct MyMuseumView: View {
                     topFive
                     collection
                     liked
-                    visitsRow
-                        .padding(.horizontal, 24)
-                        .padding(.top, 36)
+                    VStack(spacing: 0) {
+                        visitsRow
+                        wallColorRow
+                    }
+                    .overlay(alignment: .top) { Rectangle().fill(.hairline).frame(height: 1) }
+                    .padding(.horizontal, 24)
+                    .padding(.top, 36)
                 }
                 .padding(.bottom, 32)
             }
@@ -73,18 +83,27 @@ struct MyMuseumView: View {
                                                     uniquingKeysWith: { first, _ in first }),
                               emptyTitle: "Nothing collected yet",
                               emptyMessage: "Identify a work at the museum where it hangs, and it joins your Collection.",
-                              route: { MyMuseumRoute.artwork($0) }, scaleTitle: "Collection")
-                        .navigationTitle("Collection")
-                        .navigationBarTitleDisplayMode(.inline)
+                              route: { MyMuseumRoute.artwork($0) }, wall: myMuseum.wallColor, scaleTitle: "Collection")
                 }
             }
-            .roomWall(.galleryWhite)
+            .roomWall(wall)
         }
         .sheet(isPresented: $showsSettings) {
             SettingsView(model: model)
         }
         .sheet(isPresented: $showsHistory) {
             HistoryView(history: history, catalog: catalog, myMuseum: myMuseum)
+        }
+        .sheet(isPresented: $showsWallColor, onDismiss: {
+            withAnimation(.easeInOut(duration: 0.25)) { wallChoice = nil }
+        }) {
+            WallColorSheet(choice: Binding(get: { wall }, set: { wallChoice = $0 }), sample: wallSample, catalog: catalog) {
+                myMuseum.setWallColor(wall)
+                showsWallColor = false
+            } onClose: {
+                showsWallColor = false
+            }
+            .presentationDetents([.fraction(0.82)])
         }
         .sheet(item: $choosingSlot) { slot in
             TopFivePicker(slot: slot.index, myMuseum: myMuseum, history: history, catalog: catalog)
@@ -273,8 +292,42 @@ struct MyMuseumView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .overlay(alignment: .top) { Rectangle().fill(.hairline).frame(height: 1) }
         .overlay(alignment: .bottom) { Rectangle().fill(.hairline).frame(height: 1) }
+    }
+
+    // MARK: Wall color
+
+    /// "Wall color … Gallery White": opens the Wall Color sheet.
+    private var wallColorRow: some View {
+        Button { showsWallColor = true } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "circle.lefthalf.filled")
+                    .font(.system(size: 17))
+                    .frame(width: 22)
+                Text("Wall color")
+                    .font(.galleryBody)
+                Spacer()
+                Text(wall.name)
+                    .font(.newsreader(15, relativeTo: .subheadline))
+                    .foregroundStyle(.graphite)
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(.graphite)
+            }
+            .padding(.vertical, 10)
+            .frame(minHeight: 56)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .overlay(alignment: .bottom) { Rectangle().fill(.hairline).frame(height: 1) }
+    }
+
+    /// The work hung on the Wall Color sheet's sample walls: your No. 1, else your newest collected
+    /// or liked work.
+    private var wallSample: SavedArtwork? {
+        myMuseum.topFive.compactMap { $0 }.first
+            ?? history.collection(in: catalog).first?.artwork
+            ?? myMuseum.favorites.first?.artwork
     }
 
     /// "Last at the Rijksmuseum, Saturday" (the day, never the time).
