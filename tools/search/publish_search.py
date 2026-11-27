@@ -40,7 +40,8 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import r2  # noqa: E402
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# The checkout whose build/ holds the index (ARTROOM_ROOT: another checkout's, from a git worktree).
+ROOT = os.environ.get("ARTROOM_ROOT") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DEFAULT_OUT = os.path.join(ROOT, "build", "cloud")
 IMAGES_FILE, IMAGES_STATE, SEARCH_STATE = "images.json", ".uploaded-images.json", ".uploaded-search.json"
 BUCKET = "museum-companion-data"

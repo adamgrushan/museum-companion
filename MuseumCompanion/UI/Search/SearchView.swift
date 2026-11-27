@@ -32,7 +32,7 @@ struct SearchView: View {
                 if MuseumListSearch(text).isEmpty {
                     BrowseView(search: search, isScale: isScale)
                 } else {
-                    SearchResultsView(query: text, search: search, library: library, account: account, isScale: isScale)
+                    SearchResultsView(query: text, search: search, library: library, account: account, isScale: $isScale)
                 }
             }
             .roomWall(.galleryWhite)
@@ -268,8 +268,9 @@ private struct SearchResultsView: View {
     let search: CloudSearch
     let library: MuseumLibrary
     let account: Account
-    /// Scale: the artworks on one wall at true scale, the visitor walking along.
-    var isScale = false
+    /// Scale: the artworks on one wall at true scale, the visitor walking along. Its switch is also on
+    /// the Artworks heading, as iOS hides the bar while the search field is active.
+    @Binding var isScale: Bool
 
     @State private var cache = MuseumListCache()
     @State private var results: SearchResults?
@@ -293,7 +294,13 @@ private struct SearchResultsView: View {
                         .scrollDisabled(true)
                 } else if let results {
                     if !results.artworks.isEmpty {
-                        heading("Artworks")
+                        HStack(alignment: .firstTextBaseline) {
+                            Text("Artworks").eyebrow()
+                            Spacer(minLength: 16)
+                            ScaleSwitch(isScale: $isScale)
+                        }
+                        .padding(.horizontal, 24)
+                        .padding(.top, 32)
                         if isScale {
                             scaleWall(results.artworks)
                         } else {
