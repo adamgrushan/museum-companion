@@ -116,6 +116,8 @@ final class Account {
         try Self.requireConfigured()
         let response = try await client.auth.signUp(email: email, password: password,
                                                      data: ["username": .string(username)])
+        // A new account: after the location step, the gesture steps show once (RootView).
+        UserDefaults.standard.set(true, forKey: AppSettings.gestureStepsPendingKey)
         switch response {
         case .session: return .signedIn
         case .user: return .needsCode

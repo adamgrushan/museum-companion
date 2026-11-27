@@ -64,6 +64,8 @@ Everything is in `MuseumCompanion/UI/Gallery/`. To see it all, launch a debug bu
   - **Not checked:** another person's room in color (needs the SQL and two accounts).
   - **Open:** on a dark wall, the full Collection and Liked pages keep a light glass tab bar and a dark status bar when their works don't reach under the bars; iOS takes both from the scrolled content there. The room itself is right.
 - **Play Narration Automatically:** built, off by default (Settings, under Open Camera Automatically). Off, an identified work's narration arrives as text and Play reads it, from the start and on through what's still being written; on, it's read as soon as the work is identified, as before. Stop now stops only the voice; the text keeps arriving (it used to stop there too).
+- **Onboarding gesture steps:** built (`UI/Account/GestureStepsView.swift`). After signing up, past the location step: Step closer (tap), See its true size (press and hold) and Zoom in (pinch), each on *The Milkmaid* (bundled, the Rijksmuseum's public-domain image, `Resources/Onboarding/milkmaid.jpg`) with the prototype's looping demo, which fades out once you try. Tap opens the real viewer and press and hold the real View at scale; the pinch zooms around your fingers and springs back. Skip (first step) and Start (last) open Identify. Shown once per sign-up on that iPhone (a flag set by `Account.signUp`); signing in never shows them. With Reduce Motion, the demos hold still. Debug: `-GalleryScreen onboarding`.
+  - **Not checked:** a real sign-up (it needs a new account), Reduce Motion, and smaller iPhones (the stage is 390 points wide and is clipped at the screen's edges).
 
 ## Open
 - How Top 5 View at scale shows there are more works to the right.

@@ -8,7 +8,7 @@ import UIKit
 /// - `-GalleryScreen <name>`: one screen with sample data, in the app's tab bar. Names:
 ///   `identify-result`, `saved`, `search`, `museum` (the Orangerie's page; download it first),
 ///   `activity` (likes and collects of the downloaded museums' works), `scale` (a View at scale wall
-///   of the downloaded museums' first five works with sizes).
+///   of the downloaded museums' first five works with sizes), `onboarding` (the gesture steps).
 enum GalleryDebug {
     static var skipsSignIn: Bool { UserDefaults.standard.bool(forKey: "GallerySkipSignIn") }
     /// Sample Activity: collects and likes by three people, from the downloaded museums' works.
@@ -45,7 +45,11 @@ struct GallerySampleScreen: View {
     let name: String
 
     var body: some View {
-        sampleTabs
+        if name == "onboarding" {
+            GestureStepsView {}
+        } else {
+            sampleTabs
+        }
     }
 
     private var sampleTabs: some View {

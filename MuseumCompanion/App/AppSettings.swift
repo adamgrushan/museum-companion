@@ -23,6 +23,10 @@ enum AppSettings {
         UserDefaults.standard.object(forKey: collectsAtMuseumsKey) as? Bool ?? true
     }
 
+    /// The gesture steps (Step closer, See its true size, Zoom in) are still to show: set by signing
+    /// up on this iPhone, cleared once they're done or skipped.
+    static let gestureStepsPendingKey = "gestureStepsPending"
+
     /// The location step ("Collect what you see in person") has been shown on this iPhone.
     static let locationStepShownKey = "locationStepShown"
 

@@ -16,6 +16,8 @@ struct RootView: View {
     @State private var tab: AppTab = .identify
     /// "Collect what you see in person" has been shown on this iPhone (after signing up or in).
     @AppStorage(AppSettings.locationStepShownKey) private var locationStepShown = false
+    /// The gesture steps are still to show, after signing up on this iPhone.
+    @AppStorage(AppSettings.gestureStepsPendingKey) private var gestureStepsPending = false
     @Environment(\.scenePhase) private var scenePhase
     /// The app went to the background since it was last active: becoming active again is
     /// "opening the app" (pulling down Notification Center isn't).
@@ -53,10 +55,16 @@ struct RootView: View {
         }
     }
 
-    /// The location step once, on an iPhone where iOS hasn't asked yet; then the tabs.
+    /// The location step once, on an iPhone where iOS hasn't asked yet; after signing up, the
+    /// gesture steps; then the tabs, on Identify.
     @ViewBuilder private var signedIn: some View {
         if !locationStepShown, model.locator.access == .notAsked {
             LocationStepView(locator: model.locator) { locationStepShown = true }
+        } else if gestureStepsPending {
+            GestureStepsView {
+                tab = .identify
+                gestureStepsPending = false
+            }
         } else {
             tabs
         }
