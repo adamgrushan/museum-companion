@@ -107,7 +107,9 @@ CREATE TABLE artworks (
     artist_rank INTEGER,              -- artists.rank, null when none
     museum_id TEXT NOT NULL,
     year INTEGER,                     -- year made, when known
-    image TEXT NOT NULL               -- "<museum-id>/<hash>"
+    image TEXT NOT NULL,              -- "<museum-id>/<hash>"
+    height_cm REAL,                   -- its size, when known ("Sizes"); null in indexes before 2026-11-27
+    width_cm REAL
 );
 CREATE UNIQUE INDEX artworks_id ON artworks (id);
 CREATE VIRTUAL TABLE artworks_fts USING fts5(
@@ -223,6 +225,15 @@ of the year: the page then shows the artist and no date. The packs themselves ke
 downloaded museums' pages, History and narration can still use it.
 
 About 79% of works get a year.
+
+### Sizes
+
+A work's height and width in centimeters, for View at scale: its corrected size in the bucket's
+`v1/sizes.json` (tools/sizes) when it has one, otherwise read from its `details` the way the app reads
+them (`TombstoneLabel.readDetails`, mirrored by `tools/sizes/build_corrections.py`'s `read_size`,
+including its rule that a side over 20 m is millimeters). Null when neither gives one, or when the
+size can't be right: under 1 cm a side, over 150 m, or thinner than 1:150 (a garbled line). The app reads
+the columns only when the index has them, so an index built before them still works, without sizes.
 
 ### Popularity
 

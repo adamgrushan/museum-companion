@@ -137,6 +137,7 @@ struct ScaleSwitch: View {
             option("Proportions", isOn: !isScale) { isScale = false }
             option("Scale", isOn: isScale) { isScale = true }
         }
+        .fixedSize()
     }
 
     private func option(_ title: String, isOn: Bool, choose: @escaping () -> Void) -> some View {

@@ -23,18 +23,29 @@ struct SearchView: View {
     let history: IdentificationHistory
 
     @State private var text = ""
+    /// Proportions / Scale, across from the title on every Search screen.
+    @State private var isScale = false
 
     var body: some View {
         NavigationStack {
             Group {
                 if MuseumListSearch(text).isEmpty {
-                    BrowseView(search: search)
+                    BrowseView(search: search, isScale: isScale)
                 } else {
-                    SearchResultsView(query: text, search: search, library: library, account: account)
+                    SearchResultsView(query: text, search: search, library: library, account: account, isScale: isScale)
                 }
             }
             .roomWall(.galleryWhite)
             .navigationTitle("Search")
+            .toolbar {
+                // The switch at the top right, without glass; it stays while you search. (iOS doesn't
+                // pass touches to a view in the large title's own row.)
+                ToolbarItem(placement: .topBarTrailing) {
+                    ScaleSwitch(isScale: $isScale)
+                        .padding(.horizontal, 8)
+                }
+                .sharedBackgroundVisibility(.hidden)
+            }
             .searchable(text: $text, placement: .navigationBarDrawer(displayMode: .always),
                         prompt: "Artworks, artists, museums or people")
             .navigationDestination(for: SearchRoute.self) { route in
@@ -71,6 +82,11 @@ struct SearchView: View {
 /// highlights, each a short wall of works on a center line that scrolls sideways.
 private struct BrowseView: View {
     let search: CloudSearch
+    /// Scale: every artwork row at one true scale, the visitor at the start of the first.
+    var isScale = false
+
+    /// Browse rows' sizes, by artwork ID (browse.json has none), once looked up.
+    @State private var sizes: [String: TombstoneLabel.Size]?
 
     var body: some View {
         switch search.browse {
@@ -84,15 +100,63 @@ private struct BrowseView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .loaded(let rows):
             ScrollView {
+                if isScale {
+                    scaleRows(rows)
+                } else {
+                    LazyVStack(alignment: .leading, spacing: 32) {
+                        ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
+                            BrowseRowView(row: row, isFeatured: index == 0)
+                        }
+                    }
+                    .padding(.top, 16)
+                    .padding(.bottom, 32)
+                }
+            }
+            .refreshable { await search.reload() }
+            .task(id: isScale ? rows.map(\.id) : []) {
+                guard isScale else { return }
+                let ids = rows.flatMap { row -> [String] in
+                    if case .artworks(let works) = row.items { return works.map(\.id) }
+                    return []
+                }
+                sizes = await search.sizes(for: ids)
+            }
+        }
+    }
+
+    /// Every artwork row at one scale for the whole screen; works whose size isn't known stay off.
+    @ViewBuilder
+    private func scaleRows(_ rows: [BrowseRow]) -> some View {
+        if let sizes {
+            Group {
+                let walls = rows.map { row -> [ScaleRow.Item] in
+                    guard case .artworks(let works) = row.items else { return [] }
+                    return works.compactMap { work in sizes[work.id].map { ScaleRow.Item(work: work, size: $0) } }
+                }
+                let scale = Hanging.scale(for: walls.flatMap { $0.map(\.size) }, typical: true)
+                let first = walls.firstIndex { !$0.isEmpty }
                 LazyVStack(alignment: .leading, spacing: 32) {
                     ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
-                        BrowseRowView(row: row, isFeatured: index == 0)
+                        if case .artworks = row.items {
+                            if !walls[index].isEmpty {
+                                VStack(alignment: .leading, spacing: 16) {
+                                    Text(row.title).eyebrow()
+                                        .padding(.horizontal, 24)
+                                    ScaleRow(items: walls[index], scale: scale, visitorAtStart: index == first)
+                                }
+                            }
+                        } else {
+                            BrowseRowView(row: row, isFeatured: false)
+                        }
                     }
                 }
                 .padding(.top, 16)
                 .padding(.bottom, 32)
             }
-            .refreshable { await search.reload() }
+        } else {
+            LoadingMessage(text: "Measuring the wall…")
+                .frame(maxWidth: .infinity)
+                .padding(.top, 80)
         }
     }
 }
@@ -204,6 +268,8 @@ private struct SearchResultsView: View {
     let search: CloudSearch
     let library: MuseumLibrary
     let account: Account
+    /// Scale: the artworks on one wall at true scale, the visitor walking along.
+    var isScale = false
 
     @State private var cache = MuseumListCache()
     @State private var results: SearchResults?
@@ -228,9 +294,13 @@ private struct SearchResultsView: View {
                 } else if let results {
                     if !results.artworks.isEmpty {
                         heading("Artworks")
-                        ArtworkResultGrid(artworks: results.artworks)
-                            .padding(.horizontal, 24)
-                            .padding(.top, 16)
+                        if isScale {
+                            scaleWall(results.artworks)
+                        } else {
+                            ArtworkResultGrid(artworks: results.artworks)
+                                .padding(.horizontal, 24)
+                                .padding(.top, 16)
+                        }
                     }
                     if !results.artists.isEmpty {
                         heading("Artists")
@@ -312,6 +382,30 @@ private struct SearchResultsView: View {
 }
 
 extension SearchResultsView {
+    /// The results at true scale on one wall, fitted to the largest; those whose size isn't known
+    /// are listed below it.
+    @ViewBuilder
+    func scaleWall(_ artworks: [CloudArtworkSummary]) -> some View {
+        let sized = artworks.compactMap { work in work.size.map { ScaleRow.Item(work: work, size: $0) } }
+        let unsized = artworks.filter { $0.size == nil }
+        if !sized.isEmpty {
+            ScaleRow(items: sized, scale: Hanging.scale(for: sized.map(\.size)), walks: true)
+                .padding(.top, 16)
+        }
+        if !unsized.isEmpty {
+            if !sized.isEmpty {
+                Text("Size not known")
+                    .font(.detail)
+                    .foregroundStyle(.graphite)
+                    .padding(.horizontal, 24)
+                    .padding(.top, 24)
+            }
+            ArtworkResultGrid(artworks: unsized)
+                .padding(.horizontal, 24)
+                .padding(.top, 16)
+        }
+    }
+
     @ViewBuilder var peopleSection: some View {
         if let people, !people.isEmpty {
             heading("People")

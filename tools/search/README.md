@@ -76,6 +76,8 @@ Options:
   can be tested against it, but it's marked **partial** and `publish_search.py` refuses it.
 - `--offline`: cached lookups only, no network.
 - `--allow-incomplete`: write the build even if it's incomplete (see below); it's marked so.
+- `ARTROOM_ROOT=<checkout>` (environment): read `build/` and `data/` from another checkout, to run
+  these tools from a git worktree against the main checkout's packs and caches.
 - `--include-unpublished`: also index packs the catalog lists that aren't uploaded yet (to try
   a new museum locally); marked partial.
 - `--out DIR`: the local bucket copy, default `build/cloud`; `images.json` and `search.sqlite` go

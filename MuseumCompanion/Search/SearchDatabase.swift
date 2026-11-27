@@ -22,6 +22,8 @@ actor SearchDatabase {
     private let imageBase: URL
     /// Museum names by ID.
     private var museumNames: [String: String] = [:]
+    /// The index has works' sizes (built since 2026-11-27, docs/search.md "Sizes").
+    private let hasSizes: Bool
 
     static let artworkLimit = 30
     static let artistLimit = 5
@@ -41,6 +43,8 @@ actor SearchDatabase {
             (row.text(0) ?? "", row.text(1) ?? "")
         }
         museumNames = Dictionary(names, uniquingKeysWith: { first, _ in first })
+        hasSizes = try Self.rows(connection, "SELECT name FROM pragma_table_info('artworks')") { $0.text(0) }
+            .contains("height_cm")
     }
 
     deinit {
@@ -57,7 +61,7 @@ actor SearchDatabase {
             """, bind: [.text(match), .int(Self.artistLimit)], map: Self.artistSummary)
         let artworks = try Self.rows(connection, """
             WITH hits AS (SELECT rowid FROM artworks_fts WHERE artworks_fts MATCH ?1 ORDER BY rowid LIMIT ?2)
-            \(Self.artworkSelect) FROM hits JOIN artworks w ON w.rank = hits.rowid
+            \(artworkSelect) FROM hits JOIN artworks w ON w.rank = hits.rowid
             LEFT JOIN artists a ON a.rank = w.artist_rank ORDER BY w.rank
             """, bind: [.text(match), .int(Self.artworkLimit)], map: artworkSummary)
         return SearchResults(artists: artists, artworks: artworks)
@@ -85,7 +89,7 @@ actor SearchDatabase {
     /// rank order, so the scan stops at the limit (a few milliseconds even for the least-known museum).
     func highlights(ofMuseum museumID: String, limit: Int) throws -> [CloudArtworkSummary] {
         try Self.rows(connection, """
-            \(Self.artworkSelect) FROM artworks w LEFT JOIN artists a ON a.rank = w.artist_rank
+            \(artworkSelect) FROM artworks w LEFT JOIN artists a ON a.rank = w.artist_rank
             WHERE w.museum_id = ?1 ORDER BY w.rank LIMIT ?2
             """, bind: [.text(museumID), .int(limit)], map: artworkSummary)
     }
@@ -95,10 +99,10 @@ actor SearchDatabase {
         guard !ranks.isEmpty else { return [] }
         let placeholders = ranks.indices.map { "?\($0 + 1)" }.joined(separator: ",")
         let found = try Self.rows(connection, """
-            \(Self.artworkSelect), w.rank FROM artworks w LEFT JOIN artists a ON a.rank = w.artist_rank
+            \(artworkSelect), w.rank FROM artworks w LEFT JOIN artists a ON a.rank = w.artist_rank
             WHERE w.rank IN (\(placeholders))
             """, bind: ranks.map { .int($0) }) { row in
-            (rank: row.int(7) ?? 0, artwork: artworkSummary(row))
+            (rank: row.int(9) ?? 0, artwork: artworkSummary(row))
         }
         let byRank = Dictionary(found.map { ($0.rank, $0.artwork) }, uniquingKeysWith: { first, _ in first })
         return ranks.compactMap { byRank[$0] }
@@ -106,15 +110,38 @@ actor SearchDatabase {
 
     // MARK: Rows
 
-    /// The columns `artworkSummary` reads, in order (artworks `w`, artists `a`).
-    private static let artworkSelect = "SELECT w.id, w.title, w.artist, a.id, w.museum_id, w.year, w.image"
+    /// The columns `artworkSummary` reads, in order (artworks `w`, artists `a`): nine, the last two
+    /// the size (nulls from an index without sizes).
+    private var artworkSelect: String {
+        "SELECT w.id, w.title, w.artist, a.id, w.museum_id, w.year, w.image, "
+            + (hasSizes ? "w.height_cm, w.width_cm" : "NULL, NULL")
+    }
+
+    /// Sizes by artwork ID, for works listed outside the index (browse rows).
+    func sizes(for ids: [String]) throws -> [String: TombstoneLabel.Size] {
+        guard hasSizes, !ids.isEmpty else { return [:] }
+        let placeholders = ids.indices.map { "?\($0 + 1)" }.joined(separator: ",")
+        let found = try Self.rows(connection, """
+            SELECT id, height_cm, width_cm FROM artworks WHERE id IN (\(placeholders)) AND height_cm > 0 AND width_cm > 0
+            """, bind: ids.map { .text($0) }) { row -> (String, TombstoneLabel.Size)? in
+            guard let id = row.text(0), let height = row.double(1), let width = row.double(2) else { return nil }
+            return (id, TombstoneLabel.Size(heightCM: height, widthCM: width))
+        }
+        return Dictionary(found.compactMap { $0 }, uniquingKeysWith: { first, _ in first })
+    }
 
     private func artworkSummary(_ row: Row) -> CloudArtworkSummary {
         let museumID = row.text(4) ?? ""
         let image = row.text(6) ?? ""
-        return CloudArtworkSummary(id: row.text(0) ?? "", title: row.text(1) ?? "", artist: row.text(2), artistID: row.text(3),
+        let id = row.text(0) ?? ""
+        var size: TombstoneLabel.Size?
+        if let height = row.double(7), let width = row.double(8), height > 0, width > 0 {
+            size = TombstoneLabel.Size(heightCM: height, widthCM: width)
+        }
+        return CloudArtworkSummary(id: id, title: row.text(1) ?? "", artist: row.text(2), artistID: row.text(3),
                                    museumID: museumID, museumName: museumNames[museumID] ?? museumID, year: row.int(5),
-                                   imageURL: imageBase.appending(path: image + ".jpg"))
+                                   imageURL: imageBase.appending(path: image + ".jpg"),
+                                   size: SizeCorrections.size(for: id) ?? size)
     }
 
     private static func artistSummary(_ row: Row) -> CloudArtistSummary {
@@ -148,6 +175,11 @@ actor SearchDatabase {
         func text(_ column: Int32) -> String? {
             guard sqlite3_column_type(statement, column) != SQLITE_NULL, let text = sqlite3_column_text(statement, column) else { return nil }
             return String(cString: text)
+        }
+
+        func double(_ column: Int32) -> Double? {
+            guard sqlite3_column_type(statement, column) != SQLITE_NULL else { return nil }
+            return sqlite3_column_double(statement, column)
         }
 
         func int(_ column: Int32) -> Int? {

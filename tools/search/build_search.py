@@ -58,7 +58,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# The checkout whose build/ and data/ folders hold the packs and caches; ARTROOM_ROOT points a copy of
+# these tools elsewhere (a git worktree) at the main checkout's.
+ROOT = os.environ.get("ARTROOM_ROOT") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DEFAULT_OUT = os.path.join(ROOT, "build", "cloud")
 DEFAULT_CATALOG = os.path.join(DEFAULT_OUT, "v1", "catalog.json")
 PACKS = os.path.join(ROOT, "build", "packs")
@@ -138,7 +140,9 @@ CREATE TABLE artworks (
     artist_rank INTEGER,              -- artists.rank, null when none
     museum_id TEXT NOT NULL,
     year INTEGER,                     -- year made, when known
-    image TEXT NOT NULL               -- "<museum-id>/<hash>"
+    image TEXT NOT NULL,              -- "<museum-id>/<hash>"
+    height_cm REAL,                   -- its size, when known (View at scale)
+    width_cm REAL
 );
 CREATE UNIQUE INDEX artworks_id ON artworks (id);
 CREATE VIRTUAL TABLE artworks_fts USING fts5(
@@ -1281,7 +1285,7 @@ def portrait_credit(file_info):
 class Work:
     __slots__ = ("id", "museum_id", "title", "raw_artist", "artist_qid", "qid", "year", "year_span", "year_bare",
                  "medium", "on_view", "english", "image", "artist", "popularity", "rank", "movement", "sitelinks",
-                 "reach", "views", "article")
+                 "reach", "views", "article", "height_cm", "width_cm")
 
     def __init__(self, **fields):
         for name in self.__slots__:
@@ -1296,6 +1300,32 @@ class Artist:
         for name in self.__slots__:
             setattr(self, name, fields.get(name))
         self.works = []
+
+
+# MARK: - Sizes (docs/search.md "Sizes")
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "sizes"))
+from build_corrections import read_size  # noqa: E402  (the app's reader, TombstoneLabel.readDetails)
+
+# Corrected sizes by artwork ID (tools/sizes; the bucket's v1/sizes.json), read in main().
+SIZE_CORRECTIONS = {}
+
+
+def size_possible(size):
+    """Not a garbled line ("4e+07 cm × 106800 cm" reads as 0.7 × 10,680 cm): at least 1 cm a side, at
+    most 150 m, and no thinner than 1:150 (the longest handscrolls are about 1:50)."""
+    return min(size) >= 1 and max(size) <= 15000 and max(size) / min(size) <= 150
+
+
+def load_size_corrections(out):
+    path = os.path.join(out, "v1", "sizes.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            sizes = json.load(f).get("sizes") or {}
+    except (OSError, ValueError):
+        log(f"  warning: no size corrections at {relative(path)}; sizes come from the packs' details only")
+        return
+    SIZE_CORRECTIONS.update({key: tuple(value) for key, value in sizes.items() if len(value) == 2})
 
 
 # MARK: - Reading the packs
@@ -1531,6 +1561,10 @@ def read_packs(museums, out, cache, details_db, current_year, counts, dropped_ye
             creator_info = one_line(record.get("creatorInfo"), SHORT_LIMIT)
             details_text = paragraphs(record.get("details"), SHORT_LIMIT)
             year, year_span, life_years = year_made(record.get("creatorInfo"), current_year)
+            size = SIZE_CORRECTIONS.get(artwork_id) or read_size(record.get("details"))[1]
+            if size and not size_possible(size):
+                counts["sizes left out as impossible"] += 1
+                size = None
             if life_years:
                 dropped_years[museum_id] += 1
             work = Work(
@@ -1542,7 +1576,10 @@ def read_packs(museums, out, cache, details_db, current_year, counts, dropped_ye
                 year=year, year_span=year_span, year_bare=is_bare_year(record.get("creatorInfo"), year),
                 medium=medium_of(details_text),
                 on_view=on_view if isinstance(on_view, bool) else True,  # as the app reads packs
-                english=bool(writeup or gallery_text), image=image_key)
+                english=bool(writeup or gallery_text), image=image_key,
+                height_cm=round(size[0], 2) if size else None, width_cm=round(size[1], 2) if size else None)
+            if size:
+                counts["works with a size"] += 1
             works.append(work)
             details = {"creatorInfo": creator_info, "details": details_text,
                        "description": writeup or gallery_text, "url": web_url(record.get("url")),
@@ -1922,9 +1959,10 @@ def write_database(path, version, built_at, works, ordered_artists, museum_names
     used = sorted({w.museum_id for w in works})
     db.executemany("INSERT INTO museums (id, name) VALUES (?, ?)", [(m, museum_names[m]) for m in used])
     db.executemany(
-        "INSERT INTO artworks (rank, id, title, artist, artist_rank, museum_id, year, image) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        "INSERT INTO artworks (rank, id, title, artist, artist_rank, museum_id, year, image, height_cm, width_cm) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         ((w.rank, w.id, w.title, w.artist.name if w.artist else None, w.artist.rank if w.artist else None,
-          w.museum_id, w.year, w.image) for w in works))
+          w.museum_id, w.year, w.image, w.height_cm, w.width_cm) for w in works))
     rows = []
     for artist in ordered_artists:
         popular = ",".join(str(w.rank) for w in distinct_works(artist.works, 5))
@@ -2044,6 +2082,7 @@ def build(args):
     only = [m.strip() for m in args.museums.split(",") if m.strip()] if args.museums else None
     museums, partial = load_catalog(args.catalog, only, args.include_unpublished)
     museum_ranks = load_ranks(RANKS)
+    load_size_corrections(out)
     pageviews_path = os.path.abspath(args.pageviews) if args.pageviews else os.path.join(work_dir, "pageviews.json")
     pageviews = load_pageviews(pageviews_path)
     museum_names = {m["id"]: one_line(m.get("name"), NAME_LIMIT) or m["id"] for m in museums}

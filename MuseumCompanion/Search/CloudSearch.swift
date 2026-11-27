@@ -29,6 +29,9 @@ struct CloudArtworkSummary: Hashable, Identifiable, Sendable {
     /// The year it was made, when known.
     let year: Int?
     let imageURL: URL
+    /// Its size, for View at scale: from the index (built with sizes since 2026-11-27), else from
+    /// the size corrections. Browse rows get theirs with `CloudSearch.sizes(for:)`.
+    var size: TombstoneLabel.Size? = nil
 
     /// "Rembrandt van Rijn, 1642", "Rembrandt van Rijn", "1642" or nil.
     var byline: String? {
@@ -347,6 +350,16 @@ final class CloudSearch {
         guard let database else { throw CloudSearchError.notReady }
         guard let artist = try await database.artist(id: id) else { throw CloudSearchError.notFound }
         return artist
+    }
+
+    /// The sizes of these works (browse rows, whose file has none), by artwork ID: from the index
+    /// when it has them, else from the size corrections.
+    func sizes(for ids: [String]) async -> [String: TombstoneLabel.Size] {
+        var sizes = (try? await database?.sizes(for: ids)) ?? [:]
+        for id in ids where sizes[id] == nil {
+            sizes[id] = SizeCorrections.size(for: id)
+        }
+        return sizes
     }
 
     /// A museum's best-known works, for its page's highlights: none until the index is on this iPhone.
