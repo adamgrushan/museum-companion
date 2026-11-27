@@ -27,7 +27,7 @@ A museum can be in more than one group, so the counts add up to more than 1,000.
 
 ### Is what we pulled complete?
 
-**Update, 2026-11-26 about 13:45:** you chose to lift the caps. The 8 Wikidata museums and 39 of the 40 capped website museums are re-downloading with no cap (the counts below are from before). The Center for Creative Photography (983) is held by your choice: about 60,000 prints, a ~3.6 GB pack, ~38 GB of disk and ~2 days.
+**Update, 2026-11-26 about 13:45:** you chose to lift the caps. The 8 Wikidata museums and 39 of the 40 capped website museums are re-downloading with no cap (the counts below are from before). The Center for Creative Photography (983) is held by your choice: about 60,000 prints, a ~3.6 GB pack, ~38 GB of disk and ~2 days. **Paused, 2026-11-26 18:50 EST:** you paused the work. 31 of the 47 finished (87,635 → 175,952 works) and 16 stopped part-way; the details and how to resume are in tools/sources/STATUS.md.
 
 Judged only from what's recorded: each download's selection rule and the counts in the notes.
 
