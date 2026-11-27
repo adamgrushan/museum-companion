@@ -14,7 +14,8 @@ struct ScaleWork: Identifiable {
 /// beside a visitor 170 cm tall, on one scale for the whole view, fitted so the tallest and widest
 /// of them fit beside the visitor (a small work is fitted to the visitor, The Night Watch to
 /// itself). Works hang centered at eye level, 150 cm up. The full label of the work in front of you
-/// sits on the floor. Pinch to zoom (the visitor scales along); double-tap to go back.
+/// sits on the floor. Pinch to zoom in around your fingers (the visitor scales along), drag to look
+/// around, double-tap to go back (and walk the wall again).
 ///
 /// With several works (Top 5, Collection, Liked) it's a wall you swipe sideways, snapping to each
 /// work; the visitor walks to the gap beside it, behind the art, and the label changes to match.
@@ -28,10 +29,27 @@ struct ScaleView: View {
     let onClose: () -> Void
 
     @State private var current: String?
+    /// How far you've zoomed in, and where the zoomed scene's top left corner is on screen.
     @State private var zoom: CGFloat = 1
-    @GestureState private var pinch: CGFloat = 1
+    @State private var pan: CGSize = .zero
+    @GestureState private var pinch = Pinch()
+    @GestureState private var drag: CGSize = .zero
     @State private var hasSettled = false
     @Namespace private var walk
+
+    /// A pinch under way: how far, around the point between the fingers where it started.
+    private struct Pinch {
+        var magnification: CGFloat = 1
+        var focus: CGPoint = .zero
+    }
+
+    /// The scene's scale and where its top left corner is.
+    private struct Framing {
+        var scale: CGFloat
+        var offset: CGSize
+    }
+
+    private static let maxZoom: CGFloat = 8
 
     /// The visitor, in centimeters, and how far below the floor's edge the label starts.
     private static let visitorHeight: CGFloat = 170
@@ -45,34 +63,62 @@ struct ScaleView: View {
         GeometryReader { proxy in
             let screen = proxy.size
             let floorY = screen.height - Self.floorHeight
-            let scale = baseScale(screen: screen, floorY: floorY) * zoom * pinch
+            let scale = baseScale(screen: screen, floorY: floorY)
+            let shown = framing(in: screen, pinch: pinch, drag: drag)
             ZStack(alignment: .topLeading) {
                 Rectangle().fill(.wall)
                     .opacity(hasSettled ? 1 : 0)
-                floor(floorY: floorY, width: screen.width)
-                    .opacity(hasSettled ? 1 : 0)
-                if works.count == 1, let work = works.first {
-                    single(work, scale: scale, screen: screen, floorY: floorY)
-                } else {
-                    wall(scale: scale, screen: screen, floorY: floorY)
+                // The scene zooms as a whole, the visitor along with the art, around your fingers.
+                ZStack(alignment: .topLeading) {
+                    floor(floorY: floorY, width: screen.width)
+                        .opacity(hasSettled ? 1 : 0)
+                    if works.count == 1, let work = works.first {
+                        single(work, scale: scale, screen: screen, floorY: floorY)
+                    } else {
+                        wall(scale: scale, screen: screen, floorY: floorY)
+                    }
                 }
+                .frame(width: screen.width, height: screen.height, alignment: .topLeading)
+                .scaleEffect(shown.scale, anchor: .topLeading)
+                .offset(shown.offset)
+                // Zoomed in, you're looking at the art: the label steps aside until you go back.
                 label
                     .padding(.horizontal, 24)
                     .offset(y: floorY + 16)
-                    .opacity(hasSettled ? 1 : 0)
+                    .opacity(hasSettled && shown.scale < 1.02 ? 1 : 0)
+                    .animation(.easeOut(duration: 0.2), value: shown.scale < 1.02)
                 topBar
                     .padding(.top, proxy.safeAreaInsets.top + 8)
                     .opacity(hasSettled ? 1 : 0)
             }
+            .simultaneousGesture(
+                MagnifyGesture()
+                    .updating($pinch) { value, pinch, _ in
+                        pinch = Pinch(magnification: value.magnification, focus: value.startLocation)
+                    }
+                    .onEnded { value in
+                        let pinch = Pinch(magnification: value.magnification, focus: value.startLocation)
+                        settle(on: framing(in: screen, pinch: pinch, drag: .zero))
+                    }
+            )
+            // Zoomed in, drag to look around (a wall of works stays put until you go back).
+            .simultaneousGesture(
+                DragGesture(minimumDistance: 8)
+                    .updating($drag) { value, drag, _ in drag = value.translation }
+                    .onEnded { value in
+                        settle(on: framing(in: screen, pinch: Pinch(), drag: value.translation))
+                    },
+                including: zoom > 1 ? .all : .subviews
+            )
         }
         .ignoresSafeArea()
         .statusBarHidden()
-        .simultaneousGesture(
-            MagnifyGesture()
-                .updating($pinch) { value, pinch, _ in pinch = value.magnification }
-                .onEnded { value in zoom = min(max(zoom * value.magnification, 1), 8) }
-        )
-        .onTapGesture(count: 2) { withAnimation(.snappy) { zoom = 1 } }
+        .onTapGesture(count: 2) {
+            withAnimation(.snappy) {
+                zoom = 1
+                pan = .zero
+            }
+        }
         .onAppear {
             current = startID ?? works.first?.id
             withAnimation(.spring(duration: 0.6, bounce: 0.1)) { hasSettled = true }
@@ -91,6 +137,26 @@ struct ScaleView: View {
         let heightFit = (floorY - 120) / tallest
         let widthFit = (screen.width - 48 - 24 - 24) / (widest + Self.visitorWidth)
         return max(min(visitorFit, heightFit, widthFit), 0.05)
+    }
+
+    /// The zoom so far, with a pinch under way scaling around the point where it started and a drag
+    /// moving it, kept between 1× and 8× and so the scene always fills the screen.
+    private func framing(in screen: CGSize, pinch: Pinch, drag: CGSize) -> Framing {
+        let scale = min(max(zoom * pinch.magnification, 1), Self.maxZoom)
+        let pinched = scale / zoom
+        let x = (pan.width - pinch.focus.x) * pinched + pinch.focus.x + drag.width
+        let y = (pan.height - pinch.focus.y) * pinched + pinch.focus.y + drag.height
+        return Framing(scale: scale,
+                       offset: CGSize(width: min(max(x, screen.width * (1 - scale)), 0),
+                                      height: min(max(y, screen.height * (1 - scale)), 0)))
+    }
+
+    /// Keeps where a pinch or drag left the scene.
+    private func settle(on framing: Framing) {
+        withAnimation(.snappy(duration: 0.25)) {
+            zoom = framing.scale
+            pan = framing.offset
+        }
     }
 
     /// How high the work's bottom edge hangs, in centimeters: centered at eye level, never below 60 cm.
@@ -152,6 +218,7 @@ struct ScaleView: View {
             .scrollTargetLayout()
         }
         .scrollIndicators(.hidden)
+        .scrollDisabled(zoom > 1)
         .scrollTargetBehavior(.viewAligned)
         .scrollPosition(id: $current, anchor: .leading)
         .contentMargins(.leading, 48, for: .scrollContent)
@@ -205,7 +272,11 @@ struct ScaleView: View {
 
     /// Plays the arrival backwards, then closes.
     private func close() {
-        withAnimation(.spring(duration: 0.45, bounce: 0)) { hasSettled = false }
+        withAnimation(.spring(duration: 0.45, bounce: 0)) {
+            hasSettled = false
+            zoom = 1
+            pan = .zero
+        }
         Task {
             try? await Task.sleep(for: .milliseconds(450))
             onClose()
