@@ -12,7 +12,10 @@ struct MuseumDetailView: View {
 
     @State private var confirmsRemove = false
     @State private var isRemoving = false
+    /// Its best-known works, from Search's index (before and after it's downloaded).
+    @State private var highlights: [CloudArtworkSummary] = []
     @Environment(\.dismiss) private var dismiss
+    @Environment(CloudSearch.self) private var search: CloudSearch?
 
     var body: some View {
         Group {
@@ -24,6 +27,9 @@ struct MuseumDetailView: View {
             }
         }
         .navigationBarTitleDisplayMode(.inline)
+        .task(id: museumID) {
+            if let search { highlights = await search.highlights(ofMuseum: museumID) }
+        }
     }
 
     /// The catalog's entry when it lists the museum, otherwise the installed copy.
@@ -43,6 +49,9 @@ struct MuseumDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 header(museum)
+                if !highlights.isEmpty {
+                    highlightsWall
+                }
                 facts(museum)
                 actions(museum)
                 Text("Download before your visit. Identify and narration then work offline.")
@@ -79,6 +88,16 @@ struct MuseumDetailView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.top, 8)
+    }
+
+    /// The museum's highlights on one center line, a wall you scroll sideways; each opens its page.
+    private var highlightsWall: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("Highlights").eyebrow()
+            WorkStrip(works: highlights, caption: \.artist)
+                .padding(.horizontal, -24)
+        }
+        .padding(.top, 4)
     }
 
     // MARK: Actions

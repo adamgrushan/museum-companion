@@ -81,6 +81,15 @@ actor SearchDatabase {
                            popular: try artworks(ranks: artist.popular), recent: try artworks(ranks: artist.recent))
     }
 
+    /// A museum's best-known works, most popular first: its museum page's highlights. Rows are in
+    /// rank order, so the scan stops at the limit (a few milliseconds even for the least-known museum).
+    func highlights(ofMuseum museumID: String, limit: Int) throws -> [CloudArtworkSummary] {
+        try Self.rows(connection, """
+            \(Self.artworkSelect) FROM artworks w LEFT JOIN artists a ON a.rank = w.artist_rank
+            WHERE w.museum_id = ?1 ORDER BY w.rank LIMIT ?2
+            """, bind: [.text(museumID), .int(limit)], map: artworkSummary)
+    }
+
     /// Artworks by rank, in the order given.
     private func artworks(ranks: [Int]) throws -> [CloudArtworkSummary] {
         guard !ranks.isEmpty else { return [] }

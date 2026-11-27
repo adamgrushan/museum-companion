@@ -349,6 +349,13 @@ final class CloudSearch {
         return artist
     }
 
+    /// A museum's best-known works, for its page's highlights: none until the index is on this iPhone.
+    func highlights(ofMuseum museumID: String, limit: Int = 12) async -> [CloudArtworkSummary] {
+        if database == nil { await start() }
+        guard let database else { return [] }
+        return (try? await database.highlights(ofMuseum: museumID, limit: limit)) ?? []
+    }
+
     /// An artwork's longer texts, from its details file (fetched once, then cached by URLCache).
     /// Needs only index.json, not the downloaded index.
     func details(for artworkID: String) async throws -> CloudArtworkDetails? {
