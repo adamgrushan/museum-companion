@@ -4,7 +4,7 @@ import SwiftUI
 /// in a row by the same person on the same day are one sentence ("@maya liked *The Milkmaid* ★",
 /// "@jonas collected *The Night Watch* at the Rijksmuseum ●") with the works hung small under it.
 /// Each work opens with your own Like; each person, their Artroom. Following and Find People are in
-/// the menu on the title.
+/// the menu on the title. Scale, across from it, turns the feed into a View at scale wall.
 struct ActivityView: View {
     let following: Following
     let account: Account
@@ -19,13 +19,29 @@ struct ActivityView: View {
     @State private var failure: String?
     @State private var loadedAt: Date?
     @State private var showsFollowing = false
+    /// Proportions / Scale: the feed, or its works one by one at true scale beside the visitor.
+    @State private var isScale = false
+    @Environment(CloudSearch.self) private var search: CloudSearch?
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                titleMenu
-                content
-                    .frame(maxHeight: .infinity)
+                HStack(alignment: .firstTextBaseline) {
+                    titleMenu
+                    Spacer(minLength: 16)
+                    ScaleSwitch(isScale: $isScale)
+                }
+                .padding(.horizontal, 24)
+                .padding(.top, 52)
+                .padding(.bottom, 4)
+                Group {
+                    if isScale, let likes, !likes.isEmpty {
+                        ActivityScaleWall(likes: likes, catalog: catalog, search: search)
+                    } else {
+                        content
+                    }
+                }
+                .frame(maxHeight: .infinity)
             }
                 .roomWall(.galleryWhite)
                 .navigationTitle("Activity")
@@ -62,10 +78,6 @@ struct ActivityView: View {
         }
         .accessibilityLabel("Activity")
         .accessibilityHint("Shows Following and Find People")
-        .padding(.horizontal, 24)
-        .padding(.top, 52)
-        .padding(.bottom, 4)
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     @ViewBuilder
@@ -160,6 +172,39 @@ private struct ActivityGroup: Identifiable {
 
     var id: String { likes[0].id }
 
+    var isCollect: Bool { likes[0].kind == .collect }
+
+    /// The red dot for a collect, the ink star for a like.
+    var mark: Text {
+        isCollect
+            ? Text(Image(systemName: "circle.fill")).font(.system(size: 9)).foregroundStyle(.redDot).baselineOffset(1)
+            : Text(Image(systemName: "star.fill")).font(.system(size: 12)).foregroundStyle(.ink)
+    }
+
+    /// "@maya liked *The Milkmaid*, *The Little Street* and *Woman Reading a Letter*", "@jonas
+    /// collected *The Night Watch* at the Rijksmuseum", or the count when there are more than three.
+    var sentence: Text {
+        let name = Text(verbatim: "@\(person.username)").fontWeight(.medium)
+        let verb = isCollect ? "collected" : "liked"
+        let titles = likes.map { Text($0.favorite.artwork.title).italic() }
+        var works: Text
+        if titles.count > 3 {
+            works = Text(verbatim: "\(titles.count) works")
+        } else {
+            works = titles[0]
+            for (index, title) in titles.enumerated().dropFirst() {
+                works = Text("\(works)\(index == titles.count - 1 ? " and " : ", ")\(title)")
+            }
+        }
+        if isCollect, let museum = likes[0].favorite.artwork.museumName {
+            return Text("\(name) \(verb) \(works) at \(CollectResult.withArticle(museum))")
+        }
+        return Text("\(name) \(verb) \(works)")
+    }
+
+    /// The sentence with its mark right after the last word, as on a label.
+    var sentenceWithMark: Text { Text("\(sentence)\u{00A0}\u{2009}\(mark)") }
+
     static func groups(_ likes: [LikedArtwork]) -> [ActivityGroup] {
         var groups: [ActivityGroup] = []
         for like in likes {
@@ -182,7 +227,9 @@ private struct ActivityDay: Identifiable {
 
     var id: Date { day }
 
-    var title: String {
+    var title: String { Self.title(for: day) }
+
+    static func title(for day: Date) -> String {
         let calendar = Calendar.current
         if calendar.isDateInToday(day) { return "Today" }
         if calendar.isDateInYesterday(day) { return "Yesterday" }
@@ -224,7 +271,7 @@ private struct ActivityGroupView: View {
             VStack(alignment: .leading, spacing: 10) {
                 NavigationLink(value: PeopleRoute.person(group.person)) {
                     // The mark right after the last word, as on a label.
-                    Text("\(sentence)\u{00A0}\u{2009}\(mark)")
+                    group.sentenceWithMark
                         .font(.galleryBody)
                         .foregroundStyle(.ink)
                         .multilineTextAlignment(.leading)
@@ -259,40 +306,51 @@ private struct ActivityGroupView: View {
         .padding(.horizontal, 24)
     }
 
-    private var isCollect: Bool { group.likes[0].kind == .collect }
-
-    /// The red dot for a collect, the ink star for a like.
-    private var mark: Text {
-        isCollect
-            ? Text(Image(systemName: "circle.fill")).font(.system(size: 9)).foregroundStyle(.redDot).baselineOffset(1)
-            : Text(Image(systemName: "star.fill")).font(.system(size: 12)).foregroundStyle(.ink)
-    }
-
-    /// "@maya liked *The Milkmaid*, *The Little Street* and *Woman Reading a Letter*", "@jonas
-    /// collected *The Night Watch* at the Rijksmuseum", or the count when there are more than three.
-    private var sentence: Text {
-        let name = Text(verbatim: "@\(group.person.username)").fontWeight(.medium)
-        let verb = isCollect ? "collected" : "liked"
-        let titles = group.likes.map { Text($0.favorite.artwork.title).italic() }
-        var works: Text
-        if titles.count > 3 {
-            works = Text(verbatim: "\(titles.count) works")
-        } else {
-            works = titles[0]
-            for (index, title) in titles.enumerated().dropFirst() {
-                works = Text("\(works)\(index == titles.count - 1 ? " and " : ", ")\(title)")
-            }
-        }
-        if isCollect, let museum = group.likes[0].favorite.artwork.museumName {
-            return Text("\(name) \(verb) \(works) at \(CollectResult.withArticle(museum))")
-        }
-        return Text("\(name) \(verb) \(works)")
-    }
+    private var isCollect: Bool { group.isCollect }
+    private var mark: Text { group.mark }
+    private var sentence: Text { group.sentence }
 
     /// The artist (and the year, for one work), when every work is by the same artist.
     private var byline: String? {
         let labels = group.likes.map { TombstoneLabel($0.favorite.artwork, artwork: catalog.artwork(withID: $0.favorite.artwork.artworkID)) }
         guard let artist = labels.first?.artist, labels.allSatisfy({ $0.artist == artist }) else { return nil }
         return labels.count == 1 ? labels[0].artistAndDate : artist
+    }
+}
+
+/// Activity with Scale on: each entry's work, newest first, one at a time at true scale beside the
+/// visitor, on one scale for the whole feed, with the full label and, under it, who collected or
+/// liked it and the day. Works whose size isn't known stay off the wall.
+private struct ActivityScaleWall: View {
+    let likes: [LikedArtwork]
+    let catalog: ArtworkCatalog
+    let search: CloudSearch?
+
+    @State private var works: [ScaleWork]?
+
+    var body: some View {
+        Group {
+            if let works, !works.isEmpty {
+                ScaleView(works: works)
+            } else if works == nil {
+                LoadingMessage(text: "Measuring the wall…")
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                EmptyRoom(title: "No sizes yet", message: "None of these works has a known size.")
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+        }
+        .task(id: likes.map(\.id)) { await measure() }
+    }
+
+    private func measure() async {
+        let sizes = await ScaleWork.sizes(of: likes.map(\.favorite.artwork), catalog: catalog, search: search)
+        guard !Task.isCancelled else { return }
+        works = likes.compactMap { like in
+            guard let size = sizes[like.favorite.artwork.artworkID] else { return nil }
+            let group = ActivityGroup(person: like.person, likes: [like])
+            return ScaleWork(like.favorite.artwork, id: like.id, size: size, catalog: catalog,
+                             note: group.sentenceWithMark, noteDetail: ActivityDay.title(for: like.favorite.date))
+        }
     }
 }

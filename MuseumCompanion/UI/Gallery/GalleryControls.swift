@@ -126,6 +126,37 @@ struct ViewAtScaleButton: View {
     }
 }
 
+/// "Proportions  Scale" (docs/design/prototypes, group 2): the quiet two-word switch across from a
+/// title, for a screen's works at true proportions or at true scale beside the visitor. The one
+/// that's on is ink, underlined; the other graphite.
+struct ScaleSwitch: View {
+    @Binding var isScale: Bool
+
+    var body: some View {
+        HStack(spacing: 18) {
+            option("Proportions", isOn: !isScale) { isScale = false }
+            option("Scale", isOn: isScale) { isScale = true }
+        }
+    }
+
+    private func option(_ title: String, isOn: Bool, choose: @escaping () -> Void) -> some View {
+        Button {
+            withAnimation(.easeInOut(duration: 0.25)) { choose() }
+        } label: {
+            Text(title)
+                .font(.newsreader(15, weight: isOn ? .medium : .regular, relativeTo: .subheadline))
+                .foregroundStyle(isOn ? GalleryColor.ink : GalleryColor.graphite)
+                .padding(.bottom, 5)
+                .overlay(alignment: .bottom) {
+                    if isOn { Rectangle().fill(.ink).frame(height: 1.5) }
+                }
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isOn ? .isSelected : [])
+    }
+}
+
 /// The View at scale icon from the kit: a painting beside a small standing figure, on a floor line.
 struct ScaleIcon: View {
     var body: some View {

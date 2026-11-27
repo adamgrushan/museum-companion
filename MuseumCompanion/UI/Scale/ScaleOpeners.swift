@@ -144,32 +144,59 @@ private struct ViewAtScaleWall: View {
 
     private func measure() async {
         guard works == nil else { return }
+        let sizes = await ScaleWork.sizes(of: items, catalog: catalog, search: search)
+        works = items.compactMap { item in
+            sizes[item.artworkID].map { ScaleWork(item, size: $0, catalog: catalog, collectedOn: collected[item.artworkID]) }
+        }
+    }
+}
+
+extension ScaleWork {
+    /// Each work's size, by artwork ID: from its museum's download (with the size corrections), from
+    /// what was saved with it, or else from Search's details, a few at a time. Works whose size isn't
+    /// known are left out.
+    @MainActor
+    static func sizes(of items: [SavedArtwork], catalog: ArtworkCatalog,
+                      search: CloudSearch?) async -> [String: TombstoneLabel.Size] {
         var sizes: [String: TombstoneLabel.Size] = [:]
         var missing: [String] = []
-        for item in items {
+        for item in items where sizes[item.artworkID] == nil {
             if let size = TombstoneLabel(item, artwork: catalog.artwork(withID: item.artworkID)).size ?? item.size {
                 sizes[item.artworkID] = size
-            } else {
+            } else if !missing.contains(item.artworkID) {
                 missing.append(item.artworkID)
             }
         }
-        if let search {
-            for id in missing {
-                if let details = try? await search.details(for: id),
-                   let size = TombstoneLabel.readDetails(details.details).size {
-                    sizes[id] = size
+        guard let search, !missing.isEmpty else { return sizes }
+        await withTaskGroup(of: (String, TombstoneLabel.Size?).self) { group in
+            var next = missing.makeIterator()
+            func add() {
+                guard let id = next.next() else { return }
+                group.addTask {
+                    let details = try? await search.details(for: id)
+                    return (id, TombstoneLabel.readDetails(details?.details).size)
                 }
             }
+            for _ in 0..<6 { add() }
+            for await (id, size) in group {
+                if let size { sizes[id] = size }
+                add()
+            }
         }
-        works = items.compactMap { item in
-            guard let size = sizes[item.artworkID] else { return nil }
-            let artwork = catalog.artwork(withID: item.artworkID)
-            var label = TombstoneLabel(item, artwork: artwork, city: catalog.city(of: artwork))
-            label.size = size
-            let source: HungWork.Source = artwork.map { .artwork($0) }
-                ?? .remote(item.imageURL.flatMap { MuseumImageURL.image(from: $0, pixels: ArtworkImageSource.screenPixels) })
-            return ScaleWork(id: item.artworkID, label: label, size: size, source: source,
-                             collectedOn: collected[item.artworkID])
-        }
+        return sizes
+    }
+
+    /// A saved work hung at `size`: from its museum's download while it's installed, else from its
+    /// saved image. `id` tells apart the same work twice on one wall (Activity).
+    @MainActor
+    init(_ item: SavedArtwork, id: String? = nil, size: TombstoneLabel.Size, catalog: ArtworkCatalog,
+         collectedOn: Date? = nil, note: Text? = nil, noteDetail: String? = nil) {
+        let artwork = catalog.artwork(withID: item.artworkID)
+        var label = TombstoneLabel(item, artwork: artwork, city: catalog.city(of: artwork))
+        label.size = size
+        let source: HungWork.Source = artwork.map { .artwork($0) }
+            ?? .remote(item.imageURL.flatMap { MuseumImageURL.image(from: $0, pixels: ArtworkImageSource.screenPixels) })
+        self.init(id: id ?? item.artworkID, label: label, size: size, source: source, collectedOn: collectedOn,
+                  note: note, noteDetail: noteDetail)
     }
 }
