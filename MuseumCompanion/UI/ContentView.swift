@@ -116,7 +116,7 @@ struct ContentView: View {
                 history: model.history,
                 canAsk: model.canAskFollowUp,
                 onAsk: { model.askFollowUp($0) },
-                onReplay: { model.narrator.replay() },
+                onReplay: { model.narrator.play() },
                 onStop: { model.narrator.stop() },
                 onIdentify: { Task { await model.scan() } },
                 collectResult: model.collectResult

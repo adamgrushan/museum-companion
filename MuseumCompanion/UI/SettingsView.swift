@@ -5,6 +5,7 @@ struct SettingsView: View {
     let model: AppModel
 
     @AppStorage(AppSettings.opensCameraAutomaticallyKey) private var opensCameraAutomatically = false
+    @AppStorage(AppSettings.playsNarrationAutomaticallyKey) private var playsNarrationAutomatically = false
     @AppStorage(AppSettings.showsTimingsKey) private var showsTimings = false
     @AppStorage(AppSettings.collectsAtMuseumsKey) private var collectsAtMuseums = true
     @State private var asksToTurnOnLocation = false
@@ -30,6 +31,12 @@ struct SettingsView: View {
                     heading("Identify")
                 } footer: {
                     footnote("Opens to the camera, except while narration plays.")
+                }
+                .listRowBackground(Color.clear)
+                Section {
+                    Toggle("Play Narration Automatically", isOn: $playsNarrationAutomatically)
+                } footer: {
+                    footnote("Reads the narration aloud as soon as a work is identified.")
                 }
                 .listRowBackground(Color.clear)
                 Section {

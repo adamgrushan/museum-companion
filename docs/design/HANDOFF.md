@@ -63,6 +63,7 @@ Everything is in `MuseumCompanion/UI/Gallery/`. To see it all, launch a debug bu
   - **Needs running:** `supabase/updates/2026-11-26-wall-color.sql` adds the profile's `wall_color` column. Until it runs, your color shows on your iPhone only and visitors see Gallery White.
   - **Not checked:** another person's room in color (needs the SQL and two accounts).
   - **Open:** on a dark wall, the full Collection and Liked pages keep a light glass tab bar and a dark status bar when their works don't reach under the bars; iOS takes both from the scrolled content there. The room itself is right.
+- **Play Narration Automatically:** built, off by default (Settings, under Open Camera Automatically). Off, an identified work's narration arrives as text and Play reads it, from the start and on through what's still being written; on, it's read as soon as the work is identified, as before. Stop now stops only the voice; the text keeps arriving (it used to stop there too).
 
 ## Open
 - How Top 5 View at scale shows there are more works to the right.

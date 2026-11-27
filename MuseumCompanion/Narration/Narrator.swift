@@ -3,7 +3,8 @@ import FluidAudio
 import NaturalLanguage
 import Observation
 
-/// Step 6: speak the narration through the headphones.
+/// Step 6: the narration, as text and, when asked (Play, or Play Narration Automatically), read
+/// aloud through the headphones.
 ///
 /// The voice is Kokoro-82M (`af_heart`), generated on device by FluidAudio's Core ML runtime.
 /// It speaks a stream of sentences (from `Storyteller`): each sentence is voiced as soon as it
@@ -22,11 +23,12 @@ final class Narrator: NSObject {
 
     static let kokoroVoice = "af_heart"
 
+    /// Reading aloud (or about to: from Play until the voice catches up with the text).
     private(set) var isSpeaking = false
-    /// From `narrate(_:)` being called to the first audio actually playing.
+    /// From reading aloud being asked for to the first audio actually playing.
     private(set) var timeToFirstAudio: Duration?
     private(set) var voiceState: VoiceState = .preparing
-    /// Everything received for the current narration so far, for the result card.
+    /// Everything received for the current narration so far, shown as text whether or not it's read aloud.
     private(set) var spokenText = ""
 
     /// Which voice the next narration will use, for the debug overlay.
@@ -44,14 +46,24 @@ final class Narrator: NSObject {
     @ObservationIgnored private let format = AVAudioFormat(standardFormatWithSampleRate: 24_000, channels: 1)!
     @ObservationIgnored private let systemSynthesizer = AVSpeechSynthesizer()
 
-    @ObservationIgnored private var speakTask: Task<Void, Never>?
-    /// Bumped on every stop so audio callbacks from an earlier narration are ignored.
+    /// Receives the narration's sentences; runs until the text is done, whether or not it's read aloud.
+    @ObservationIgnored private var textTask: Task<Void, Never>?
+    /// Hands sentences to the voice one after another while reading aloud.
+    @ObservationIgnored private var voiceTask: Task<Void, Never>?
+    /// Bumped by every new narration, so sentences from an earlier one are ignored.
+    @ObservationIgnored private var textGeneration = 0
+    /// Bumped on every stop, so audio callbacks from earlier reading are ignored.
     @ObservationIgnored private var generation = 0
     @ObservationIgnored private var buffersPlaying = 0
-    @ObservationIgnored private var generationFinished = false
+    /// The whole narration has arrived.
+    @ObservationIgnored private var textFinished = true
     @ObservationIgnored private var requestedAt: ContinuousClock.Instant?
-    /// The last narration's sentences, so Play again doesn't regenerate it.
-    @ObservationIgnored private var lastSentences: [String] = []
+    /// The narration's sentences so far, kept so Play doesn't write them again.
+    @ObservationIgnored private var sentences: [String] = []
+    /// How many sentences have gone to the voice: reading continues from here as more arrive.
+    @ObservationIgnored private var voicedCount = 0
+    @ObservationIgnored private var readsAloud = false
+    @ObservationIgnored private var usesKokoro = false
 
     override init() {
         super.init()
@@ -72,45 +84,45 @@ final class Narrator: NSObject {
         }
     }
 
-    /// Speak sentences as they arrive.
-    func narrate(_ sentences: AsyncStream<String>) {
+    /// Show sentences as they arrive and, `aloud` (Play Narration Automatically), read each one as
+    /// soon as it arrives.
+    func narrate(_ stream: AsyncStream<String>, aloud: Bool) {
+        reset()
+        textFinished = false
+        let current = textGeneration
+        textTask = Task { [weak self] in
+            for await sentence in stream {
+                guard let self, !Task.isCancelled, current == self.textGeneration else { return }
+                self.sentences.append(sentence)
+                self.spokenText += (self.spokenText.isEmpty ? "" : " ") + sentence
+                self.voicePending()
+            }
+            guard let self, current == self.textGeneration else { return }
+            self.textFinished = true
+            self.finishIfDone()
+        }
+        if aloud { play() }
+    }
+
+    /// Read the narration aloud from the start: what's arrived, then the rest as it arrives.
+    func play() {
+        guard !sentences.isEmpty || !textFinished else { return }
         stop()
         timeToFirstAudio = nil
         requestedAt = .now
-        spokenText = ""
-        lastSentences = []
+        voicedCount = 0
+        readsAloud = true
+        usesKokoro = voiceState == .ready
+        isSpeaking = true
         activateAudioSession()
-
-        let current = generation
-        generationFinished = false
-        let useKokoro = voiceState == .ready
-        speakTask = Task { [weak self] in
-            for await sentence in sentences {
-                guard let self, !Task.isCancelled, current == self.generation else { return }
-                self.lastSentences.append(sentence)
-                self.spokenText += (self.spokenText.isEmpty ? "" : " ") + sentence
-                if useKokoro {
-                    await self.speak(sentence, generation: current)
-                } else {
-                    self.speakWithSystemVoice(sentence)
-                }
-            }
-            self?.finishedGenerating(generation: current)
-        }
+        voicePending()
     }
 
-    func replay() {
-        let sentences = lastSentences
-        guard !sentences.isEmpty else { return }
-        narrate(AsyncStream { continuation in
-            sentences.forEach { continuation.yield($0) }
-            continuation.finish()
-        })
-    }
-
+    /// Stop reading aloud. The text keeps arriving.
     func stop() {
-        speakTask?.cancel()
-        speakTask = nil
+        readsAloud = false
+        voiceTask?.cancel()
+        voiceTask = nil
         generation += 1
         buffersPlaying = 0
         player.stop()
@@ -118,11 +130,44 @@ final class Narrator: NSObject {
         isSpeaking = false
     }
 
-    /// Stop and forget the last narration, ready for the next scan.
+    /// Stop and forget the narration, ready for the next scan.
     func reset() {
         stop()
+        textTask?.cancel()
+        textTask = nil
+        textGeneration += 1
+        textFinished = true
+        sentences = []
+        voicedCount = 0
         timeToFirstAudio = nil
         spokenText = ""
+    }
+
+    /// While reading aloud, hands the sentences not yet read to the voice, one after another.
+    private func voicePending() {
+        guard readsAloud, voiceTask == nil, voicedCount < sentences.count else { return }
+        let current = generation
+        voiceTask = Task { [weak self] in
+            while let self, current == self.generation, self.voicedCount < self.sentences.count {
+                let sentence = self.sentences[self.voicedCount]
+                self.voicedCount += 1
+                if self.usesKokoro {
+                    await self.speak(sentence, generation: current)
+                } else {
+                    self.speakWithSystemVoice(sentence)
+                }
+            }
+            guard let self, current == self.generation else { return }
+            self.voiceTask = nil
+            self.finishIfDone()
+        }
+    }
+
+    /// Reading aloud is over once every sentence has arrived and been heard.
+    private func finishIfDone() {
+        guard readsAloud, textFinished, voiceTask == nil, voicedCount >= sentences.count,
+              buffersPlaying <= 0, !systemSynthesizer.isSpeaking else { return }
+        isSpeaking = false
     }
 
     // MARK: Kokoro
@@ -142,22 +187,13 @@ final class Narrator: NSObject {
         if !player.isPlaying {
             player.play()
         }
-        if !isSpeaking {
-            isSpeaking = true
-            if timeToFirstAudio == nil, let requestedAt { timeToFirstAudio = .now - requestedAt }
-        }
+        if timeToFirstAudio == nil, let requestedAt { timeToFirstAudio = .now - requestedAt }
     }
 
     private func bufferPlayed(generation current: Int) {
         guard current == generation else { return }
         buffersPlaying -= 1
-        if generationFinished, buffersPlaying <= 0 { isSpeaking = false }
-    }
-
-    private func finishedGenerating(generation current: Int) {
-        guard current == generation else { return }
-        generationFinished = true
-        if buffersPlaying <= 0 { isSpeaking = false }
+        finishIfDone()
     }
 
     private func makeBuffer(_ samples: [Float]) -> AVAudioPCMBuffer? {
@@ -200,16 +236,11 @@ extension Narrator: AVSpeechSynthesizerDelegate {
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didStart utterance: AVSpeechUtterance) {
         let startedAt = ContinuousClock.now
         Task { @MainActor in
-            isSpeaking = true
             if timeToFirstAudio == nil, let requestedAt { timeToFirstAudio = startedAt - requestedAt }
         }
     }
 
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
-        Task { @MainActor in isSpeaking = false }
-    }
-
-    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
-        Task { @MainActor in isSpeaking = false }
+        Task { @MainActor in finishIfDone() }
     }
 }

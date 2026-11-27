@@ -7,6 +7,14 @@ enum AppSettings {
     /// visitor going from artwork to artwork. Off by default.
     static let opensCameraAutomaticallyKey = "opensCameraAutomatically"
 
+    /// Play Narration Automatically: read an identified work's narration aloud as soon as it's
+    /// identified. Off by default: the narration shows as text, and Play reads it.
+    static let playsNarrationAutomaticallyKey = "playsNarrationAutomatically"
+
+    static var playsNarrationAutomatically: Bool {
+        UserDefaults.standard.bool(forKey: playsNarrationAutomaticallyKey)
+    }
+
     /// Collect at Museums: identifying a work at the museum where it hangs collects it. Takes effect
     /// only while Location is allowed with Precise on; on by default, so allowing Location turns it on.
     static let collectsAtMuseumsKey = "collectsAtMuseums"

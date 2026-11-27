@@ -328,7 +328,7 @@ final class AppModel {
         currentEntry = (entryID, artwork.id)
         checkCollecting(artwork, entry: entryID)
         chat.reset(for: artwork)
-        narrator.narrate(storyteller.sentences(for: artwork))
+        narrator.narrate(storyteller.sentences(for: artwork), aloud: AppSettings.playsNarrationAutomatically)
     }
 
     /// Whether the visitor is at the work's museum: collects it with the camera there, and says why

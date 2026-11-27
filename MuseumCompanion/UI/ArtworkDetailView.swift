@@ -107,13 +107,13 @@ struct ArtworkDetailView: View {
         }
     }
 
-    /// Play (Stop while it's reading aloud, Play again after) and Identify, on glass.
+    /// Play (Stop while it's reading aloud) and Identify, on glass.
     private var buttons: some View {
         HStack(spacing: 10) {
             Button {
                 isSpeaking ? onStop() : onReplay()
             } label: {
-                Label(isSpeaking ? "Stop" : "Play again", systemImage: isSpeaking ? "stop.fill" : "play.fill")
+                Label(isSpeaking ? "Stop" : "Play", systemImage: isSpeaking ? "stop.fill" : "play.fill")
                     .frame(maxWidth: .infinity, minHeight: 40)
             }
             .frame(width: 150)
