@@ -24,7 +24,7 @@ struct ScaleWork: Identifiable {
 /// walk the wall again). See `ScaleZoom`.
 ///
 /// With several works (Top 5, Collection, Liked) it's a wall you swipe sideways, snapping to each
-/// work; the visitor walks to the gap beside it, behind the art, and the label changes to match.
+/// work; the visitor walks to the gap beside it, in front of the art, and the label changes to match.
 ///
 /// Without `onClose` it's part of a screen (Activity with Scale on): no Close or title of its own,
 /// no arrival, and a floor that reaches under the tab bar with room for each work's note.
@@ -39,11 +39,17 @@ struct ScaleView: View {
     var onClose: (() -> Void)?
 
     @State private var current: String?
+    /// The work the visitor stands beside on a wall of works, following `current` at a walk, and
+    /// which way it's walking (-1 left, 1 right).
+    @State private var visitorAt: String?
+    @State private var heading: CGFloat = 1
+    /// Where a wall of works is scrolled to, for `WallStops`.
+    @State private var wallScroll = WallScroll()
     /// How far you've zoomed in, and where the zoomed scene's top left corner is on screen.
     @State private var zoom = ScaleZoom()
     /// The work has settled from its page to its true size (at once inside a screen).
     @State private var hasArrived = false
-    @Namespace private var walk
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var isInScreen: Bool { onClose == nil }
     private var hasSettled: Bool { isInScreen || hasArrived }
@@ -168,7 +174,9 @@ struct ScaleView: View {
         let leading = lefts.first ?? 24
         let trailing = max(screen.width - (lefts.last ?? 24) - ((widths.last ?? 0) + gap), 0)
         let stops = widths.indices.map { leading + starts[$0] - lefts[$0] }
-        let currentIndex = works.firstIndex { $0.id == current } ?? 0
+        // Where the visitor stands beside each work: its left edge, 24 points past the work's.
+        let places = widths.indices.map { leading + starts[$0] + widths[$0] + 24 }
+        let visitorIndex = works.firstIndex { $0.id == visitorAt } ?? works.firstIndex { $0.id == current } ?? 0
         return ScrollView(.horizontal) {
             HStack(alignment: .top, spacing: 0) {
                 Color.clear.frame(width: leading, height: 1)
@@ -177,30 +185,35 @@ struct ScaleView: View {
                     ZStack(alignment: .topLeading) {
                         Color.clear
                             .frame(width: width + gap, height: floorY)
-                        if work.id == current {
-                            // The visitor stands in the gap beside the work in front of you, and walks
-                            // to the next one behind the art.
-                            VisitorShape()
-                                .fill(.figure)
-                                .matchedGeometryEffect(id: "visitor", in: walk)
-                                .frame(width: visitor.width, height: visitor.height)
-                                .offset(x: width + 24, y: floorY - visitor.height)
-                        }
                         // Only the work in front of you is sharpened, one large image at a time.
                         HungWork(source: work.source, aspectRatio: work.size.aspectRatio,
                                  hiResArtworkID: work.id == current ? work.artworkID : nil)
                             .frame(width: width, height: height)
                             .offset(y: floorY - Self.bottom(of: work.size) * scale - height)
-                            .zIndex(1)
                             .accessibilityLabel(work.label.title)
                     }
                 }
                 Color.clear.frame(width: trailing, height: 1)
             }
+            .animation(.easeInOut(duration: 0.5), value: current)
+            // The visitor stands in the gap beside the work in front of you, and walks to the next one
+            // in front of the art.
+            .overlay {
+                WallVisitor(x: places.indices.contains(visitorIndex) ? places[visitorIndex] : 0, heading: heading,
+                            places: places, size: visitor, walks: !reduceMotion)
+                    .fill(.figure)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
         }
         .scrollIndicators(.hidden)
         .scrollDisabled(zoom.scale > 1 || zoom.isPinching)
-        .scrollTargetBehavior(WallStops(stops: stops, from: currentIndex))
+        .scrollTargetBehavior(WallStops(stops: stops, scroll: wallScroll))
+        .onScrollGeometryChange(for: CGFloat.self) { geometry in
+            geometry.contentOffset.x + geometry.contentInsets.leading
+        } action: { _, offset in
+            wallScroll.offset = offset
+        }
         // The work in front of you is the one whose stop is nearest.
         .onScrollGeometryChange(for: Int.self) { geometry in
             let offset = geometry.contentOffset.x + geometry.contentInsets.leading
@@ -208,8 +221,20 @@ struct ScaleView: View {
         } action: { _, index in
             if works.indices.contains(index) { current = works[index].id }
         }
+        // The visitor walks there.
+        .onChange(of: current) { old, new in
+            guard let from = works.firstIndex(where: { $0.id == (visitorAt ?? old) }),
+                  let to = works.firstIndex(where: { $0.id == new }), from != to else {
+                visitorAt = new
+                return
+            }
+            let duration = WallVisitor.duration(of: abs(places[to] - places[from]), visitorHeight: visitor.height)
+            withAnimation(.easeInOut(duration: reduceMotion ? 0.5 : duration)) {
+                visitorAt = new
+                heading = to > from ? 1 : -1
+            }
+        }
         .frame(height: floorY)
-        .animation(.easeInOut(duration: 0.5), value: current)
     }
 
     // MARK: Floor, label, top
@@ -285,20 +310,70 @@ struct ScaleView: View {
     }
 }
 
+/// Where View at scale's wall is scrolled to, kept up to date as it scrolls without redrawing anything.
+private final class WallScroll {
+    var offset: CGFloat = 0
+}
+
 /// View at scale's wall stops only where a work and the visitor are centered (`stops`, content
-/// offsets): at the one nearest where a swipe would end, and at least one along for a short swipe.
+/// offsets, left to right). Let go, and it stops at the stop nearest your finger; let go with a
+/// swipe, and it goes on to the next stop that way and no further, so narrow works, whose stops are
+/// close together, are as easy to stop at as wide ones.
 private struct WallStops: ScrollTargetBehavior {
     let stops: [CGFloat]
-    /// The stop you're at.
-    let from: Int
+    /// Where the wall is as you let go.
+    let scroll: WallScroll
 
     func updateTarget(_ target: inout ScrollTarget, context: TargetContext) {
         guard !stops.isEmpty else { return }
-        let x = target.rect.minX
-        var index = stops.indices.min { abs(stops[$0] - x) < abs(stops[$1] - x) } ?? 0
-        if index == from, stops.indices.contains(from), abs(x - stops[from]) > 12 {
-            index = min(max(from + (x > stops[from] ? 1 : -1), 0), stops.count - 1)
+        let released = scroll.offset, projected = target.rect.minX
+        let index = if projected > released + 8 {
+            stops.firstIndex { $0 > released + 8 } ?? stops.count - 1
+        } else if projected < released - 8 {
+            stops.lastIndex { $0 < released - 8 } ?? 0
+        } else {
+            stops.indices.min { abs(stops[$0] - released) < abs(stops[$1] - released) } ?? 0
         }
         target.rect.origin.x = stops[index]
+    }
+}
+
+/// The visitor on View at scale's wall, at `x` (its left edge), walking between the places it stands
+/// beside the works (`places`, left to right). Its stride follows where it is along the wall, a step
+/// every quarter of its height (longer strides on a long walk, at most 2.5 steps a second), with its
+/// legs together at each place, so a walk cut short or turned around keeps in step. It leans into
+/// the walk, the way it's heading.
+private struct WallVisitor: Shape {
+    /// How long a walk of `distance` points takes: 0.3 s plus half a second a meter, from 0.6 s up to
+    /// 1.6 s, so a walk past a 13 m Monet doesn't keep you waiting.
+    static func duration(of distance: CGFloat, visitorHeight: CGFloat) -> Double {
+        let meters = Double(distance / visitorHeight) * 1.7
+        return min(max(0.3 + meters / 2, 0.6), 1.6)
+    }
+
+    var x: CGFloat
+    var heading: CGFloat
+    let places: [CGFloat]
+    let size: CGSize
+    /// Off with Reduce Motion: it glides, standing.
+    var walks = true
+
+    var animatableData: AnimatablePair<CGFloat, CGFloat> {
+        get { AnimatablePair(x, heading) }
+        set { (x, heading) = (newValue.first, newValue.second) }
+    }
+
+    func path(in rect: CGRect) -> Path {
+        var stride: CGFloat = 0, lean: CGFloat = 0
+        if walks, let i = places.indices.dropLast().last(where: { places[$0] <= x }), x < places[i + 1] {
+            let length = places[i + 1] - places[i]
+            let along = (x - places[i]) / length
+            let steps = max(min((length / (size.height / 4)).rounded(),
+                                (2.5 * Self.duration(of: length, visitorHeight: size.height)).rounded()), 1)
+            stride = abs(sin(.pi * steps * along))
+            lean = min(max(heading, -1), 1) * sin(.pi * along)
+        }
+        return VisitorShape(stride: stride, lean: lean)
+            .path(in: CGRect(x: rect.minX + x, y: rect.maxY - size.height, width: size.width, height: size.height))
     }
 }

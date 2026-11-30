@@ -1,20 +1,39 @@
 import SwiftUI
 
 // The visitor: the silhouette from the app icon, standing in front of the art. It appears at most
-// once per screen, never animated, as a sign (BRIEF.md, "The visitor"): an empty room, the default
-// profile picture, and View at scale.
+// once per screen, as a sign (BRIEF.md, "The visitor"): an empty room, the default profile picture,
+// and View at scale, the one place it moves: it walks along a wall of works.
 
 /// The visitor's silhouette, from the kit's 144 × 366 drawing. Fill it with `.figure`.
 struct VisitorShape: Shape {
     /// Width over height when standing.
     static let aspectRatio: CGFloat = 144 / 366
 
+    /// Walking: how far apart the legs are, from 0 (standing) to 1 (mid-stride).
+    var stride: CGFloat = 0
+    /// Walking: leaning into the walk, from -1 (to the left) to 1 (to the right).
+    var lean: CGFloat = 0
+
+    /// Mid-stride, each leg swings this far out from the hip; leaning, the body tips this far.
+    private static let strideAngle = Angle.degrees(16)
+    private static let leanAngle = Angle.degrees(3)
+
     func path(in rect: CGRect) -> Path {
         // The drawing's own units: x from -72 to 72, y from 0 to 366.
-        let sx = rect.width / 144, sy = rect.height / 366
-        func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: rect.minX + (x + 72) * sx, y: rect.minY + y * sy) }
+        let angle = Self.strideAngle.radians * min(max(stride, 0), 1)
+        // The legs swing from the hip, 250 down, and the body comes down to keep the feet on the floor:
+        // each foot is a half circle of radius 14 whose center is 99 below the hip.
+        let drop = 99 * (1 - cos(angle))
+        func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x, y: y + drop) }
         func box(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat) -> CGRect {
-            CGRect(origin: p(x, y), size: CGSize(width: w * sx, height: h * sy))
+            CGRect(origin: p(x, y), size: CGSize(width: w, height: h))
+        }
+        /// A leg whose left edge is at `x`, its foot swinging out to `side` (-1 left, 1 right).
+        func leg(_ x: CGFloat, side: CGFloat) -> Path {
+            let hip = p(x + 14, 250)
+            let swing = CGAffineTransform(translationX: hip.x, y: hip.y).rotated(by: -side * angle)
+                .translatedBy(x: -hip.x, y: -hip.y)
+            return Path(roundedRect: box(x, 250, 28, 113), cornerSize: CGSize(width: 14, height: 14)).applying(swing)
         }
 
         var coat = Path()
@@ -27,13 +46,18 @@ struct VisitorShape: Shape {
         coat.addQuadCurve(to: p(-58, 271), control: p(0, 280))
         coat.addQuadCurve(to: p(-67, 262), control: p(-68, 270))
         coat.closeSubpath()
-        let legRadius = CGSize(width: 14 * sx, height: 14 * sy)
         // The parts overlap (head and neck, coat and legs): joined, so no overlap cancels out.
-        return Path(ellipseIn: box(-36, 0, 72, 72))
+        let figure = Path(ellipseIn: box(-36, 0, 72, 72))
             .union(Path(box(-12, 60, 24, 24)))
             .union(coat)
-            .union(Path(roundedRect: box(-32, 250, 28, 113), cornerSize: legRadius))
-            .union(Path(roundedRect: box(4, 250, 28, 113), cornerSize: legRadius))
+            .union(leg(-32, side: -1))
+            .union(leg(4, side: 1))
+        // Leaning tips everything over the feet, 363 down; then to the frame.
+        let tip = tan(Self.leanAngle.radians * min(max(lean, -1), 1))
+        let sx = rect.width / 144, sy = rect.height / 366
+        return figure
+            .applying(CGAffineTransform(a: 1, b: 0, c: -tip, d: 1, tx: tip * 363, ty: 0))
+            .applying(CGAffineTransform(a: sx, b: 0, c: 0, d: sy, tx: rect.minX + 72 * sx, ty: rect.minY))
     }
 }
 
