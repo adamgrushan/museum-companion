@@ -4,7 +4,8 @@ import SwiftUI
 /// The Identify tab (docs/design/prototypes, group 1). With the camera off it's a plain wall: a sign
 /// at the top saying what's happening, faint corners where the camera will open, one line on what
 /// Identify covers and the Identify button. Scanning, the camera fills the screen; once a work is
-/// identified, its page (`ArtworkDetailView`) replaces the camera in place.
+/// identified, its page (`ArtworkDetailView`) replaces the camera in place. With Take a Photo to
+/// Identify on, the camera has a shutter, and the photo taken stays on screen while it's identified.
 struct ContentView: View {
     @Bindable var model: AppModel
     /// Opens Search to find museums, from the empty room shown until a museum is downloaded.
@@ -80,7 +81,9 @@ struct ContentView: View {
                 .opacity(isOnCamera ? 1 : 0.5)
                 .opacity(model.cameraState == .starting ? 0 : 1)
             Spacer(minLength: 16)
-            if isScanning {
+            if isScanning, model.scansWithShutter {
+                shutterBar
+            } else if isScanning {
                 cancelButton
             } else {
                 dock
@@ -92,8 +95,18 @@ struct ContentView: View {
             if isOnCamera {
                 CameraPreview(session: model.camera.session)
                     .ignoresSafeArea()
+                    .overlay {
+                        // The photo just taken, held while it's identified.
+                        if let photo = model.shutterPhoto {
+                            Color.clear
+                                .overlay { Image(uiImage: photo).resizable().scaledToFill() }
+                                .clipped()
+                                .ignoresSafeArea()
+                        }
+                    }
             }
         }
+        .sensoryFeedback(.warning, trigger: model.photoNotRecognized) { _, notRecognized in notRecognized }
         .roomWall(.galleryWhite)
     }
 
@@ -131,7 +144,7 @@ struct ContentView: View {
     private var topBar: some View {
         HStack {
             IdentifySign(phase: phase, preparing: preparingName, cameraStarting: model.cameraState == .starting,
-                         setupError: model.setupError, photo: model.pipeline?.capturedPhoto)
+                         setupError: model.setupError, photo: model.pipeline?.capturedPhoto, shutter: shutterSign)
                 .foregroundStyle(isOnCamera ? AnyShapeStyle(.white) : AnyShapeStyle(.ink))
                 .shadow(color: isOnCamera ? .black.opacity(0.6) : .clear, radius: 8, y: 1)
             Spacer()
@@ -178,6 +191,26 @@ struct ContentView: View {
             .padding(.top, 26)
         }
         .padding(.horizontal, 24)
+    }
+
+    /// What the sign says while the camera waits for the shutter; nil for a scan of frames.
+    private var shutterSign: IdentifySign.Shutter? {
+        guard isScanning, model.scansWithShutter else { return nil }
+        if model.isTakingPhoto { return .identifying }
+        return model.photoNotRecognized ? .notRecognized : .aim
+    }
+
+    /// Take a Photo to Identify: the shutter in the middle, Cancel to its left.
+    private var shutterBar: some View {
+        ZStack {
+            ShutterButton { Task { await model.takePhoto() } }
+                .disabled(model.cameraState != .running || model.isTakingPhoto)
+            HStack {
+                cancelButton
+                Spacer()
+            }
+        }
+        .padding(.horizontal, 20)
     }
 
     private var cancelButton: some View {
@@ -240,6 +273,14 @@ private struct IdentifySign: View {
     let cameraStarting: Bool
     let setupError: String?
     let photo: UIImage?
+    /// Take a Photo to Identify, with the camera open: what the shutter's doing.
+    var shutter: Shutter?
+
+    enum Shutter {
+        case aim
+        case identifying
+        case notRecognized
+    }
 
     var body: some View {
         HStack(spacing: 8) {
@@ -285,10 +326,47 @@ private struct IdentifySign: View {
         switch phase {
         case .loading(let progress): return "Preparing \(preparing) · \(Int(progress * 100))%"
         case .idle: return "Ready"
-        case .scanning: return cameraStarting ? "Starting the camera" : "Point at a work"
+        case .scanning:
+            if cameraStarting { return "Starting the camera" }
+            switch shutter {
+            case .aim: return "Take a photo of a work"
+            case .identifying: return "Identifying"
+            case .notRecognized: return "Not recognized · try again"
+            case nil: return "Point at a work"
+            }
         case .locked: return "Identified"
         case .failed: return "Not ready"
         case nil: return ""
+        }
+    }
+}
+
+/// Take a Photo to Identify's shutter: a white disc in a white ring, over the camera.
+private struct ShutterButton: View {
+    let action: () -> Void
+    @Environment(\.isEnabled) private var isEnabled
+
+    var body: some View {
+        Button(action: action) {
+            Circle()
+                .fill(.white)
+                .padding(6)
+                .background(Circle().strokeBorder(.white, lineWidth: 4))
+                .frame(width: 76, height: 76)
+                .shadow(color: .black.opacity(0.35), radius: 8, y: 1)
+                .contentShape(Circle())
+        }
+        .buttonStyle(ShutterPress())
+        .opacity(isEnabled ? 1 : 0.55)
+        .accessibilityLabel("Take Photo")
+    }
+
+    /// The disc sinks a little under the finger.
+    private struct ShutterPress: ButtonStyle {
+        func makeBody(configuration: Configuration) -> some View {
+            configuration.label
+                .scaleEffect(configuration.isPressed ? 0.92 : 1)
+                .animation(.snappy(duration: 0.15), value: configuration.isPressed)
         }
     }
 }

@@ -31,6 +31,7 @@ struct MuseumCompanionApp: App {
         } else if let screen = GalleryDebug.screen {
             GallerySampleScreen(model: model, name: screen)
                 .environment(model.search)
+                .environment(model.history)
         } else {
             root
         }

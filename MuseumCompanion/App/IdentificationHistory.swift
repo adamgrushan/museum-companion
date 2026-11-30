@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import UIKit
 
 /// One time an artwork was identified.
 struct HistoryEntry: Identifiable, Codable, Hashable, Sendable {
@@ -25,6 +26,9 @@ struct HistoryEntry: Identifiable, Codable, Hashable, Sendable {
     /// Whether the visitor was at the museum (true), away from it (false), or it isn't known
     /// (nil: location off, or a visit from before collecting). Visits groups by it.
     var atMuseum: Bool?
+    /// The visitor's own photo of the work, for a visit that collected it with a photo taken on
+    /// Identify (Take a Photo to Identify): its file's name in the photos folder.
+    var photo: String?
 }
 
 /// The visitor's own note on an artwork: one per artwork, shown on every visit to it.
@@ -34,7 +38,8 @@ struct ArtworkNote: Codable, Hashable, Sendable {
 }
 
 /// Every artwork identified, newest first, and the visitor's notes on them, saved on this device
-/// only, in the account's folder (`AccountData`: history.json and notes.json).
+/// only, in the account's folder (`AccountData`: history.json, notes.json, and photos/ for the
+/// photos that collected works).
 @MainActor @Observable
 final class IdentificationHistory {
     private(set) var entries: [HistoryEntry] = []
@@ -47,12 +52,14 @@ final class IdentificationHistory {
 
     @ObservationIgnored private let fileURL: URL
     @ObservationIgnored private let notesURL: URL
+    @ObservationIgnored private let photosURL: URL
     /// Called whenever the entries change (Recent Activity on the profile follows them).
     @ObservationIgnored var onChange: (() -> Void)?
 
     init(directory: URL) {
         self.fileURL = directory.appending(path: "history.json")
         self.notesURL = directory.appending(path: "notes.json")
+        self.photosURL = directory.appending(path: "photos", directoryHint: .isDirectory)
         if let data = try? Data(contentsOf: fileURL),
            let saved = try? JSONDecoder().decode([HistoryEntry].self, from: data) {
             entries = saved
@@ -92,6 +99,38 @@ final class IdentificationHistory {
             return
         }
         save()
+    }
+
+    /// Keeps the visitor's photo with a visit that collected the work: a JPEG, its long edge at
+    /// most 2048 px, in the photos folder.
+    func setPhoto(_ image: UIImage, for id: HistoryEntry.ID) async {
+        let url = photosURL.appending(path: "\(id.uuidString).jpg")
+        let photos = photosURL
+        let saved = await Task.detached(priority: .utility) {
+            guard let data = image.jpegData(compressionQuality: 0.85) else { return false }
+            do {
+                try FileManager.default.createDirectory(at: photos, withIntermediateDirectories: true)
+                try data.write(to: url, options: .atomic)
+                return true
+            } catch {
+                print("Couldn't save the photo: \(error)")
+                return false
+            }
+        }.value
+        // The visit may have been deleted while the photo was being written.
+        guard saved, let index = entries.firstIndex(where: { $0.id == id }) else {
+            try? FileManager.default.removeItem(at: url)
+            return
+        }
+        entries[index].photo = url.lastPathComponent
+        save()
+    }
+
+    /// The visitor's photo of a work they collected, from the latest visit that collected it with one.
+    func collectedPhotoURL(for artworkID: String) -> URL? {
+        guard let name = entries.first(where: { $0.artworkID == artworkID && $0.collected == true && $0.photo != nil })?.photo
+        else { return nil }
+        return photosURL.appending(path: name)
     }
 
     /// When the work was first collected, if it was.
@@ -228,16 +267,21 @@ final class IdentificationHistory {
     }
 
     func remove(_ ids: Set<HistoryEntry.ID>) {
-        let affected = Set(entries.filter { ids.contains($0.id) }.map(\.artworkID))
+        let removed = entries.filter { ids.contains($0.id) }
         entries.removeAll { ids.contains($0.id) }
         save()
-        removeNotesLeftWithoutVisits(affected)
+        removeNotesLeftWithoutVisits(Set(removed.map(\.artworkID)))
+        // Photos go with their visits.
+        for name in removed.compactMap(\.photo) {
+            try? FileManager.default.removeItem(at: photosURL.appending(path: name))
+        }
     }
 
-    /// Clears the history, and with it every note.
+    /// Clears the history, and with it every note and photo.
     func removeAll() {
         entries = []
         save()
+        try? FileManager.default.removeItem(at: photosURL)
         if !notes.isEmpty {
             notes = [:]
             saveNotes()

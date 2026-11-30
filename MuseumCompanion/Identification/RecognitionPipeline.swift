@@ -125,8 +125,10 @@ final class RecognitionPipeline {
         return false
     }
 
-    /// Start identifying camera frames, clearing the previous result.
-    func startScanning() {
+    /// Start identifying camera frames, clearing the previous result. With `acceptsFrames` false
+    /// (Take a Photo to Identify), the camera is open but frames are ignored: only photos taken
+    /// with the shutter are identified (`identify(still:)`).
+    func startScanning(acceptsFrames: Bool = true) {
         guard isReady else { return }
         phase = .scanning
         lastResult = nil
@@ -134,7 +136,7 @@ final class RecognitionPipeline {
         timeToLock = nil
         streak = nil
         framesAnalyzed = 0
-        gate.isAccepting = true
+        gate.isAccepting = acceptsFrames
     }
 
     /// Put away the result on screen without scanning: there's nothing left to recognize (every
@@ -162,17 +164,24 @@ final class RecognitionPipeline {
         }
     }
 
-    /// Identify a still photo (for the Simulator, or testing from the photo library).
-    func identify(still image: UIImage) async {
-        guard isReady, let cgImage = image.cgImage else { return }
+    /// Identify a still photo: one from the photo library, or one taken with the shutter during a
+    /// scan (Take a Photo to Identify). Returns whether it was recognized. A photo taken during a
+    /// scan that ends (cancelled) before it's identified is let go.
+    @discardableResult
+    func identify(still image: UIImage) async -> Bool {
+        guard isReady, let cgImage = image.cgImage else { return false }
+        let duringScan = phase == .scanning
         let frame = Frame(image: .cgImage(cgImage), orientation: .init(image.imageOrientation), capturedAt: .now)
-        guard let result = try? await identifier.identify(frame) else { return }
+        guard let result = try? await identifier.identify(frame) else { return false }
+        if duringScan, phase != .scanning { return false }
         lastResult = result
         framesAnalyzed = 1
         streak = nil
-        if result.isConfident, let best = result.best, let artwork = catalog.artwork(withID: best.artworkID) {
-            lock(on: artwork, photo: image, firstSeen: frame.capturedAt)
+        guard result.isConfident, let best = result.best, let artwork = catalog.artwork(withID: best.artworkID) else {
+            return false
         }
+        lock(on: artwork, photo: image, firstSeen: frame.capturedAt)
+        return true
     }
 
     private func handle(_ result: IdentificationResult?, from frame: Frame) {

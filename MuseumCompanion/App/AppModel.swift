@@ -1,4 +1,5 @@
 import CoreLocation
+import ImageIO
 import UIKit
 import Foundation
 import Observation
@@ -49,6 +50,19 @@ final class AppModel {
     private(set) var collectResult: CollectResult?
     /// The current identification is from a photo, which never collects.
     @ObservationIgnored private var identifiesFromPhoto = false
+    /// The photo the current identification was made from, kept with its visit if it collects the
+    /// work (Take a Photo to Identify). Nil for camera frames.
+    @ObservationIgnored private var photoToKeep: UIImage?
+
+    /// The scan under way waits for the shutter (Take a Photo to Identify) instead of identifying
+    /// the camera's frames.
+    private(set) var scansWithShutter = false
+    /// The photo just taken, shown over the camera while it's identified.
+    private(set) var shutterPhoto: UIImage?
+    /// A photo is being taken or identified.
+    private(set) var isTakingPhoto = false
+    /// The last photo taken wasn't recognized: Identify says so until the next one.
+    private(set) var photoNotRecognized = false
     /// The history entry for the artwork on screen, so its narration can be saved once written.
     @ObservationIgnored private var currentEntry: (id: HistoryEntry.ID, artworkID: String)?
     /// Every installed museum's artworks. Empty until the installed packs have loaded, and
@@ -291,8 +305,12 @@ final class AppModel {
         chat.reset(for: nil)
         cameraStartTime = nil
         identifiesFromPhoto = false
+        photoToKeep = nil
+        resetShutter()
+        // Read now, so the setting applies from the next Identify.
+        scansWithShutter = AppSettings.takesPhoto
         if AppSettings.collectsAtMuseums { locator.startReading() }
-        pipeline.startScanning()
+        pipeline.startScanning(acceptsFrames: !scansWithShutter)
         let tapped = ContinuousClock.now
         if await startCamera(feeding: pipeline) {
             cameraStartTime = .now - tapped
@@ -306,6 +324,56 @@ final class AppModel {
         pipeline?.stopScanning()
         stopCamera()
         locator.stopReading()
+        resetShutter()
+    }
+
+    /// Take a Photo to Identify: take a photo with the camera open on Identify and identify it. If
+    /// it isn't recognized, the camera stays open for another.
+    func takePhoto() async {
+        guard let pipeline, scansWithShutter, pipeline.phase == .scanning, cameraState == .running,
+              !isTakingPhoto else { return }
+        isTakingPhoto = true
+        photoNotRecognized = false
+        defer { isTakingPhoto = false }
+        let image: UIImage?
+        do {
+            let data = try await camera.capturePhoto()
+            image = await Task.detached(priority: .userInitiated) { Self.uprightImage(from: data) }.value
+        } catch {
+            image = nil
+        }
+        // Cancelled while the photo was being taken.
+        guard pipeline.phase == .scanning else { return }
+        guard let image else {
+            photoNotRecognized = true
+            return
+        }
+        shutterPhoto = image
+        identifiesFromPhoto = false
+        photoToKeep = image
+        if !(await pipeline.identify(still: image)) {
+            photoToKeep = nil
+            shutterPhoto = nil
+            photoNotRecognized = pipeline.phase == .scanning
+        }
+    }
+
+    private func resetShutter() {
+        shutterPhoto = nil
+        photoNotRecognized = false
+    }
+
+    /// The photo upright, its long edge at most 2048 px: enough for the page and the viewer, and
+    /// quick to identify (the identifier shrinks it far more).
+    nonisolated private static func uprightImage(from data: Data, maxPixelSize: Int = 2048) -> UIImage? {
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil) else { return nil }
+        let options: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceThumbnailMaxPixelSize: maxPixelSize,
+        ]
+        guard let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else { return nil }
+        return UIImage(cgImage: image)
     }
 
     /// Identify a photo chosen from the library. It's never collected (it could have been taken
@@ -313,17 +381,23 @@ final class AppModel {
     func identifyPhoto(_ image: UIImage) async {
         guard let pipeline else { return }
         identifiesFromPhoto = true
+        // Kept only if it collects the work, which a library photo never does (but can in a debug
+        // build, to try the stacked photo in the Simulator).
+        photoToKeep = AppSettings.takesPhoto ? image : nil
         #if DEBUG
         // Testing collecting in the Simulator, which has no camera.
         if UserDefaults.standard.bool(forKey: "GalleryPhotoCollects") { identifiesFromPhoto = false }
         #endif
         if AppSettings.collectsAtMuseums { locator.startReading() }
-        await pipeline.identify(still: image)
-        if case .locked = pipeline.phase {} else { locator.stopReading() }
+        if !(await pipeline.identify(still: image)) {
+            photoToKeep = nil
+            if case .locked = pipeline.phase {} else { locator.stopReading() }
+        }
     }
 
     private func didLock(on artwork: Artwork) {
         stopCamera()
+        resetShutter()
         let entryID = history.record(artwork)
         currentEntry = (entryID, artwork.id)
         checkCollecting(artwork, entry: entryID)
@@ -336,6 +410,8 @@ final class AppModel {
     private func checkCollecting(_ artwork: Artwork, entry: HistoryEntry.ID) {
         collectResult = nil
         let fromPhoto = identifiesFromPhoto
+        let photo = photoToKeep
+        photoToKeep = nil
         let museum = library.cloudMuseum(withID: artwork.museumID)
         let position = museum.flatMap { museum -> CLLocationCoordinate2D? in
             guard let latitude = museum.latitude, let longitude = museum.longitude else { return nil }
@@ -349,6 +425,7 @@ final class AppModel {
                                              museumName: artwork.museumName, fromPhoto: fromPhoto)
             history.setCollect(result, for: entry)
             if currentEntry?.id == entry { collectResult = result }
+            if result == .collected, let photo { await history.setPhoto(photo, for: entry) }
         }
     }
 
@@ -379,9 +456,13 @@ final class AppModel {
             return false
         }
         cameraState = .starting
-        camera.setFrameHandler { frame in pipeline.submit(frame) }
+        if scansWithShutter {
+            camera.setFrameHandler(nil)
+        } else {
+            camera.setFrameHandler { frame in pipeline.submit(frame) }
+        }
         do {
-            try await camera.start()
+            try await camera.start(scansWithShutter ? .photo : .frames)
         } catch {
             cameraState = .failed(error.localizedDescription)
             return false

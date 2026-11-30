@@ -34,6 +34,14 @@ struct ArtworkPage<Description: View, Footer: View>: View {
     @State private var isEditingNote = false
     /// Your Visits, for when you collected the work (on every artwork page, wherever it's opened).
     @Environment(IdentificationHistory.self) private var visits: IdentificationHistory?
+    /// Take a Photo to Identify: while it's on, a work collected with a photo shows it (`PhotoStack`).
+    @AppStorage(AppSettings.takesPhotoKey) private var showsPhotos = false
+
+    /// Your photo of the work, when you collected it with one.
+    private var photoURL: URL? {
+        guard showsPhotos else { return nil }
+        return visits?.collectedPhotoURL(for: likeItem.artworkID)
+    }
 
     /// The work for View at scale, when its size is known.
     private var scaleWork: ScaleWork? {
@@ -47,13 +55,23 @@ struct ArtworkPage<Description: View, Footer: View>: View {
     var body: some View {
         let note = notes?.note(for: likeItem.artworkID)
         VStack(alignment: .leading, spacing: 0) {
-            HungWork(source: work, aspectRatio: label.size?.aspectRatio)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                // The tap inside the press: an inner gesture wins, and the press's finger tracking
-                // ends on every touch, so outside it took the tap and the viewer never opened.
-                .opensArtworkViewer(viewer, cornerRadius: 0)
-                .opensViewAtScale(scaleWork)
-                .padding(.top, 16)
+            Group {
+                if let photoURL, let photo = CollectedPhotos.image(at: photoURL) {
+                    PhotoStack(work: work, aspectRatio: label.size?.aspectRatio, viewer: viewer,
+                               photo: photo, photoURL: photoURL)
+                } else {
+                    HungWork(source: work, aspectRatio: label.size?.aspectRatio)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        // The tap inside the press: an inner gesture wins, and the press's finger
+                        // tracking ends on every touch, so outside it took the tap and the viewer
+                        // never opened.
+                        .opensArtworkViewer(viewer, cornerRadius: 0)
+                }
+            }
+            .opensViewAtScale(scaleWork)
+            .padding(.top, 16)
+            // Collected just now: your photo joins the work once it's saved.
+            .animation(.snappy, value: photoURL)
 
             Tombstone(label: label, collectedOn: collectedOn ?? visits?.collectedDate(for: likeItem.artworkID),
                       isLiked: myMuseum.isFavorite(likeItem.artworkID), openArtist: openArtist, openMuseum: openMuseum)
