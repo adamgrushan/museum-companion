@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit.UIGestureRecognizerSubclass
 
 extension View {
     /// Press and hold the work for View at scale (docs/design/prototypes, group 1, "Long-press the
@@ -34,8 +35,10 @@ private struct ViewAtScaleOnPress: ViewModifier {
                 } onPressingChanged: { pressing in
                     isPressing = pressing
                 }
-                // Where the finger is, for the ring: alongside the press, never instead of it.
-                .simultaneousGesture(DragGesture(minimumDistance: 0).onChanged { location = $0.location })
+                // Where the finger came down, for the ring. Not a SwiftUI drag: one from the first
+                // touch took it from the scroll view, so a swipe that started on the work never
+                // scrolled the page (most of the screen, for a tall work).
+                .gesture(TouchDown { location = $0 })
                 .accessibilityAction(named: "View at scale") { setPresented(true) }
                 .fullScreenCover(isPresented: $isPresented) {
                     ScaleView(works: [work], from: frame) { setPresented(false) }
@@ -51,6 +54,33 @@ private struct ViewAtScaleOnPress: ViewModifier {
         var transaction = Transaction()
         transaction.disablesAnimations = true
         withTransaction(transaction) { isPresented = presented }
+    }
+}
+
+/// Notes where a finger comes down, then steps aside: it never recognizes, so it takes nothing from
+/// the scroll view, the press or the tap.
+private struct TouchDown: UIGestureRecognizerRepresentable {
+    let action: (CGPoint) -> Void
+
+    func makeUIGestureRecognizer(context: Context) -> Recognizer {
+        let recognizer = Recognizer()
+        recognizer.cancelsTouchesInView = false
+        updateUIGestureRecognizer(recognizer, context: context)
+        return recognizer
+    }
+
+    func updateUIGestureRecognizer(_ recognizer: Recognizer, context: Context) {
+        let converter = context.converter
+        recognizer.onTouchDown = { [action] in action(converter.localLocation) }
+    }
+
+    final class Recognizer: UIGestureRecognizer {
+        var onTouchDown: (() -> Void)?
+
+        override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) {
+            onTouchDown?()
+            state = .failed
+        }
     }
 }
 
