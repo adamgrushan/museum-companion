@@ -11,8 +11,8 @@ enum MyMuseumRoute: Hashable {
 
 /// The My Artroom tab, a profile in the spirit of Letterboxd's: your photo and username, your Top 5
 /// artworks, the last five you identified, and every artwork you've favorited. Everyone signed in
-/// can see it (`PersonMuseumView`), and find you in Search. Its toolbar opens your full History
-/// and Settings.
+/// can see it (`PersonMuseumView`), and find you in Search. Its toolbar opens Settings; the Visits
+/// row at the bottom opens your full History.
 struct MyMuseumView: View {
     let model: AppModel
 
@@ -135,16 +135,12 @@ struct MyMuseumView: View {
         return "\(seen) \(seen == 1 ? "work" : "works") identified since \(since)"
     }
 
-    /// Visits and Settings in one glass capsule, across from the title.
+    /// Settings in a glass capsule, across from the title. (Visits is a row at the bottom.)
     private var titleButtons: some View {
-        HStack(spacing: 0) {
-            Button("Visits", systemImage: "clock") { showsHistory = true }
-            Button("Settings", systemImage: "gearshape") { showsSettings = true }
-        }
-        .labelStyle(.iconOnly)
-        .buttonStyle(TitleIconButtonStyle())
-        .padding(.horizontal, 4)
-        .glassEffect(.regular.interactive(), in: .capsule)
+        Button("Settings", systemImage: "gearshape") { showsSettings = true }
+            .labelStyle(.iconOnly)
+            .buttonStyle(TitleIconButtonStyle())
+            .glassEffect(.regular.interactive(), in: .capsule)
     }
 
     // MARK: Profile photo
