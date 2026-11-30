@@ -47,6 +47,10 @@ final class CameraController: NSObject, @unchecked Sendable {
         AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back) != nil
     }
 
+    static var isAuthorized: Bool {
+        AVCaptureDevice.authorizationStatus(for: .video) == .authorized
+    }
+
     /// Receives frames on a background queue at the camera's frame rate.
     func setFrameHandler(_ handler: (@Sendable (Frame) -> Void)?) {
         frameHandler.withLock { $0 = handler }
@@ -66,6 +70,7 @@ final class CameraController: NSObject, @unchecked Sendable {
                 do {
                     try self.configureIfNeeded()
                     try self.use(mode)
+                    self.setPreviewsFrozen(false)
                     if !self.session.isRunning { self.session.startRunning() }
                     continuation.resume()
                 } catch {
@@ -75,9 +80,19 @@ final class CameraController: NSObject, @unchecked Sendable {
         }
     }
 
-    func stop() {
+    /// Stops the camera. With `freezingPreview`, the preview keeps showing its last frame (a
+    /// paused camera); `start` brings it back to life.
+    func stop(freezingPreview: Bool = false) {
         sessionQueue.async {
+            if freezingPreview { self.setPreviewsFrozen(true) }
             if self.session.isRunning { self.session.stopRunning() }
+        }
+    }
+
+    /// A preview layer whose connection is off holds the last frame it showed.
+    private func setPreviewsFrozen(_ frozen: Bool) {
+        for connection in session.connections where connection.videoPreviewLayer != nil {
+            connection.isEnabled = !frozen
         }
     }
 
@@ -151,8 +166,9 @@ final class CameraController: NSObject, @unchecked Sendable {
                 settings.photoQualityPrioritization = .balanced
                 settings.flashMode = .off
                 let id = settings.uniqueID
-                let capture = PhotoCapture { [weak self] result in
-                    self?.photoCaptures.withLock { $0[id] = nil }
+                // Released once it's delivered, so holding the controller until then is fine.
+                let capture = PhotoCapture { result in
+                    self.photoCaptures.withLock { $0[id] = nil }
                     continuation.resume(with: result)
                 }
                 self.photoCaptures.withLock { $0[id] = capture }

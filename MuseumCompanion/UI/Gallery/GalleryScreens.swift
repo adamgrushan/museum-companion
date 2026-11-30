@@ -5,6 +5,8 @@ import UIKit
 /// Debug-only ways in, for checking the redesigned screens without an account or a camera:
 ///
 /// - `-GallerySkipSignIn YES`: the app's tabs while signed out (Search, My Artroom on this iPhone).
+/// - `-GalleryFakeCamera YES`: Identify acts as if the camera opened (black, with its controls),
+///   for the Simulator, which has none. The shutter's photo fails, so it says "Not recognized".
 /// - `-GalleryScreen <name>`: one screen with sample data, in the app's tab bar. Names:
 ///   `identify-result`, `saved`, `search`, `museum` (the Orangerie's page; download it first),
 ///   `activity` (likes and collects of the downloaded museums' works), `scale` (a View at scale wall

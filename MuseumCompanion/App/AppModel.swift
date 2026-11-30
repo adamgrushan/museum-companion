@@ -4,11 +4,12 @@ import UIKit
 import Foundation
 import Observation
 
-/// Wires the pipeline together: Scan → camera → identification → lock-on → narration, over
-/// the museums the visitor has downloaded (`library`).
+/// Wires the pipeline together: camera → identification → lock-on → narration, over the museums
+/// the visitor has downloaded (`library`).
 ///
-/// The camera and identification only run between tapping Scan and recognizing an
-/// artwork (or cancelling), not the whole time the app is open.
+/// The camera opens whenever Identify is on screen with nothing in its place (a result, or the
+/// camera paused with Cancel), and runs until an artwork is recognized, Cancel pauses it or the
+/// visitor leaves Identify, not the whole time the app is open.
 @MainActor @Observable
 final class AppModel {
     enum CameraState: Equatable {
@@ -75,9 +76,10 @@ final class AppModel {
     /// `start()` has finished: the installed museums and the model have loaded (the catalog may
     /// still be being prepared).
     private(set) var hasStarted = false
-    /// "Open Camera Automatically" asked for the camera before identification was ready (at
-    /// launch): it opens once the catalog is prepared, unless the visitor did something meanwhile.
-    @ObservationIgnored private var opensCameraWhenReady = false
+    /// The Identify tab is on screen: the camera opens there whenever nothing's in its place.
+    @ObservationIgnored private var isOnIdentify = false
+    /// Cancel paused the camera: Identify keeps its last frame, dimmed, until a tap resumes it.
+    private(set) var isCameraPaused = false
 
     private(set) var cameraState: CameraState = .off
     /// From tapping Scan to the camera running (permission, configuration, start-up).
@@ -241,7 +243,8 @@ final class AppModel {
         guard let pipeline else { return }
         Task {
             await pipeline.update(catalog: catalog)
-            openCameraIfWaiting()
+            // Ready, or ready again: the camera opens if Identify is waiting for it.
+            openCameraIfIdle()
         }
     }
 
@@ -259,31 +262,69 @@ final class AppModel {
             && ArtworkViewer.openCount == 0
     }
 
-    /// The app opened or came back with "Open Camera Automatically" on: start identifying as if
-    /// Identify had been tapped, now or once identification is ready. The caller shows Identify.
+    /// The app opened or came back with "Open Camera Automatically" on: start identifying, even
+    /// over a result or a paused camera, now or once identification is ready. The caller shows
+    /// Identify.
     func openCameraAutomatically() {
         guard let pipeline else { return }
+        isCameraPaused = false
         if pipeline.isReady {
             Task { await scan() }
-        } else {
-            opensCameraWhenReady = true
         }
+        // Otherwise it opens once the catalog is prepared (`openCameraIfIdle()`).
     }
 
-    /// The visitor left the Identify tab: stop the camera, and don't open one that was waiting.
+    // MARK: The camera on Identify
+
+    /// Identify came on screen: open the camera, unless a result or a pause is there.
+    func showedIdentify() {
+        isOnIdentify = true
+        // A camera that failed to start gets another try each time.
+        if case .failed = cameraState { cameraState = .off }
+        openCameraIfIdle()
+    }
+
+    /// The visitor left the Identify tab: stop the camera. Coming back opens it again, live.
     func leftIdentify() {
-        opensCameraWhenReady = false
+        isOnIdentify = false
+        isCameraPaused = false
         if pipeline?.phase == .scanning {
             cancelScan()
         }
     }
 
-    /// Identification is ready after a catalog update: open the camera if it was waiting to.
-    private func openCameraIfWaiting() {
-        guard opensCameraWhenReady, let pipeline, pipeline.isReady else { return }
-        opensCameraWhenReady = false
-        // The visitor identified a photo or tapped Identify meanwhile: leave that be.
-        guard pipeline.phase == .idle else { return }
+    /// The app is active again: camera access may have been turned on in Settings meanwhile.
+    func becameActive() {
+        if cameraState == .denied, CameraController.isAuthorized { cameraState = .off }
+        openCameraIfIdle()
+    }
+
+    /// Cancel: stop the camera, and keep its last frame on Identify until `resumeCamera()`.
+    func pauseCamera() {
+        isCameraPaused = true
+        cancelScan(freezingPreview: true)
+    }
+
+    func resumeCamera() {
+        isCameraPaused = false
+        Task { await scan() }
+    }
+
+    /// The camera couldn't start: try again.
+    func retryCamera() {
+        cameraState = .off
+        openCameraIfIdle()
+    }
+
+    /// Opens the camera if Identify is on screen with nothing in its place: no result, no pause,
+    /// a museum to identify, and a camera that can open. Before identification is ready, this is
+    /// called again once it is.
+    private func openCameraIfIdle() {
+        guard isOnIdentify, !isCameraPaused, hasMuseums, let pipeline, pipeline.phase == .idle else { return }
+        switch cameraState {
+        case .denied, .unavailable, .failed: return
+        case .off, .starting, .running: break
+        }
         Task { await scan() }
     }
 
@@ -301,6 +342,7 @@ final class AppModel {
             return
         }
         guard !catalog.artworks.isEmpty, pipeline.isReady, pipeline.phase != .scanning else { return }
+        isCameraPaused = false
         narrator.reset()
         chat.reset(for: nil)
         cameraStartTime = nil
@@ -316,13 +358,15 @@ final class AppModel {
             cameraStartTime = .now - tapped
         } else {
             pipeline.stopScanning()
+            locator.stopReading()
         }
     }
 
-    /// Stop scanning without a result.
-    func cancelScan() {
+    /// Stop scanning without a result. With `freezingPreview`, the camera's last frame stays on
+    /// screen (a pause).
+    func cancelScan(freezingPreview: Bool = false) {
         pipeline?.stopScanning()
-        stopCamera()
+        stopCamera(freezingPreview: freezingPreview)
         locator.stopReading()
         resetShutter()
     }
@@ -389,15 +433,31 @@ final class AppModel {
         if UserDefaults.standard.bool(forKey: "GalleryPhotoCollects") { identifiesFromPhoto = false }
         #endif
         if AppSettings.collectsAtMuseums { locator.startReading() }
+        // Picked over the camera: Identify says "Identifying", as for a photo taken.
+        let overCamera = pipeline.phase == .scanning
+        if overCamera {
+            isTakingPhoto = true
+            photoNotRecognized = false
+        }
+        defer { if overCamera { isTakingPhoto = false } }
         if !(await pipeline.identify(still: image)) {
             photoToKeep = nil
-            if case .locked = pipeline.phase {} else { locator.stopReading() }
+            switch pipeline.phase {
+            case .scanning:
+                // A buzz; with the shutter, the sign says so too.
+                photoNotRecognized = true
+            case .locked:
+                break
+            default:
+                locator.stopReading()
+            }
         }
     }
 
     private func didLock(on artwork: Artwork) {
         stopCamera()
         resetShutter()
+        isCameraPaused = false
         let entryID = history.record(artwork)
         currentEntry = (entryID, artwork.id)
         checkCollecting(artwork, entry: entryID)
@@ -439,14 +499,21 @@ final class AppModel {
         chat.ask(question, narration: storyteller.writtenNarration)
     }
 
-    private func stopCamera() {
-        camera.stop()
+    private func stopCamera(freezingPreview: Bool = false) {
+        camera.stop(freezingPreview: freezingPreview)
         if cameraState == .running || cameraState == .starting {
             cameraState = .off
         }
     }
 
     private func startCamera(feeding pipeline: RecognitionPipeline) async -> Bool {
+        #if DEBUG
+        // The Simulator has no camera: pretend one opened, to see Identify's camera screens.
+        if UserDefaults.standard.bool(forKey: "GalleryFakeCamera") {
+            cameraState = .running
+            return true
+        }
+        #endif
         guard CameraController.isAvailable else {
             cameraState = .unavailable
             return false

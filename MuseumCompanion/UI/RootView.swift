@@ -111,6 +111,8 @@ struct RootView: View {
             case .active where wasInBackground:
                 wasInBackground = false
                 if model.hasStarted { openCameraAutomatically() }
+                // Back from Settings, say, with camera access turned on: Identify's camera opens.
+                model.becameActive()
             default:
                 break
             }

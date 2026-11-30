@@ -38,7 +38,9 @@ enum AppSettings {
     static let takesPhotoDefault = true
 
     static var takesPhoto: Bool {
-        UserDefaults.standard.object(forKey: takesPhotoKey) as? Bool ?? takesPhotoDefault
+        // `bool(forKey:)` also reads a launch argument's "YES"/"NO", as `@AppStorage` does.
+        UserDefaults.standard.object(forKey: takesPhotoKey) == nil
+            ? takesPhotoDefault : UserDefaults.standard.bool(forKey: takesPhotoKey)
     }
 
     /// Developer setting: the timings of each step of identifying, over Identify. Off by default.

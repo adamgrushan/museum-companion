@@ -1,11 +1,13 @@
 import PhotosUI
 import SwiftUI
 
-/// The Identify tab (docs/design/prototypes, group 1). With the camera off it's a plain wall: a sign
-/// at the top saying what's happening, faint corners where the camera will open, one line on what
-/// Identify covers and the Identify button. Scanning, the camera fills the screen; once a work is
-/// identified, its page (`ArtworkDetailView`) replaces the camera in place. With Take a Photo to
-/// Identify on, the camera has a shutter, and the photo taken stays on screen while it's identified.
+/// The Identify tab (docs/design/prototypes, group 1): the camera, opened as soon as the tab shows,
+/// with a sign at the top saying what's happening and Identify a photo at the top right. With Take
+/// a Photo to Identify on, there's a shutter (the photo taken stays on screen while it's
+/// identified). With it off, frames are identified until one locks on, and Cancel pauses the
+/// camera: its last frame stays, dimmed, until a tap resumes it. Once a work is identified, its
+/// page (`ArtworkDetailView`) replaces the camera in place. Without a camera (no access, none in
+/// the Simulator), a wall says why, with Identify a photo.
 struct ContentView: View {
     @Bindable var model: AppModel
     /// Opens Search to find museums, from the empty room shown until a museum is downloaded.
@@ -13,15 +15,18 @@ struct ContentView: View {
     @State private var pickedPhoto: PhotosPickerItem?
     /// Developer setting (Settings): the timings of each step, over the camera and the result.
     @AppStorage(AppSettings.showsTimingsKey) private var showsTimings = false
+    @AppStorage(AppSettings.takesPhotoKey) private var takesPhoto = AppSettings.takesPhotoDefault
     @Environment(\.openURL) private var openURL
 
     private var phase: RecognitionPipeline.Phase? { model.pipeline?.phase }
     private var isScanning: Bool { phase == .scanning }
-    /// The live camera fills the screen: the sign and the controls go white over it.
-    private var isOnCamera: Bool { isScanning && model.cameraState == .running }
+    /// The camera is live: the aim corners show and the shutter works.
+    private var isLive: Bool { isScanning && model.cameraState == .running }
+    /// A shutter rather than identifying frames: the scan's own mode once it's started.
+    private var usesShutter: Bool { isScanning ? model.scansWithShutter : takesPhoto }
 
-    /// No museum downloaded, so there's nothing to identify: the visitor is sent to Search instead of
-    /// the Identify button. A scan or result already on screen stays.
+    /// No museum downloaded, so there's nothing to identify: the visitor is sent to Search instead
+    /// of the camera. A scan or result already on screen stays.
     private var showsNoMuseums: Bool {
         guard !model.hasMuseums else { return false }
         switch phase {
@@ -38,6 +43,9 @@ struct ContentView: View {
             } else if showsNoMuseums {
                 firstRun
                     .transition(.opacity)
+            } else if let noCamera {
+                noCameraScreen(noCamera)
+                    .transition(.opacity)
             } else {
                 cameraScreen
                     .transition(.opacity)
@@ -45,6 +53,7 @@ struct ContentView: View {
         }
         .animation(.snappy, value: phase)
         .animation(.snappy, value: model.hasMuseums)
+        .onAppear { model.showedIdentify() }
         .onChange(of: pickedPhoto) { _, item in
             guard let item else { return }
             Task {
@@ -67,53 +76,87 @@ struct ContentView: View {
         .roomWall(.galleryWhite)
     }
 
-    /// Ready, preparing and scanning: the wall with the camera off, the camera while scanning.
+    /// The camera: black until its first frame, then live; paused, its last frame dimmed.
     private var cameraScreen: some View {
         VStack(spacing: 0) {
-            topBar
+            topBar(sign: cameraSign, onCamera: true, showsPhotoPicker: true)
             if showsTimings {
                 debugOverlay
                     .padding(.horizontal, 16)
             }
             Spacer(minLength: 16)
-            AimCorners(color: isOnCamera ? .white.opacity(0.62) : nil)
-                .frame(width: isOnCamera ? 250 : 236, height: isOnCamera ? 284 : 268)
-                .opacity(isOnCamera ? 1 : 0.5)
-                .opacity(model.cameraState == .starting ? 0 : 1)
-            Spacer(minLength: 16)
-            if isScanning, model.scansWithShutter {
-                shutterBar
-            } else if isScanning {
-                cancelButton
+            if model.isCameraPaused {
+                resumeButton
             } else {
-                dock
+                AimCorners(color: .white.opacity(0.62))
+                    .frame(width: 250, height: 284)
+                    .opacity(isLive ? 1 : 0)
+            }
+            Spacer(minLength: 16)
+            if !model.isCameraPaused {
+                if usesShutter {
+                    shutterBar
+                } else {
+                    cancelButton
+                }
             }
         }
         .padding(.bottom, 24)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background {
-            if isOnCamera {
+            ZStack {
+                Color.black
+                // Always there, so a paused camera keeps its last frame and resuming picks up
+                // from it.
                 CameraPreview(session: model.camera.session)
-                    .ignoresSafeArea()
-                    .overlay {
-                        // The photo just taken, held while it's identified.
-                        if let photo = model.shutterPhoto {
-                            Color.clear
-                                .overlay { Image(uiImage: photo).resizable().scaledToFill() }
-                                .clipped()
-                                .ignoresSafeArea()
-                        }
-                    }
+                if let photo = model.shutterPhoto {
+                    // The photo just taken, held while it's identified.
+                    Color.clear
+                        .overlay { Image(uiImage: photo).resizable().scaledToFill() }
+                        .clipped()
+                }
+                if model.isCameraPaused {
+                    Color.black.opacity(0.5)
+                        .contentShape(Rectangle())
+                        .onTapGesture { model.resumeCamera() }
+                        .transition(.opacity)
+                }
             }
+            .ignoresSafeArea()
+            .animation(.easeOut(duration: 0.2), value: model.isCameraPaused)
         }
         .sensoryFeedback(.warning, trigger: model.photoNotRecognized) { _, notRecognized in notRecognized }
+    }
+
+    /// No camera to open: why, what to do about it, and Identify a photo at the top right.
+    private func noCameraScreen(_ reason: NoCamera) -> some View {
+        VStack(spacing: 0) {
+            topBar(sign: Sign(text: reason.sign, pictogram: .warning), onCamera: false, showsPhotoPicker: true)
+            Spacer(minLength: 16)
+            VStack(spacing: 8) {
+                Text(reason.message)
+                    .font(.detail)
+                    .foregroundStyle(.graphite)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: 280)
+                if let action = reason.action {
+                    Button(action.title, action: action.perform)
+                        .buttonStyle(.inkText)
+                }
+            }
+            .padding(.horizontal, 24)
+            Spacer(minLength: 16)
+        }
+        .padding(.bottom, 24)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .roomWall(.galleryWhite)
     }
 
     /// After identifying: the artwork's page, the camera off until Identify.
     private func resultScreen(_ artwork: Artwork, pipeline: RecognitionPipeline) -> some View {
         VStack(spacing: 0) {
-            topBar
+            topBar(sign: Sign(text: "Identified", pictogram: pipeline.capturedPhoto.map { .photo($0) } ?? .none),
+                   onCamera: false, showsPhotoPicker: true)
             if showsTimings {
                 debugOverlay
                     .padding(.horizontal, 16)
@@ -141,14 +184,13 @@ struct ContentView: View {
     // MARK: - Parts
 
     /// The sign on the left (white over the camera), Identify a photo on the right.
-    private var topBar: some View {
+    private func topBar(sign: Sign, onCamera: Bool, showsPhotoPicker: Bool) -> some View {
         HStack {
-            IdentifySign(phase: phase, preparing: preparingName, cameraStarting: model.cameraState == .starting,
-                         setupError: model.setupError, photo: model.pipeline?.capturedPhoto, shutter: shutterSign)
-                .foregroundStyle(isOnCamera ? AnyShapeStyle(.white) : AnyShapeStyle(.ink))
-                .shadow(color: isOnCamera ? .black.opacity(0.6) : .clear, radius: 8, y: 1)
+            IdentifySign(sign: sign)
+                .foregroundStyle(onCamera ? AnyShapeStyle(.white) : AnyShapeStyle(.ink))
+                .shadow(color: onCamera ? .black.opacity(0.6) : .clear, radius: 8, y: 1)
             Spacer()
-            if !isScanning {
+            if showsPhotoPicker {
                 PhotosPicker(selection: $pickedPhoto, matching: .images) {
                     Image(systemName: "photo")
                         .font(.system(size: 17))
@@ -156,7 +198,8 @@ struct ContentView: View {
                 }
                 .buttonStyle(.glass)
                 .buttonBorderShape(.circle)
-                .foregroundStyle(.ink)
+                .foregroundStyle(onCamera ? AnyShapeStyle(.white) : AnyShapeStyle(.ink))
+                .disabled(model.isTakingPhoto)
                 .accessibilityLabel("Identify a photo")
             }
         }
@@ -165,57 +208,51 @@ struct ContentView: View {
         .padding(.trailing, 16)
     }
 
-    /// One line on what Identify covers (or why it can't), and the Identify button.
-    private var dock: some View {
-        VStack(spacing: 0) {
-            VStack(spacing: 8) {
-                Text(dockLine)
-                    .font(.detail)
-                    .foregroundStyle(.graphite)
-                    .multilineTextAlignment(.center)
-                    .frame(maxWidth: 280)
-                if model.cameraState == .denied {
-                    Button("Open Settings") {
-                        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
-                    }
-                    .buttonStyle(.inkText)
-                }
-            }
-            Button {
-                Task { await model.scan() }
-            } label: {
-                Label("Identify", systemImage: "viewfinder")
-            }
-            .buttonStyle(.inkFill)
-            .disabled(!(model.pipeline?.isReady ?? false))
-            .padding(.top, 26)
+    /// What the sign says over the camera.
+    private var cameraSign: Sign {
+        if model.isCameraPaused { return Sign(text: "Paused", pictogram: .paused) }
+        switch phase {
+        case .loading(let progress):
+            return Sign(text: "Preparing \(preparingName) · \(Int(progress * 100))%", pictogram: .progress(progress))
+        case .scanning where model.cameraState == .running:
+            // A photo taken, or picked from the library, being identified.
+            if model.isTakingPhoto { return Sign(text: "Identifying") }
+            guard model.scansWithShutter else { return Sign(text: "Point at a work") }
+            return Sign(text: model.photoNotRecognized ? "Not recognized · try again" : "Take a photo of a work")
+        default:
+            // Ready, with the camera about to open, or opening.
+            return Sign(text: "Starting the camera")
         }
-        .padding(.horizontal, 24)
     }
 
-    /// What the sign says while the camera waits for the shutter; nil for a scan of frames.
-    private var shutterSign: IdentifySign.Shutter? {
-        guard isScanning, model.scansWithShutter else { return nil }
-        if model.isTakingPhoto { return .identifying }
-        return model.photoNotRecognized ? .notRecognized : .aim
+    /// Paused: tap anywhere (or here) to open the camera again.
+    private var resumeButton: some View {
+        Button { model.resumeCamera() } label: {
+            VStack(spacing: 10) {
+                Image(systemName: "play.fill")
+                    .font(.system(size: 22))
+                Text("Tap to resume")
+                    .font(.newsreader(17, weight: .medium, relativeTo: .body))
+            }
+            .foregroundStyle(.white)
+            .shadow(color: .black.opacity(0.5), radius: 8, y: 1)
+            .padding(24)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Resume the camera")
     }
 
-    /// Take a Photo to Identify: the shutter in the middle, Cancel to its left.
+    /// Take a Photo to Identify: the shutter, on its own.
     private var shutterBar: some View {
-        ZStack {
-            ShutterButton { Task { await model.takePhoto() } }
-                .disabled(model.cameraState != .running || model.isTakingPhoto)
-            HStack {
-                cancelButton
-                Spacer()
-            }
-        }
-        .padding(.horizontal, 20)
+        ShutterButton { Task { await model.takePhoto() } }
+            .disabled(!isLive || model.isTakingPhoto)
     }
 
+    /// Without the shutter: pauses the camera, leaving its last frame.
     private var cancelButton: some View {
         Button {
-            model.cancelScan()
+            model.pauseCamera()
         } label: {
             Label("Cancel", systemImage: "xmark")
                 .font(.newsreader(16, weight: .medium, relativeTo: .callout))
@@ -223,7 +260,7 @@ struct ContentView: View {
                 .frame(minHeight: 36)
         }
         .buttonStyle(.glass)
-        .foregroundStyle(isOnCamera ? AnyShapeStyle(.white) : AnyShapeStyle(.ink))
+        .foregroundStyle(.white)
     }
 
     @ViewBuilder
@@ -240,52 +277,65 @@ struct ContentView: View {
         return names.count == 1 ? Self.withArticle(names[0]) : "\(names.count) museums"
     }
 
-    /// What Identify covers, "Identifies works at the Rijksmuseum and the Van Gogh Museum.", or why
-    /// it can't use the camera.
-    private var dockLine: String {
-        if case .failed(let message) = phase { return message }
-        switch model.cameraState {
-        case .denied: return "Camera access is off. Turn it on in Settings, or identify a photo."
-        case .unavailable: return "There's no camera here. Identify a photo instead."
-        case .failed(let message): return message
-        case .off, .starting, .running: break
-        }
-        let names = model.library.installed.values.map(\.name)
-            .sorted { $0.localizedStandardCompare($1) == .orderedAscending }
-        switch names.count {
-        case 1, 2: return "Identifies works at \(names.map(Self.withArticle).formatted(.list(type: .and)))."
-        default: return "Identifies works at \(names.count) museums."
-        }
-    }
-
     /// "the Rijksmuseum"; a name with its own article ("The Broad") keeps it.
     private static func withArticle(_ name: String) -> String {
         name.lowercased().hasPrefix("the ") ? name : "the \(name)"
     }
+
+    // MARK: - No camera
+
+    /// Why there's no camera to open, for the wall shown instead.
+    private struct NoCamera {
+        let sign: String
+        let message: String
+        var action: (title: String, perform: () -> Void)?
+    }
+
+    private var noCamera: NoCamera? {
+        if let error = model.setupError { return NoCamera(sign: "Not ready", message: error) }
+        if case .failed(let message) = phase { return NoCamera(sign: "Not ready", message: message) }
+        switch model.cameraState {
+        case .denied:
+            return NoCamera(sign: "Camera off", message: "Camera access is off. Turn it on in Settings, or identify a photo.",
+                            action: ("Open Settings", openSettings))
+        case .unavailable:
+            return NoCamera(sign: "No camera", message: "There's no camera here. Identify a photo instead.")
+        case .failed(let message):
+            return NoCamera(sign: "Camera off", message: message, action: ("Try Again", { model.retryCamera() }))
+        case .off, .starting, .running:
+            return nil
+        }
+    }
+
+    private func openSettings() {
+        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+    }
 }
 
-/// Identify's sign: a room marker in small caps, with its pictogram. "READY", "PREPARING THE
-/// RIJKSMUSEUM · 64%", "POINT AT A WORK", and "IDENTIFIED" with the photo it was identified from.
-private struct IdentifySign: View {
-    let phase: RecognitionPipeline.Phase?
-    /// "the Rijksmuseum" or "3 museums".
-    let preparing: String
-    let cameraStarting: Bool
-    let setupError: String?
-    let photo: UIImage?
-    /// Take a Photo to Identify, with the camera open: what the shutter's doing.
-    var shutter: Shutter?
-
-    enum Shutter {
-        case aim
-        case identifying
-        case notRecognized
+/// What Identify's sign says, and the pictogram before it.
+private struct Sign {
+    enum Pictogram {
+        case none
+        case progress(Double)
+        /// The photo a work was identified from.
+        case photo(UIImage)
+        case paused
+        case warning
     }
+
+    let text: String
+    var pictogram: Pictogram = .none
+}
+
+/// Identify's sign: a room marker in small caps, with its pictogram. "PREPARING THE RIJKSMUSEUM ·
+/// 64%", "TAKE A PHOTO OF A WORK", "PAUSED", and "IDENTIFIED" with the photo it was identified from.
+private struct IdentifySign: View {
+    let sign: Sign
 
     var body: some View {
         HStack(spacing: 8) {
             pictogram
-            Text(text)
+            Text(sign.text)
                 .font(.eyebrow)
                 .tracking(1.1)
                 .textCase(.uppercase)
@@ -297,46 +347,25 @@ private struct IdentifySign: View {
     }
 
     @ViewBuilder private var pictogram: some View {
-        switch phase {
-        case .loading(let progress):
+        switch sign.pictogram {
+        case .none:
+            EmptyView()
+        case .progress(let progress):
             ProgressRing(progress: progress, size: 15)
-        case .idle where setupError == nil:
-            Image(systemName: "checkmark")
-                .font(.system(size: 13, weight: .semibold))
-        case .locked:
-            if let photo {
-                Image(uiImage: photo)
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: 24, height: 32)
-                    .clipShape(RoundedRectangle(cornerRadius: 3))
-                    .overlay(RoundedRectangle(cornerRadius: 3).strokeBorder(.hairline, lineWidth: 0.5))
-                    .accessibilityLabel("Your photo")
-            }
-        case .failed, .idle:
+        case .photo(let photo):
+            Image(uiImage: photo)
+                .resizable()
+                .scaledToFill()
+                .frame(width: 24, height: 32)
+                .clipShape(RoundedRectangle(cornerRadius: 3))
+                .overlay(RoundedRectangle(cornerRadius: 3).strokeBorder(.hairline, lineWidth: 0.5))
+                .accessibilityLabel("Your photo")
+        case .paused:
+            Image(systemName: "pause.fill")
+                .font(.system(size: 12, weight: .semibold))
+        case .warning:
             Image(systemName: "exclamationmark.triangle")
                 .font(.system(size: 13, weight: .medium))
-        case .scanning, nil:
-            EmptyView()
-        }
-    }
-
-    private var text: String {
-        if setupError != nil { return "Not ready" }
-        switch phase {
-        case .loading(let progress): return "Preparing \(preparing) · \(Int(progress * 100))%"
-        case .idle: return "Ready"
-        case .scanning:
-            if cameraStarting { return "Starting the camera" }
-            switch shutter {
-            case .aim: return "Take a photo of a work"
-            case .identifying: return "Identifying"
-            case .notRecognized: return "Not recognized · try again"
-            case nil: return "Point at a work"
-            }
-        case .locked: return "Identified"
-        case .failed: return "Not ready"
-        case nil: return ""
         }
     }
 }
