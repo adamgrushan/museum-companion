@@ -38,13 +38,13 @@ struct SearchView: View {
             .roomWall(.galleryWhite)
             .navigationTitle("Search")
             .toolbar {
-                // The switch at the top right, without glass; it stays while you search. (iOS doesn't
-                // pass touches to a view in the large title's own row.)
-                ToolbarItem(placement: .topBarTrailing) {
-                    ScaleSwitch(isScale: $isScale)
-                        .padding(.horizontal, 8)
+                // The switch across from the title. While you search, the title row hides and the
+                // results' Artworks heading has its own.
+                ToolbarItem(placement: .largeTitle) {
+                    WallTitleRow(title: "Search") {
+                        ScaleSwitch(isScale: $isScale)
+                    }
                 }
-                .sharedBackgroundVisibility(.hidden)
             }
             .searchable(text: $text, placement: .navigationBarDrawer(displayMode: .always),
                         prompt: "Artworks, artists, museums or people")

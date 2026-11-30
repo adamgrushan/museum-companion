@@ -110,6 +110,51 @@ extension SectionHeading where Trailing == EmptyView {
     }
 }
 
+/// A tab's name with its controls across from it, in the large title's own row, for the
+/// navigation bar's `.largeTitle` toolbar item. The bar still collapses to `navigationTitle` on
+/// scroll, and the controls go with the large title.
+struct WallTitleRow<Trailing: View>: View {
+    let title: String
+    @ViewBuilder var trailing: () -> Trailing
+
+    var body: some View {
+        WallTitleLayout {
+            Text(title)
+                .font(.wallTitle)
+                .foregroundStyle(.ink)
+                .lineLimit(1)
+                .accessibilityAddTraits(.isHeader)
+            HStack(spacing: 0) { trailing() }
+        }
+    }
+}
+
+/// The title where the bar draws its own large title, and the controls at the trailing edge,
+/// centered on it. The row is only as tall as the title, so controls taller than it (My Artroom's
+/// glass capsule) don't move the title or what's below it.
+private struct WallTitleLayout: Layout {
+    /// The space the bar leaves above its own large title.
+    private let top: CGFloat = 19
+    private let spacing: CGFloat = 16
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let title = subviews[0].sizeThatFits(.unspecified)
+        let controls = subviews[1].sizeThatFits(.unspecified)
+        return CGSize(width: proposal.width ?? title.width + spacing + controls.width, height: top + title.height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let controls = subviews[1].sizeThatFits(.unspecified)
+        let titleWidth = max(0, bounds.width - spacing - controls.width)
+        let titleHeight = subviews[0].sizeThatFits(.unspecified).height
+        let middle = bounds.minY + top + titleHeight / 2
+        subviews[0].place(at: CGPoint(x: bounds.minX, y: middle), anchor: .leading,
+                          proposal: ProposedViewSize(width: titleWidth, height: titleHeight))
+        subviews[1].place(at: CGPoint(x: bounds.maxX, y: middle), anchor: .trailing,
+                          proposal: ProposedViewSize(controls))
+    }
+}
+
 /// "View at scale" across from a section heading: the icon and the words.
 struct ViewAtScaleButton: View {
     let action: () -> Void

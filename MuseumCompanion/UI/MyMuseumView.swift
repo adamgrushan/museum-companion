@@ -62,9 +62,10 @@ struct MyMuseumView: View {
             }
             .navigationTitle("My Artroom")
             .toolbar {
-                ToolbarItemGroup(placement: .topBarTrailing) {
-                    Button("Visits", systemImage: "clock") { showsHistory = true }
-                    Button("Settings", systemImage: "gearshape") { showsSettings = true }
+                ToolbarItem(placement: .largeTitle) {
+                    WallTitleRow(title: "My Artroom") {
+                        titleButtons
+                    }
                 }
             }
             .navigationDestination(for: MyMuseumRoute.self) { route in
@@ -132,6 +133,18 @@ struct MyMuseumView: View {
         guard seen > 0, let first = history.entries.last?.date else { return nil }
         let since = first.formatted(.dateTime.month(.wide))
         return "\(seen) \(seen == 1 ? "work" : "works") identified since \(since)"
+    }
+
+    /// Visits and Settings in one glass capsule, across from the title.
+    private var titleButtons: some View {
+        HStack(spacing: 0) {
+            Button("Visits", systemImage: "clock") { showsHistory = true }
+            Button("Settings", systemImage: "gearshape") { showsSettings = true }
+        }
+        .labelStyle(.iconOnly)
+        .buttonStyle(TitleIconButtonStyle())
+        .padding(.horizontal, 4)
+        .glassEffect(.regular.interactive(), in: .capsule)
     }
 
     // MARK: Profile photo
@@ -352,4 +365,16 @@ struct MyMuseumView: View {
 private struct TopFiveSlot: Identifiable {
     let index: Int
     var id: Int { index }
+}
+
+/// An icon in the glass capsule across from My Artroom's title: toolbar-sized, in ink.
+private struct TitleIconButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.system(size: 19, weight: .medium))
+            .foregroundStyle(.ink)
+            .frame(width: 48, height: 44)
+            .contentShape(Rectangle())
+            .opacity(configuration.isPressed ? 0.45 : 1)
+    }
 }
