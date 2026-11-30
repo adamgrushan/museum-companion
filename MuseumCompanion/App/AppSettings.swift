@@ -33,11 +33,12 @@ enum AppSettings {
     /// Take a Photo to Identify: Identify opens the camera with a shutter and identifies the photo
     /// taken, instead of identifying the camera's frames until one is recognized. A work collected
     /// this way keeps the photo, stacked over the museum's image on the work's page. Takes effect at
-    /// once, for the next Identify and every page; off by default.
+    /// once, for the next Identify and every page; on by default (`takesPhotoDefault`).
     static let takesPhotoKey = "takesPhotoToIdentify"
+    static let takesPhotoDefault = true
 
     static var takesPhoto: Bool {
-        UserDefaults.standard.bool(forKey: takesPhotoKey)
+        UserDefaults.standard.object(forKey: takesPhotoKey) as? Bool ?? takesPhotoDefault
     }
 
     /// Developer setting: the timings of each step of identifying, over Identify. Off by default.

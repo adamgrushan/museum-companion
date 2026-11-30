@@ -5,7 +5,7 @@ struct SettingsView: View {
     let model: AppModel
 
     @AppStorage(AppSettings.opensCameraAutomaticallyKey) private var opensCameraAutomatically = false
-    @AppStorage(AppSettings.takesPhotoKey) private var takesPhoto = false
+    @AppStorage(AppSettings.takesPhotoKey) private var takesPhoto = AppSettings.takesPhotoDefault
     @AppStorage(AppSettings.playsNarrationAutomaticallyKey) private var playsNarrationAutomatically = false
     @AppStorage(AppSettings.showsTimingsKey) private var showsTimings = false
     @AppStorage(AppSettings.collectsAtMuseumsKey) private var collectsAtMuseums = true

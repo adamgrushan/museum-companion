@@ -35,7 +35,7 @@ struct ArtworkPage<Description: View, Footer: View>: View {
     /// Your Visits, for when you collected the work (on every artwork page, wherever it's opened).
     @Environment(IdentificationHistory.self) private var visits: IdentificationHistory?
     /// Take a Photo to Identify: while it's on, a work collected with a photo shows it (`PhotoStack`).
-    @AppStorage(AppSettings.takesPhotoKey) private var showsPhotos = false
+    @AppStorage(AppSettings.takesPhotoKey) private var showsPhotos = AppSettings.takesPhotoDefault
 
     /// Your photo of the work, when you collected it with one.
     private var photoURL: URL? {
