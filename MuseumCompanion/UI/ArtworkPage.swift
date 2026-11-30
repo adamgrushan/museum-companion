@@ -60,7 +60,9 @@ struct ArtworkPage<Description: View, Footer: View>: View {
                     PhotoStack(work: work, aspectRatio: label.size?.aspectRatio, viewer: viewer,
                                photo: photo, photoURL: photoURL)
                 } else {
-                    HungWork(source: work, aspectRatio: label.size?.aspectRatio)
+                    // Our high-res copy as soon as the page opens: the work sharpens here, and the
+                    // viewer and View at scale open with it already in hand.
+                    HungWork(source: work, aspectRatio: label.size?.aspectRatio, hiResArtworkID: likeItem.artworkID)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         // The tap inside the press: an inner gesture wins, and the press's finger
                         // tracking ends on every touch, so outside it took the tap and the viewer

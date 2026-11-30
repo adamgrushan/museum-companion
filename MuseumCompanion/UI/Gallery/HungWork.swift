@@ -10,8 +10,9 @@ import UIKit
 /// label's size in centimeters) when it's known, so the space is right before the image loads.
 ///
 /// Give it `hiResArtworkID` to fade in our high-res copy over the image when there is one
-/// (`HiResImages`), for View at scale to zoom into. Only for a work you're looking at: the image
-/// takes up to 64 MB in memory, and it's let go once the ID is nil again.
+/// (`HiResImages`): on an artwork's page, and in View at scale to zoom into. Only for a work you're
+/// looking at: the image takes up to 64 MB in memory, and it's let go once the ID is nil again or
+/// the work goes off screen (a page under the next one), and taken back from memory on its return.
 struct HungWork: View {
     enum Source {
         /// An image already in hand (a pack's image, a photo).
@@ -75,6 +76,7 @@ struct HungWork: View {
         .shadow(color: image == nil ? .clear : palette.artShadow, radius: shadowRadius, x: shadowOffset.width, y: shadowOffset.height)
         .task(id: remoteURL) { await loadRemote() }
         .task(id: hiResArtworkID) { await loadHiRes() }
+        .onDisappear { hiRes = nil }
     }
 
     /// The frame for `size`, from the work's width over height.

@@ -158,7 +158,7 @@ v1/hires/<museum-id>/<hash>.jpg      one work's high-res image
 
 On the phone (`HiResImages`):
 - The full-screen viewer shows the page's image at once, then the high-res image if the manifest lists the work, else the museum's own, keeping the zoom and the spot in view as the sharper image lands.
-- View at scale fades the high-res image in over the work in front of you: the one work, or on a wall the one you've stopped at, one at a time.
+- An artwork's page loads the high-res image as soon as it opens and fades it in over the work, so the viewer and View at scale open with it already in hand. View at scale fades it in over the work in front of you: the one work, or on a wall the one you've stopped at, one at a time. A work that goes off screen lets its high-res image go.
 - A museum's manifest is fetched once and kept for a day, in `Caches/HiResImages/manifests/`. A museum with none (404) is remembered as having none for a day as well. So a newly uploaded image reaches phones within a day.
 - Downloaded images are kept in `Caches/HiResImages/<museum-id>/`, up to 500 MB, the least recently viewed going first. A kept file whose size differs from the manifest's `bytes` is downloaded again.
 - History entries saved before museum packs carry a bare object number rather than an artwork ID, and get no high-res image.
