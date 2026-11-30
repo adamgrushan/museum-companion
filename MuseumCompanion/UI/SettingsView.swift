@@ -5,7 +5,6 @@ struct SettingsView: View {
     let model: AppModel
 
     @AppStorage(AppSettings.opensCameraAutomaticallyKey) private var opensCameraAutomatically = false
-    @AppStorage(AppSettings.takesPhotoKey) private var takesPhoto = AppSettings.takesPhotoDefault
     @AppStorage(AppSettings.playsNarrationAutomaticallyKey) private var playsNarrationAutomatically = false
     @AppStorage(AppSettings.showsTimingsKey) private var showsTimings = false
     @AppStorage(AppSettings.collectsAtMuseumsKey) private var collectsAtMuseums = true
@@ -32,12 +31,6 @@ struct SettingsView: View {
                     heading("Identify")
                 } footer: {
                     footnote("Opens to the camera, except while narration plays.")
-                }
-                .listRowBackground(Color.clear)
-                Section {
-                    Toggle("Take a Photo to Identify", isOn: $takesPhoto)
-                } footer: {
-                    footnote("Identify opens the camera with a shutter. Works you collect keep your photo, on top of the museum's image: swipe to switch.")
                 }
                 .listRowBackground(Color.clear)
                 Section {

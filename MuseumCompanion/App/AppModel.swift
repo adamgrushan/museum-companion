@@ -52,10 +52,10 @@ final class AppModel {
     /// The current identification is from a photo, which never collects.
     @ObservationIgnored private var identifiesFromPhoto = false
     /// The photo the current identification was made from, kept with its visit if it collects the
-    /// work (Take a Photo to Identify). Nil for camera frames.
+    /// work (Identify's Photo mode). Nil for camera frames.
     @ObservationIgnored private var photoToKeep: UIImage?
 
-    /// The scan under way waits for the shutter (Take a Photo to Identify) instead of identifying
+    /// The scan under way waits for the shutter (Identify's Photo mode) instead of identifying
     /// the camera's frames.
     private(set) var scansWithShutter = false
     /// The photo just taken, shown over the camera while it's identified.
@@ -310,6 +310,42 @@ final class AppModel {
         Task { await scan() }
     }
 
+    /// Identify's mode wheel: Photo (a shutter) or Scan (identifying frames), remembered for next
+    /// time. An open camera switches over without closing; a paused one opens in the new mode.
+    func setUsesShutter(_ usesShutter: Bool) {
+        UserDefaults.standard.set(usesShutter, forKey: AppSettings.takesPhotoKey)
+        if isCameraPaused {
+            resumeCamera()
+            return
+        }
+        guard let pipeline, pipeline.phase == .scanning, usesShutter != scansWithShutter, !isTakingPhoto else { return }
+        scansWithShutter = usesShutter
+        resetShutter()
+        if usesShutter {
+            camera.setFrameHandler(nil)
+        } else {
+            camera.setFrameHandler { frame in pipeline.submit(frame) }
+        }
+        pipeline.acceptFrames(!usesShutter)
+        #if DEBUG
+        if Self.fakesCamera { return }
+        #endif
+        Task {
+            do {
+                try await camera.start(usesShutter ? .photo : .frames)
+            } catch {
+                cameraState = .failed(error.localizedDescription)
+                pipeline.stopScanning()
+                locator.stopReading()
+            }
+        }
+    }
+
+    /// "Not recognized" has been shown long enough.
+    func dismissNotRecognized() {
+        photoNotRecognized = false
+    }
+
     /// The camera couldn't start: try again.
     func retryCamera() {
         cameraState = .off
@@ -371,7 +407,7 @@ final class AppModel {
         resetShutter()
     }
 
-    /// Take a Photo to Identify: take a photo with the camera open on Identify and identify it. If
+    /// Photo mode: take a photo with the camera open on Identify and identify it. If
     /// it isn't recognized, the camera stays open for another.
     func takePhoto() async {
         guard let pipeline, scansWithShutter, pipeline.phase == .scanning, cameraState == .running,
@@ -506,10 +542,15 @@ final class AppModel {
         }
     }
 
+    #if DEBUG
+    /// `-GalleryFakeCamera YES` (GalleryScreens.swift).
+    private static var fakesCamera: Bool { UserDefaults.standard.bool(forKey: "GalleryFakeCamera") }
+    #endif
+
     private func startCamera(feeding pipeline: RecognitionPipeline) async -> Bool {
         #if DEBUG
         // The Simulator has no camera: pretend one opened, to see Identify's camera screens.
-        if UserDefaults.standard.bool(forKey: "GalleryFakeCamera") {
+        if Self.fakesCamera {
             cameraState = .running
             return true
         }

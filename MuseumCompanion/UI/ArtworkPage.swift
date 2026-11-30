@@ -34,13 +34,10 @@ struct ArtworkPage<Description: View, Footer: View>: View {
     @State private var isEditingNote = false
     /// Your Visits, for when you collected the work (on every artwork page, wherever it's opened).
     @Environment(IdentificationHistory.self) private var visits: IdentificationHistory?
-    /// Take a Photo to Identify: while it's on, a work collected with a photo shows it (`PhotoStack`).
-    @AppStorage(AppSettings.takesPhotoKey) private var showsPhotos = AppSettings.takesPhotoDefault
-
-    /// Your photo of the work, when you collected it with one.
+    /// Your photo of the work, when you collected it with one (Identify's Photo mode): it hangs
+    /// with the work (`PhotoStack`).
     private var photoURL: URL? {
-        guard showsPhotos else { return nil }
-        return visits?.collectedPhotoURL(for: likeItem.artworkID)
+        visits?.collectedPhotoURL(for: likeItem.artworkID)
     }
 
     /// The work for View at scale, when its size is known.

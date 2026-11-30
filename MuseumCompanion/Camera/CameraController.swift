@@ -22,7 +22,7 @@ enum CameraError: LocalizedError {
 /// - `frames`: every video frame goes to the frame handler on a background queue. There is no
 ///   shutter: identification runs continuously on the live feed, and the frame that produces a
 ///   confident match becomes the automatically captured photo.
-/// - `photo` (Take a Photo to Identify): the preview only, and `capturePhoto()` takes a full photo.
+/// - `photo` (Identify's Photo mode): the preview only, and `capturePhoto()` takes a full photo.
 final class CameraController: NSObject, @unchecked Sendable {
     enum Mode: Sendable {
         case frames

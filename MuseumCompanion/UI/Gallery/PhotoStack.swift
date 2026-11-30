@@ -2,7 +2,7 @@ import ImageIO
 import SwiftUI
 import UIKit
 
-/// A work you collected with a photo (Take a Photo to Identify), at the top of its page: your photo
+/// A work you collected with a photo (Identify's Photo mode), at the top of its page: your photo
 /// and the museum's image, the same size and one on the other, a little off center, so a corner of
 /// the one behind shows. Your photo is cut to the work's proportions around its middle (where the
 /// work was aimed at); full screen shows all of it. Your photo starts on top. Swipe the top one

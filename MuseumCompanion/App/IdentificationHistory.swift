@@ -27,7 +27,7 @@ struct HistoryEntry: Identifiable, Codable, Hashable, Sendable {
     /// (nil: location off, or a visit from before collecting). Visits groups by it.
     var atMuseum: Bool?
     /// The visitor's own photo of the work, for a visit that collected it with a photo taken on
-    /// Identify (Take a Photo to Identify): its file's name in the photos folder.
+    /// Identify (Identify's Photo mode): its file's name in the photos folder.
     var photo: String?
 }
 

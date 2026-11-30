@@ -126,7 +126,7 @@ final class RecognitionPipeline {
     }
 
     /// Start identifying camera frames, clearing the previous result. With `acceptsFrames` false
-    /// (Take a Photo to Identify), the camera is open but frames are ignored: only photos taken
+    /// (Identify's Photo mode), the camera is open but frames are ignored: only photos taken
     /// with the shutter are identified (`identify(still:)`).
     func startScanning(acceptsFrames: Bool = true) {
         guard isReady else { return }
@@ -137,6 +137,14 @@ final class RecognitionPipeline {
         streak = nil
         framesAnalyzed = 0
         gate.isAccepting = acceptsFrames
+    }
+
+    /// Switch a scan under way between identifying frames and waiting for photos (Identify's mode
+    /// wheel), without stopping it.
+    func acceptFrames(_ accepts: Bool) {
+        guard phase == .scanning else { return }
+        streak = nil
+        gate.isAccepting = accepts
     }
 
     /// Put away the result on screen without scanning: there's nothing left to recognize (every
@@ -165,7 +173,7 @@ final class RecognitionPipeline {
     }
 
     /// Identify a still photo: one from the photo library, or one taken with the shutter during a
-    /// scan (Take a Photo to Identify). Returns whether it was recognized. A photo taken during a
+    /// scan (Identify's Photo mode). Returns whether it was recognized. A photo taken during a
     /// scan that ends (cancelled) before it's identified is let go.
     @discardableResult
     func identify(still image: UIImage) async -> Bool {
