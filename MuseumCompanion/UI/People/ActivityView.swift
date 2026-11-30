@@ -27,7 +27,14 @@ struct ActivityView: View {
         NavigationStack {
             Group {
                 if isScale, let likes, !likes.isEmpty {
-                    ActivityScaleWall(likes: likes, catalog: catalog, search: search)
+                    // In a scroll view that's exactly its size, so it doesn't move: with the inline-large
+                    // title mode the bar shows the title row only over a scroll view, and without it
+                    // Proportions, the way back to the feed, is gone.
+                    ScrollView {
+                        ActivityScaleWall(likes: likes, catalog: catalog, search: search)
+                            .containerRelativeFrame([.horizontal, .vertical])
+                    }
+                    .scrollBounceBehavior(.basedOnSize, axes: .vertical)
                 } else {
                     content
                 }
@@ -118,6 +125,7 @@ struct ActivityView: View {
                 }
             }
             .padding(.bottom, 32)
+            .background { RefreshControlTapThrough() }
         }
         .refreshable {
             await following.refresh()
@@ -348,6 +356,58 @@ private struct ActivityScaleWall: View {
             let group = ActivityGroup(person: like.person, likes: [like])
             return ScaleWork(like.favorite.artwork, id: like.id, size: size, catalog: catalog,
                              note: group.sentenceWithMark, noteDetail: ActivityDay.title(for: like.favorite.date))
+        }
+    }
+}
+
+/// Lets taps through to the title row over Activity's feed. With the inline-large title mode the
+/// title row scrolls with the page, under the navigation bar, but iOS moves the page's pull-to-refresh
+/// control into the bar, in a container as wide as the bar that takes every tap on the row beneath it
+/// (the title's menu, Proportions / Scale), even while the control is hidden. Pulling the page drives
+/// the control, not tapping it, so its container stops taking taps. Goes in the scroll view's content.
+private struct RefreshControlTapThrough: UIViewRepresentable {
+    func makeUIView(context: Context) -> FinderView {
+        let view = FinderView()
+        view.isUserInteractionEnabled = false
+        return view
+    }
+
+    func updateUIView(_ view: FinderView, context: Context) {}
+
+    final class FinderView: UIView {
+        /// Checks left, a tenth of a second apart.
+        private var checksLeft = 0
+
+        // The bar takes the control a moment after the page appears, not at once (later still when the
+        // page comes back from Scale, after the switch's animation), so look for two seconds each time
+        // the page appears: at first, back from Scale, and back from a page pushed over it.
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            guard window != nil else { return }
+            let isChecking = checksLeft > 0
+            checksLeft = 20
+            if !isChecking { check() }
+        }
+
+        private func check() {
+            // Off screen (another page pushed over it): stop, and start again when it's back.
+            guard window != nil else {
+                checksLeft = 0
+                return
+            }
+            letTapsThrough()
+            guard checksLeft > 0 else { return }
+            checksLeft -= 1
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in self?.check() }
+        }
+
+        private func letTapsThrough() {
+            var view = superview
+            while let current = view, !(current is UIScrollView) { view = current.superview }
+            // Only the container in the bar: otherwise the control's parent is the scroll view itself.
+            guard let container = (view as? UIScrollView)?.refreshControl?.superview,
+                  container.superview is UINavigationBar else { return }
+            container.isUserInteractionEnabled = false
         }
     }
 }
