@@ -16,8 +16,9 @@ import UIKit
 ///   for the Simulator, which has none. The shutter's photo fails, so it says "Not recognized".
 /// - `-GalleryScreen <name>`: one screen with sample data, in the app's tab bar. Names:
 ///   `identify-result`, `saved`, `search`, `museum` (the Orangerie's page; download it first),
-///   `activity` (likes and collects of the downloaded museums' works), `scale` (a View at scale wall
-///   of the downloaded museums' first five works with sizes), `onboarding` (the gesture steps),
+///   `activity` (likes and collects of the downloaded museums' works), `scale` (My Artroom with a
+///   sample room, never sent to the account: the downloaded museums' first five works with sizes
+///   in the Top 5 and the next six Liked, each with View at scale), `onboarding` (the gesture steps),
 ///   `collecting` (How collecting works, the walkthrough after signing up).
 enum GalleryDebug {
     static var skipsSignIn: Bool { UserDefaults.standard.bool(forKey: "GallerySkipSignIn") }
@@ -66,19 +67,9 @@ struct GallerySampleScreen: View {
     }
 
     private var sampleTabs: some View {
-        TabView(selection: .constant(name == "saved" ? 3 : name == "search" || name == "museum" ? 2 : name == "activity" ? 1 : 0)) {
+        TabView(selection: .constant(name == "saved" || name == "scale" ? 3 : name == "search" || name == "museum" ? 2 : name == "activity" ? 1 : 0)) {
             Tab("Identify", systemImage: "viewfinder", value: 0) {
                 if name == "identify-result" { identifyResult }
-                if name == "scale" {
-                    if model.catalog.artworks.isEmpty {
-                        LoadingMessage().task { await model.start() }
-                    } else {
-                        ScaleView(title: "Top 5", works: model.catalog.artworks.compactMap { artwork in
-                            let label = TombstoneLabel(artwork)
-                            return label.size.map { ScaleWork(id: artwork.id, label: label, size: $0, source: .artwork(artwork), artworkID: artwork.id) }
-                        }.prefix(5).map { $0 }) {}
-                    }
-                }
             }
             Tab("Activity", systemImage: "person.2", value: 1) {
                 if name == "activity" {
@@ -105,6 +96,14 @@ struct GallerySampleScreen: View {
             }
             Tab("My Artroom", systemImage: "person.crop.circle", value: 3) {
                 if name == "saved" { NavigationStack { saved } }
+                if name == "scale" {
+                    // Once the downloaded museums' works are in, for the room's works and sizes.
+                    if model.catalog.artworks.isEmpty {
+                        LoadingMessage().task { await model.start() }
+                    } else {
+                        MyMuseumView(model: model, sampleRoom: Sample.room(from: model.catalog))
+                    }
+                }
             }
         }
         .tabBarMinimizeBehavior(.never)
@@ -140,6 +139,27 @@ struct GallerySampleScreen: View {
             return Artwork(record, museum: PackMuseumInfo(id: "rijksmuseum", name: "Rijksmuseum", city: "Amsterdam"),
                            packDirectory: directory)
         }()
+
+        @MainActor private static var sampleRoom: MyMuseum?
+
+        /// A room of its own, made fresh each launch in a temporary folder and never sent to the
+        /// account: the downloaded museums' first five works with sizes in the Top 5, the next six Liked.
+        @MainActor static func room(from catalog: ArtworkCatalog) -> MyMuseum {
+            if let sampleRoom { return sampleRoom }
+            let directory = URL.temporaryDirectory.appending(path: "GallerySampleRoom", directoryHint: .isDirectory)
+            try? FileManager.default.removeItem(at: directory)
+            try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            let room = MyMuseum(directory: directory)
+            let works = catalog.artworks.filter { TombstoneLabel($0).size != nil }.map(SavedArtwork.init)
+            for (slot, work) in works.prefix(MyMuseum.topFiveCount).enumerated() {
+                room.place(work, inTopFiveAt: slot)
+            }
+            for work in works.dropFirst(MyMuseum.topFiveCount).prefix(6).reversed() {
+                room.setFavorite(true, work)
+            }
+            sampleRoom = room
+            return room
+        }
 
         /// A visit to `artwork` on 22 November, with its narration and a note, added once.
         @MainActor static func visit(to artwork: Artwork, in history: IdentificationHistory) -> HistoryEntry {

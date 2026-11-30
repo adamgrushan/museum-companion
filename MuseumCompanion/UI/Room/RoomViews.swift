@@ -5,16 +5,23 @@ import SwiftUI
 // with a heading and one line saying how a work gets there while it's empty.
 
 /// A saved artwork on the wall: its pack image while its museum is downloaded, else the image
-/// saved with it.
+/// saved with it. In a section with View at scale (`ScaleSection`), it notes where it is and steps
+/// aside while its copy is on the wall.
 struct RoomWork: View {
     let item: SavedArtwork
     let catalog: ArtworkCatalog
     var size: HungWork.Size = .fill
     var shadow: HungWork.Shadow = .small
 
+    @Environment(ScaleSection.self) private var section: ScaleSection?
+
     var body: some View {
         HungWork(source: source, aspectRatio: TombstoneLabel(item, artwork: artwork).size?.aspectRatio,
                  shadow: shadow, size: size)
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { [item, section] frame in
+                section?.frames[item.artworkID] = frame
+            }
+            .opacity(section?.lifted.contains(item.artworkID) == true ? 0 : 1)
     }
 
     private var artwork: Artwork? { catalog.artwork(withID: item.artworkID) }
@@ -385,5 +392,6 @@ struct CollectionSection<Route: Hashable>: View {
         }
         .padding(.horizontal, 24)
         .padding(.top, 32)
+        .viewAtScaleSection()
     }
 }

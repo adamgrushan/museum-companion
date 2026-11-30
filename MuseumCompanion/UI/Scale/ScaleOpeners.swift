@@ -104,6 +104,33 @@ private struct PressRing: View {
     }
 }
 
+/// Where a room section's works are on screen, by artwork ID, for View at scale: its wall of works
+/// settles from there and goes back there. While the wall is up, the section's own copies of those
+/// works step aside, so none is on screen twice. One per section (`viewAtScaleSection()`), shared
+/// by the section's `ViewAtScaleLink` and its works (`RoomWork`).
+@Observable final class ScaleSection {
+    /// Each work's frame in screen coordinates, kept up to date without redrawing anything.
+    @ObservationIgnored var frames: [String: CGRect] = [:]
+    /// The works on View at scale's wall right now.
+    var lifted: Set<String> = []
+}
+
+extension View {
+    /// A room section whose works fly to View at scale's wall and back (`ScaleSection`). Put it on
+    /// the view that holds both the section's `ViewAtScaleLink` and its works.
+    func viewAtScaleSection() -> some View {
+        modifier(ViewAtScaleSectionScope())
+    }
+}
+
+private struct ViewAtScaleSectionScope: ViewModifier {
+    @State private var section = ScaleSection()
+
+    func body(content: Content) -> some View {
+        content.environment(section)
+    }
+}
+
 /// "View at scale" across from a room's section heading (or, `iconOnly`, at the top right of the
 /// full Collection and Liked pages): that section's works on one wall at true scale.
 struct ViewAtScaleLink: View {
@@ -115,6 +142,7 @@ struct ViewAtScaleLink: View {
     var collected: [String: Date] = [:]
     var iconOnly = false
 
+    @Environment(ScaleSection.self) private var section: ScaleSection?
     @State private var isPresented = false
 
     var body: some View {
@@ -129,54 +157,77 @@ struct ViewAtScaleLink: View {
             }
         }
         .fullScreenCover(isPresented: $isPresented) {
-            ViewAtScaleWall(title: title, items: items, catalog: catalog, collected: collected) { setPresented(false) }
-                .presentationBackground(.clear)
+            ViewAtScaleWall(title: title, items: items, catalog: catalog, collected: collected, section: section) {
+                setPresented(false)
+            }
+            .presentationBackground(.clear)
         }
     }
 
+    /// Without the system's slide: the view animates itself. Closing, the section's works come back
+    /// as the wall's copies land on them.
     private func setPresented(_ presented: Bool) {
         var transaction = Transaction()
         transaction.disablesAnimations = true
-        withTransaction(transaction) { isPresented = presented }
+        withTransaction(transaction) {
+            isPresented = presented
+            if !presented { section?.lifted = [] }
+        }
     }
 }
 
 /// A room section's works at true scale: each one's size from its museum's download, from what was
 /// saved with it, or else from Search's details. Works whose size isn't known stay off the wall.
+/// Each work on screen in the section flies from its place there to the wall, and back on Close.
 private struct ViewAtScaleWall: View {
     let title: String
     let items: [SavedArtwork]
     let catalog: ArtworkCatalog
     let collected: [String: Date]
+    let section: ScaleSection?
     let onClose: () -> Void
 
     @Environment(CloudSearch.self) private var search: CloudSearch?
     @State private var works: [ScaleWork]?
+    /// Measuring is taking a while (looking sizes up in Search): say so.
+    @State private var isSlow = false
 
     var body: some View {
-        if let works, !works.isEmpty {
-            ScaleView(title: title, works: works, onClose: onClose)
-        } else {
-            VStack(spacing: 16) {
-                if works == nil {
-                    LoadingMessage(text: "Measuring the wall…")
-                } else {
-                    ErrorMessage(title: "No sizes yet", message: "None of these works has a known size.")
+        // Measuring usually takes a moment: nothing shows until then, so the works fly from the room.
+        ZStack {
+            if let works, !works.isEmpty {
+                ScaleView(title: title, works: works, fromRoom: section?.frames ?? [:], onClose: onClose)
+            } else if works != nil || isSlow {
+                VStack(spacing: 16) {
+                    if works == nil {
+                        LoadingMessage(text: "Measuring the wall…")
+                    } else {
+                        ErrorMessage(title: "No sizes yet", message: "None of these works has a known size.")
+                    }
+                    Button("Close", action: onClose)
+                        .buttonStyle(.inkText)
                 }
-                Button("Close", action: onClose)
-                    .buttonStyle(.inkText)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background { Rectangle().fill(.wall).ignoresSafeArea() }
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background { Rectangle().fill(.wall).ignoresSafeArea() }
-            .task { await measure() }
+        }
+        .task { await measure() }
+        .task {
+            try? await Task.sleep(for: .milliseconds(300))
+            isSlow = true
         }
     }
 
     private func measure() async {
         guard works == nil else { return }
         let sizes = await ScaleWork.sizes(of: items, catalog: catalog, search: search)
-        works = items.compactMap { item in
+        let works = items.compactMap { item in
             sizes[item.artworkID].map { ScaleWork(item, size: $0, catalog: catalog, collectedOn: collected[item.artworkID]) }
+        }
+        self.works = works
+        // The wall's copies take their places: the room's step aside in the same moment.
+        if let section {
+            section.lifted = Set(works.map(\.id).filter { section.frames[$0] != nil })
         }
     }
 }

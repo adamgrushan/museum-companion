@@ -15,9 +15,12 @@ enum MyMuseumRoute: Hashable {
 /// row at the bottom opens your full History.
 struct MyMuseumView: View {
     let model: AppModel
+    /// A room of its own in place of the signed-in person's, never sent to the account: the
+    /// `-GalleryScreen scale` sample (GalleryScreens.swift).
+    var sampleRoom: MyMuseum?
 
     // The signed-in person's: replaced when someone else signs in.
-    private var myMuseum: MyMuseum { model.myMuseum }
+    private var myMuseum: MyMuseum { sampleRoom ?? model.myMuseum }
     private var history: IdentificationHistory { model.history }
     private var catalog: ArtworkCatalog { model.catalog }
 
@@ -226,6 +229,7 @@ struct MyMuseumView: View {
         .onChange(of: hasAny) { _, hasAny in
             if !hasAny { isEditingTopFive = false }
         }
+        .viewAtScaleSection()
     }
 
     // MARK: Collection and Liked
@@ -267,6 +271,7 @@ struct MyMuseumView: View {
             }
         }
         .padding(.top, 32)
+        .viewAtScaleSection()
     }
 
     // MARK: Visits

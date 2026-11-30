@@ -65,6 +65,7 @@ struct LikedWall<Route: Hashable>: View {
         .navigationTitle(scaleTitle)
         .navigationBarTitleDisplayMode(.inline)
         .roomWall(wall)
+        .viewAtScaleSection()
     }
 
     private func cell(_ item: SavedArtwork) -> some View {

@@ -25,6 +25,7 @@ struct ScaleWork: Identifiable {
 ///
 /// With several works (Top 5, Collection, Liked) it's a wall you swipe sideways, snapping to each
 /// work; the visitor walks to the gap beside it, in front of the art, and the label changes to match.
+/// Each work flies from its place in the room to the wall, and back on Close (`fromRoom`).
 ///
 /// Without `onClose` it's part of a screen (Activity with Scale on): no Close or title of its own,
 /// no arrival, and a floor that reaches under the tab bar with room for each work's note.
@@ -35,6 +36,10 @@ struct ScaleView: View {
     var startID: String?
     /// Where the work was on its page, in screen coordinates: it settles from there to its true size.
     var from: CGRect?
+    /// A wall of works: where each was in its room's section, by ID, in screen coordinates
+    /// (`ScaleSection`). Each settles from there to the wall, and goes back on Close; one without a
+    /// place fades in and out with the wall.
+    var fromRoom: [String: CGRect] = [:]
     /// Nil inside a screen, which has its own way back (Activity's Proportions).
     var onClose: (() -> Void)?
 
@@ -49,6 +54,9 @@ struct ScaleView: View {
     @State private var zoom = ScaleZoom()
     /// The work has settled from its page to its true size (at once inside a screen).
     @State private var hasArrived = false
+    /// The works have finished arriving: only then does the one in front of you on a wall sharpen
+    /// (`HungWork`'s high-res copy), which would otherwise fade in on its own mid-flight.
+    @State private var hasLanded = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var isInScreen: Bool { onClose == nil }
@@ -73,11 +81,13 @@ struct ScaleView: View {
             ZStack(alignment: .topLeading) {
                 Rectangle().fill(.wall)
                     .opacity(hasSettled ? 1 : 0)
+                    .transaction(value: hasSettled, scenery(follows: false))
                 // The scene zooms as a whole, the visitor along with the art, around your fingers.
                 ZStack(alignment: .topLeading) {
                     // Inside a screen, the floor runs on under the tab bar.
                     floor(floorY: floorY, width: screen.width, height: floorHeight + (isInScreen ? 400 : 0))
                         .opacity(hasSettled ? 1 : 0)
+                        .transaction(value: hasSettled, scenery(follows: true))
                     if works.count == 1, let work = works.first {
                         single(work, scale: scale, screen: screen, floorY: floorY)
                     } else {
@@ -93,6 +103,7 @@ struct ScaleView: View {
                     .offset(y: floorY + 16)
                     .opacity(hasSettled && zoom.scale < 1.02 ? 1 : 0)
                     .animation(.easeOut(duration: 0.2), value: zoom.scale < 1.02)
+                    .transaction(value: hasSettled, scenery(follows: true))
             }
             // Pinch and drag as in Photos; zoomed in, a wall of works stays put until you go back.
             .gesture(ScalePinch(zoom: zoom, bounds: screen))
@@ -107,6 +118,7 @@ struct ScaleView: View {
                 topBar
                     .padding(.top, 8)
                     .opacity(hasSettled ? 1 : 0)
+                    .transaction(value: hasSettled, scenery(follows: true))
             }
         }
         .statusBarHidden(!isInScreen)
@@ -115,12 +127,25 @@ struct ScaleView: View {
         }
         .onAppear {
             current = current ?? startID ?? works.first?.id
-            withAnimation(.spring(duration: 0.6, bounce: 0.1)) { hasArrived = true }
+            withAnimation(.spring(duration: 0.6, bounce: 0.1)) { hasArrived = true } completion: { hasLanded = true }
         }
         .accessibilityAction(.escape, close)
     }
 
     // MARK: Scale
+
+    /// How a wall of works' scenery comes and goes around the works, which travel to and from the
+    /// room (`fromRoom`). Closing, all of it is gone in a moment and the works travel back over the
+    /// room on their own; arriving, the wall comes up as they travel, and what `follows` (the floor,
+    /// the visitor, the label and the top bar) once they're there. One work keeps the arrival's pace.
+    private func scenery(follows: Bool) -> (inout Transaction) -> Void {
+        let isWall = works.count > 1, settled = hasSettled
+        return { transaction in
+            guard isWall else { return }
+            transaction.animation = !settled ? .easeOut(duration: 0.15)
+                : follows ? .easeInOut(duration: 0.3).delay(0.3) : .easeOut(duration: 0.4)
+        }
+    }
 
     /// Points per centimeter: the visitor at the prototype's size (2.5 on an 844 pt screen), unless a
     /// work needs more room, up or across. Inside a screen there's no Close bar to leave room for.
@@ -180,22 +205,25 @@ struct ScaleView: View {
         return ScrollView(.horizontal) {
             HStack(alignment: .top, spacing: 0) {
                 Color.clear.frame(width: leading, height: 1)
-                ForEach(works) { work in
+                ForEach(Array(works.enumerated()), id: \.element.id) { index, work in
                     let width = work.size.widthCM * scale, height = work.size.heightCM * scale
-                    ZStack(alignment: .topLeading) {
-                        Color.clear
-                            .frame(width: width + gap, height: floorY)
-                        // Only the work in front of you is sharpened, one large image at a time.
-                        HungWork(source: work.source, aspectRatio: work.size.aspectRatio,
-                                 hiResArtworkID: work.id == current ? work.artworkID : nil)
-                            .frame(width: width, height: height)
-                            .offset(y: floorY - Self.bottom(of: work.size) * scale - height)
-                            .accessibilityLabel(work.label.title)
-                    }
+                    // Where the work hangs on screen, the wall scrolled as it is now.
+                    let hung = CGRect(x: leading + starts[index] - wallScroll.offset,
+                                      y: floorY - Self.bottom(of: work.size) * scale - height, width: width, height: height)
+                    // Arriving and closing, it's at its place in the room (if it has one).
+                    let frame = hasSettled ? hung : fromRoom[work.id] ?? hung
+                    // Only the work in front of you is sharpened, one large image at a time, once it's
+                    // there (closing, it flies back sharp).
+                    HungWork(source: work.source, aspectRatio: work.size.aspectRatio,
+                             hiResArtworkID: hasLanded && work.id == current ? work.artworkID : nil)
+                        .frame(width: frame.width, height: frame.height)
+                        .offset(x: frame.minX - hung.minX, y: frame.minY)
+                        .opacity(hasSettled || fromRoom[work.id] != nil ? 1 : 0)
+                        .accessibilityLabel(work.label.title)
+                        .frame(width: width + gap, height: floorY, alignment: .topLeading)
                 }
                 Color.clear.frame(width: trailing, height: 1)
             }
-            .animation(.easeInOut(duration: 0.5), value: current)
             // The visitor stands in the gap beside the work in front of you, and walks to the next one
             // in front of the art.
             .overlay {
@@ -204,8 +232,12 @@ struct ScaleView: View {
                     .fill(.figure)
                     .allowsHitTesting(false)
                     .accessibilityHidden(true)
+                    .opacity(hasSettled ? 1 : 0)
+                    .transaction(value: hasSettled, scenery(follows: true))
             }
         }
+        // Arriving and closing, the works travel from and to the room, past the wall's edges.
+        .scrollClipDisabled()
         .scrollIndicators(.hidden)
         .scrollDisabled(zoom.scale > 1 || zoom.isPinching)
         .scrollTargetBehavior(WallStops(stops: stops, scroll: wallScroll))
@@ -296,15 +328,14 @@ struct ScaleView: View {
         .padding(.horizontal, 24)
     }
 
-    /// Plays the arrival backwards, then closes.
+    /// Plays the arrival backwards, then closes once the works have landed back where they were, so
+    /// the page's or room's own take over without a jump.
     private func close() {
         guard let onClose else { return }
-        withAnimation(.spring(duration: 0.45, bounce: 0)) {
+        withAnimation(.spring(duration: 0.45, bounce: 0), completionCriteria: .removed) {
             hasArrived = false
             zoom.reset()
-        }
-        Task {
-            try? await Task.sleep(for: .milliseconds(450))
+        } completion: {
             onClose()
         }
     }

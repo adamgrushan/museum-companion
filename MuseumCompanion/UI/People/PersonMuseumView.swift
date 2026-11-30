@@ -159,6 +159,7 @@ struct PersonMuseumView: View {
                 .padding(.top, 18)
             }
         }
+        .viewAtScaleSection()
     }
 
     /// The works they identified at the museum where each hangs, salon style.
@@ -197,6 +198,7 @@ struct PersonMuseumView: View {
             }
         }
         .padding(.top, 32)
+        .viewAtScaleSection()
     }
 }
 
