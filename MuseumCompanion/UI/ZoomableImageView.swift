@@ -4,6 +4,8 @@ import UIKit
 /// The full-screen viewer's image on the wall, zoomable as in Photos (`ZoomingImageView`).
 struct ZoomableImageView: UIViewRepresentable {
     let image: UIImage?
+    /// `image` is our high-res copy (`HiResImages`), which zooms to 10×.
+    let isHiRes: Bool
     /// What the image is seen against: the wall color, not black (the gallery's "step closer").
     let backdropColor: UIColor
     /// VoiceOver's name for the image: the artwork's title.
@@ -39,7 +41,7 @@ struct ZoomableImageView: UIViewRepresentable {
         view.reduceMotion = reduceMotion
         view.label = label
         view.backdropColor = backdropColor
-        view.display(image)
+        view.display(image, isHiRes: isHiRes)
     }
 }
 
@@ -56,10 +58,10 @@ final class ZoomableImageCloser {
 }
 
 /// An image fitted to the screen in a scroll view. Pinch zooms (bouncing at the limits), from fit
-/// up to twice the image's own pixels (at least 3× fit, and enough to fill the screen); a double
-/// tap zooms into the tapped point, and again back to fit; a drag pans while zoomed in. At fit, a
-/// drag down moves and shrinks the image as the black fades: let go far or fast enough and it
-/// closes, else it springs back. Swapping in a sharper image keeps the zoom and the spot in view.
+/// up to 10× for our high-res copy, else twice the image's own pixels (at least 3× fit), and always
+/// enough to fill the screen; a double tap zooms into the tapped point, and again back to fit; a
+/// drag pans while zoomed in. At fit, a drag down moves and shrinks the image as the black fades:
+/// let go far or fast enough and it closes, else it springs back. Swapping in a sharper image keeps the zoom and the spot in view.
 /// Once open, it turns to landscape with the phone (the rest of the app stays upright,
 /// `InterfaceOrientations`), refitting the image and keeping the zoom and the spot in view; closing
 /// turns it back upright.
@@ -85,8 +87,13 @@ final class ZoomingImageView: UIView, UIScrollViewDelegate, UIGestureRecognizerD
     private let imageView = UIImageView()
     private lazy var dismissPan = UIPanGestureRecognizer(target: self, action: #selector(dismissPanned(_:)))
 
+    /// How far our high-res copy zooms in, from fit.
+    static let hiResMaxZoom: CGFloat = 10
+
     /// The image's size at zoom scale 1: fitted to the screen.
     private var baseSize = CGSize.zero
+    /// The image handed over as our high-res copy, on screen or waiting in `pendingImage`.
+    private var hiResImage: UIImage?
     /// A sharper image with another shape, waiting for a pinch or pan to end before it replaces
     /// the one on screen (which needs a new layout).
     private var pendingImage: UIImage?
@@ -169,8 +176,9 @@ final class ZoomingImageView: UIView, UIScrollViewDelegate, UIGestureRecognizerD
     }
 
     /// Shows `image`: at once the first time, then (a sharper one) cross-dissolved in, keeping
-    /// the zoom and the spot in view.
-    func display(_ image: UIImage?) {
+    /// the zoom and the spot in view. Our high-res copy (`isHiRes`) zooms further.
+    func display(_ image: UIImage?, isHiRes: Bool) {
+        hiResImage = isHiRes ? image : nil
         guard !isClosing, let image, image !== imageView.image, image !== pendingImage else { return }
         guard let current = imageView.image else {
             imageView.image = image
@@ -224,13 +232,18 @@ final class ZoomingImageView: UIView, UIScrollViewDelegate, UIGestureRecognizerD
         show(anchor)
     }
 
-    /// Up to twice the image's own pixels, at least 3× fit so that even a small image zooms, and
-    /// enough to fill the screen (a panorama or a handscroll as tall as the screen).
+    /// Our high-res copy: 10× fit. Any other image: up to twice its own pixels, at least 3× fit so
+    /// that even a small image zooms. Either way, enough to fill the screen (a panorama or a
+    /// handscroll as tall as the screen).
     private func updateZoomLimits() {
         guard let image = imageView.image, baseSize.width > 0, baseSize.height > 0 else { return }
-        let nativeScale = image.size.width * image.scale / (baseSize.width * traitCollection.displayScale)
         let size = scrollView.bounds.size
         let fill = max(size.width / baseSize.width, size.height / baseSize.height)
+        if image === hiResImage {
+            scrollView.maximumZoomScale = max(Self.hiResMaxZoom, fill)
+            return
+        }
+        let nativeScale = image.size.width * image.scale / (baseSize.width * traitCollection.displayScale)
         scrollView.maximumZoomScale = max(3, fill, nativeScale * 2)
     }
 

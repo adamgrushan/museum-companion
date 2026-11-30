@@ -163,7 +163,7 @@ struct ArtworkViewer: View {
     }
 
     var body: some View {
-        ZoomableImageView(image: image, backdropColor: UIColor(palette.wall), label: source.title,
+        ZoomableImageView(image: image, isHiRes: sharpness == .hiRes, backdropColor: UIColor(palette.wall), label: source.title,
                           sourceFrame: { sourceLocation.frameInWindow },
                           sourceCornerRadius: sourceCornerRadius, reduceMotion: reduceMotion, closer: closer,
                           onTap: toggleChrome,

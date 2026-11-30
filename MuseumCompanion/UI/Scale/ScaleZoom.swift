@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 
 /// View at scale's zoom, as in Photos: pinch to zoom around your fingers and move them to look around
-/// as you go; zoomed in, drag with one finger, and a flick glides on and slows. Past 1x or 8x, or past
+/// as you go; zoomed in, drag with one finger, and a flick glides on and slows. Past 1x or 10x, or past
 /// an edge, the scene gives less and less and springs back when you let go. `ScaleView` applies it to
 /// the scene with `scaleEffect` and `offset`.
 ///
@@ -19,7 +19,7 @@ final class ScaleZoom {
     /// The scene's size: once you let go, it always fills it.
     @ObservationIgnored var bounds: CGSize = .zero
 
-    static let maxScale: CGFloat = 8
+    static let maxScale: CGFloat = 10
 
     @ObservationIgnored private var isDragging = false
     /// The point between the fingers at the pinch's last step, and how many fingers there were.
@@ -98,7 +98,7 @@ final class ScaleZoom {
 
     // MARK: Limits
 
-    /// Back within 1x and 8x, around where your fingers were, and filling the scene.
+    /// Back within 1x and 10x, around where your fingers were, and filling the scene.
     private func settle() {
         let target = min(max(scale, 1), Self.maxScale)
         let grown = target / scale
@@ -135,7 +135,7 @@ final class ScaleZoom {
         return delta
     }
 
-    /// A pinch past 1x or 8x gives less and less: none by half of 1x, or twice 8x.
+    /// A pinch past 1x or 10x gives less and less: none by half of 1x, or twice 10x.
     private func resisted(_ ratio: CGFloat) -> CGFloat {
         if scale <= 1, ratio < 1 { return pow(ratio, Self.give(1 - scale, of: 0.5)) }
         if scale >= Self.maxScale, ratio > 1 { return pow(ratio, Self.give(scale / Self.maxScale - 1, of: 1)) }
