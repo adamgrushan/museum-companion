@@ -49,8 +49,10 @@ struct ArtworkPage<Description: View, Footer: View>: View {
         VStack(alignment: .leading, spacing: 0) {
             HungWork(source: work, aspectRatio: label.size?.aspectRatio)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .opensViewAtScale(scaleWork)
+                // The tap inside the press: an inner gesture wins, and the press's finger tracking
+                // ends on every touch, so outside it took the tap and the viewer never opened.
                 .opensArtworkViewer(viewer, cornerRadius: 0)
+                .opensViewAtScale(scaleWork)
                 .padding(.top, 16)
 
             Tombstone(label: label, collectedOn: collectedOn ?? visits?.collectedDate(for: likeItem.artworkID),
