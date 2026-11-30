@@ -61,6 +61,7 @@ struct MyMuseumView: View {
                 .padding(.bottom, 32)
             }
             .navigationTitle("My Artroom")
+            .toolbarTitleDisplayMode(.inlineLarge)
             .toolbar {
                 ToolbarItem(placement: .largeTitle) {
                     WallTitleRow(title: "My Artroom") {

@@ -110,10 +110,10 @@ extension SectionHeading where Trailing == EmptyView {
     }
 }
 
-/// A tab's name with its controls across from it, in the large title's own row, for the
-/// navigation bar's `.largeTitle` toolbar item. The bar still collapses to `navigationTitle` on
-/// scroll, and the controls go with the large title. Activity, Search and My Artroom all use it, so
-/// their titles sit in the same place, at the same size.
+/// A tab's name with its controls across from it, for the navigation bar's `.largeTitle` toolbar
+/// item. With `.toolbarTitleDisplayMode(.inlineLarge)` the bar puts it in its top row, just under
+/// the status bar, not in a large-title row below an empty one; it scrolls away with the page.
+/// Activity, Search and My Artroom all use it, so their titles sit in the same place, at the same size.
 struct WallTitleRow<Title: View, Trailing: View>: View {
     /// The name, or a view built on it (Activity's menu).
     @ViewBuilder var title: () -> Title
@@ -154,7 +154,7 @@ struct WallTitle: View {
 /// centered on it. The row is only as tall as the title, so controls taller than it (My Artroom's
 /// glass capsule) don't move the title or what's below it.
 private struct WallTitleLayout: Layout {
-    /// The space the bar leaves above its own large title.
+    /// The space between the status bar and the title.
     private let top: CGFloat = 19
     private let spacing: CGFloat = 16
 

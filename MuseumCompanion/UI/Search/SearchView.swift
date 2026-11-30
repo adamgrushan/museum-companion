@@ -37,6 +37,7 @@ struct SearchView: View {
             }
             .roomWall(.galleryWhite)
             .navigationTitle("Search")
+            .toolbarTitleDisplayMode(.inlineLarge)
             .toolbar {
                 // The switch across from the title. While you search, the title row hides and the
                 // results' Artworks heading has its own.

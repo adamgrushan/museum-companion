@@ -34,6 +34,7 @@ struct ActivityView: View {
             }
                 .roomWall(.galleryWhite)
                 .navigationTitle("Activity")
+                .toolbarTitleDisplayMode(.inlineLarge)
                 .toolbar {
                     // In the bar's large-title row, like Search's and My Artroom's titles.
                     ToolbarItem(placement: .largeTitle) {
