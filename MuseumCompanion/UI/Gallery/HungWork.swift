@@ -103,9 +103,26 @@ struct HungWork: View {
     private var immediateImage: UIImage? {
         switch source {
         case .image(let image): image
-        case .artwork(let artwork, _): artwork.localImageURL.flatMap { UIImage(contentsOfFile: $0.path(percentEncoded: false)) }
+        case .artwork(let artwork, _): artwork.localImageURL.flatMap(Self.localImage(at:))
         case .remote: nil
         }
+    }
+
+    /// Pack images read from disk, by file. A work drawn again keeps the very same image: a new one
+    /// read each time cross-fades from the last, and mid-animation (a work flying to View at scale's
+    /// wall) that leaves a fading copy behind at its old size.
+    private static let localImages: NSCache<NSURL, UIImage> = {
+        let cache = NSCache<NSURL, UIImage>()
+        cache.totalCostLimit = 96 * 1024 * 1024
+        return cache
+    }()
+
+    private static func localImage(at url: URL) -> UIImage? {
+        if let image = localImages.object(forKey: url as NSURL) { return image }
+        guard let image = UIImage(contentsOfFile: url.path(percentEncoded: false)) else { return nil }
+        let pixels = image.size.width * image.scale * image.size.height * image.scale
+        localImages.setObject(image, forKey: url as NSURL, cost: Int(pixels) * 4)
+        return image
     }
 
     private var remoteURL: URL? {
