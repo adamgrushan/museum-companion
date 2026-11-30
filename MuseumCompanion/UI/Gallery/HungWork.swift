@@ -55,25 +55,27 @@ struct HungWork: View {
 
     var body: some View {
         let image = immediateImage ?? loaded
-        let ratio = image.map { $0.size.width / max($0.size.height, 1) } ?? aspectRatio ?? 4 / 5
+        let shown = image ?? hiRes
+        let ratio = shown.map { $0.size.width / max($0.size.height, 1) } ?? aspectRatio ?? 4 / 5
         ZStack {
             if let image {
                 Image(uiImage: image)
                     .resizable()
                     .transition(.opacity)
-                if let hiRes {
-                    // Over the image, the same picture: it sharpens rather than changes.
-                    Image(uiImage: hiRes)
-                        .resizable()
-                        .transition(.opacity)
-                }
-            } else {
+            } else if hiRes == nil {
                 Rectangle()
                     .fill(.floor.opacity(0.45))
             }
+            if let hiRes {
+                // Over the image, the same picture: it sharpens rather than changes. A work with no
+                // image of its own (saved without one) lights up with it instead.
+                Image(uiImage: hiRes)
+                    .resizable()
+                    .transition(.opacity)
+            }
         }
         .modifier(WorkFrame(ratio: ratio, size: size))
-        .shadow(color: image == nil ? .clear : palette.artShadow, radius: shadowRadius, x: shadowOffset.width, y: shadowOffset.height)
+        .shadow(color: shown == nil ? .clear : palette.artShadow, radius: shadowRadius, x: shadowOffset.width, y: shadowOffset.height)
         .task(id: remoteURL) { await loadRemote() }
         .task(id: hiResArtworkID) { await loadHiRes() }
         .onDisappear { hiRes = nil }

@@ -81,6 +81,13 @@ final class HiResImages {
         return RemoteImageCache.fullSize.image(for: file)
     }
 
+    /// Whether the work has a high-res image, as far as its museum's manifest is known this run (a
+    /// page showing the work has asked for it by the time it's tapped).
+    func hasImage(forArtwork artworkID: String?) -> Bool {
+        guard let artworkID, let museumID = Self.museumID(of: artworkID) else { return false }
+        return manifests[museumID]?.manifest?.images[artworkID] != nil
+    }
+
     /// The museum part of an artwork ID; nil for a bare object number (a history entry saved before
     /// museum packs).
     nonisolated static func museumID(of artworkID: String) -> String? {

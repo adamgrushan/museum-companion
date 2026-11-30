@@ -21,8 +21,10 @@ private struct ArtworkViewerOpener: ViewModifier {
     @State private var isHidden = false
     @State private var location = SourceImageLocation()
 
+    /// Something to show: the page's image, the museum's, or our high-res copy (a work saved
+    /// without an image, whose page shows the copy).
     private var hasImage: Bool {
-        source.preview != nil || source.fullSize != nil
+        source.preview != nil || source.fullSize != nil || HiResImages.shared.hasImage(forArtwork: source.artworkID)
     }
 
     func body(content: Content) -> some View {

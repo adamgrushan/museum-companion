@@ -70,7 +70,9 @@ struct PhotoStack: View {
                     .opensArtworkViewer(photoViewer, cornerRadius: 0)
                     .accessibilityLabel("Your photo of \(viewer.title)")
             } else {
-                HungWork(source: work, aspectRatio: aspectRatio)
+                // Our high-res copy as soon as the page opens, as on a page without a photo, even
+                // while it's behind: its viewer and View at scale open with it already in hand.
+                HungWork(source: work, aspectRatio: aspectRatio, hiResArtworkID: viewer.artworkID)
                     .opensArtworkViewer(viewer, cornerRadius: 0)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
