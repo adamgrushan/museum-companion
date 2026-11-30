@@ -182,7 +182,7 @@ struct ArtworkViewer: View {
                     .accessibilityLabel("Loading a sharper image")
             }
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, 24)
         .padding(.top, 8)
         .opacity(showsChrome ? 1 - dismissProgress : 0)
         .allowsHitTesting(showsChrome && dismissProgress == 0)

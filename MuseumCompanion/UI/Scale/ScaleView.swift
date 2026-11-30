@@ -85,11 +85,6 @@ struct ScaleView: View {
                     .offset(y: floorY + 16)
                     .opacity(hasSettled && zoom.scale < 1.02 ? 1 : 0)
                     .animation(.easeOut(duration: 0.2), value: zoom.scale < 1.02)
-                if !isInScreen {
-                    topBar
-                        .padding(.top, proxy.safeAreaInsets.top + 8)
-                        .opacity(hasSettled ? 1 : 0)
-                }
             }
             // Pinch and drag as in Photos; zoomed in, a wall of works stays put until you go back.
             .gesture(ScalePinch(zoom: zoom, bounds: screen))
@@ -97,6 +92,15 @@ struct ScaleView: View {
         }
         // Full screen it covers everything; inside a screen it keeps clear of the tab bar.
         .ignoresSafeArea(edges: isInScreen ? [] : .all)
+        // Outside the scene, so it keeps to the safe area: below the Dynamic Island, clear of the
+        // screen's rounded corners, where the full-screen viewer's ✕ is.
+        .overlay(alignment: .top) {
+            if !isInScreen {
+                topBar
+                    .padding(.top, 8)
+                    .opacity(hasSettled ? 1 : 0)
+            }
+        }
         .statusBarHidden(!isInScreen)
         .onTapGesture(count: 2) {
             withAnimation(.snappy) { zoom.reset() }
@@ -260,7 +264,7 @@ struct ScaleView: View {
             }
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, 24)
     }
 
     /// Plays the arrival backwards, then closes.
