@@ -132,17 +132,28 @@ enum CollectResult: Equatable, Sendable {
     static let reach: CLLocationDistance = 150
     static let maximumMargin: CLLocationDistance = 100
 
+    /// Testing collecting outside a museum: being at either of these counts as being at every
+    /// work's museum, with the same reach and the same photo and Precise rules. Remove before
+    /// shipping to everyone.
+    static let universalMuseums: [CLLocationCoordinate2D] = [
+        CLLocationCoordinate2D(latitude: 40.7146874, longitude: -73.9608181), // 265 Bedford Ave, Brooklyn 11211
+        CLLocationCoordinate2D(latitude: 40.7368093, longitude: -73.9882698), // 215 Park Ave S, New York 10003
+    ]
+
     static func check(location: CLLocation?, access: MuseumLocator.Access, isOn: Bool,
                       museum: CLLocationCoordinate2D?, museumName: String, fromPhoto: Bool) -> CollectResult {
-        guard isOn, access == .precise || access == .approximate,
-              let location, let museum else { return .unknown }
-        let distance = location.distance(from: CLLocation(latitude: museum.latitude, longitude: museum.longitude))
+        guard isOn, access == .precise || access == .approximate, let location else { return .unknown }
+        // The nearest of the work's museum and the universal ones.
+        let places = (museum.map { [$0] } ?? []) + universalMuseums
+        let distance = places
+            .map { location.distance(from: CLLocation(latitude: $0.latitude, longitude: $0.longitude)) }
+            .min() ?? .infinity
+        // Away from a work whose museum has no position: the label says nothing, as before.
+        let away: CollectResult = museum == nil ? .unknown : .away(museum: museumName)
         if access == .approximate {
-            return distance <= max(location.horizontalAccuracy, 1_000) ? .needsPrecise : .away(museum: museumName)
+            return distance <= max(location.horizontalAccuracy, 1_000) ? .needsPrecise : away
         }
-        guard distance <= reach + min(max(location.horizontalAccuracy, 0), maximumMargin) else {
-            return .away(museum: museumName)
-        }
+        guard distance <= reach + min(max(location.horizontalAccuracy, 0), maximumMargin) else { return away }
         return fromPhoto ? .fromPhoto : .collected
     }
 
