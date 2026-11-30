@@ -25,27 +25,25 @@ struct ActivityView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 0) {
-                HStack(alignment: .firstTextBaseline) {
-                    titleMenu
-                    Spacer(minLength: 16)
-                    ScaleSwitch(isScale: $isScale)
+            Group {
+                if isScale, let likes, !likes.isEmpty {
+                    ActivityScaleWall(likes: likes, catalog: catalog, search: search)
+                } else {
+                    content
                 }
-                .padding(.horizontal, 24)
-                .padding(.top, 52)
-                .padding(.bottom, 4)
-                Group {
-                    if isScale, let likes, !likes.isEmpty {
-                        ActivityScaleWall(likes: likes, catalog: catalog, search: search)
-                    } else {
-                        content
-                    }
-                }
-                .frame(maxHeight: .infinity)
             }
                 .roomWall(.galleryWhite)
                 .navigationTitle("Activity")
-                .toolbar(.hidden, for: .navigationBar)
+                .toolbar {
+                    // In the bar's large-title row, like Search's and My Artroom's titles.
+                    ToolbarItem(placement: .largeTitle) {
+                        WallTitleRow {
+                            titleMenu
+                        } trailing: {
+                            ScaleSwitch(isScale: $isScale)
+                        }
+                    }
+                }
                 .navigationDestination(isPresented: $showsFollowing) {
                     FollowingListView(following: following, account: account)
                 }
@@ -68,9 +66,7 @@ struct ActivityView: View {
             Button("Find People", systemImage: "magnifyingglass", action: onFindPeople)
         } label: {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text("Activity")
-                    .font(.wallTitle)
-                    .foregroundStyle(.ink)
+                WallTitle("Activity")
                 Image(systemName: "chevron.down")
                     .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(.graphite)

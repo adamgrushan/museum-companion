@@ -112,20 +112,41 @@ extension SectionHeading where Trailing == EmptyView {
 
 /// A tab's name with its controls across from it, in the large title's own row, for the
 /// navigation bar's `.largeTitle` toolbar item. The bar still collapses to `navigationTitle` on
-/// scroll, and the controls go with the large title.
-struct WallTitleRow<Trailing: View>: View {
-    let title: String
+/// scroll, and the controls go with the large title. Activity, Search and My Artroom all use it, so
+/// their titles sit in the same place, at the same size.
+struct WallTitleRow<Title: View, Trailing: View>: View {
+    /// The name, or a view built on it (Activity's menu).
+    @ViewBuilder var title: () -> Title
     @ViewBuilder var trailing: () -> Trailing
 
     var body: some View {
         WallTitleLayout {
-            Text(title)
-                .font(.wallTitle)
-                .foregroundStyle(.ink)
-                .lineLimit(1)
-                .accessibilityAddTraits(.isHeader)
+            title()
             HStack(spacing: 0) { trailing() }
         }
+    }
+}
+
+extension WallTitleRow where Title == WallTitle {
+    init(title: String, @ViewBuilder trailing: @escaping () -> Trailing) {
+        self.init(title: { WallTitle(title) }, trailing: trailing)
+    }
+}
+
+/// A tab's name in `WallTitleRow`: 34-point Newsreader, in ink, on one line.
+struct WallTitle: View {
+    let text: String
+
+    init(_ text: String) {
+        self.text = text
+    }
+
+    var body: some View {
+        Text(text)
+            .font(.wallTitle)
+            .foregroundStyle(.ink)
+            .lineLimit(1)
+            .accessibilityAddTraits(.isHeader)
     }
 }
 
