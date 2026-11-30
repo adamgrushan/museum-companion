@@ -82,7 +82,7 @@ struct SearchView: View {
 /// highlights, each a short wall of works on a center line that scrolls sideways.
 private struct BrowseView: View {
     let search: CloudSearch
-    /// Scale: every artwork row at one true scale, the visitor at the start of the first.
+    /// Scale: every artwork row at one true scale.
     var isScale = false
 
     /// Browse rows' sizes, by artwork ID (browse.json has none), once looked up.
@@ -112,7 +112,9 @@ private struct BrowseView: View {
                     .padding(.bottom, 32)
                 }
             }
-            .refreshable { await search.reload() }
+            // No pull to refresh: with the search field pinned in the bar, iOS puts the refresh
+            // control in the bar too, over the title's row, where it takes every tap meant for
+            // Proportions / Scale. Search refreshes on launch, and Try Again retries a failure.
             .task(id: isScale ? rows.map(\.id) : []) {
                 guard isScale else { return }
                 let ids = rows.flatMap { row -> [String] in
@@ -134,7 +136,6 @@ private struct BrowseView: View {
                     return works.compactMap { work in sizes[work.id].map { ScaleRow.Item(work: work, size: $0) } }
                 }
                 let scale = Hanging.scale(for: walls.flatMap { $0.map(\.size) }, typical: true)
-                let first = walls.firstIndex { !$0.isEmpty }
                 LazyVStack(alignment: .leading, spacing: 32) {
                     ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
                         if case .artworks = row.items {
@@ -142,7 +143,7 @@ private struct BrowseView: View {
                                 VStack(alignment: .leading, spacing: 16) {
                                     Text(row.title).eyebrow()
                                         .padding(.horizontal, 24)
-                                    ScaleRow(items: walls[index], scale: scale, visitorAtStart: index == first)
+                                    ScaleRow(items: walls[index], scale: scale)
                                 }
                             }
                         } else {

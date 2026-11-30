@@ -235,7 +235,7 @@ final class CloudSearch {
         await task.value
     }
 
-    /// Retry after a failure (pull to refresh, Try Again).
+    /// Retry after a failure (Try Again).
     func reload() async {
         startTask = nil
         await start(force: true)
