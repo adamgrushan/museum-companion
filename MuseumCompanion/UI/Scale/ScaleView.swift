@@ -6,6 +6,8 @@ struct ScaleWork: Identifiable {
     let label: TombstoneLabel
     let size: TombstoneLabel.Size
     let source: HungWork.Source
+    /// `Artwork.id`, for the work's high-res copy when you're looking at it (`HiResImages`).
+    var artworkID: String?
     var collectedOn: Date?
     var isLiked = false
     /// Under the label in Activity: "@jonas collected *The Night Watch* at the Rijksmuseum ●", and the day.
@@ -145,7 +147,7 @@ struct ScaleView: View {
                 .frame(width: visitor.width, height: visitor.height)
                 .offset(x: left + width + 24 + (hasSettled ? 0 : 24), y: floorY - visitor.height)
                 .opacity(hasSettled ? 1 : 0)
-            HungWork(source: work.source, aspectRatio: work.size.aspectRatio)
+            HungWork(source: work.source, aspectRatio: work.size.aspectRatio, hiResArtworkID: work.artworkID)
                 .frame(width: frame.width, height: frame.height)
                 .offset(x: frame.minX, y: frame.minY)
         }
@@ -184,7 +186,9 @@ struct ScaleView: View {
                                 .frame(width: visitor.width, height: visitor.height)
                                 .offset(x: width + 24, y: floorY - visitor.height)
                         }
-                        HungWork(source: work.source, aspectRatio: work.size.aspectRatio)
+                        // Only the work in front of you is sharpened, one large image at a time.
+                        HungWork(source: work.source, aspectRatio: work.size.aspectRatio,
+                                 hiResArtworkID: work.id == current ? work.artworkID : nil)
                             .frame(width: width, height: height)
                             .offset(y: floorY - Self.bottom(of: work.size) * scale - height)
                             .zIndex(1)

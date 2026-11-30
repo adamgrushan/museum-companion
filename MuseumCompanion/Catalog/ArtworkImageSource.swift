@@ -1,7 +1,8 @@
 import Foundation
 
-/// Where an artwork's picture comes from: the small image its page shows at once, and the
-/// museum's own larger image to zoom into in the full-screen viewer (`ArtworkViewer`).
+/// Where an artwork's picture comes from: the small image its page shows at once, and a larger one
+/// to zoom into in the full-screen viewer (`ArtworkViewer`): our own high-res copy when there is one
+/// (`HiResImages`), else the museum's own.
 struct ArtworkImageSource: Hashable, Sendable {
     /// Long edge to ask a museum's server for, for the viewer: enough to zoom into, while
     /// downloading in a second or two.
@@ -23,6 +24,8 @@ struct ArtworkImageSource: Hashable, Sendable {
     let searchID: String?
     /// "Rembrandt van Rijn, 1642": the viewer's one-line label under the title.
     var byline: String?
+    /// `Artwork.id` (`<museum-id>/<object-number>`): to find the high-res copy (`HiResImages`).
+    var artworkID: String? = nil
 }
 
 extension ArtworkImageSource {
@@ -32,7 +35,7 @@ extension ArtworkImageSource {
         let preview = artwork.localImageURL ?? artwork.imageURL.flatMap { MuseumImageURL.image(from: $0, pixels: Self.screenPixels) }
         self.init(title: artwork.title, preview: preview,
                   fullSize: Self.sharper(artwork.imageURL, than: preview), searchID: nil,
-                  byline: TombstoneLabel(artwork).artistAndDate)
+                  byline: TombstoneLabel(artwork).artistAndDate, artworkID: artwork.id)
     }
 
     /// A saved artwork: from its pack while its museum is downloaded, else from the image saved
@@ -45,7 +48,8 @@ extension ArtworkImageSource {
         let preview = item.imageURL.flatMap { MuseumImageURL.image(from: $0, pixels: Self.screenPixels) }
         let fullSize = Self.sharper(item.imageURL, than: preview)
         self.init(title: item.title, preview: preview, fullSize: fullSize,
-                  searchID: fullSize == nil ? item.artworkID : nil, byline: TombstoneLabel(item).artistAndDate)
+                  searchID: fullSize == nil ? item.artworkID : nil, byline: TombstoneLabel(item).artistAndDate,
+                  artworkID: item.artworkID)
     }
 
     /// An artwork in Search: its small image, and the museum's own once its details have loaded,
@@ -53,7 +57,7 @@ extension ArtworkImageSource {
     init(_ summary: CloudArtworkSummary, details: CloudArtworkDetails?, artwork: Artwork?) {
         self.init(title: summary.title, preview: summary.imageURL,
                   fullSize: Self.sharper(details?.imageURL ?? artwork?.imageURL, than: summary.imageURL), searchID: nil,
-                  byline: summary.byline)
+                  byline: summary.byline, artworkID: summary.id)
     }
 
     /// The museum's image at the viewer's size, unless it is the preview itself.

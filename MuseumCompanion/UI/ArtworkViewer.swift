@@ -92,12 +92,13 @@ private struct SourceImageAnchor: UIViewRepresentable {
     }
 }
 
-/// An artwork's image full screen, on the wall color, over everything ("step closer"): pinch, double-tap and pan to look
-/// closer (`ZoomableImageView`). It shows the image its page showed at once, then the museum's
-/// sharper one (`ArtworkImageSource.fullSize`) once downloaded, keeping the zoom; if that fails or
-/// there's none, the first image stays. With neither, it says the image is unavailable. The ✕, a
-/// drag down at fit or VoiceOver's escape gesture closes it; a tap hides or shows the ✕ and the
-/// label. Unlike the rest of the app, it turns to landscape with the phone.
+/// An artwork's image full screen, on the wall color, over everything ("step closer"): pinch,
+/// double-tap and pan to look closer (`ZoomableImageView`). It shows the image its page showed at
+/// once, then a sharper one once downloaded, keeping the zoom: our own high-res copy when there is
+/// one (`HiResImages`), else the museum's (`ArtworkImageSource.fullSize`); if that fails or there's
+/// none, the first image stays. With neither, it says the image is unavailable. The ✕, a drag down
+/// at fit or VoiceOver's escape gesture closes it; a tap hides or shows the ✕ and the label. Unlike
+/// the rest of the app, it turns to landscape with the phone.
 struct ArtworkViewer: View {
     let source: ArtworkImageSource
     /// The tapped image, to open from and close onto.
@@ -115,10 +116,11 @@ struct ArtworkViewer: View {
     static private(set) var openCount = 0
 
     @State private var image: UIImage?
-    @State private var hasFullSize: Bool
+    /// Which image `image` is.
+    @State private var sharpness: Sharpness
     /// The page's remote image is still downloading: it wasn't at hand when the viewer opened.
     @State private var isLoadingPreview: Bool
-    /// The sharper image is being looked up or downloaded.
+    /// A sharper image is being looked up or downloaded.
     @State private var isLoadingFullSize: Bool
     @State private var showsChrome = true
     @State private var dismissProgress: CGFloat = 0
@@ -135,13 +137,27 @@ struct ArtworkViewer: View {
         self.sourceCornerRadius = sourceCornerRadius
         self.onSourceHidden = onSourceHidden
         self.onClose = onClose
-        // The sharper image straight away when it's still in memory from an earlier look.
+        // The sharpest image straight away when it's still in memory from an earlier look.
         let preview = Self.previewOnHand(source.preview)
-        let fullSize = source.fullSize.flatMap { RemoteImageCache.fullSize.image(for: Self.download($0, shapedLike: preview)) }
-        _image = State(initialValue: fullSize ?? preview)
-        _hasFullSize = State(initialValue: fullSize != nil)
-        _isLoadingPreview = State(initialValue: fullSize == nil && preview == nil && source.preview?.isFileURL == false)
-        _isLoadingFullSize = State(initialValue: fullSize == nil && (source.fullSize != nil || source.searchID != nil))
+        let hiRes = HiResImages.shared.cachedImage(forArtwork: source.artworkID)
+        let fullSize = hiRes != nil ? nil
+            : source.fullSize.flatMap { RemoteImageCache.fullSize.image(for: Self.download($0, shapedLike: preview)) }
+        _image = State(initialValue: hiRes ?? fullSize ?? preview)
+        _sharpness = State(initialValue: hiRes != nil ? .hiRes : fullSize != nil ? .fullSize : .preview)
+        _isLoadingPreview = State(initialValue: hiRes == nil && fullSize == nil && preview == nil && source.preview?.isFileURL == false)
+        let mayHaveHiRes = source.artworkID.flatMap(HiResImages.museumID(of:)) != nil
+        _isLoadingFullSize = State(initialValue: hiRes == nil
+            && (mayHaveHiRes || (fullSize == nil && (source.fullSize != nil || source.searchID != nil))))
+    }
+
+    /// The image on screen, from least to most sharp.
+    private enum Sharpness: Comparable {
+        /// What the artwork's page shows.
+        case preview
+        /// The museum's own larger image.
+        case fullSize
+        /// Our high-res copy.
+        case hiRes
     }
 
     var body: some View {
@@ -161,7 +177,7 @@ struct ArtworkViewer: View {
             .onAppear { Self.openCount += 1 }
             .onDisappear { Self.openCount -= 1 }
             .task { await loadPreview() }
-            .task(id: source.fullSize) { await loadFullSize() }
+            .task(id: source) { await loadSharper() }
     }
 
     /// The ✕, the work's one-line label, and a small spinner while the sharper image downloads.
@@ -245,8 +261,28 @@ struct ArtworkViewer: View {
         guard isLoadingPreview, let url = source.preview else { return }
         let preview = await RemoteImageCache.shared.load(url)
         guard !Task.isCancelled else { return }
-        if let preview, !hasFullSize { image = preview }
+        if let preview, sharpness == .preview { image = preview }
         isLoadingPreview = false
+    }
+
+    /// The sharpest image there is: our high-res copy, else the museum's own.
+    private func loadSharper() async {
+        guard sharpness < .hiRes else {
+            isLoadingFullSize = false
+            return
+        }
+        isLoadingFullSize = true
+        let hiRes = await HiResImages.shared.image(forArtwork: source.artworkID)
+        guard !Task.isCancelled else { return }
+        if let hiRes {
+            image = hiRes
+            sharpness = .hiRes
+            isLoadingFullSize = false
+        } else if sharpness < .fullSize {
+            await loadFullSize()
+        } else {
+            isLoadingFullSize = false
+        }
     }
 
     /// The museum's sharper image, looked up first in Search's details when that's where it is.
@@ -267,16 +303,16 @@ struct ArtworkViewer: View {
         isLoadingFullSize = false
         if let fullSize {
             image = fullSize
-            hasFullSize = true
+            sharpness = .fullSize
         }
     }
 }
 
 extension RemoteImageCache {
-    /// Museums' large images, for the full-screen viewer (`ArtworkViewer`). Wikimedia asks apps to
-    /// say who they are (the same as the narration's lookups). The downloads have a disk cache of
-    /// their own, so that a few large images don't push the rows' small ones out of
-    /// `URLCache.shared`.
+    /// Museums' large images, and our high-res copies from disk (`HiResImages`), for the
+    /// full-screen viewer (`ArtworkViewer`). Wikimedia asks apps to say who they are (the same as the
+    /// narration's lookups). The downloads have a disk cache of their own, so that a few large images
+    /// don't push the rows' small ones out of `URLCache.shared`.
     static let fullSize: RemoteImageCache = {
         let configuration = URLSessionConfiguration.default
         configuration.httpAdditionalHeaders = ["User-Agent": "MuseumCompanion/0.1 (iOS prototype)"]

@@ -8,6 +8,10 @@ import UIKit
 /// Give it a width (it fills a column, or a share of a row) or a height (on a center line); the
 /// other side follows the work's proportions. Pass `aspectRatio` (width over height, from the
 /// label's size in centimeters) when it's known, so the space is right before the image loads.
+///
+/// Give it `hiResArtworkID` to fade in our high-res copy over the image when there is one
+/// (`HiResImages`), for View at scale to zoom into. Only for a work you're looking at: the image
+/// takes up to 64 MB in memory, and it's let go once the ID is nil again.
 struct HungWork: View {
     enum Source {
         /// An image already in hand (a pack's image, a photo).
@@ -41,8 +45,11 @@ struct HungWork: View {
     var aspectRatio: CGFloat?
     var shadow: Shadow = .regular
     var size: Size = .fill
+    /// `Artwork.id`, to show the work's high-res copy.
+    var hiResArtworkID: String?
 
     @State private var loaded: UIImage?
+    @State private var hiRes: UIImage?
     @Environment(\.galleryPalette) private var palette
 
     var body: some View {
@@ -53,6 +60,12 @@ struct HungWork: View {
                 Image(uiImage: image)
                     .resizable()
                     .transition(.opacity)
+                if let hiRes {
+                    // Over the image, the same picture: it sharpens rather than changes.
+                    Image(uiImage: hiRes)
+                        .resizable()
+                        .transition(.opacity)
+                }
             } else {
                 Rectangle()
                     .fill(.floor.opacity(0.45))
@@ -61,6 +74,7 @@ struct HungWork: View {
         .modifier(WorkFrame(ratio: ratio, size: size))
         .shadow(color: image == nil ? .clear : palette.artShadow, radius: shadowRadius, x: shadowOffset.width, y: shadowOffset.height)
         .task(id: remoteURL) { await loadRemote() }
+        .task(id: hiResArtworkID) { await loadHiRes() }
     }
 
     /// The frame for `size`, from the work's width over height.
@@ -111,6 +125,20 @@ struct HungWork: View {
         loaded = nil
         let image = await RemoteImageCache.shared.load(url)
         withAnimation(.easeOut(duration: 0.45)) { loaded = image }
+    }
+
+    private func loadHiRes() async {
+        guard let hiResArtworkID else {
+            withAnimation(.easeOut(duration: 0.25)) { hiRes = nil }
+            return
+        }
+        if let cached = HiResImages.shared.cachedImage(forArtwork: hiResArtworkID) {
+            hiRes = cached
+            return
+        }
+        let image = await HiResImages.shared.image(forArtwork: hiResArtworkID)
+        guard !Task.isCancelled, let image else { return }
+        withAnimation(.easeOut(duration: 0.3)) { hiRes = image }
     }
 
     // CSS box-shadow 5px 8px 16px for a featured work, 3px 5px 10px for small ones (kit/shared.css).

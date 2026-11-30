@@ -226,7 +226,7 @@ extension ScaleWork {
         label.size = size
         let source: HungWork.Source = artwork.map { .artwork($0) }
             ?? .remote(item.imageURL.flatMap { MuseumImageURL.image(from: $0, pixels: ArtworkImageSource.screenPixels) })
-        self.init(id: id ?? item.artworkID, label: label, size: size, source: source, collectedOn: collectedOn,
-                  note: note, noteDetail: noteDetail)
+        self.init(id: id ?? item.artworkID, label: label, size: size, source: source, artworkID: item.artworkID,
+                  collectedOn: collectedOn, note: note, noteDetail: noteDetail)
     }
 }

@@ -13,6 +13,8 @@ v1/catalog.json                                     the museum list (the only fi
 v1/museums/<museum-id>/<pack-version>/pack.aar      one museum's download
 v1/museums/<museum-id>/<pack-version>/manifest.json the pack's manifest, readable without downloading it
 v1/museums/<museum-id>/<pack-version>/fingerprints.f16  the pack's fingerprints (for a future global search)
+v1/hires/<museum-id>/manifest.json                  the museum's high-res images (see High-res images)
+v1/hires/<museum-id>/<hash>.jpg                     one work's high-res image, for the viewer and View at scale
 ```
 
 Rules:
@@ -134,6 +136,33 @@ An array with one object per artwork, in the same order as the fingerprint rows.
 4. **Install:** the folder is moved into `Application Support/Museums/<museum-id>/`, excluded from iCloud backup since it can be downloaded again. An older version is replaced only once the new one is complete.
 5. **Identify:** the identification index is every installed museum's fingerprints. Nothing is computed on the phone.
 6. **Remove:** a museum can be deleted from the Museums tab. History entries keep their title and narration.
+
+## High-res images
+
+A larger copy of a work's image than its pack's 512 px one, for the full-screen viewer and View at scale to zoom into, hosted here so it doesn't depend on the museum's own server. Optional: a work without one falls back to the museum's image (`imageURL`), then to the pack's.
+
+```
+v1/hires/<museum-id>/manifest.json   the museum's high-res images, by artwork ID
+v1/hires/<museum-id>/<hash>.jpg      one work's high-res image
+```
+
+- **Keyed by artwork ID** (`<museum-id>/<object number>`, as `Artwork.id`), which never changes and which packs, Search and saved works all carry. Object numbers can hold spaces, slashes and any script, so the file is named by a hash of the ID: `<hash>` is the first 20 hex digits of the SHA-1 of the UTF-8 bytes of the full artwork ID (`rijksmuseum/SK-C-5`). The app never computes it; it reads the file name from the manifest.
+- **Image:** JPEG, long edge up to 4,096 px, never upscaled, the same picture (crop and orientation) as the pack's image.
+- **Manifest:** lists only images that exist, so the app never asks for one that isn't there (r2.dev is rate-limited). `file` is the image's name beside the manifest (a plain name, no slashes), `w` and `h` are in pixels, and `bytes` is the file's size.
+
+  ```json
+  { "version": 1, "images": { "rijksmuseum/SK-C-5": { "file": "3f2a9c0b5d4e8f1a7b6c.jpg", "w": 4096, "h": 3424, "bytes": 2483312 } } }
+  ```
+- **Order:** upload a museum's images first, then its manifest, so the manifest never lists a file that isn't there yet.
+- **Caching:** `public, max-age=300` on `manifest.json`, which grows as images are added. An image can be replaced with a better copy under the same name, so don't mark images immutable.
+
+On the phone (`HiResImages`):
+- The full-screen viewer shows the page's image at once, then the high-res image if the manifest lists the work, else the museum's own, keeping the zoom and the spot in view as the sharper image lands.
+- View at scale fades the high-res image in over the work in front of you: the one work, or on a wall the one you've stopped at, one at a time.
+- A museum's manifest is fetched once and kept for a day, in `Caches/HiResImages/manifests/`. A museum with none (404) is remembered as having none for a day as well. So a newly uploaded image reaches phones within a day.
+- Downloaded images are kept in `Caches/HiResImages/<museum-id>/`, up to 500 MB, the least recently viewed going first. A kept file whose size differs from the manifest's `bytes` is downloaded again.
+- History entries saved before museum packs carry a bare object number rather than an artwork ID, and get no high-res image.
+- The images are found beside the catalog (`hires/` next to `catalog.json`), so `-MuseumCatalogURL http://localhost:8000/v1/catalog.json` tests a local copy of them too.
 
 ## Building and publishing
 

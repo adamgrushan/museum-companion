@@ -64,7 +64,7 @@ struct GallerySampleScreen: View {
                     } else {
                         ScaleView(title: "Top 5", works: model.catalog.artworks.compactMap { artwork in
                             let label = TombstoneLabel(artwork)
-                            return label.size.map { ScaleWork(id: artwork.id, label: label, size: $0, source: .artwork(artwork)) }
+                            return label.size.map { ScaleWork(id: artwork.id, label: label, size: $0, source: .artwork(artwork), artworkID: artwork.id) }
                         }.prefix(5).map { $0 }) {}
                     }
                 }

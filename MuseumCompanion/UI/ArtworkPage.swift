@@ -46,7 +46,7 @@ struct ArtworkPage<Description: View, Footer: View>: View {
     /// The work for View at scale, when its size is known.
     private var scaleWork: ScaleWork? {
         label.size.map { size in
-            ScaleWork(id: likeItem.artworkID, label: label, size: size, source: work,
+            ScaleWork(id: likeItem.artworkID, label: label, size: size, source: work, artworkID: likeItem.artworkID,
                       collectedOn: collectedOn ?? visits?.collectedDate(for: likeItem.artworkID),
                       isLiked: myMuseum.isFavorite(likeItem.artworkID))
         }
