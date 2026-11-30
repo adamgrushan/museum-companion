@@ -99,7 +99,7 @@ private struct SourceImageAnchor: UIViewRepresentable {
 /// once, then a sharper one once downloaded, keeping the zoom: our own high-res copy when there is
 /// one (`HiResImages`), else the museum's (`ArtworkImageSource.fullSize`); if that fails or there's
 /// none, the first image stays. With neither, it says the image is unavailable. The ✕, a drag down
-/// at fit or VoiceOver's escape gesture closes it; a tap hides or shows the ✕ and the label. Unlike
+/// at fit or VoiceOver's escape gesture closes it; a tap hides or shows the ✕. Unlike
 /// the rest of the app, it turns to landscape with the phone.
 struct ArtworkViewer: View {
     let source: ArtworkImageSource
@@ -182,7 +182,7 @@ struct ArtworkViewer: View {
             .task(id: source) { await loadSharper() }
     }
 
-    /// The ✕, the work's one-line label, and a small spinner while the sharper image downloads.
+    /// The ✕, and a small spinner while the sharper image downloads. No label: the work alone.
     private var chrome: some View {
         HStack(spacing: 12) {
             Button("Close", systemImage: "xmark") { closer.close() }
@@ -191,10 +191,7 @@ struct ArtworkViewer: View {
                 .buttonStyle(.glass)
                 .buttonBorderShape(.circle)
                 .controlSize(.large)
-            TombstoneLine(title: source.title, byline: source.byline)
-                .lineLimit(2)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .accessibilityHidden(true)
+            Spacer(minLength: 0)
             if image != nil, isLoadingFullSize {
                 GallerySpinner()
                     .accessibilityLabel("Loading a sharper image")
@@ -232,8 +229,8 @@ struct ArtworkViewer: View {
         showsChrome.toggle()
     }
 
-    /// Follows a drag down as it goes. Back to 0 (the image springing back), the ✕ and the title
-    /// fade in with the image rather than at once.
+    /// Follows a drag down as it goes. Back to 0 (the image springing back), the ✕ fades in with
+    /// the image rather than at once.
     private func setDismissProgress(_ progress: CGFloat) {
         if progress == 0, dismissProgress != 0 {
             withAnimation(.easeOut(duration: 0.3)) { dismissProgress = 0 }
