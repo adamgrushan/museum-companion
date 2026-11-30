@@ -390,11 +390,18 @@ private struct IdentifySign: View {
 
 /// Photo mode's shutter: a white disc in a white ring, over the camera. While a photo is being
 /// identified it spins; while the museums are prepared (at launch) it fills with how far along.
-private struct ShutterButton: View {
+struct ShutterButton: View {
     var isBusy = false
     var progress: Double?
     let action: () -> Void
     @Environment(\.isEnabled) private var isEnabled
+
+    /// Also used by the collecting walkthrough (`CollectingStepView`).
+    init(isBusy: Bool = false, progress: Double? = nil, action: @escaping () -> Void) {
+        self.isBusy = isBusy
+        self.progress = progress
+        self.action = action
+    }
 
     var body: some View {
         Button(action: action) {
@@ -432,12 +439,18 @@ private struct ShutterButton: View {
 /// The camera's two modes in a pill under the controls: PHOTO and SCAN, the chosen one on a white
 /// highlight that slides between them. Tap a side, or swipe across the pill, to switch. One touch
 /// area rather than two buttons, so a swipe that starts on a word still counts.
-private struct ModePill: View {
+struct ModePill: View {
     let usesShutter: Bool
     let select: @MainActor @Sendable (Bool) -> Void
 
     @Namespace private var highlight
     @State private var width: CGFloat = 0
+
+    /// Also used by the collecting walkthrough (`CollectingStepView`).
+    init(usesShutter: Bool, select: @escaping @MainActor @Sendable (Bool) -> Void) {
+        self.usesShutter = usesShutter
+        self.select = select
+    }
     @Environment(\.isEnabled) private var isEnabled
 
     private static let modes: [(usesShutter: Bool, title: String)] = [(true, "Photo"), (false, "Scan")]
@@ -494,7 +507,7 @@ private struct ModePill: View {
 }
 
 /// The four corners from the Identify icon: where to aim. Graphite on the wall unless `color` is given.
-private struct AimCorners: View {
+struct AimCorners: View {
     var color: Color?
 
     var body: some View {

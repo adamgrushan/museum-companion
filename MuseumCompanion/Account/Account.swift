@@ -33,6 +33,10 @@ final class Account {
 
     private(set) var state: State = .restoring
     let client: SupabaseClient
+    #if DEBUG
+    /// `-GalleryFakeSignUp`: a code was "confirmed", so the app goes on as if signed up (RootView).
+    private(set) var hasFakeSignedUp = false
+    #endif
 
     var user: User? {
         if case .signedIn(let user) = state { user } else { nil }
@@ -113,10 +117,18 @@ final class Account {
     /// Makes an account. The database makes its profile with this username (supabase/schema.sql),
     /// so a taken username fails the sign-up.
     func signUp(username: String, email: String, password: String) async throws -> SignUpResult {
+        #if DEBUG
+        if GalleryDebug.fakesSignUp {
+            try await Task.sleep(for: .milliseconds(600))
+            return .needsCode
+        }
+        #endif
         try Self.requireConfigured()
         let response = try await client.auth.signUp(email: email, password: password,
                                                      data: ["username": .string(username)])
-        // A new account: after the location step, the gesture steps show once (RootView).
+        // A new account: "How collecting works" before the location step, and the gesture steps
+        // after it, show once (RootView).
+        UserDefaults.standard.set(true, forKey: AppSettings.collectingStepPendingKey)
         UserDefaults.standard.set(true, forKey: AppSettings.gestureStepsPendingKey)
         switch response {
         case .session: return .signedIn
@@ -126,6 +138,16 @@ final class Account {
 
     /// The code from the confirmation email, when the project confirms emails.
     func confirmSignUp(email: String, code: String) async throws {
+        #if DEBUG
+        if GalleryDebug.fakesSignUp {
+            try await Task.sleep(for: .milliseconds(600))
+            UserDefaults.standard.set(true, forKey: AppSettings.collectingStepPendingKey)
+            UserDefaults.standard.set(true, forKey: AppSettings.gestureStepsPendingKey)
+            UserDefaults.standard.set(false, forKey: AppSettings.locationStepShownKey)
+            hasFakeSignedUp = true
+            return
+        }
+        #endif
         _ = try await client.auth.verifyOTP(email: email, token: code, type: .signup)
     }
 
@@ -212,6 +234,12 @@ final class Account {
     }
 
     func isUsernameAvailable(_ name: String) async throws -> Bool {
+        #if DEBUG
+        if GalleryDebug.fakesSignUp {
+            try await Task.sleep(for: .milliseconds(300))
+            return true
+        }
+        #endif
         try Self.requireConfigured()
         return try await client.rpc("username_available", params: ["name": name]).execute().value
     }

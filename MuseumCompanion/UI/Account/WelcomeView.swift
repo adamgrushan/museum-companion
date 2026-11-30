@@ -138,8 +138,12 @@ private struct SignUpView: View {
     }
 
     private var canSubmit: Bool {
-        Account.usernameProblem(username) == nil && availability != .taken
-            && SignInFields.isEmail(email) && password.count >= SignInFields.minimumPasswordLength && !isWorking
+        guard Account.usernameProblem(username) == nil, availability != .taken, !isWorking else { return false }
+        #if DEBUG
+        // A fake sign-up needs only a username.
+        if GalleryDebug.fakesSignUp { return true }
+        #endif
+        return SignInFields.isEmail(email) && password.count >= SignInFields.minimumPasswordLength
     }
 
     var body: some View {
@@ -206,11 +210,7 @@ private struct SignUpView: View {
             SubmitButton(title: "Create Account", isWorking: isWorking) { Task { await signUp() } }
                 .disabled(!canSubmit)
         } footer: {
-            if let failure {
-                Text(failure).foregroundStyle(.ink)
-            } else {
-                Text("Anyone on Artroom can find you by username and see your profile photo, Top 5, Collection and Liked.")
-            }
+            if let failure { Text(failure).foregroundStyle(.ink) }
         }
         .listRowBackground(Color.clear)
     }
@@ -283,7 +283,10 @@ private struct SignUpView: View {
         failure = nil
         defer { isWorking = false }
         do {
-            let address = email.trimmingCharacters(in: .whitespaces)
+            var address = email.trimmingCharacters(in: .whitespaces)
+            #if DEBUG
+            if GalleryDebug.fakesSignUp, address.isEmpty { address = "you@example.com" }
+            #endif
             switch try await account.signUp(username: username, email: address, password: password) {
             case .signedIn:
                 break // Welcome goes away.

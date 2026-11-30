@@ -364,8 +364,9 @@ private struct TopFiveSlot: Identifiable {
     var id: Int { index }
 }
 
-/// An icon in the glass capsule across from My Artroom's title: toolbar-sized, in ink.
-private struct TitleIconButtonStyle: ButtonStyle {
+/// An icon in the glass capsule across from My Artroom's title: toolbar-sized, in ink. (Also the
+/// collecting walkthrough's copy of the room, `CollectingStepView`.)
+struct TitleIconButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.system(size: 19, weight: .medium))

@@ -1,9 +1,8 @@
 import SwiftUI
 
-/// The last step of signing up (and of signing in, once, on an iPhone where iOS hasn't asked):
-/// what the red dot means, before iOS asks for the location (docs/design/prototypes, group 4,
-/// "Create Account · location"). Allow Location shows iOS's alert; Not Now moves on with Collect at
-/// Museums off. Identify never asks on a screen of its own.
+/// Asks to share the location, to collect works: right after "How collecting works" when signing
+/// up (and once at sign-in, on an iPhone where iOS hasn't asked). Allow Location shows iOS's alert;
+/// Not Now moves on with Collect at Museums off. Identify never asks on a screen of its own.
 struct LocationStepView: View {
     let locator: MuseumLocator
     let onDone: () -> Void
@@ -12,19 +11,17 @@ struct LocationStepView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text("Collect what you see in person")
+            Text("Share your location")
                 .font(.wallTitle)
                 .padding(.top, 56)
-            Text("Identify a work at the museum where it hangs, and it joins your Collection with a red dot.")
+            Text("Artroom needs it to collect the works you identify at a museum.")
                 .font(.wallText)
                 .padding(.top, 14)
-            Text("Artroom checks your location only when you identify. Without it, works are identified but not collected.")
+            Text("It checks your location only when you identify.")
                 .font(.newsreader(15, relativeTo: .subheadline))
                 .foregroundStyle(.graphite)
                 .padding(.top, 12)
 
-            Spacer(minLength: 24)
-            example
             Spacer(minLength: 24)
 
             VStack(spacing: 4) {
@@ -46,25 +43,5 @@ struct LocationStepView: View {
         .padding(.bottom, 24)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .roomWall(.galleryWhite)
-    }
-
-    /// *The Milkmaid*, collected: what a work looks like once it's in your Collection.
-    private var example: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            ColorField(colors: [0x6B6450, 0xD8C27E, 0x36507A, 0x8E8068])
-                .frame(width: 104, height: 104 * 45.5 / 41)
-            VStack(alignment: .leading, spacing: 6) {
-                Tombstone(label: TombstoneLabel(artist: "Johannes Vermeer", title: "The Milkmaid", date: "c. 1660"),
-                          form: .short)
-                HStack(spacing: 7) {
-                    Text("Collected 22 November 2026")
-                        .font(.detail)
-                        .foregroundStyle(.graphite)
-                    RedDot()
-                }
-            }
-        }
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("The Milkmaid by Johannes Vermeer, collected, with a red dot")
     }
 }

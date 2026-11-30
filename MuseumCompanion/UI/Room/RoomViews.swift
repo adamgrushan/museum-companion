@@ -354,8 +354,9 @@ private struct SalonLayout: Layout {
     }
 }
 
-/// A room's Collection: the heading with its red dot (once: every work here is collected), a line on
-/// what it holds, the works hung salon style (the newest dozen) and a link to all of them.
+/// A room's Collection: the heading with its red dot (once: every work here is collected), the works
+/// hung salon style (the newest dozen) and a link to all of them. No line on what it holds: the
+/// walkthrough after signing up (`CollectingStepView`) teaches it.
 struct CollectionSection<Route: Hashable>: View {
     let works: [SavedArtwork]
     let catalog: ArtworkCatalog
@@ -376,10 +377,6 @@ struct CollectionSection<Route: Hashable>: View {
                 RoomEmptyLine(text: emptyLine)
                     .padding(.top, 12)
             } else {
-                Text("Identified at the museum where each hangs")
-                    .font(.detail)
-                    .foregroundStyle(.graphite)
-                    .padding(.top, 3)
                 SalonHang(items: Array(works.prefix(12)), catalog: catalog, route: route)
                     .padding(.top, 16)
                 RoomMoreLink(title: works.count == 1 ? "1 work" : "All \(works.count) works", route: allRoute)

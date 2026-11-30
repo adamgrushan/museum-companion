@@ -23,11 +23,15 @@ enum AppSettings {
         UserDefaults.standard.object(forKey: collectsAtMuseumsKey) as? Bool ?? true
     }
 
-    /// The gesture steps (Step closer, See its true size, Zoom in) are still to show: set by signing
+    /// "How collecting works" is still to show: set by signing up on this iPhone, cleared by its
+    /// Continue.
+    static let collectingStepPendingKey = "collectingStepPending"
+
+    /// The gesture steps (Step closer, See its true size) are still to show: set by signing
     /// up on this iPhone, cleared once they're done or skipped.
     static let gestureStepsPendingKey = "gestureStepsPending"
 
-    /// The location step ("Collect what you see in person") has been shown on this iPhone.
+    /// The location step ("Share your location") has been shown on this iPhone.
     static let locationStepShownKey = "locationStepShown"
 
     /// Identify's camera mode, chosen on the mode pill under the shutter and remembered: Photo

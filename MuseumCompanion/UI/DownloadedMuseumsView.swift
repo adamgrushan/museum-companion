@@ -278,11 +278,16 @@ private struct MuseumStatusControl: View {
 
 /// Download progress as a ring around a stop glyph, like Music's. Until the download's size is
 /// known it spins (or, with Reduce Motion, shows just the track).
-private struct MuseumDownloadRing: View {
+struct MuseumDownloadRing: View {
     let fraction: Double?
 
     @ScaledMetric(relativeTo: .title2) private var diameter: CGFloat = 26
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    /// Also used by the collecting walkthrough (`CollectingStepView`).
+    init(fraction: Double?) {
+        self.fraction = fraction
+    }
 
     var body: some View {
         ZStack {

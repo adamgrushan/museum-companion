@@ -14,8 +14,10 @@ struct RootView: View {
     }
 
     @State private var tab: AppTab = .identify
-    /// "Collect what you see in person" has been shown on this iPhone (after signing up or in).
+    /// The location step ("Share your location") has been shown on this iPhone (after signing up or in).
     @AppStorage(AppSettings.locationStepShownKey) private var locationStepShown = false
+    /// "How collecting works" is still to show, after signing up on this iPhone.
+    @AppStorage(AppSettings.collectingStepPendingKey) private var collectingStepPending = false
     /// The gesture steps are still to show, after signing up on this iPhone.
     @AppStorage(AppSettings.gestureStepsPendingKey) private var gestureStepsPending = false
     @Environment(\.scenePhase) private var scenePhase
@@ -38,12 +40,22 @@ struct RootView: View {
                 Color(uiColor: .systemBackground).ignoresSafeArea()
             case .signedOut:
                 #if DEBUG
-                if GalleryDebug.skipsSignIn { signedIn } else { WelcomeView(account: model.account) }
+                if GalleryDebug.fakesSignUp {
+                    fakeSignUp
+                } else if GalleryDebug.skipsSignIn {
+                    signedIn
+                } else {
+                    WelcomeView(account: model.account)
+                }
                 #else
                 WelcomeView(account: model.account)
                 #endif
             case .signedIn:
+                #if DEBUG
+                if GalleryDebug.fakesSignUp { fakeSignUp } else { signedIn }
+                #else
                 signedIn
+                #endif
             }
         }
         .onChange(of: scenePhase) { _, phase in
@@ -55,10 +67,12 @@ struct RootView: View {
         }
     }
 
-    /// The location step once, on an iPhone where iOS hasn't asked yet; after signing up, the
-    /// gesture steps; then the tabs, on Identify.
+    /// After signing up, "How collecting works"; the location step once, on an iPhone where iOS
+    /// hasn't asked yet; after signing up, the gesture steps; then the tabs, on Identify.
     @ViewBuilder private var signedIn: some View {
-        if !locationStepShown, model.locator.access == .notAsked {
+        if collectingStepPending {
+            CollectingStepView(username: model.account.user?.username ?? "") { collectingStepPending = false }
+        } else if showsLocationStep {
             LocationStepView(locator: model.locator) { locationStepShown = true }
         } else if gestureStepsPending {
             GestureStepsView {
@@ -69,6 +83,22 @@ struct RootView: View {
             tabs
         }
     }
+
+    private var showsLocationStep: Bool {
+        guard !locationStepShown else { return false }
+        #if DEBUG
+        // A fake sign-up shows it every time.
+        if GalleryDebug.fakesSignUp { return true }
+        #endif
+        return model.locator.access == .notAsked
+    }
+
+    #if DEBUG
+    /// `-GalleryFakeSignUp`: Welcome until a fake sign-up is confirmed, then what follows signing up.
+    @ViewBuilder private var fakeSignUp: some View {
+        if model.account.hasFakeSignedUp { signedIn } else { WelcomeView(account: model.account) }
+    }
+    #endif
 
     private var tabs: some View {
         TabView(selection: $tab) {

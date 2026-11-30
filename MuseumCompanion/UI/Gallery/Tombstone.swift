@@ -111,6 +111,8 @@ struct CollectedLine: View {
             RedDot()
         }
         .accessibilityElement(children: .combine)
+        // For the collecting walkthrough's spotlight; nothing else reads it.
+        .walkthroughSpot(.collectedLine)
     }
 
     /// "Collected today", else "Collected 22 November 2026" (day, month, year, as museums write it).

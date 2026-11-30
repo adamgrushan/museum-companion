@@ -5,14 +5,23 @@ import UIKit
 /// Debug-only ways in, for checking the redesigned screens without an account or a camera:
 ///
 /// - `-GallerySkipSignIn YES`: the app's tabs while signed out (Search, My Artroom on this iPhone).
+/// - `-GalleryFakeSignUp YES`: Create Account all the way through without making an account. It
+///   opens on Welcome every launch, even when signed in; any username is available, the email and
+///   password can be anything or left blank, and any 6-digit code confirms; then How collecting
+///   works, the location step (every time, even where iOS has already asked), the gesture steps
+///   and the tabs. Nothing is sent to Supabase. To see
+///   iOS's own location alert, first run
+///   `xcrun simctl privacy booted reset location com.adamgrushan.MuseumCompanion`.
 /// - `-GalleryFakeCamera YES`: Identify acts as if the camera opened (black, with its controls),
 ///   for the Simulator, which has none. The shutter's photo fails, so it says "Not recognized".
 /// - `-GalleryScreen <name>`: one screen with sample data, in the app's tab bar. Names:
 ///   `identify-result`, `saved`, `search`, `museum` (the Orangerie's page; download it first),
 ///   `activity` (likes and collects of the downloaded museums' works), `scale` (a View at scale wall
-///   of the downloaded museums' first five works with sizes), `onboarding` (the gesture steps).
+///   of the downloaded museums' first five works with sizes), `onboarding` (the gesture steps),
+///   `collecting` (How collecting works, the walkthrough after signing up).
 enum GalleryDebug {
     static var skipsSignIn: Bool { UserDefaults.standard.bool(forKey: "GallerySkipSignIn") }
+    static var fakesSignUp: Bool { UserDefaults.standard.bool(forKey: "GalleryFakeSignUp") }
     /// Sample Activity: collects and likes by three people, from the downloaded museums' works.
     @MainActor static func sampleActivity(from catalog: ArtworkCatalog) -> [LikedArtwork] {
         let works = catalog.artworks.prefix(6).map(SavedArtwork.init)
@@ -49,6 +58,8 @@ struct GallerySampleScreen: View {
     var body: some View {
         if name == "onboarding" {
             GestureStepsView {}
+        } else if name == "collecting" {
+            CollectingStepView(username: "demo") {}
         } else {
             sampleTabs
         }
