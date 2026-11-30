@@ -2,8 +2,8 @@ import PhotosUI
 import SwiftUI
 
 /// The Identify tab (docs/design/prototypes, group 1): the camera, opened as soon as the tab shows.
-/// At the bottom, as in the Camera app: Identify a photo on the left, the shutter (Photo) or Cancel
-/// (Scan) in the middle, and the mode wheel under them. In Photo, the photo taken stays on screen
+/// At the bottom, as in the Camera app: the shutter (Photo) or Cancel (Scan), and under it the
+/// mode pill, PHOTO and SCAN, with Identify a photo at the left of its row. In Photo, the photo taken stays on screen
 /// while it's identified; in Scan, frames are identified until one locks on, and Cancel pauses the
 /// camera: its last frame stays, dimmed, until a tap resumes it. Once a work is identified, its
 /// page (`ArtworkDetailView`) replaces the camera in place. Without a camera (no access, none in
@@ -98,8 +98,7 @@ struct ContentView: View {
                 .frame(height: 34)
                 .padding(.bottom, 14)
             controls
-            ModeWheel(usesShutter: usesShutter) { model.setUsesShutter($0) }
-                .disabled(model.isTakingPhoto)
+            modeRow
                 .padding(.top, 14)
         }
         .padding(.bottom, 14)
@@ -210,9 +209,8 @@ struct ContentView: View {
         .accessibilityLabel("Identify a photo")
     }
 
-    /// The row over the mode wheel: Identify a photo on the left, and in the middle the shutter
-    /// (Photo) or Cancel (Scan; nothing while paused). The shutter's height either way, so the
-    /// wheel stays put when the mode changes.
+    /// Over the mode pill, in the middle: the shutter (Photo) or Cancel (Scan; nothing while
+    /// paused). The shutter's height either way, so the pill stays put when the mode changes.
     private var controls: some View {
         ZStack {
             if !model.isCameraPaused {
@@ -225,13 +223,21 @@ struct ContentView: View {
                     cancelButton
                 }
             }
+        }
+        .frame(height: 76)
+    }
+
+    /// The mode pill, with Identify a photo at the left of its row.
+    private var modeRow: some View {
+        ZStack {
+            ModePill(usesShutter: usesShutter) { model.setUsesShutter($0) }
+                .disabled(model.isTakingPhoto)
             HStack {
                 photoPicker(onCamera: true)
                 Spacer()
             }
+            .padding(.horizontal, 28)
         }
-        .frame(height: 76)
-        .padding(.horizontal, 28)
     }
 
     /// While the museums are being prepared (at launch), how far along: shown in the shutter.
@@ -423,48 +429,59 @@ private struct ShutterButton: View {
     }
 }
 
-/// The camera's two modes in a row under the controls, as in the Camera app: the chosen one in the
-/// middle, in white, the other beside it, dimmer. Tap one, or swipe the row, to switch.
-private struct ModeWheel: View {
+/// The camera's two modes in a pill under the controls: PHOTO and SCAN, the chosen one on a white
+/// highlight that slides between them. Tap a side, or swipe across the pill, to switch. One touch
+/// area rather than two buttons, so a swipe that starts on a word still counts.
+private struct ModePill: View {
     let usesShutter: Bool
     let select: @MainActor @Sendable (Bool) -> Void
 
-    @State private var widths: [Bool: CGFloat] = [:]
-    @GestureState private var drag: CGFloat = 0
+    @Namespace private var highlight
+    @State private var width: CGFloat = 0
+    @Environment(\.isEnabled) private var isEnabled
 
     private static let modes: [(usesShutter: Bool, title: String)] = [(true, "Photo"), (false, "Scan")]
-    private static let spacing: CGFloat = 28
 
     var body: some View {
-        HStack(spacing: Self.spacing) {
+        HStack(spacing: 0) {
             ForEach(Self.modes, id: \.usesShutter) { mode in
-                Button { select(mode.usesShutter) } label: {
-                    Text(mode.title)
-                        .font(.eyebrow)
-                        .tracking(1.1)
-                        .textCase(.uppercase)
-                        .foregroundStyle(.white.opacity(mode.usesShutter == usesShutter ? 1 : 0.5))
-                        .padding(.vertical, 10)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { widths[mode.usesShutter] = $0 }
+                let isChosen = mode.usesShutter == usesShutter
+                Text(mode.title)
+                    .font(.eyebrow)
+                    .tracking(1.1)
+                    .textCase(.uppercase)
+                    .foregroundStyle(isChosen ? AnyShapeStyle(.black) : AnyShapeStyle(.white.opacity(0.8)))
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 9)
+                    .background {
+                        if isChosen {
+                            Capsule()
+                                .fill(.white)
+                                .matchedGeometryEffect(id: "chosen", in: highlight)
+                        }
+                    }
             }
         }
-        .offset(x: centering + drag)
-        .frame(maxWidth: .infinity)
-        .contentShape(Rectangle())
+        .padding(4)
+        .glassEffect(.regular, in: Capsule())
+        .contentShape(Capsule())
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         .gesture(
-            DragGesture(minimumDistance: 10)
-                .updating($drag) { value, drag, _ in drag = value.translation.width * 0.4 }
+            DragGesture(minimumDistance: 0)
                 .onEnded { value in
-                    // Swipe left for the mode on the right, as in the Camera app.
-                    if value.translation.width < -30, usesShutter { select(false) }
-                    if value.translation.width > 30, !usesShutter { select(true) }
+                    guard isEnabled else { return }
+                    let moved = value.translation.width
+                    if abs(moved) < 12 {
+                        // A tap: the side it landed on.
+                        select(value.location.x < width / 2)
+                    } else {
+                        // A swipe: toward the mode it points at.
+                        select(moved < 0)
+                    }
                 }
         )
+        .opacity(isEnabled ? 1 : 0.6)
         .animation(.snappy, value: usesShutter)
-        .shadow(color: .black.opacity(0.5), radius: 6, y: 1)
         .sensoryFeedback(.selection, trigger: usesShutter)
         .accessibilityRepresentation {
             Picker("Camera mode", selection: Binding(get: { usesShutter }, set: select)) {
@@ -473,14 +490,6 @@ private struct ModeWheel: View {
             }
             .pickerStyle(.segmented)
         }
-    }
-
-    /// Moves the row so the chosen mode's middle is the wheel's middle.
-    private var centering: CGFloat {
-        let photo = widths[true] ?? 0, scan = widths[false] ?? 0
-        let total = photo + Self.spacing + scan
-        let chosen = usesShutter ? photo / 2 : photo + Self.spacing + scan / 2
-        return total / 2 - chosen
     }
 }
 

@@ -45,7 +45,7 @@ On recognition the app shows the artwork full screen and speaks. **Identify** br
 1. Open `MuseumCompanion.xcodeproj` in Xcode 27.
 2. Select the MuseumCompanion target → Signing & Capabilities → pick your team (change the bundle ID if needed).
 3. Run on an iPhone. Open the **Museums** tab and download a museum. Until the bucket is set up, serve packs from this Mac instead: build them and launch with `-MuseumCatalogURL` (`tools/packs/README.md`, "Test locally").
-4. Open the **Identify** tab: the camera opens at once. The mode wheel under the controls switches between **Photo** (the default: take a photo of an artwork with the shutter; a work it collects keeps your photo, stacked on the museum's image on its page) and **Scan** (frames are identified until the work is recognized; Cancel pauses the camera on its last frame, tap to resume). The button at the bottom left identifies a photo from the library.
+4. Open the **Identify** tab: the camera opens at once. The PHOTO / SCAN pill under the controls switches between **Photo** (the default: take a photo of an artwork with the shutter; a work it collects keeps your photo, stacked on the museum's image on its page) and **Scan** (frames are identified until the work is recognized; Cancel pauses the camera on its last frame, tap to resume). The button at the left of the pill identifies a photo from the library.
 
 The first launch also downloads the Kokoro voice (~180 MB, about a minute on Wi-Fi) into Application Support. Until it's ready, the timing overlay says "Apple voice (Kokoro loading…)" and narration uses the system voice.
 

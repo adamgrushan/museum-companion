@@ -30,7 +30,7 @@ enum AppSettings {
     /// The location step ("Collect what you see in person") has been shown on this iPhone.
     static let locationStepShownKey = "locationStepShown"
 
-    /// Identify's camera mode, chosen on the mode wheel under the shutter and remembered: Photo
+    /// Identify's camera mode, chosen on the mode pill under the shutter and remembered: Photo
     /// (true) identifies the photo taken with the shutter, and a work collected this way keeps it,
     /// stacked over the museum's image on the work's page; Scan (false) identifies the camera's
     /// frames until one is recognized. Photo by default (`takesPhotoDefault`).

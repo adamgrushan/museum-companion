@@ -310,7 +310,7 @@ final class AppModel {
         Task { await scan() }
     }
 
-    /// Identify's mode wheel: Photo (a shutter) or Scan (identifying frames), remembered for next
+    /// Identify's mode pill: Photo (a shutter) or Scan (identifying frames), remembered for next
     /// time. An open camera switches over without closing; a paused one opens in the new mode.
     func setUsesShutter(_ usesShutter: Bool) {
         UserDefaults.standard.set(usesShutter, forKey: AppSettings.takesPhotoKey)

@@ -140,7 +140,7 @@ final class RecognitionPipeline {
     }
 
     /// Switch a scan under way between identifying frames and waiting for photos (Identify's mode
-    /// wheel), without stopping it.
+    /// pill), without stopping it.
     func acceptFrames(_ accepts: Bool) {
         guard phase == .scanning else { return }
         streak = nil
