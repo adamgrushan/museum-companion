@@ -285,7 +285,7 @@ private struct SearchResultsView: View {
     private static let peopleShown = 3
 
     var body: some View {
-        let museums = cache.results(for: library.catalog, search: MuseumListSearch(query)).1.byName
+        let museums = cache.results(for: library.catalog, search: MuseumListSearch(query)).1.bestFirst
         let peopleFirst = query.hasPrefix("@")
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 0) {
@@ -488,7 +488,7 @@ struct SearchIndexStatus: View {
     }
 }
 
-/// Every museum matching a search, with their download buttons.
+/// Every museum matching a search, best match first, with their download buttons.
 private struct MuseumResultsView: View {
     let query: String
     let library: MuseumLibrary
@@ -496,7 +496,7 @@ private struct MuseumResultsView: View {
     @State private var cache = MuseumListCache()
 
     var body: some View {
-        let museums = cache.results(for: library.catalog, search: MuseumListSearch(query)).1.byName
+        let museums = cache.results(for: library.catalog, search: MuseumListSearch(query)).1.bestFirst
         List(museums) { museum in
             MuseumListLink(library: library, item: .listed(museum))
         }

@@ -357,12 +357,16 @@ struct MuseumListRoute: Hashable {
 }
 
 /// A search of the museum list (on Search, over the catalog on this iPhone). Every word typed has to appear in the museum's name, city or
-/// country, ignoring case and accents: "musee paris" finds the Musée d'Orsay.
+/// country, ignoring case and accents: "musee paris" finds the Musée d'Orsay. "The" is skipped when
+/// other words are typed, as the catalog leaves it off names: "the met" finds the Metropolitan
+/// Museum of Art.
 struct MuseumListSearch: Equatable {
     let words: [String]
 
     init(_ text: String) {
-        words = Self.fold(text).split(whereSeparator: \.isWhitespace).map(String.init)
+        let words = Self.fold(text).split(whereSeparator: \.isWhitespace).map(String.init)
+        let withoutThe = words.filter { $0 != "the" }
+        self.words = withoutThe.isEmpty ? words : withoutThe
     }
 
     var isEmpty: Bool { words.isEmpty }
@@ -370,6 +374,34 @@ struct MuseumListSearch: Equatable {
     /// `key` is from `key(name:city:country:)`.
     func matches(_ key: String) -> Bool {
         words.allSatisfy { key.contains($0) }
+    }
+
+    /// How well a matching museum fits, lower first: 0 when every word starts a word and its name
+    /// starts with the first one ("met": the Metropolitan Museum of Art), 1 when every word starts
+    /// a word ("met": Centre Pompidou-Metz), 2 otherwise ("met": Guimet Museum). `key` is from
+    /// `key(name:city:country:)`, `name` from `nameKey(_:)`.
+    func rank(key: String, name: String) -> Int {
+        guard words.allSatisfy({ Self.startsWord($0, in: key) }) else { return 2 }
+        return words.first.map { name.hasPrefix($0) } == true ? 0 : 1
+    }
+
+    /// A museum's name as `rank(key:name:)` takes it: folded, without a leading "The".
+    static func nameKey(_ name: String) -> String {
+        let folded = fold(name)
+        return folded.hasPrefix("the ") ? String(folded.dropFirst(4)) : folded
+    }
+
+    /// Whether `word` is in `key` at the start of a word: at the start, or after a space, hyphen,
+    /// apostrophe or other character that isn't a letter or digit.
+    private static func startsWord(_ word: String, in key: String) -> Bool {
+        var start = key.startIndex
+        while let found = key.range(of: word, range: start..<key.endIndex) {
+            if found.lowerBound == key.startIndex { return true }
+            let before = key[key.index(before: found.lowerBound)]
+            if !before.isLetter && !before.isNumber { return true }
+            start = key.index(after: found.lowerBound)
+        }
+        return false
     }
 
     func matches(name: String, city: String?, country: String?) -> Bool {
@@ -401,6 +433,9 @@ struct MuseumListDirectory {
     struct Results {
         /// Every matching museum, by name.
         var byName: [CloudMuseum] = []
+        /// Every matching museum, best match first (`MuseumListSearch.rank`), then by name: what
+        /// Search lists. With no search, by name.
+        var bestFirst: [CloudMuseum] = []
         /// The matching museums by country; countries without a match are left out.
         var countries: [Country] = []
     }
@@ -408,6 +443,8 @@ struct MuseumListDirectory {
     private struct Entry {
         let museum: CloudMuseum
         let searchKey: String
+        /// From `MuseumListSearch.nameKey(_:)`.
+        let nameKey: String
     }
 
     private struct CountryGroup {
@@ -443,7 +480,8 @@ struct MuseumListDirectory {
             .map { (museum: $0, sortKey: MuseumListSearch.fold($0.name)) }
             .sorted { ($0.sortKey, $0.museum.id) < ($1.sortKey, $1.museum.id) }
             .map { Entry(museum: $0.museum,
-                         searchKey: MuseumListSearch.key(name: $0.museum.name, city: $0.museum.city, country: $0.museum.country)) }
+                         searchKey: MuseumListSearch.key(name: $0.museum.name, city: $0.museum.city, country: $0.museum.country),
+                         nameKey: MuseumListSearch.nameKey($0.museum.name)) }
 
         var indicesByCountry: [String?: [Int]] = [:]
         for (index, entry) in entries.enumerated() {
@@ -466,7 +504,14 @@ struct MuseumListDirectory {
     func results(matching search: MuseumListSearch) -> Results {
         guard !search.isEmpty else { return all }
         let matched = entries.map { search.matches($0.searchKey) }
-        return Self.results(entries: entries, groups: groups, matched: matched)
+        var results = Self.results(entries: entries, groups: groups, matched: matched)
+        // `entries` is by name, so ties stay by name.
+        results.bestFirst = entries.indices
+            .filter { matched[$0] }
+            .map { (rank: search.rank(key: entries[$0].searchKey, name: entries[$0].nameKey), index: $0) }
+            .sorted { ($0.rank, $0.index) < ($1.rank, $1.index) }
+            .map { entries[$0.index].museum }
+        return results
     }
 
     /// The order used everywhere on the list: by name ignoring case and accents, then by ID.
@@ -477,8 +522,10 @@ struct MuseumListDirectory {
     /// `matched[i]` says whether `entries[i]` is in; nil means every entry is.
     private static func results(entries: [Entry], groups: [CountryGroup], matched: [Bool]?) -> Results {
         func isIn(_ index: Int) -> Bool { matched?[index] ?? true }
+        let byName = entries.indices.filter(isIn).map { entries[$0].museum }
         return Results(
-            byName: entries.indices.filter(isIn).map { entries[$0].museum },
+            byName: byName,
+            bestFirst: byName,
             countries: groups.compactMap { group in
                 let museums = group.indices.filter(isIn).map { entries[$0].museum }
                 return museums.isEmpty ? nil : Country(id: group.id, title: group.title, museums: museums)
